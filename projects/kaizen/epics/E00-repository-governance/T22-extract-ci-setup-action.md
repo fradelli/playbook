@@ -1,9 +1,9 @@
 ---
-id: KZ-E00-T21
+id: KZ-E00-T22
 epic: KZ-E00
 project: kaizen
 repository: fradelli/nextjs-kaizen-app
-depends_on: [KZ-E00-T20]
+depends_on: [KZ-E00-T21]
 ---
 
 # Extract the repeated CI setup into a composite action
