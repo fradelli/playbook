@@ -53,7 +53,7 @@ Project repositories point agents to this clone for the active task and shared s
 
 ## Roadmap viewer
 
-`npm run roadmap:view` serves an interactive roadmap of every project at `http://127.0.0.1:4173/`. It reads `projects/`, `standards/`, and `templates/` from disk and redraws open pages as soon as a file changes, committed or not. It needs Node.js 24 and no installed packages. Pass `-- --port <number>` to change the port.
+`npm run roadmap:view` serves an interactive roadmap of every project at `http://127.0.0.1:4173/`. It reads `projects/`, `standards/`, and `templates/` from disk and redraws open pages as soon as a file changes, committed or not. It needs Node.js 24 and no installed packages. Pass `-- --port <number>` to change the port. The IBM Plex Sans and Figtree fonts of the design system load from Google Fonts; offline, the page falls back to system fonts.
 
 The page shows an overview with the active tasks, a wave × status matrix, a kanban, every task and epic, and the documents. A project filter limits the overview, matrix, and kanban to one project. A task waiting on another project names that project.
 

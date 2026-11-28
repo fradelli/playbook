@@ -1,5 +1,6 @@
 /* Roadmap viewer styles. Colors and radii follow the dark tokens of @fradelli/ui
-   (fradelli/design-system: src/styles/tokens.generated.css), copied here so the page needs no package. */
+   (fradelli/design-system: src/styles/tokens.generated.css), copied here so the page needs no package.
+   IBM Plex Sans and Figtree load from Google Fonts in index.html; offline, the system fallbacks apply. */
 :root {
   color-scheme: dark;
   --background: #0b0b0c;
