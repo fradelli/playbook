@@ -10,6 +10,7 @@ The interactive roadmap viewer built in Kaizen (`KZ-E00-T10` and `KZ-E00-T11`) r
 - Read `projects/*` and `standards/`.
 - Show the Fradelli logo in the tab and the header.
 - Show each project as a map of areas by phase.
+- Take style values from the tokens of a pinned design system release.
 
 ## Out of scope
 
@@ -23,6 +24,7 @@ The interactive roadmap viewer built in Kaizen (`KZ-E00-T10` and `KZ-E00-T11`) r
 | PB-E03-T01 | PB-E01-T01, PB-E01-T02 | `npm run roadmap:view` builds the viewer for every project |
 | PB-E03-T02 | PB-E03-T01 | The viewer shows the Fradelli FDLL logo instead of the Kaizen icons |
 | PB-E03-T03 | PB-E03-T01 | A map tab shows each project by area and phase, with linked epics and prerequisites on pointer |
+| PB-E03-T04 | PB-E03-T01 | The viewer uses the `@fradelli/ui` tokens of a pinned release, and a weekly job reports a newer release |
 
 Status lives only in the project `README.md`.
 
