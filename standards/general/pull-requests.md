@@ -34,7 +34,7 @@ The description is lowercase kebab-case, for example `claude/KZ-E10-T09-complete
 
 ## Commits
 
-Commit subjects use the same `[<task ID>] <type>(<scope>): <summary>` form. Status commits on the playbook `main` branch use `<task ID>: start` or `<task ID>: done` (see the playbook `CLAUDE.md`).
+Commit subjects use the same `[<task ID>] <type>(<scope>): <summary>` form. Status changes reach the playbook `main` branch in one daily commit with the subject `status: <YYYY-MM-DD>` (see the playbook `CLAUDE.md`).
 
 ## Body
 

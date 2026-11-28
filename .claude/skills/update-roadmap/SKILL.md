@@ -2,7 +2,7 @@
 name: update-roadmap
 description: Settle a roadmap change with the maintainer through question rounds, edit every file it touches, run the roadmap check, and commit by the right route.
 disable-model-invocation: true
-argument-hint: "<ID> <what changed>  e.g. KZ-E00-T18 done, PR #99 merged"
+argument-hint: "<ID> <what changed> | status commit  e.g. KZ-E00-T18 done, PR #99 merged"
 ---
 
 # Update the roadmap
@@ -27,7 +27,7 @@ Answer from the files everything they can answer. The maintainer answers only de
 - Read the item: the task file, its row in the project index, and its row in the epic `Order` table.
 - Find its **dependents**: `rg -n "<ID>" projects/`. They are the tasks whose `depends_on` names it, the `ACTIVE.md` lines that cite it, and the epic it belongs to.
 - Run `git status --short` and `git branch --show-current`. Note every change that is not yours and the branch you are on.
-- Run `git fetch` and compare `main` with `origin/main`.
+- Run `git fetch` and compare `main` with `origin/main`. Uncommitted status changes on `main` are expected: they wait for the daily status commit.
 
 **Done when:** you can name every file the change may touch and every dependent.
 
@@ -76,17 +76,18 @@ Run `npm run roadmap:check`. Run `npm test` too when `scripts/` changed.
 
 ## 5. Commit
 
-Stage only your files, with `git add -p` when a file also holds foreign changes. Review `git diff --staged`: this repository is public, so unstage any credential, personal identity, medical context, or personal comment and tell the maintainer.
-
-| Route | Branch | Commit subject |
+| Route | Where | Commit |
 | --- | --- | --- |
-| Status | `main`, after `git pull --rebase` | `<ID>: start`, `<ID>: done`, or another short event such as `<ID>: blocked` |
-| Planning | `claude/<ID>-<description>` from `origin/main` | `[<ID>] docs(roadmap): <summary>` |
+| Status | The local checkout on `main` | None now. The change stays uncommitted until the [daily status commit](../../../CLAUDE.md#daily-status-commit). |
+| Daily status commit | `main`, after `git pull --rebase --autostash` | `status: <YYYY-MM-DD>`, with one body line per task event, such as `- KZ-E14-T01: start` |
+| Planning | `claude/<ID>-<description>` in a separate worktree from `origin/main` | `[<ID>] docs(roadmap): <summary>` |
 
-When the current checkout is on another branch or holds foreign changes, work in a separate worktree from `origin/main` and leave the checkout as it is.
+Run the daily status commit when the request asks for it (for example `/update-roadmap status commit`), or when another machine, a cloud session, or a pull request needs the new status. List the events from `git diff` of the status files.
 
-Push and open the pull request after the maintainer confirms. The pull request follows `standards/general/pull-requests.md`.
+For any commit, stage only your files, with `git add -p` when a file also holds foreign changes. Review `git diff --staged`: this repository is public, so unstage any credential, personal identity, medical context, or personal comment and tell the maintainer.
+
+A planning change never goes on the checkout itself: it would carry the uncommitted status changes into the pull request. Push and open the pull request after the maintainer confirms. The pull request follows `standards/general/pull-requests.md`.
 
 ## 6. Report
 
-Say what changed in each file, the check result, the commit hash, and the branch or pull request.
+Say what changed in each file, the check result, and then the commit hash and the branch or pull request, or that the status change waits for the daily status commit.
