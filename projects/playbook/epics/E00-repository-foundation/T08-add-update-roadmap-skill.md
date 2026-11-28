@@ -44,10 +44,10 @@ Give Claude Code a `/update-roadmap` skill that settles a roadmap change with th
 
 ## Acceptance criteria
 
-- [ ] `.claude/skills/update-roadmap/SKILL.md` exists with `disable-model-invocation: true`.
-- [ ] The skill lists every file a status or dependency change touches: task frontmatter, project index, epic `Order` table, and `ACTIVE.md`.
-- [ ] The skill tells the agent to show the final change list and wait for confirmation before editing.
-- [ ] The skill sends status changes to `main` as `<ID>: <event>` commits and planning changes to a `claude/<ID>-<description>` branch.
+- [x] `.claude/skills/update-roadmap/SKILL.md` exists with `disable-model-invocation: true`.
+- [x] The skill lists every file a status or dependency change touches: task frontmatter, project index, epic `Order` table, and `ACTIVE.md`.
+- [x] The skill tells the agent to show the final change list and wait for confirmation before editing.
+- [x] The skill sends status changes to `main` as `<ID>: <event>` commits and planning changes to a `claude/<ID>-<description>` branch.
 
 ## Out of scope
 
@@ -58,3 +58,5 @@ Give Claude Code a `/update-roadmap` skill that settles a roadmap change with th
 
 - `.claude/skills/update-roadmap/SKILL.md`: user-invoked skill with six steps (facts, questions, edit, validate, commit, report) and the two commit routes.
 - `CLAUDE.md`: "Changing this repository" names `/update-roadmap`.
+- Merged in PR #34 (`d5a9c94`); `roadmap:check` and `npm test` passed in CI.
+- Open point: `/update-roadmap` was not yet seen in a new Claude Code session.
