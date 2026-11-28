@@ -21,6 +21,7 @@ Each project declares the profile it follows. General rules apply to every proje
 - [Writing standard](general/writing.md): how to write rules, documents, tasks, and acceptance criteria.
 - [Pull request standard](general/pull-requests.md): titles, branches, commits, body, validation, and merge.
 - [Dependency security remediation](general/dependency-security-remediation.md): audit failures and their remediation.
+- [Branches and releases](general/branches-and-releases.md): long-lived branches, environments, promotion, hotfixes, the optional `release` stage, and the changelog of deployed apps.
 - [Playbook integration](general/playbook-integration.md): the section each project repository copies, reading order, rule placement, status changes, and local setup.
 
 The pull request and dependency standards came from the former Sandicts shared docs in PB-E00-T02, without Jira. PB-E02-T01 still compares them with the Kaizen versions (`docs/delivery/PULL-REQUEST-STANDARD.md`).

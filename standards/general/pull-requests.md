@@ -67,4 +67,4 @@ Each repository lists its exact commands in its own agent instructions or contri
 
 ## Merge
 
-Task pull requests are squash-merged into the repository's integration branch. Promotions between long-lived branches (for example `developer` to `staging` to `main`) use merge commits. No force pushes or rewriting of shared history.
+Task pull requests are squash-merged into the repository's integration branch. Promotions between long-lived branches (for example `develop` to `main` in a deployed app, see the [branch and release standard](branches-and-releases.md)) use merge commits. No force pushes or rewriting of shared history.
