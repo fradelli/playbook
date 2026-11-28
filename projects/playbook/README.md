@@ -16,6 +16,7 @@ Read [CLAUDE.md](../../CLAUDE.md) first, then [ACTIVE.md](ACTIVE.md).
 | PB-E01 | PLANNED | [Project migration](epics/E01-project-migration/README.md) | Design system, Kaizen, and Suna roadmaps live here |
 | PB-E02 | IN_PROGRESS | [Shared standards](epics/E02-shared-standards/README.md) | Architecture and organization rules shared across projects |
 | PB-E03 | READY | [Roadmap viewer](epics/E03-roadmap-viewer/README.md) | The interactive viewer reads every project from this repository, carries the Fradelli logo, and maps each project by area and phase |
+| PB-E04 | READY | [Task priority](epics/E04-task-priority/README.md) | Every open task has a priority, validated by the check and shown in the viewer |
 
 ## Tasks
 
@@ -38,6 +39,9 @@ Read [CLAUDE.md](../../CLAUDE.md) first, then [ACTIVE.md](ACTIVE.md).
 | PB-E02-T03 | PLANNED | [Migrate the general standards](epics/E02-shared-standards/T03-migrate-general-standards.md) | PB-E02-T02 |
 | PB-E02-T04 | DONE | [Create the writing standard](epics/E02-shared-standards/T04-create-writing-standard.md) | PB-E00-T04 |
 | PB-E02-T05 | DONE | [Apply the writing standard to open tasks](epics/E02-shared-standards/T05-apply-writing-standard-to-open-tasks.md) | PB-E02-T04 |
+| PB-E02-T06 | PLANNED | [Create the progressive web app standard](epics/E02-shared-standards/T06-create-pwa-standard.md) | KZ-E14-T01 |
 | PB-E03-T01 | DONE | [Move the roadmap viewer](epics/E03-roadmap-viewer/T01-move-roadmap-viewer.md) | PB-E01-T01, PB-E01-T02 |
 | PB-E03-T02 | READY | [Apply the Fradelli logo to the roadmap viewer](epics/E03-roadmap-viewer/T02-apply-fradelli-logo.md) | PB-E03-T01 |
 | PB-E03-T03 | PLANNED | [Add the project map view to the roadmap viewer](epics/E03-roadmap-viewer/T03-add-project-map-view.md) | PB-E03-T01 |
+| PB-E04-T01 | READY | [Add priority levels to roadmap tasks](epics/E04-task-priority/T01-add-task-priority.md) | — |
+| PB-E04-T02 | PLANNED | [Show task priority in the roadmap viewer](epics/E04-task-priority/T02-show-priority-in-viewer.md) | PB-E04-T01 |
