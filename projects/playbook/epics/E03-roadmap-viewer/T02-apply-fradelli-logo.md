@@ -22,6 +22,7 @@ Replace the Kaizen icons in the roadmap viewer with the Fradelli FDLL logo.
 
 - 2026-11-24, maintainer: the browser tab uses the FDLL symbol, because the word "Fradelli" cannot be read at 16 to 48 px.
 - 2026-11-24, maintainer: the header uses the horizontal lockup for dark backgrounds (`horizontal-dark.svg`: white block, black letters, white word), because the viewer has a dark theme and the lockup replaces the separate image and the `fradelli` text.
+- 2026-11-28, maintainer: the header shows only the FDLL symbol and the word "roadmap", without the word "Fradelli". It uses `symbol-white.svg` (white block, black letters), because the black symbol disappears on the dark header. This replaces the lockup decision above.
 - 2026-11-24, maintainer: `horizontal-black-on-white-background.svg` and `horizontal-white-on-black-background.svg` are not used. Their background has the same color as the block and the word, so only the letters FDLL show, and their names are swapped.
 
 ## Inputs
@@ -73,6 +74,7 @@ Replace the Kaizen icons in the roadmap viewer with the Fradelli FDLL logo.
 ## Result
 
 - `viewer/brand/fradelli-symbol.svg` is `symbol-black.svg` unchanged (its `viewBox` already fits the block). `viewer/brand/fradelli-horizontal-dark.svg` has its `viewBox` cropped from `0 0 1440 320` to `56 36 725 248`.
+- 2026-11-28 follow-up: the header shows `viewer/brand/fradelli-symbol-white.svg` at 32 px next to "roadmap", and the lockup file was removed.
 - `viewer/icons/favicon-16.png`, `favicon-32.png`, and `favicon-48.png` were rendered from the FDLL symbol SVG in the browser, replacing the Kaizen sun.
 - `viewer/server.mjs` now serves `.svg` as `image/svg+xml`; before this task it had no SVG type.
 - Local viewer check: the tab and the header load `brand/*.svg` with `200 OK`, the console has no errors, the lockup is 32 px tall, and `scrollWidth` equals the viewport at 390 and 320 px.
