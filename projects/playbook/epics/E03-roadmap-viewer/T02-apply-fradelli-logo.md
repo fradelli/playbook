@@ -44,12 +44,12 @@ Replace the Kaizen icons in the roadmap viewer with the Fradelli FDLL logo.
 
 ## Subtasks
 
-- [ ] Copy the two SVG files to `viewer/brand/` and crop the lockup `viewBox` to the drawing, without empty margins.
-- [ ] Generate the 16, 32, and 48 px PNG favicons from `symbol-black.svg`.
-- [ ] Add `<link rel="icon" type="image/svg+xml" href="brand/fradelli-symbol.svg">` before the PNG fallbacks.
-- [ ] Replace the header image and the `fradelli` text with the lockup, keeping `aria-label="Fradelli roadmap"` on the link and an empty `alt` on the image.
-- [ ] Remove `.brand-name` from `viewer/styles.css`.
-- [ ] Confirm that no file in `viewer/` still references a Kaizen asset.
+- [x] Copy the two SVG files to `viewer/brand/` and crop the lockup `viewBox` to the drawing, without empty margins.
+- [x] Generate the 16, 32, and 48 px PNG favicons from `symbol-black.svg`.
+- [x] Add `<link rel="icon" type="image/svg+xml" href="brand/fradelli-symbol.svg">` before the PNG fallbacks.
+- [x] Replace the header image and the `fradelli` text with the lockup, keeping `aria-label="Fradelli roadmap"` on the link and an empty `alt` on the image.
+- [x] Remove `.brand-name` from `viewer/styles.css`.
+- [x] Confirm that no file in `viewer/` still references a Kaizen asset.
 
 ## Validation
 
@@ -60,10 +60,10 @@ Replace the Kaizen icons in the roadmap viewer with the Fradelli FDLL logo.
 
 ## Acceptance criteria
 
-- [ ] The browser tab of the viewer shows the FDLL symbol.
-- [ ] The viewer header shows the "Fradelli" lockup for dark backgrounds and no Kaizen image.
-- [ ] `rg -i kaizen viewer/` finds no reference to a Kaizen icon or image.
-- [ ] No horizontal page scroll at 390 and 320 px.
+- [x] The browser tab of the viewer shows the FDLL symbol.
+- [x] The viewer header shows the "Fradelli" lockup for dark backgrounds and no Kaizen image.
+- [x] `rg -i kaizen viewer/` finds no reference to a Kaizen icon or image.
+- [x] No horizontal page scroll at 390 and 320 px.
 
 ## Out of scope
 
@@ -72,4 +72,9 @@ Replace the Kaizen icons in the roadmap viewer with the Fradelli FDLL logo.
 
 ## Result
 
-Not started.
+- `viewer/brand/fradelli-symbol.svg` is `symbol-black.svg` unchanged (its `viewBox` already fits the block). `viewer/brand/fradelli-horizontal-dark.svg` has its `viewBox` cropped from `0 0 1440 320` to `56 36 725 248`.
+- `viewer/icons/favicon-16.png`, `favicon-32.png`, and `favicon-48.png` were rendered from the FDLL symbol SVG in the browser, replacing the Kaizen sun.
+- `viewer/server.mjs` now serves `.svg` as `image/svg+xml`; before this task it had no SVG type.
+- Local viewer check: the tab and the header load `brand/*.svg` with `200 OK`, the console has no errors, the lockup is 32 px tall, and `scrollWidth` equals the viewport at 390 and 320 px.
+- At 16 px the FDLL letters are thin but recognizable inside the black block.
+- `rg -i kaizen viewer/` finds no icon or image reference; `npm run roadmap:check`, `npm test`, and `git diff --check` pass.
