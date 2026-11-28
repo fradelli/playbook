@@ -165,13 +165,30 @@ const inlineMarkdown = (html) => `<span class="md md-inline">${html.replace(/^<p
 const statusBadge = (status) =>
   `<span class="badge status-${status}" title="${status}">${h(STATUS_LABEL[status] ?? status)}</span>`;
 
+const PRIORITY_TITLE = {
+  P0: "Priority P0: owner priority, starts before any other level",
+  P1: "Priority P1: next",
+  P2: "Priority P2: planned, normal order",
+  P3: "Priority P3: backlog",
+};
+
+// P0 stands out as a badge; P1 to P3 show a quieter label. Finished tasks have no priority.
+// show: "all", "badge" (P0 only, next to a task chip), or "label" (P1 to P3 only).
+function priorityMark(task, show = "all") {
+  if (!task.priority) return "";
+  if (task.priority === "P0") {
+    return show === "label" ? "" : `<span class="badge priority-P0" title="${PRIORITY_TITLE.P0}">P0</span>`;
+  }
+  return show === "badge" ? "" : `<span class="priority-label" title="${PRIORITY_TITLE[task.priority]}">${task.priority}</span>`;
+}
+
 const statusSwatch = (status) => `<span class="swatch status-fill-${status}" aria-hidden="true"></span>`;
 
 function taskChip(task, from) {
   const active = activeTaskIds().has(task.id);
   const other = from && from.slice(0, 3) !== task.id.slice(0, 3);
   const details = [
-    `${task.id} · ${STATUS_LABEL[task.status]}`,
+    `${task.id} · ${STATUS_LABEL[task.status]}${task.priority ? ` · ${task.priority}` : ""}`,
     task.title,
     other ? `project: ${projectName(task.project)}` : null,
     task.pending.length ? `waiting for: ${task.pending.join(", ")}` : null,
@@ -184,7 +201,10 @@ function taskChip(task, from) {
     task.status === "CANCELLED" ? "cancelled" : "",
     active ? "active-ring" : "",
   ].join(" ");
-  return `<a class="${classes}" href="#/task/${h(task.id)}" title="${h(details.join("\n"))}" aria-label="${h(details.join(". "))}">${h(task.id)}</a>`;
+  const chip = `<a class="${classes}" href="#/task/${h(task.id)}" title="${h(details.join("\n"))}" aria-label="${h(details.join(". "))}">${h(task.id)}</a>`;
+  const badge = priorityMark(task, "badge");
+  // The badge stays on the same line as its chip when a list wraps.
+  return badge ? `<span class="chip-group">${chip}${badge}</span>` : chip;
 }
 
 function chipOrId(id, from) {
@@ -221,7 +241,7 @@ const link = (href, text, className = "") => `<a class="link ${className}" href=
 function taskRow(task, aside, from) {
   return `<div class="item">
     <div class="item-content">
-      <div class="item-title">${taskChip(task, from)} ${link(`#/task/${task.id}`, t(task.title))}</div>
+      <div class="item-title">${taskChip(task, from)}${priorityMark(task, "label")} ${link(`#/task/${task.id}`, t(task.title))}</div>
       ${aside ? `<div class="item-description">${aside}</div>` : ""}
     </div>
     <div class="item-actions">${statusBadge(task.status)}</div>
@@ -493,7 +513,7 @@ function kanbanPage() {
                 .map(
                   (task) => `<a class="item item-link${task.waiting ? " waiting" : ""}${active.has(task.id) ? " active-ring" : ""}" href="#/task/${h(task.id)}">
                     <div class="item-content">
-                      <div class="item-description mono xsmall">${h(task.id)} · ${waveLabel(task.wave)}</div>
+                      <div class="item-description mono xsmall row">${h(task.id)} · ${waveLabel(task.wave)}${priorityMark(task)}</div>
                       <div class="item-title">${t(task.title)}</div>
                       ${task.pending.length ? `<div class="item-description danger-text">waits for ${h(task.pending.join(", "))}${task.crossProjectPending.length ? " (another project)" : ""}</div>` : ""}
                     </div>
@@ -520,7 +540,7 @@ function taskPage(route) {
   const dependencies = task.dependsOn.map((id) => index.tasksById.get(id)).filter(Boolean);
   const missing = task.dependsOn.filter((id) => !index.tasksById.has(id));
   const unblocks = task.unblocks.map((id) => index.tasksById.get(id)).filter(Boolean);
-  const siblings = data.tasks.filter((item) => item.epic === task.epic);
+  const siblings = data.tasks.filter((item) => item.epic === task.epic).sort((a, b) => a.id.localeCompare(b.id));
   const position = siblings.indexOf(task);
   const block = data.active.find((item) => item.task === task.id);
   const next = block?.nextAction ? markdown(block.nextAction, `projects/${task.project}/ACTIVE.md`, route).html : "";
@@ -529,7 +549,7 @@ function taskPage(route) {
   return `${pageHeader(
     `${link("#/", "Overview")} › ${h(projectName(task.project))} › ${link(`#/epic/${task.epic}`, `${h(task.epic)} · ${h(epic?.title ?? "")}`)}`,
     `${h(task.id)} · ${t(task.title)}`,
-    `<div class="row muted small">${statusBadge(task.status)}<span>${waveLabel(task.wave)}</span>${block ? `<span>· active${block.branch ? ` on <code>${h(block.branch)}</code>` : ""}</span>` : ""}</div>`,
+    `<div class="row muted small">${statusBadge(task.status)}${priorityMark(task)}<span>${waveLabel(task.wave)}</span>${block ? `<span>· active${block.branch ? ` on <code>${h(block.branch)}</code>` : ""}</span>` : ""}</div>`,
   )}
     ${next ? `<div class="card card-sm mb-3 small"><strong>Next action: </strong>${inlineMarkdown(next)}</div>` : ""}
     ${task.canStart ? `<p class="callout success">Ready to start: every dependency is done or cancelled.</p>` : ""}
