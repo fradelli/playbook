@@ -5,7 +5,14 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, beforeEach, describe, test } from "node:test";
 
-import { buildRoadmapData, computeTaskState, parseActive, parseStatusIndex } from "./build-roadmap-view.mjs";
+import {
+  buildRoadmapData,
+  byPriority,
+  computeTaskState,
+  normalizePriority,
+  parseActive,
+  parseStatusIndex,
+} from "./build-roadmap-view.mjs";
 import { escapeHtml, render } from "../viewer/markdown.js";
 
 const playbookRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -53,6 +60,37 @@ describe("parseStatusIndex", () => {
     assert.equal(tasks.get("KZ-E01-T01").title, "First");
     assert.equal(tasks.get("KZ-E01-T01").priority, null);
     assert.equal(tasks.get("KZ-E01-T01").dependencyText, "—");
+  });
+});
+
+describe("priority", () => {
+  test("keeps P0 to P3 and turns anything else into null", () => {
+    assert.deepEqual(["P0", "P1", "P2", "P3", "—", null, undefined, "P4", "p1"].map(normalizePriority), [
+      "P0",
+      "P1",
+      "P2",
+      "P3",
+      null,
+      null,
+      null,
+      null,
+      null,
+    ]);
+  });
+
+  test("orders by priority, then by ID, with no priority last", () => {
+    const tasks = [
+      { id: "KZ-E01-T03", priority: null },
+      { id: "KZ-E01-T02", priority: "P2" },
+      { id: "KZ-E01-T04", priority: "P0" },
+      { id: "KZ-E01-T01", priority: "P2" },
+      { id: "DS-E01-T09", priority: "P3" },
+    ];
+
+    assert.deepEqual(
+      tasks.sort(byPriority).map((task) => task.id),
+      ["KZ-E01-T04", "KZ-E01-T01", "KZ-E01-T02", "DS-E01-T09", "KZ-E01-T03"],
+    );
   });
 });
 
@@ -188,6 +226,36 @@ describe("buildRoadmapData", () => {
     );
     assert.ok(data.documents.some((document) => document.path === "standards/general/writing.md" && document.kind === "Standard"));
     assert.ok(data.documents.some((document) => document.path === "projects/kaizen/ACTIVE.md" && document.project === "kaizen"));
+  });
+
+  test("carries the priority and orders tasks by it", () => {
+    write(
+      "projects/kaizen/README.md",
+      [
+        "# Kaizen roadmap",
+        "",
+        "| KZ-E10 | READY | [Adopt](epics/E10-adopt/README.md) | Outcome |",
+        "| KZ-E10-T01 | READY | P2 | [Install](epics/E10-adopt/T01-install.md) | DS-E04-T01; Owner approves |",
+        "| KZ-E10-T02 | READY | P0 | [Map](epics/E10-adopt/T02-map.md) | — |",
+        "| KZ-E10-T03 | DONE | — | [Old](epics/E10-adopt/T03-old.md) | — |",
+      ].join("\n"),
+    );
+    write("projects/kaizen/epics/E10-adopt/T02-map.md", task("KZ-E10-T02"));
+    write("projects/kaizen/epics/E10-adopt/T03-old.md", task("KZ-E10-T03"));
+
+    const data = buildRoadmapData(root);
+    const ready = data.tasks.filter((item) => item.status === "READY");
+
+    assert.deepEqual(data.priorityOrder, ["P0", "P1", "P2", "P3"]);
+    assert.deepEqual(
+      ready.map((item) => [item.id, item.priority]),
+      [
+        ["KZ-E10-T02", "P0"],
+        ["KZ-E10-T01", "P2"],
+      ],
+    );
+    assert.equal(data.tasks.find((item) => item.id === "KZ-E10-T03").priority, null);
+    assert.equal(data.tasks.find((item) => item.id === "DS-E04-T01").priority, null);
   });
 
   test("shows a task blocked by another project", () => {

@@ -10,6 +10,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { PROJECT_PREFIXES, parseFrontmatter } from "./roadmap-check.mjs";
 
 export const statusOrder = ["PLANNED", "READY", "IN_PROGRESS", "BLOCKED", "DONE", "CANCELLED"];
+export const priorityOrder = ["P0", "P1", "P2", "P3"];
 const finalStatuses = new Set(["DONE", "CANCELLED"]);
 const TASK_ID = /^[A-Z]{2}-E\d{2}-T\d{2}$/;
 const EPIC_ID = /^[A-Z]{2}-E\d{2}$/;
@@ -93,6 +94,15 @@ export function parseActive(markdown) {
     });
 }
 
+// "P0" to "P3" from the index, or null for "—", a missing column, or an unknown value.
+export const normalizePriority = (value) => (priorityOrder.includes(value) ? value : null);
+
+// Higher priority first, then the lower ID. A task without a priority goes last.
+export function byPriority(a, b) {
+  const rank = (task) => (task.priority ? priorityOrder.indexOf(task.priority) : priorityOrder.length);
+  return rank(a) - rank(b) || a.id.localeCompare(b.id);
+}
+
 // Wave: a final task is in "done"; any other task sits one wave after the highest wave among its
 // open dependencies. A dependency is met when it is DONE or CANCELLED. IDs are unique across
 // projects, so cross-project dependencies resolve like any other.
@@ -171,6 +181,7 @@ function readProject(repositoryRoot, project, prefix) {
         id: fields.id,
         markdown: body,
         path: toPosix(relative(repositoryRoot, file)),
+        priority: normalizePriority(index.tasks.get(fields.id)?.priority),
         project,
         repository: fields.repository ?? null,
         status: index.tasks.get(fields.id)?.status ?? "PLANNED",
@@ -214,7 +225,8 @@ export function buildRoadmapData(repositoryRoot = process.cwd()) {
     active.push(...result.active.map((block) => ({ ...block, project })));
   }
 
-  rawTasks.sort((a, b) => a.id.localeCompare(b.id));
+  // Every list the page filters by status keeps this order: priority, then ID.
+  rawTasks.sort(byPriority);
   epics.sort((a, b) => a.id.localeCompare(b.id));
   const tasks = computeTaskState(rawTasks);
 
@@ -276,6 +288,7 @@ export function buildRoadmapData(repositoryRoot = process.cwd()) {
     documents,
     epics,
     generatedAt: new Date().toISOString(),
+    priorityOrder,
     projects,
     repositoryUrl: pathToFileURL(resolve(repositoryRoot)).href,
     statusOrder,
