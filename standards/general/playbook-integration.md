@@ -52,9 +52,9 @@ A session working in a project repository updates the roadmap in the local playb
 1. Run `git -C <path> switch main` and `git -C <path> pull --rebase --autostash`.
 2. Edit the status in `projects/<project>/README.md` and, if it changes, in the epic `README.md`; update `projects/<project>/ACTIVE.md`. When starting, add a block for the task and keep the blocks of other tasks in progress. When finishing, remove only the block of that task.
 3. Run `npm run roadmap:check` in the clone.
-4. Commit only those files with the subject `<ID>: start` or `<ID>: done`, and push to `main`.
+4. Leave the changes uncommitted. The [daily status commit](../../CLAUDE.md#daily-status-commit) takes them to `main`. When the project pull request or CI needs the new status sooner, make that commit now.
 
-Planning changes (new tasks, scope, dependencies, standards) use a `claude/<ID>-<description>` branch and a playbook pull request instead. Return the clone to `main` afterwards, because other sessions may share it.
+Planning changes (new tasks, scope, dependencies, standards) use a `claude/<ID>-<description>` branch and a playbook pull request instead, built in a separate worktree from `origin/main` as the playbook `CLAUDE.md` describes. The clone itself stays on `main`, because other sessions share it and its uncommitted status changes.
 
 ## Local setup
 

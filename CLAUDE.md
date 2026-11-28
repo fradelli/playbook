@@ -88,9 +88,31 @@ external: [Maintainer merges the version PR]   # conditions that are not tasks; 
 
 ## Changing this repository
 
-- Status and `ACTIVE.md` updates go straight to `main` as small commits titled with the task ID, for example `KZ-E10-T09: start` or `KZ-E10-T09: done`. This keeps status independent from the code branch where the task is being built.
-- Planning changes (new epics or tasks, dependencies, scope, standards) go through a pull request with a `claude/<ID>-<description>` branch.
+- The local checkout of this repository stays on `main`.
+- Status changes (status in the indexes, `ACTIVE.md`, and the checked items and `Result` of a finished task) are made in that checkout and stay uncommitted during the day. This keeps status independent from the code branch where the task is being built.
+- Planning changes (new epics or tasks, dependencies, scope, standards) go through a pull request with a `claude/<ID>-<description>` branch. Build the branch in a separate worktree from `origin/main`, for example `git worktree add ../playbook-<ID> -b claude/<ID>-<description> origin/main`, so that uncommitted status changes stay out of the pull request. Remove the worktree after the merge.
 - Make either kind of change with `/update-roadmap <ID> <what changed>` in Claude Code.
+
+### Daily status commit
+
+At the end of the day, one commit takes the day's status changes to `main`:
+
+1. Run `git pull --rebase --autostash` on `main`.
+2. Run `npm run roadmap:check`.
+3. Stage only the status changes, with `git add -p` when a file also holds other changes.
+4. Commit with the subject `status: <YYYY-MM-DD>` and a body with one line per task event, in the order they happened:
+
+   ```txt
+   status: 2026-11-28
+
+   - KZ-E14-T01: start
+   - PB-E00-T07: done
+   - SU-E01-T01: next candidate
+   ```
+
+5. Push to `main`.
+
+Commit earlier, in the same form, when another machine, a cloud session, or a pull request needs the new status. Until the commit is pushed, GitHub and cloud sessions see the previous status.
 
 ## Branches, commits, and PRs
 
@@ -113,7 +135,7 @@ Shared rules live in `standards/`. A rule that applies to one product only stays
 
 ## Validation
 
-Run `npm run roadmap:check` before every commit, including status commits on `main`. CI runs it, its tests (`npm test`), and `git diff --check` on every pull request and every push to `main`. It needs Node.js 24 and no installed packages.
+Run `npm run roadmap:check` before every commit, including the daily status commit on `main`. CI runs it, its tests (`npm test`), and `git diff --check` on every pull request and every push to `main`. It needs Node.js 24 and no installed packages.
 
 The check enforces:
 

@@ -30,9 +30,9 @@ Let status and `ACTIVE.md` changes build up in the local playbook during the day
 
 ## Subtasks
 
-- [ ] Define the daily commit title (for example `status: 2026-11-24`) and a body that lists each task that changed status.
-- [ ] Define how a planning pull request is opened while status changes are uncommitted, so that they do not enter the pull request.
-- [ ] Update `CLAUDE.md` and the integration standard.
+- [x] Define the daily commit title (for example `status: 2026-11-24`) and a body that lists each task that changed status.
+- [x] Define how a planning pull request is opened while status changes are uncommitted, so that they do not enter the pull request.
+- [x] Update `CLAUDE.md` and the integration standard.
 
 ## Validation
 
@@ -41,9 +41,15 @@ Let status and `ACTIVE.md` changes build up in the local playbook during the day
 
 ## Acceptance criteria
 
-- [ ] `CLAUDE.md` allows status and `ACTIVE.md` changes to stay local until a daily commit on `main`.
-- [ ] The daily commit runs `npm run roadmap:check` first and lists the tasks that changed status.
-- [ ] Planning changes still go through a pull request, and the rules say how uncommitted status changes stay out of it.
+- [x] `CLAUDE.md` allows status and `ACTIVE.md` changes to stay local until a daily commit on `main`.
+- [x] The daily commit runs `npm run roadmap:check` first and lists the tasks that changed status.
+- [x] Planning changes still go through a pull request, and the rules say how uncommitted status changes stay out of it.
+
+## Decisions
+
+- The local checkout stays on `main`, and a planning branch is built in a separate worktree from `origin/main`. Uncommitted status changes never reach a planning pull request.
+- The `/update-roadmap` skill and the pull request standard changed too, because they still asked for one commit per status change.
+- A status commit may still be made before the end of the day when another machine, a cloud session, or a pull request needs it.
 
 ## Risks
 
@@ -51,4 +57,7 @@ Let status and `ACTIVE.md` changes build up in the local playbook during the day
 
 ## Result
 
-Not started.
+- `CLAUDE.md` has the "Daily status commit" section: subject `status: <YYYY-MM-DD>`, one body line per task event, and `npm run roadmap:check` before the commit.
+- `standards/general/playbook-integration.md` leaves status changes from another repository uncommitted and builds planning branches in a worktree.
+- `.claude/skills/update-roadmap/SKILL.md` and `standards/general/pull-requests.md` follow the same rule.
+- `npm run roadmap:check` and `npm test` pass on branch `claude/PB-E00-T07-batch-daily-status-commits`.
