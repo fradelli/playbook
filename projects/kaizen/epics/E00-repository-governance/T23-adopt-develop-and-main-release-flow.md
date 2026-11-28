@@ -3,7 +3,7 @@ id: KZ-E00-T23
 epic: KZ-E00
 project: kaizen
 repository: fradelli/nextjs-kaizen-app
-depends_on: [PB-E02-T06]
+depends_on: [PB-E02-T07]
 external: [Maintainer points the preview and production deployments to the new branches]
 ---
 

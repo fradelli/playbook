@@ -14,8 +14,15 @@ Migration pending: [PB-E01-T03](../playbook/epics/E01-project-migration/T03-crea
 
 | ID | Status | Epic | Outcome |
 | --- | --- | --- | --- |
+| SU-E01 | READY | [Progressive web app](epics/E01-progressive-web-app/README.md) | Suna installs, works offline as its offline map allows, and notifies players through push |
 
 ## Tasks
 
 | ID | Status | Task | Depends on |
 | --- | --- | --- | --- |
+| SU-E01-T01 | READY | [Map every Suna area for offline use](epics/E01-progressive-web-app/T01-map-offline-areas.md) | — |
+| SU-E01-T02 | PLANNED | [Plan the Suna offline work from the map](epics/E01-progressive-web-app/T02-plan-offline-work.md) | SU-E01-T01 |
+| SU-E01-T03 | READY | [Make Suna installable](epics/E01-progressive-web-app/T03-make-suna-installable.md) | — |
+| SU-E01-T04 | PLANNED | [Add the service worker and the offline app shell](epics/E01-progressive-web-app/T04-add-service-worker.md) | SU-E01-T01, SU-E01-T03, PB-E02-T06 |
+| SU-E01-T05 | PLANNED | [Store push subscriptions and send notifications](epics/E01-progressive-web-app/T05-store-push-subscriptions.md) | SU-E01-T01 |
+| SU-E01-T06 | PLANNED | [Subscribe to push notifications](epics/E01-progressive-web-app/T06-subscribe-to-push.md) | SU-E01-T04, SU-E01-T05 |

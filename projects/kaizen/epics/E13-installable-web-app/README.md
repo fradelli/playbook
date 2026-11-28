@@ -12,7 +12,7 @@ Kaizen shows its sun without a background in the browser and invites mobile user
 
 ## Out of scope
 
-- Offline use, caching, and push notifications.
+- Offline use, caching, and push notifications, which are [KZ-E14](../E14-progressive-web-app/README.md).
 - Publishing to the App Store or Google Play.
 
 ## Order

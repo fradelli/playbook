@@ -78,7 +78,7 @@ Show phone users a small hint in a corner of the screen that adds Kaizen to the 
 
 ## Out of scope
 
-- Offline pages, caching, and push notifications.
+- Offline pages, caching, and push notifications, which are KZ-E14.
 - Publishing to the App Store or Google Play.
 
 ## Risks

@@ -3,7 +3,7 @@
 - **Task:** No task selected
 - **Status:** —
 - **Main input:** —
-- **Next action:** start [KZ-E00-T18](epics/E00-repository-governance/T18-adopt-english-only-rule.md). [KZ-E12-T01](epics/E12-code-health/T01-sanitize-dependencies-and-overrides.md) is also `READY`; it touches `package.json` and `pnpm-workspace.yaml`, not the files KZ-E00-T18 translates.
+- **Next action:** start [KZ-E14-T01](epics/E14-progressive-web-app/T01-map-offline-areas.md), the owner priority since 2026-11-28; it writes only `docs/plans/pwa/OFFLINE-MAP.md`. Then [KZ-E00-T18](epics/E00-repository-governance/T18-adopt-english-only-rule.md). [KZ-E12-T01](epics/E12-code-health/T01-sanitize-dependencies-and-overrides.md) is also `READY`; it touches `package.json` and `pnpm-workspace.yaml`, not the files KZ-E00-T18 translates.
 
 ## Resumption and parallel work
 
