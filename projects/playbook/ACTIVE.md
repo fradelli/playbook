@@ -1,13 +1,21 @@
 # Active task
 
-- **Task:** [PB-E00-T07](epics/E00-repository-foundation/T07-batch-daily-status-commits.md)
+- **Task:** [PB-E04-T01](epics/E04-task-priority/T01-add-task-priority.md)
 - **Status:** IN_PROGRESS
-- **Branch:** `claude/PB-E00-T07-batch-daily-status-commits`
-- **Main input:** `CLAUDE.md`, section "Changing this repository"
-- **Next action:** write the daily status commit rule in `CLAUDE.md`, the integration standard, and the `/update-roadmap` skill. Then [PB-E02-T01](epics/E02-shared-standards/T01-inventory-kaizen-rules.md).
+- **Branch:** `claude/PB-E04-T01-add-task-priority`
+- **Main input:** `CLAUDE.md`, sections "Project index" and "ACTIVE"; the tasks tables of the four project indexes
+- **Next action:** confirm the priority model with the owner, add the `Priority` column and its check, and set a priority for every open task.
+
+- **Task:** [PB-E02-T07](epics/E02-shared-standards/T07-create-branch-and-release-standard.md)
+- **Status:** IN_PROGRESS
+- **Branch:** `claude/PB-E02-T07-create-branch-and-release-standard`
+- **Main input:** `standards/general/pull-requests.md`, section "Merge"
+- **Next action:** write `standards/general/branches-and-releases.md` and update the pull request standard and `standards/README.md`.
 
 ## Resumption and parallel work
 
+- 2026-11-28: PB-E03-T02 done (PR #40); the viewer shows the Fradelli FDLL symbol and lockup, and `viewer/server.mjs` serves `.svg`.
+- 2026-11-28: PB-E00-T07 done (PR #39); status changes stay local until the daily status commit (`status: <YYYY-MM-DD>`).
 - 2026-11-28: PB-E00-T08 added the `/update-roadmap` skill (PR #34); use it for status and planning changes.
 - 2026-11-24: PB-E03-T01 moved the roadmap viewer here (PR #32); run it with `npm run roadmap:view`.
 - 2026-11-24: PB-E00-T06 removed the `IN_PROGRESS` limit (PR #31); the maintainer decides how many tasks run at once.
