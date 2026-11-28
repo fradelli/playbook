@@ -1,9 +1,10 @@
 # Active task
 
-- **Task:** No task selected
-- **Status:** —
-- **Main input:** —
-- **Next action:** start [PB-E00-T07](epics/E00-repository-foundation/T07-batch-daily-status-commits.md). Then [PB-E02-T01](epics/E02-shared-standards/T01-inventory-kaizen-rules.md).
+- **Task:** [PB-E00-T07](epics/E00-repository-foundation/T07-batch-daily-status-commits.md)
+- **Status:** IN_PROGRESS
+- **Branch:** `claude/PB-E00-T07-batch-daily-status-commits`
+- **Main input:** `CLAUDE.md`, section "Changing this repository"
+- **Next action:** write the daily status commit rule in `CLAUDE.md`, the integration standard, and the `/update-roadmap` skill. Then [PB-E02-T01](epics/E02-shared-standards/T01-inventory-kaizen-rules.md).
 
 ## Resumption and parallel work
 
