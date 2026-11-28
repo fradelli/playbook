@@ -54,8 +54,9 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E00-T18 | READY | [Adopt the English-only rule](epics/E00-repository-governance/T18-adopt-english-only-rule.md) | KZ-E00-T17 |
 | KZ-E00-T19 | PLANNED | [Reorganize the scripts folder by purpose](epics/E00-repository-governance/T19-reorganize-scripts-by-purpose.md) | KZ-E00-T13, KZ-E00-T18 |
 | KZ-E00-T20 | PLANNED | [Make the local CI command match the remote CI](epics/E00-repository-governance/T20-make-local-ci-match-remote.md) | — |
-| KZ-E00-T21 | PLANNED | [Run CI after merges to the long-lived branches](epics/E00-repository-governance/T21-run-ci-after-merge.md) | — |
+| KZ-E00-T21 | PLANNED | [Run CI after merges to the long-lived branches](epics/E00-repository-governance/T21-run-ci-after-merge.md) | KZ-E00-T23 |
 | KZ-E00-T22 | PLANNED | [Extract the repeated CI setup into a composite action](epics/E00-repository-governance/T22-extract-ci-setup-action.md) | KZ-E00-T21 |
+| KZ-E00-T23 | PLANNED | [Adopt the develop and main release flow](epics/E00-repository-governance/T23-adopt-develop-and-main-release-flow.md) | PB-E02-T07, Maintainer points the preview and production deployments to the new branches |
 | KZ-E01-T01 | DONE | [Freeze source snapshot](epics/E01-training-data-migration/T01-freeze-source-snapshot.md) | KZ-E00-T05 |
 | KZ-E01-T02 | DONE | [Migrate canonical training data](epics/E01-training-data-migration/T02-migrate-canonical-training-data.md) | KZ-E01-T01 |
 | KZ-E01-T03 | DONE | [Migrate training history](epics/E01-training-data-migration/T03-migrate-training-history.md) | KZ-E01-T02 |
