@@ -3,10 +3,11 @@
 - **Task:** No task selected
 - **Status:** —
 - **Main input:** —
-- **Next action:** sweep the repository for improvements and register each new finding as a `KZ-` task, checking KZ-E00-T13, KZ-E00-T14, and KZ-E12 first. After that, start [KZ-E00-T18](epics/E00-repository-governance/T18-adopt-english-only-rule.md).
+- **Next action:** start [KZ-E00-T18](epics/E00-repository-governance/T18-adopt-english-only-rule.md). [KZ-E12-T01](epics/E12-code-health/T01-sanitize-dependencies-and-overrides.md) is also `READY`; it touches `package.json` and `pnpm-workspace.yaml`, not the files KZ-E00-T18 translates.
 
 ## Resumption and parallel work
 
+- 2026-11-24: KZ-E00-T13 done (PR #100, `1ff0949`); the `scripts/` reorganization moved to KZ-E00-T19 (playbook PR #33).
 - 2026-11-24: KZ-E00-T17 done (PR #98, `67443f0`). Kaizen has no local roadmap; its CI validates `KZ-` IDs against this index.
 
 - KZ-E10-T09 paused on 2026-11-24 by owner decision, back to `READY`, so that KZ-E00-T17 can run first. To resume: review the package in `docs/plans/design-system/AJUSTES-DO-EXECUTOR-MIRA.md` and continue the Mira migration backlog. The executor and dialog package was authorized on 2026-11-13; warm-ups are excluded from the summary, and load is unilateral per side.

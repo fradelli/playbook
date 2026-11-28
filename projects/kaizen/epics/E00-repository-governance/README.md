@@ -38,6 +38,7 @@ Public repository with governed branches, documentation, content publication, an
 | [KZ-E00-T16](T16-strengthen-ci-gates.md) | — | Remote CI with the same gates as `pnpm run ci` |
 | [KZ-E00-T17](T17-point-repository-to-playbook.md) | PB-E01-T02, PB-E01-T04 | Kaizen uses the playbook as its only roadmap |
 | [KZ-E00-T18](T18-adopt-english-only-rule.md) | KZ-E00-T17 | Repository written in English, except end-user copy |
+| [KZ-E00-T19](T19-reorganize-scripts-by-purpose.md) | KZ-E00-T13, KZ-E00-T18 | Scripts grouped by purpose |
 | [KZ-E00-T20](T20-make-local-ci-match-remote.md) | — | `pnpm run ci` runs the remote gates and fails early when a prerequisite is missing |
 | [KZ-E00-T21](T21-run-ci-after-merge.md) | — | Merged results on `developer`, `staging`, and `master` are validated by CI |
 | [KZ-E00-T22](T22-extract-ci-setup-action.md) | KZ-E00-T21 | One composite action holds the CI setup used by every job |

@@ -26,7 +26,8 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E09 | PLANNED | [Future evolution](epics/E09-future-evolution/README.md) | Backlog after the personal MVP |
 | KZ-E10 | READY | [Visual alignment with the portfolio](epics/E10-portfolio-visual-alignment/README.md) | Historical base delivered; Mira adoption being completed |
 | KZ-E11 | PLANNED | [Schedule evolution](epics/E11-schedule-evolution/README.md) | Validate the integrated base and evolve interactions while preserving history |
-| KZ-E12 | PLANNED | [Technical code health](epics/E12-code-health/README.md) | Code aligned with the architecture after the technical audit |
+| KZ-E12 | READY | [Technical code health](epics/E12-code-health/README.md) | Code aligned with the architecture after the technical audit |
+| KZ-E13 | PLANNED | [Installable web app](epics/E13-installable-web-app/README.md) | Transparent browser icon and a mobile hint to add Kaizen to the home screen |
 
 ## Tasks
 
@@ -44,12 +45,13 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E00-T10 | DONE | [Create the local roadmap view](epics/E00-repository-governance/T10-create-local-roadmap-view.md) | KZ-E00-T09 |
 | KZ-E00-T11 | DONE | [Apply the design system to the roadmap view](epics/E00-repository-governance/T11-apply-design-system-to-roadmap-view.md) | KZ-E00-T10 |
 | KZ-E00-T12 | DONE | [Migrate agent governance from Codex to Claude](epics/E00-repository-governance/T12-migrate-agent-governance-to-claude.md) | — |
-| KZ-E00-T13 | READY | [Remove unused artifacts and files from the repository](epics/E00-repository-governance/T13-remove-unused-repository-artifacts.md) | KZ-E00-T12 |
+| KZ-E00-T13 | DONE | [Remove unused artifacts and files from the repository](epics/E00-repository-governance/T13-remove-unused-repository-artifacts.md) | KZ-E00-T12 |
 | KZ-E00-T14 | READY | [Analyze the documentation for use by Claude](epics/E00-repository-governance/T14-analyze-documentation-for-claude.md) | KZ-E00-T12 |
 | KZ-E00-T15 | PLANNED | [Apply the approved documentation reorganization](epics/E00-repository-governance/T15-apply-approved-documentation-reorganization.md) | KZ-E00-T14 |
 | KZ-E00-T16 | DONE | [Strengthen the CI gates](epics/E00-repository-governance/T16-strengthen-ci-gates.md) | — |
 | KZ-E00-T17 | DONE | [Point the repository to the playbook](epics/E00-repository-governance/T17-point-repository-to-playbook.md) | PB-E01-T02, PB-E01-T04 |
 | KZ-E00-T18 | READY | [Adopt the English-only rule](epics/E00-repository-governance/T18-adopt-english-only-rule.md) | KZ-E00-T17 |
+| KZ-E00-T19 | PLANNED | [Reorganize the scripts folder by purpose](epics/E00-repository-governance/T19-reorganize-scripts-by-purpose.md) | KZ-E00-T13, KZ-E00-T18 |
 | KZ-E00-T20 | PLANNED | [Make the local CI command match the remote CI](epics/E00-repository-governance/T20-make-local-ci-match-remote.md) | — |
 | KZ-E00-T21 | PLANNED | [Run CI after merges to the long-lived branches](epics/E00-repository-governance/T21-run-ci-after-merge.md) | — |
 | KZ-E00-T22 | PLANNED | [Extract the repeated CI setup into a composite action](epics/E00-repository-governance/T22-extract-ci-setup-action.md) | KZ-E00-T21 |
@@ -150,7 +152,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E11-T06 | PLANNED | [Define the schedule interaction extensions](epics/E11-schedule-evolution/T06-define-calendar-extension-rules.md) | — |
 | KZ-E11-T07 | PLANNED | [Detail recurrence and time records](epics/E11-schedule-evolution/T07-plan-recurrence-and-time-records.md) | — |
 | KZ-E11-T08 | PLANNED | [Define overlap presentation and the grouper](epics/E11-schedule-evolution/T08-define-overlap-presentation.md) | — |
-| KZ-E12-T01 | PLANNED | [Sanitize dependencies and overrides](epics/E12-code-health/T01-sanitize-dependencies-and-overrides.md) | KZ-E00-T13 |
+| KZ-E12-T01 | READY | [Sanitize dependencies and overrides](epics/E12-code-health/T01-sanitize-dependencies-and-overrides.md) | KZ-E00-T13 |
 | KZ-E12-T02 | PLANNED | [Apply security headers and error and loading pages](epics/E12-code-health/T02-add-security-headers-and-route-states.md) | — |
 | KZ-E12-T03 | PLANNED | [Align the schedule with the architecture boundaries](epics/E12-code-health/T03-align-schedule-with-architecture-boundaries.md) | — |
 | KZ-E12-T04 | PLANNED | [Unify the Zod schemas between client and server](epics/E12-code-health/T04-unify-zod-schemas.md) | KZ-E12-T03 |
@@ -171,5 +173,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E12-T19 | PLANNED | [Decide whether the foundations showcase route ships to production](epics/E12-code-health/T19-decide-foundations-route-exposure.md) | — |
 | KZ-E12-T20 | PLANNED | [Split the oversized training UI components](epics/E12-code-health/T20-split-oversized-training-components.md) | KZ-E12-T13 |
 | KZ-E12-T21 | PLANNED | [Triage the open dependency updates and plan the major upgrades](epics/E12-code-health/T21-triage-dependency-updates.md) | KZ-E12-T01 |
+| KZ-E13-T01 | PLANNED | [Remove the background from the Kaizen browser icon](epics/E13-installable-web-app/T01-remove-icon-background.md) | Owner sends the Kaizen icon files with a transparent background |
+| KZ-E13-T02 | PLANNED | [Show an install hint on mobile](epics/E13-installable-web-app/T02-show-install-hint-on-mobile.md) | KZ-E13-T01 |
 
 When a task finishes, the Kaizen repository also records it in its `CHANGELOG.md`.

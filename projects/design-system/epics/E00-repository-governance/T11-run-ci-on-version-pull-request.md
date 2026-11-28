@@ -33,9 +33,9 @@ Make the CI workflow start on the Changesets version pull request as soon as the
 
 ## Subtasks
 
-- [ ] Reproduce the status on the next version pull request or read the repository Actions approval settings.
-- [ ] Apply the fix (approval setting, GitHub App token, or workflow trigger).
-- [ ] Update the release runbook.
+- [x] Reproduce the status on the next version pull request or read the repository Actions approval settings.
+- [x] Apply the fix (approval setting, GitHub App token, or workflow trigger).
+- [x] Update the release runbook.
 
 ## Validation
 
@@ -43,9 +43,11 @@ Make the CI workflow start on the Changesets version pull request as soon as the
 
 ## Acceptance criteria
 
-- [ ] The next version pull request gets a CI run whose first attempt executes, with no `action_required` status.
-- [ ] `docs/governance/releasing.md` names the token and settings that let CI run on the version pull request.
+- [x] The next version pull request gets a CI run whose first attempt executes, with no `action_required` status.
+- [x] `docs/governance/releasing.md` names the token and settings that let CI run on the version pull request.
 
 ## Result
 
-Not started.
+- Cause: `changesets/action` opened the version pull request with `GITHUB_TOKEN`, and GitHub holds `pull_request` runs from that token in `action_required`. The repository approval policy (`first_time_contributors`) was not the cause.
+- `fradelli/design-system` PR #27, merged as `1a27886`: `release.yml` creates a token for the `fradelli-release` GitHub App (variable `RELEASE_APP_CLIENT_ID`, secret `RELEASE_APP_PRIVATE_KEY`) and falls back to `GITHUB_TOKEN` without it; `docs/governance/releasing.md` documents the setup.
+- The maintainer set up the App on 2026-11-28. Release run `45520696329` (attempt 2) used the App token and updated version PR #25 to `af257d0`; CI run `46167318225` started on attempt 1 with no `action_required`, unlike runs `45520130854` and `45521157757`.
