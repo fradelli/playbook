@@ -29,16 +29,30 @@ describe("parseStatusIndex", () => {
         "| ID | Status | Epic | Outcome |",
         "| --- | --- | --- | --- |",
         "| KZ-E01 | IN_PROGRESS | [Epic one](epics/E01-one/README.md) | Outcome |",
-        "| KZ-E01-T01 | DONE | [First](epics/E01-one/T01-first.md) | — |",
-        "| KZ-E01-T02 | READY | Second | KZ-E01-T01, DS-E04-T01 |",
+        "",
+        "| ID | Status | Priority | Task | Depends on |",
+        "| --- | --- | --- | --- | --- |",
+        "| KZ-E01-T01 | DONE | — | [First](epics/E01-one/T01-first.md) | — |",
+        "| KZ-E01-T02 | READY | P0 | Second | KZ-E01-T01, DS-E04-T01 |",
       ].join("\n"),
     );
 
     assert.equal(epics.get("KZ-E01").status, "IN_PROGRESS");
     assert.equal(epics.get("KZ-E01").title, "Epic one");
     assert.equal(tasks.get("KZ-E01-T01").status, "DONE");
+    assert.equal(tasks.get("KZ-E01-T01").priority, "—");
     assert.equal(tasks.get("KZ-E01-T02").title, "Second");
+    assert.equal(tasks.get("KZ-E01-T02").priority, "P0");
+    assert.equal(tasks.get("KZ-E01-T02").dependencyText, "KZ-E01-T01, DS-E04-T01");
     assert.equal(tasks.size, 2);
+  });
+
+  test("reads a task row without the Priority column", () => {
+    const { tasks } = parseStatusIndex("| KZ-E01-T01 | READY | [First](epics/E01-one/T01-first.md) | — |");
+
+    assert.equal(tasks.get("KZ-E01-T01").title, "First");
+    assert.equal(tasks.get("KZ-E01-T01").priority, null);
+    assert.equal(tasks.get("KZ-E01-T01").dependencyText, "—");
   });
 });
 

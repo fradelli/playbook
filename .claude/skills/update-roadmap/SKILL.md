@@ -13,7 +13,7 @@ One roadmap change usually reaches several files, and they must say the same thi
 
 | File | What it holds |
 | --- | --- |
-| `projects/<project>/README.md` | Canonical status of epics and tasks; the `Depends on` column |
+| `projects/<project>/README.md` | Canonical status of epics and tasks; the `Priority` and `Depends on` columns |
 | `projects/<project>/epics/E00-<slug>/README.md` | Scope, out of scope, the `Order` table with dependencies and outcomes |
 | `projects/<project>/epics/E00-<slug>/T01-<slug>.md` | Frontmatter (`depends_on`, `external`) and the task sections |
 | `projects/<project>/ACTIVE.md` | One block per `IN_PROGRESS` task, the next candidate, and resumption notes |
@@ -38,8 +38,9 @@ Build a decision tree from the facts. The branches that usually appear:
 - **Route:** a status change (`start`, `done`, `blocked`, back to `READY`) or a planning change (new epic or task, scope, dependencies, standards). See step 5.
 - **Status:** the new value, and whether it is allowed. `READY` needs every dependency `DONE`; `IN_PROGRESS` starts only from `READY`.
 - **Dependents:** a task going `DONE` may make a dependent `READY`. Ask about each one.
+- **Priority:** the level of a new task, `P0` to `P3` (CLAUDE.md, "Priority"). Raising a task raises its open dependencies, so name each one that changes. A task going `DONE` or `CANCELLED` gets `—`.
 - **Epic status:** it follows its tasks. Ask when this change moves it.
-- **ACTIVE.md:** add the block on start (`Task`, `Status`, `Branch`, `Main input`, `Next action`), remove only this task's block on finish, and update the next candidate when no task is left.
+- **ACTIVE.md:** add the block on start (`Task`, `Status`, `Branch`, `Main input`, `Next action`), remove only this task's block on finish, and update the next candidate when no task is left: the `READY` task with the highest priority, then the one that unblocks the most open tasks, then the lowest ID.
 - **Finishing:** which subtasks and acceptance criteria are proven, and the evidence for `Result` (PR, commit, command output).
 - **New task:** the next free number in the epic, the `repository`, `depends_on`, and `external`. A task that touches two repositories becomes two tasks linked by `depends_on`. A number that left the roadmap is never reused.
 - **Dependency change:** the same text in the frontmatter, the project index `Depends on` column, and the epic `Order` table.

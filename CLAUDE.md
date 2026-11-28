@@ -73,10 +73,24 @@ external: [Maintainer merges the version PR]   # conditions that are not tasks; 
 - An epic status follows its tasks. An epic may be `READY` when its first task is `READY`.
 - Do not start a task that is not `READY` or `IN_PROGRESS`.
 
+## Priority
+
+| Level | Meaning |
+| --- | --- |
+| `P0` | Owner priority that reorders work. It starts before any other level. |
+| `P1` | Next: work already started, work that unblocks or shows `P0` work, a release that consumers wait for, or security. |
+| `P2` | Planned work in the normal order. |
+| `P3` | Backlog: future evolution, exploration, or nice to have, with no date. |
+
+- Priority lives only in the `Priority` column of the project `README.md`, like status.
+- Every open task has a level. A `DONE` or `CANCELLED` task shows `—`, so finishing a task also clears its priority.
+- An open task never depends on an open task of a lower priority. Raising a task raises its open dependencies too.
+- The owner sets the priority of a new task and every change of level.
+
 ## Project index (`projects/<project>/README.md`)
 
 - Epics table: `ID | Status | Epic | Outcome`.
-- Tasks table: `ID | Status | Task | Depends on`. The dependency column repeats `depends_on` and `external` from the frontmatter with the same text.
+- Tasks table: `ID | Status | Priority | Task | Depends on`. The dependency column repeats `depends_on` and `external` from the frontmatter with the same text.
 - The `Order` table in each epic README repeats the same dependencies.
 
 ## ACTIVE (`projects/<project>/ACTIVE.md`)
@@ -84,6 +98,7 @@ external: [Maintainer merges the version PR]   # conditions that are not tasks; 
 - One block of fields per active task: `Task`, `Status`, `Branch`, `Main input`, `Next action`. Blocks are separated by a blank line and come before "Resumption and parallel work".
 - Every `IN_PROGRESS` task has a block. `Branch` is required when more than one block is listed.
 - When no task is in progress, it records "No task selected" and the next candidate.
+- The next candidate is the `READY` task with the highest priority. On a tie, it is the task that unblocks the most open tasks, then the lowest ID.
 - A session resumes the block of the task it was given, or the block whose `Branch` matches its current branch.
 
 ## Changing this repository
@@ -124,7 +139,7 @@ Every repository, this one included, follows the [pull request standard](standar
 
 ## Starting or finishing a task
 
-1. Update the status in the project `README.md` (and in the epic, if it changes).
+1. Update the status in the project `README.md` (and in the epic, if it changes). When finishing, set the priority to `—`.
 2. Update the project `ACTIVE.md`.
 3. When finishing, check only proven items and fill `Result` with short evidence.
 4. In the code repository, follow its own rules (Changeset in the design system, CHANGELOG in Kaizen, and so on).
@@ -144,6 +159,7 @@ The check enforces:
 - Frontmatter, project index, and epic table carry the same dependencies.
 - The seven sections are present and in order, relative links are valid, and `ACTIVE.md` lists every `IN_PROGRESS` task with the index status and, when more than one task is listed, a `Branch`.
 - No `READY` task has an open dependency.
+- Every open task has a priority from `P0` to `P3`, every `DONE` or `CANCELLED` task shows `—`, and no open task depends on an open task of a lower priority.
 - Open tasks have at least one acceptance criterion, only allowed optional sections, and no "not recorded" placeholder. Known debt is listed in `scripts/writing-baseline.json`, which may only shrink.
 
 Links under `docs/` are not checked until the legacy Suna documents move out ([PB-E00-T03](projects/playbook/epics/E00-repository-foundation/T03-relocate-suna-product-docs.md)).
