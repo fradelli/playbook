@@ -44,12 +44,12 @@ The roadmap viewer reads its style values from the `@fradelli/ui` tokens of a pi
 
 ## Subtasks
 
-- [ ] Map each viewer variable and hard-coded value to its `--fd-*` token, and list the values that have no token.
-- [ ] Add the token link and rewrite `viewer/styles.css` to use the tokens with fallbacks.
-- [ ] Write `scripts/design-system-check.mjs` with tests for a tag behind the latest release, a fallback that differs, and both in sync.
-- [ ] Add the weekly workflow with only the permissions it needs (`contents: read`, `issues: write`).
-- [ ] Update `README.md`.
-- [ ] Run `npm run roadmap:check`, `npm test`, and the viewer in the browser, online and offline.
+- [x] Map each viewer variable and hard-coded value to its `--fd-*` token, and list the values that have no token.
+- [x] Add the token link and rewrite `viewer/styles.css` to use the tokens with fallbacks.
+- [x] Write `scripts/design-system-check.mjs` with tests for a tag behind the latest release, a fallback that differs, and both in sync.
+- [x] Add the weekly workflow with only the permissions it needs (`contents: read`, `issues: write`).
+- [x] Update `README.md`.
+- [x] Run `npm run roadmap:check`, `npm test`, and the viewer in the browser, online and offline.
 
 ## Validation
 
@@ -60,10 +60,10 @@ The roadmap viewer reads its style values from the `@fradelli/ui` tokens of a pi
 
 ## Acceptance criteria
 
-- [ ] `viewer/index.html` loads `tokens.generated.css` from exactly one pinned `fradelli/design-system` tag.
-- [ ] `rg -n "#[0-9a-fA-F]{3,8}" viewer/styles.css` finds hex colors only as `var(--fd-*, ...)` fallbacks.
-- [ ] The weekly workflow opens an issue when the pinned tag is older than the latest release or a fallback differs from the pinned token file.
-- [ ] The viewer works with no installed packages.
+- [x] `viewer/index.html` loads `tokens.generated.css` from exactly one pinned `fradelli/design-system` tag.
+- [x] `rg -n "#[0-9a-fA-F]{3,8}" viewer/styles.css` finds hex colors only as `var(--fd-*, ...)` fallbacks.
+- [x] The weekly workflow opens an issue when the pinned tag is older than the latest release or a fallback differs from the pinned token file.
+- [x] The viewer works with no installed packages.
 
 ## Out of scope
 
@@ -77,4 +77,9 @@ The roadmap viewer reads its style values from the `@fradelli/ui` tokens of a pi
 
 ## Result
 
-Not started.
+- `viewer/index.html` links `tokens.generated.css` from `fradelli/design-system@v0.7.0` through jsDelivr. `viewer/styles.css` maps 42 values to `--fd-*` tokens with fallbacks: 23 colors, radii, spacing, font sizes, the fast duration, and the hover border. 99 hard-coded spacing, font-size, radius, and duration values now use them.
+- Values with no token stay as written: `1px` borders, steps off the scale (`2px`, `6px`, `10px`, `13px`, `15px`, `11px`), breakpoints and widths, the `rgb(0 0 0 / 40%)` shadow, and the monospace stack. The font stack comes from `--fd-font-family-sans`, with `--font-ibm-plex-sans` and `--font-figtree` set at the root as the design system README asks.
+- `scripts/design-system-check.mjs` (`npm run design-system:check`) reports `v0.7.0` as the latest release with every fallback matching (1 skipped because it uses `var()`). It has 11 tests.
+- `.github/workflows/design-system-check.yml` runs every Monday and on manual dispatch, and opens or updates one issue. It hasn't run yet, because it reaches `main` with this pull request.
+- Local viewer: computed styles match the previous viewer on the documents and task pages, except the font stack. With the token sheet disabled, the overview, task, and matrix pages render identically from the fallbacks.
+- `npm run roadmap:check`, `npm test` (62 tests), and `git diff --check` pass.

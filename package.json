@@ -9,6 +9,7 @@
   "scripts": {
     "roadmap:check": "node scripts/roadmap-check.mjs",
     "roadmap:view": "node viewer/server.mjs",
-    "test": "node --test scripts/roadmap-check.test.mjs scripts/build-roadmap-view.test.mjs"
+    "test": "node --test scripts/roadmap-check.test.mjs scripts/build-roadmap-view.test.mjs scripts/design-system-check.test.mjs",
+    "design-system:check": "node scripts/design-system-check.mjs"
   }
 }

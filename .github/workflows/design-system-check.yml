@@ -1,0 +1,59 @@
+name: Design system check
+
+# Weekly: is the roadmap viewer on the latest fradelli/design-system release, and do its token
+# fallbacks match the pinned tag? When not, open an issue, or update the one already open.
+on:
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: design-system-check
+  cancel-in-progress: false
+
+env:
+  NODE_VERSION: 24.20.0
+  ISSUE_TITLE: "Roadmap viewer is behind the design system"
+
+jobs:
+  design-system-check:
+    name: Design system check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      # Exit code 1 means out of date and opens the issue; exit code 2 (network) fails the run.
+      - name: Compare the viewer with the design system
+        id: check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          node scripts/design-system-check.mjs --report report.md
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" -eq 2 ]; then exit 1; fi
+          exit 0
+
+      - name: Open or update the issue
+        if: steps.check.outputs.code == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          number=$(gh issue list --state open --search "in:title \"$ISSUE_TITLE\"" --json number --jq '.[0].number')
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file report.md
+          else
+            gh issue create --title "$ISSUE_TITLE" --body-file report.md
+          fi
