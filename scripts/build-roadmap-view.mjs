@@ -62,7 +62,9 @@ export function parseStatusIndex(markdown) {
     if (cells.length < 4 || !statusOrder.includes(cells[1])) continue;
 
     if (TASK_ID.test(cells[0])) {
-      tasks.set(cells[0], { status: cells[1], title: linkText(cells[2]), dependencyText: cells[3] });
+      // Tasks table: ID | Status | Priority | Task | Depends on. A row without Priority still reads.
+      const [priority, title, dependencyText] = cells.length >= 5 ? cells.slice(2, 5) : [null, ...cells.slice(2, 4)];
+      tasks.set(cells[0], { status: cells[1], priority, title: linkText(title), dependencyText });
     } else if (EPIC_ID.test(cells[0])) {
       epics.set(cells[0], { status: cells[1], title: linkText(cells[2]), result: cells[3] });
     }

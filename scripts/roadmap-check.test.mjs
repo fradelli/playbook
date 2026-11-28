@@ -30,10 +30,10 @@ function validFiles() {
       "| --- | --- | --- | --- |",
       "| PB-E00 | IN_PROGRESS | [Foundation](epics/E00-foundation/README.md) | Outcome |",
       "",
-      "| ID | Status | Task | Depends on |",
-      "| --- | --- | --- | --- |",
-      "| PB-E00-T01 | DONE | [First](epics/E00-foundation/T01-first.md) | — |",
-      "| PB-E00-T02 | IN_PROGRESS | [Second](epics/E00-foundation/T02-second.md) | PB-E00-T01, Owner approves |",
+      "| ID | Status | Priority | Task | Depends on |",
+      "| --- | --- | --- | --- | --- |",
+      "| PB-E00-T01 | DONE | — | [First](epics/E00-foundation/T01-first.md) | — |",
+      "| PB-E00-T02 | IN_PROGRESS | P1 | [Second](epics/E00-foundation/T02-second.md) | PB-E00-T01, Owner approves |",
       "",
     ].join("\n"),
     "projects/playbook/ACTIVE.md": "# Active task\n\n- **Task:** [PB-E00-T02](epics/E00-foundation/T02-second.md) — Second\n- **Status:** IN_PROGRESS\n",
@@ -133,7 +133,7 @@ describe("dependencies", () => {
 
   test("rejects a cycle", () => {
     edit(T01, "depends_on: []", "depends_on: [PB-E00-T02]");
-    edit(INDEX, "| PB-E00-T01 | DONE | [First](epics/E00-foundation/T01-first.md) | — |", "| PB-E00-T01 | DONE | [First](epics/E00-foundation/T01-first.md) | PB-E00-T02 |");
+    edit(INDEX, "| PB-E00-T01 | DONE | — | [First](epics/E00-foundation/T01-first.md) | — |", "| PB-E00-T01 | DONE | — | [First](epics/E00-foundation/T01-first.md) | PB-E00-T02 |");
     edit(EPIC, "| [PB-E00-T01](T01-first.md) | — | One |", "| [PB-E00-T01](T01-first.md) | PB-E00-T02 | One |");
     expectError(/dependency cycle: PB-E00-T0\d -> PB-E00-T0\d -> PB-E00-T0\d/);
   });
@@ -149,7 +149,7 @@ describe("dependencies", () => {
   });
 
   test("rejects a READY task with an open dependency", () => {
-    edit(INDEX, "| PB-E00-T01 | DONE |", "| PB-E00-T01 | PLANNED |");
+    edit(INDEX, "| PB-E00-T01 | DONE | — |", "| PB-E00-T01 | PLANNED | P1 |");
     edit(INDEX, "| PB-E00-T02 | IN_PROGRESS |", "| PB-E00-T02 | READY |");
     edit(ACTIVE, "- **Task:** [PB-E00-T02](epics/E00-foundation/T02-second.md) — Second\n- **Status:** IN_PROGRESS", "- **Task:** No task selected\n- **Status:** —");
     expectError(/PB-E00-T02 is READY but PB-E00-T01 is PLANNED/);
@@ -173,7 +173,7 @@ describe("sections and files", () => {
   });
 
   test("rejects an index row without a task file", () => {
-    edit(INDEX, "| PB-E00-T01 | DONE |", "| PB-E00-T03 | PLANNED | x | — |\n| PB-E00-T01 | DONE |");
+    edit(INDEX, "| PB-E00-T01 | DONE |", "| PB-E00-T03 | PLANNED | P2 | x | — |\n| PB-E00-T01 | DONE |");
     expectError(/PB-E00-T03 has no task file/);
   });
 
@@ -188,9 +188,43 @@ describe("sections and files", () => {
   });
 });
 
+describe("priority", () => {
+  test("rejects an open task without a priority", () => {
+    edit(INDEX, "| PB-E00-T02 | IN_PROGRESS | P1 |", "| PB-E00-T02 | IN_PROGRESS | — |");
+    expectError(/PB-E00-T02 is IN_PROGRESS and has no priority/);
+  });
+
+  test("rejects an unknown priority", () => {
+    edit(INDEX, "| PB-E00-T02 | IN_PROGRESS | P1 |", "| PB-E00-T02 | IN_PROGRESS | P4 |");
+    expectError(/PB-E00-T02 has an unknown priority P4/);
+  });
+
+  test("rejects a priority on a finished task", () => {
+    edit(INDEX, "| PB-E00-T01 | DONE | — |", "| PB-E00-T01 | DONE | P2 |");
+    expectError(/PB-E00-T01 is DONE, so its priority must be —, not P2/);
+  });
+
+  test("rejects a tasks table without the Priority column", () => {
+    edit(INDEX, "| PB-E00-T02 | IN_PROGRESS | P1 |", "| PB-E00-T02 | IN_PROGRESS |");
+    expectError(/PB-E00-T02 has no Priority column/);
+  });
+
+  test("rejects an open task that depends on an open task of a lower priority", () => {
+    edit(INDEX, "| PB-E00-T01 | DONE | — |", "| PB-E00-T01 | PLANNED | P2 |");
+    expectError(/PB-E00-T02 is P1 but depends on PB-E00-T01, which is P2/);
+  });
+
+  test("accepts an open task that depends on an open task of a higher priority", () => {
+    edit(INDEX, "| PB-E00-T01 | DONE | — |", "| PB-E00-T01 | IN_PROGRESS | P0 |");
+    edit(ACTIVE, "- **Status:** IN_PROGRESS\n", "- **Status:** IN_PROGRESS\n- **Branch:** `claude/PB-E00-T02-second`\n\n");
+    write({ [ACTIVE]: readFileSync(join(root, ACTIVE), "utf8") + "- **Task:** PB-E00-T01\n- **Status:** IN_PROGRESS\n- **Branch:** `claude/PB-E00-T01-first`\n" });
+    assert.deepEqual(errorsOf(), []);
+  });
+});
+
 describe("IN_PROGRESS and ACTIVE.md", () => {
   const T01_ACTIVE = "- **Task:** [PB-E00-T01](epics/E00-foundation/T01-first.md) — First\n- **Status:** IN_PROGRESS\n";
-  const startT01 = () => edit(INDEX, "| PB-E00-T01 | DONE |", "| PB-E00-T01 | IN_PROGRESS |");
+  const startT01 = () => edit(INDEX, "| PB-E00-T01 | DONE | — |", "| PB-E00-T01 | IN_PROGRESS | P1 |");
 
   test("accepts two IN_PROGRESS tasks listed in ACTIVE with their branches", () => {
     startT01();
@@ -203,7 +237,7 @@ describe("IN_PROGRESS and ACTIVE.md", () => {
     startT01();
     const extra = ["T03", "T04"];
     for (const task_ of extra) {
-      edit(INDEX, "| PB-E00-T02 | IN_PROGRESS |", `| PB-E00-${task_} | IN_PROGRESS | [X](epics/E00-foundation/${task_}-x.md) | — |\n| PB-E00-T02 | IN_PROGRESS |`);
+      edit(INDEX, "| PB-E00-T02 | IN_PROGRESS |", `| PB-E00-${task_} | IN_PROGRESS | P1 | [X](epics/E00-foundation/${task_}-x.md) | — |\n| PB-E00-T02 | IN_PROGRESS |`);
       edit("projects/playbook/epics/E00-foundation/README.md", "| PB-E00-T02 |", `| PB-E00-${task_} | — | X |\n| PB-E00-T02 |`);
       write({ [`projects/playbook/epics/E00-foundation/${task_}-x.md`]: task({ id: `PB-E00-${task_}`, epic: "PB-E00" }) });
     }

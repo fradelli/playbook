@@ -41,6 +41,9 @@ export const WRITING_RULES = {
 
 const STATES = new Set(["PLANNED", "READY", "IN_PROGRESS", "BLOCKED", "DONE", "CANCELLED"]);
 const FINAL_STATES = new Set(["DONE", "CANCELLED"]);
+// Priority levels from CLAUDE.md, section "Priority"; the index of each level is its rank (P0 first).
+export const PRIORITIES = ["P0", "P1", "P2", "P3"];
+const NO_PRIORITY = "—";
 const TASK_ID = /^[A-Z]{2}-E\d{2}-T\d{2}$/;
 const EPIC_ID = /^[A-Z]{2}-E\d{2}$/;
 // Folders whose Markdown links are checked. `docs/` holds legacy documents until PB-E00-T03.
@@ -159,7 +162,7 @@ export function checkRoadmap(root) {
   }
 
   // Project indexes.
-  const index = new Map(); // task ID -> { project, status, dependsOn }
+  const index = new Map(); // task ID -> { project, status, priority, dependsOn }
   const epicIndex = new Map(); // epic ID -> { project, status }
   for (const [project, prefix] of Object.entries(PROJECT_PREFIXES)) {
     const path = join(root, "projects", project, "README.md");
@@ -170,9 +173,21 @@ export function checkRoadmap(root) {
       if (!TASK_ID.test(id) && !EPIC_ID.test(id)) continue;
       if (!id.startsWith(prefix)) errors.push(`${at(path)}: ${id} does not use the ${prefix} prefix`);
       if (!STATES.has(status)) errors.push(`${at(path)}: ${id} has an unknown status ${status}`);
-      const target = TASK_ID.test(id) ? index : epicIndex;
-      if (target.has(id)) errors.push(`${at(path)}: ${id} is listed twice`);
-      target.set(id, { project, status, dependsOn: TASK_ID.test(id) ? normalize(cells[3]) : null });
+      if (EPIC_ID.test(id)) {
+        if (epicIndex.has(id)) errors.push(`${at(path)}: ${id} is listed twice`);
+        epicIndex.set(id, { project, status });
+        continue;
+      }
+      if (index.has(id)) errors.push(`${at(path)}: ${id} is listed twice`);
+      // Tasks table: ID | Status | Priority | Task | Depends on.
+      const hasPriority = cells.length >= 5;
+      const priority = hasPriority ? normalize(cells[2]) : null;
+      if (!hasPriority) errors.push(`${at(path)}: ${id} has no Priority column`);
+      else if (FINAL_STATES.has(status)) {
+        if (priority !== NO_PRIORITY) errors.push(`${at(path)}: ${id} is ${status}, so its priority must be ${NO_PRIORITY}, not ${priority}`);
+      } else if (!priority || priority === NO_PRIORITY) errors.push(`${at(path)}: ${id} is ${status} and has no priority`);
+      else if (!PRIORITIES.includes(priority)) errors.push(`${at(path)}: ${id} has an unknown priority ${priority}`);
+      index.set(id, { project, status, priority, dependsOn: normalize(cells[hasPriority ? 4 : 3]) });
     }
   }
 
@@ -261,13 +276,19 @@ export function checkRoadmap(root) {
     }
   }
 
-  // Dependencies, cycles, and READY tasks.
+  // Dependencies, cycles, priorities, and READY tasks. An open task never waits on an open task of a lower priority.
   const allIds = new Set([...tasks.keys(), ...index.keys()]);
+  const rank = (row) => (row && !FINAL_STATES.has(row.status) ? PRIORITIES.indexOf(row.priority) : -1);
   const dependencyGraph = new Map();
   for (const [id, task] of tasks) {
     dependencyGraph.set(id, task.depends);
+    const own = index.get(id);
     for (const dependency of task.depends) {
       if (!allIds.has(dependency)) errors.push(`${at(task.file)}: unknown dependency ${dependency}`);
+      const other = index.get(dependency);
+      if (rank(own) >= 0 && rank(other) > rank(own)) {
+        errors.push(`${at(task.file)}: ${id} is ${own.priority} but depends on ${dependency}, which is ${other.priority}`);
+      }
     }
     if (index.get(id)?.status === "READY") {
       for (const dependency of task.depends) {
