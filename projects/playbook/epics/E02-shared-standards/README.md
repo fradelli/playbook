@@ -29,6 +29,7 @@ Kaizen holds the most recent rules (design, architecture, documentation, pull re
 | PB-E02-T03 | PB-E02-T02 | `standards/general/`, `frontend/`, and `backend/` hold the shared rules |
 | PB-E02-T04 | PB-E00-T04 | `standards/general/writing.md` exists and `roadmap:check` enforces it |
 | PB-E02-T05 | PB-E02-T04 | Every open task follows the writing standard |
+| PB-E02-T06 | PB-E02-T04 | `standards/general/branches-and-releases.md` defines branches, environments, promotion, hotfix, and changelog for apps |
 
 Status lives only in the project `README.md`.
 
