@@ -2,6 +2,7 @@
 // viewer/server.mjs) and redraws whenever the server reports a file change over /events.
 // The page computes no status: waves, pending dependencies, and readiness come from the generator.
 // Hash routes: #/ · #/epic/KZ-E06 · #/matrix · #/kanban · #/map · #/task/KZ-E06-T26 · #/docs · #/doc/<path> · ?a=<anchor>
+import { events } from "./live.js";
 import { drawMap, watchMap } from "./map.js";
 import { escapeHtml as h, render as renderMarkdown } from "./markdown.js";
 
@@ -837,7 +838,7 @@ async function load() {
   drawSearch();
 }
 
-const events = new EventSource("events");
 events.addEventListener("change", () => void load());
 events.addEventListener("open", () => void load());
+if (events.readyState === EventSource.OPEN) void load();
 events.addEventListener("error", () => showLive("offline: run npm run roadmap:view", false));

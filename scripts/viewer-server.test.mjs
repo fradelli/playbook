@@ -1,0 +1,226 @@
+// Runs the real viewer on a copy of viewer/ and scripts/, in a temporary Git repository and its worktree.
+import assert from "node:assert/strict";
+import { execFileSync, spawn } from "node:child_process";
+import { appendFileSync, cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { get } from "node:http";
+import { createServer } from "node:net";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { after, before, describe, test } from "node:test";
+
+const playbookRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const TIMEOUT = 15_000;
+let base;
+let main;
+let worktree;
+
+const git = (cwd, ...args) =>
+  execFileSync("git", ["-c", "user.name=Test", "-c", "user.email=test@example.com", "-c", "commit.gpgsign=false", ...args], {
+    cwd,
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "ignore"],
+  }).trim();
+
+async function until(read, what) {
+  const end = Date.now() + TIMEOUT;
+  while (Date.now() < end) {
+    const value = await read();
+    if (value) return value;
+    await new Promise((done) => setTimeout(done, 50));
+  }
+  throw new Error(`Timed out waiting for ${what}`);
+}
+
+const freePort = () =>
+  new Promise((done) => {
+    const probe = createServer().listen(0, "127.0.0.1", () => {
+      const { port } = probe.address();
+      probe.close(() => done(port));
+    });
+  });
+
+async function startViewer(cwd, args) {
+  const child = spawn(process.execPath, ["viewer/start.mjs", ...args], { cwd, stdio: ["ignore", "pipe", "pipe"] });
+  const viewer = { child, output: "" };
+  for (const stream of [child.stdout, child.stderr]) stream.on("data", (chunk) => (viewer.output += chunk));
+  viewer.exit = new Promise((done) => child.once("exit", done));
+  return viewer;
+}
+
+async function stopViewer(viewer) {
+  viewer.child.kill();
+  await viewer.exit;
+}
+
+// Collects the events of /events and connects again when the server restarts, as a browser does.
+function listenTo(url) {
+  const seen = [];
+  let closed = false;
+  let request;
+  const connect = () => {
+    if (closed) return;
+    request = get(`${url}events`, (response) => {
+      let text = "";
+      response.on("data", (chunk) => {
+        text += chunk;
+        const parts = text.split("\n\n");
+        text = parts.pop();
+        for (const part of parts) {
+          const name = part.match(/^event: (.*)$/m)?.[1];
+          if (name) seen.push({ name, data: part.match(/^data: (.*)$/m)?.[1] });
+        }
+      });
+      response.on("close", () => setTimeout(connect, 100));
+      response.on("error", () => {});
+    });
+    request.on("error", () => setTimeout(connect, 100));
+  };
+  connect();
+  return {
+    seen,
+    names: () => seen.map((event) => event.name),
+    hellos: () => seen.filter((event) => event.name === "hello").map((event) => event.data),
+    close: () => {
+      closed = true;
+      request.destroy();
+    },
+  };
+}
+
+const json = async (url) => (await fetch(`${url}data.json`)).json();
+const quiet = () => new Promise((done) => setTimeout(done, 600));
+
+before(() => {
+  base = mkdtempSync(join(tmpdir(), "roadmap-viewer-"));
+  main = join(base, "main");
+  worktree = join(base, "worktree");
+  for (const folder of ["viewer", "scripts"]) cpSync(join(playbookRoot, folder), join(main, folder), { recursive: true });
+  mkdirSync(join(main, "projects", "playbook"), { recursive: true });
+  writeFileSync(join(main, "projects", "playbook", "README.md"), "# Playbook roadmap\n");
+  writeFileSync(join(main, "package.json"), '{ "type": "module" }\n');
+  git(main, "init", "-q");
+  git(main, "add", "-A");
+  git(main, "commit", "-q", "-m", "first");
+  git(main, "worktree", "add", "-q", worktree, "-b", "other");
+});
+
+after(() => rmSync(base, { force: true, recursive: true, maxRetries: 10, retryDelay: 200 }));
+
+for (const place of ["main checkout", "worktree"]) {
+  describe(`viewer in a ${place}`, () => {
+    let cwd;
+    let port;
+    let url;
+    let viewer;
+    let live;
+
+    before(async () => {
+      cwd = place === "worktree" ? worktree : main;
+      port = await freePort();
+      url = `http://127.0.0.1:${port}/`;
+      viewer = await startViewer(cwd, ["--port", String(port)]);
+      await until(() => viewer.output.includes(`Open ${url}`), `the viewer to start:\n${viewer.output}`);
+      live = listenTo(url);
+      await until(() => live.hellos().length === 1, "the first hello");
+      await quiet();
+    });
+
+    after(async () => {
+      live.close();
+      await stopViewer(viewer);
+    });
+
+    test("redraws, without a reload, when a roadmap file changes", async () => {
+      const start = live.seen.length;
+      appendFileSync(join(cwd, "projects", "playbook", "README.md"), "\nText.\n");
+      await until(() => live.names().slice(start).includes("change"), "a change event");
+      await quiet();
+      assert.deepEqual([...new Set(live.names().slice(start))], ["change"]);
+    });
+
+    test("reloads when a page file changes", async () => {
+      for (const file of ["styles.css", "app.js", "index.html"]) {
+        const start = live.seen.length;
+        appendFileSync(join(cwd, "viewer", file), "\n");
+        await until(() => live.names().slice(start).includes("reload"), `a reload after ${file}`);
+        await quiet();
+        assert.deepEqual([...new Set(live.names().slice(start))], ["reload"], file);
+      }
+    });
+
+    test("restarts on the same port when the server or a script changes", async () => {
+      for (const file of ["viewer/server.mjs", "scripts/build-roadmap-view.mjs", "scripts/roadmap-map.mjs"]) {
+        const known = live.hellos().at(-1);
+        appendFileSync(join(cwd, file), "\n");
+        await until(() => live.hellos().at(-1) !== known, `a restart after ${file}`);
+        assert.equal((await fetch(url)).status, 200);
+        await quiet();
+      }
+    });
+
+    test("starts again after a script with an error is fixed", async () => {
+      const file = join(cwd, "scripts", "roadmap-map.mjs");
+      const known = live.hellos().at(-1);
+      cpSync(file, join(base, "saved.mjs"));
+      writeFileSync(file, "this is not JavaScript\n");
+      await until(() => viewer.output.includes("The viewer stopped."), "the viewer to stop");
+      cpSync(join(base, "saved.mjs"), file);
+      await until(() => live.hellos().at(-1) !== known, "the viewer to start again");
+      assert.equal((await fetch(url)).status, 200);
+      await quiet();
+    });
+
+    test("shows a commit that changes no watched file", async () => {
+      const start = live.seen.length;
+      git(cwd, "commit", "-q", "--allow-empty", "-m", "empty");
+      const head = git(cwd, "rev-parse", "--short", "HEAD");
+      await until(() => live.names().slice(start).includes("change"), "a change event");
+      assert.equal((await json(url)).commit, head);
+    });
+
+    test("shows a pulled commit", async () => {
+      const other = join(base, `clone-${place === "worktree" ? "b" : "a"}`);
+      const branch = git(cwd, "branch", "--show-current");
+      git(base, "clone", "-q", "--branch", branch, main, other);
+      git(other, "commit", "-q", "--allow-empty", "-m", "elsewhere");
+      const start = live.seen.length;
+      git(cwd, "pull", "-q", "--ff-only", other, branch);
+      await until(() => live.names().slice(start).includes("change"), "a change event");
+      assert.equal((await json(url)).commit, git(other, "rev-parse", "--short", "HEAD"));
+    });
+  });
+}
+
+describe("options", () => {
+  test("keeps the port it moved to, even when the first one becomes free", async () => {
+    const port = await freePort();
+    const busy = createServer();
+    await new Promise((done) => busy.listen(port, "127.0.0.1", done));
+    const viewer = await startViewer(main, ["--port", String(port)]);
+    try {
+      await until(() => /Open http:\/\/127\.0\.0\.1:\d+\//.test(viewer.output), "the viewer to start");
+      const used = Number(viewer.output.match(/Open http:\/\/127\.0\.0\.1:(\d+)\//)[1]);
+      assert.notEqual(used, port);
+      await new Promise((done) => busy.close(done));
+      await quiet();
+      appendFileSync(join(main, "viewer", "server.mjs"), "\n");
+      await until(() => viewer.output.match(/Open http:/g).length === 2, "the restart");
+      assert.equal(Number(viewer.output.match(/Open http:\/\/127\.0\.0\.1:(\d+)\//g)[1].match(/:(\d+)\//)[1]), used);
+    } finally {
+      await stopViewer(viewer);
+    }
+  });
+
+  test("stops with a message on a wrong option", async () => {
+    for (const [args, message] of [
+      [["--port", "abc"], /--port needs a number/],
+      [["--host"], /--host needs a value/],
+      [["--host", "203.0.113.1"], /Could not listen on 203\.0\.113\.1/],
+    ]) {
+      const viewer = await startViewer(main, args);
+      assert.equal(await viewer.exit, 1, args.join(" "));
+      assert.match(viewer.output, message);
+    }
+  });
+});

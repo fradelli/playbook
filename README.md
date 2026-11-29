@@ -53,7 +53,22 @@ Project repositories point agents to this clone for the active task and shared s
 
 ## Roadmap viewer
 
-`npm run roadmap:view` serves an interactive roadmap of every project at `http://127.0.0.1:4173/`. It reads `projects/`, `standards/`, and `templates/` from disk and redraws open pages as soon as a file changes, committed or not. It needs Node.js 24 and no installed packages. Pass `-- --port <number>` to change the port. The IBM Plex Sans and Figtree fonts of the design system load from Google Fonts; offline, the page falls back to system fonts.
+`npm run roadmap:view` serves an interactive roadmap of every project at `http://127.0.0.1:4173/`. It reads `projects/`, `standards/`, and `templates/` from disk and redraws open pages as soon as a file or the checked-out commit changes. It needs Node.js 24 and no installed packages. Pass `-- --port <number>` to change the port. The IBM Plex Sans and Figtree fonts of the design system load from Google Fonts; offline, the page falls back to system fonts.
+
+| What changes | What happens |
+| --- | --- |
+| A roadmap file, or the checked-out commit | Open pages redraw |
+| A page file in `viewer/` | Open pages reload |
+| `viewer/server.mjs` or `scripts/` | The server restarts on the same port, and open pages reload |
+| `viewer/start.mjs` or `package.json` | Nothing: stop the viewer with Ctrl+C and start it again |
+
+To open the viewer from another computer in the local network, start it with the address of this computer, for example `npm run roadmap:view -- --host 192.168.0.10`, and open the address it prints. Every device in the network can then read the page, including uncommitted text; without `--host` only this computer can. On Windows, allow the port once, in PowerShell as administrator, for private networks and the local subnet only. The rule has no effect while Windows treats the network as public:
+
+```powershell
+New-NetFirewallRule -DisplayName "Fradelli roadmap viewer" -Direction Inbound -Action Allow -Protocol TCP -LocalPort 4173 -Profile Private -RemoteAddress LocalSubnet
+```
+
+Remove it with `Remove-NetFirewallRule -DisplayName "Fradelli roadmap viewer"`.
 
 The `Map` tab shows one project as a map: lanes are areas, columns are phases, and stations are epics. It reads the `Phases` table (`Phase | Name | Milestone`) and the `Map` table (`Epic | Area | Phase | Kind`) under the headings of the same name in `projects/<project>/OVERVIEW.md`. A `Map` table places every epic of its project exactly once, and `npm run roadmap:check` enforces it. Links come from task `depends_on`.
 

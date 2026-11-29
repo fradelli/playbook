@@ -41,12 +41,12 @@ An open roadmap viewer, on this computer or on another one in the local network,
 
 ## Subtasks
 
-- [ ] Restart the server when `viewer/server.mjs` or a `scripts/` module it imports changes, for example with `node --watch`.
-- [ ] Send a `reload` event when a file served from `viewer/` changes, and reload the page when it arrives.
-- [ ] Reload open pages when they reconnect to a restarted server.
-- [ ] Rebuild the data when the checked-out commit changes, including in a Git worktree, where `.git` is a file.
-- [ ] Add `--host <address>`, with `127.0.0.1` as the default, and print the address to open.
-- [ ] Update `README.md`.
+- [x] Restart the server when `viewer/server.mjs` or a `scripts/` module it imports changes, for example with `node --watch`.
+- [x] Send a `reload` event when a file served from `viewer/` changes, and reload the page when it arrives.
+- [x] Reload open pages when they reconnect to a restarted server.
+- [x] Rebuild the data when the checked-out commit changes, including in a Git worktree, where `.git` is a file.
+- [x] Add `--host <address>`, with `127.0.0.1` as the default, and print the address to open.
+- [x] Update `README.md`.
 
 ## Validation
 
@@ -60,10 +60,10 @@ An open roadmap viewer, on this computer or on another one in the local network,
 
 ## Acceptance criteria
 
-- [ ] A change to a file served from `viewer/` reloads open pages.
-- [ ] A change to `viewer/server.mjs` or an imported `scripts/` module restarts the server on the same host and port and reloads open pages.
-- [ ] The header shows the current commit after a commit or a pull, in the main checkout and in a worktree.
-- [ ] A change under `projects/` still redraws open pages without a full page reload.
+- [x] A change to a file served from `viewer/` reloads open pages.
+- [x] A change to `viewer/server.mjs` or an imported `scripts/` module restarts the server on the same host and port and reloads open pages.
+- [x] The header shows the current commit after a commit or a pull, in the main checkout and in a worktree.
+- [x] A change under `projects/` still redraws open pages without a full page reload.
 - [ ] With `--host <LAN address>` a second computer opens the viewer and receives live updates; without it the server accepts only `127.0.0.1`.
 
 ## Out of scope
@@ -79,4 +79,10 @@ An open roadmap viewer, on this computer or on another one in the local network,
 
 ## Result
 
-Not started.
+- `viewer/start.mjs` starts the server and restarts it, on the port of its first start, when `viewer/server.mjs` or a `scripts/` module changes. It waits for the next change when the code has an error.
+- `viewer/server.mjs` sends `change`, `reload`, and `hello` events, watches the Git log of HEAD, and has `--host`. `viewer/live.js` reloads the page even when `app.js` has an error.
+- `scripts/viewer-server.test.mjs` runs the real viewer in a temporary repository and in its worktree: redraw, reload, restart, recovery from an error, commit, pull, fixed port, and wrong options. `npm test` passes three times in a row (83 tests).
+- Built-in browser: a roadmap edit and a commit updated the page without a reload; edits to `styles.css`, `app.js`, and `build-roadmap-view.mjs` showed without a manual step.
+- One computer: without `--host` its four LAN addresses were refused; with `--host` the LAN address answered `200` and `127.0.0.1` was refused. Killing `start.mjs` left no process.
+- Open point: access from a second computer is not proven. Ctrl+C in a terminal was not tested.
+- A change to `viewer/start.mjs` or `package.json` still needs a manual restart.
