@@ -45,5 +45,6 @@ Read [CLAUDE.md](../../CLAUDE.md) first, then [ACTIVE.md](ACTIVE.md).
 | PB-E03-T02 | DONE | — | [Apply the Fradelli logo to the roadmap viewer](epics/E03-roadmap-viewer/T02-apply-fradelli-logo.md) | PB-E03-T01 |
 | PB-E03-T03 | PLANNED | P2 | [Add the project map view to the roadmap viewer](epics/E03-roadmap-viewer/T03-add-project-map-view.md) | PB-E03-T01 |
 | PB-E03-T04 | READY | P2 | [Use the design system tokens in the roadmap viewer](epics/E03-roadmap-viewer/T04-use-design-system-tokens.md) | PB-E03-T01 |
+| PB-E03-T05 | READY | P3 | [Use Lucide icons in the roadmap viewer](epics/E03-roadmap-viewer/T05-use-lucide-icons.md) | PB-E03-T01 |
 | PB-E04-T01 | IN_PROGRESS | P1 | [Add priority levels to roadmap tasks](epics/E04-task-priority/T01-add-task-priority.md) | — |
 | PB-E04-T02 | PLANNED | P1 | [Show task priority in the roadmap viewer](epics/E04-task-priority/T02-show-priority-in-viewer.md) | PB-E04-T01 |
