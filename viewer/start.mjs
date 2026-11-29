@@ -2,9 +2,9 @@
 // memory, so viewer/server.mjs and scripts/ need a new process; every other change is handled by the server.
 // Usage: npm run roadmap:view [-- --port 4173] [--host 192.168.0.10]
 import { fork } from "node:child_process";
-import { watch } from "node:fs";
 import { basename, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { watchChanges } from "./watch-changes.mjs";
 
 const viewerRoot = fileURLToPath(new URL(".", import.meta.url));
 const server = resolve(viewerRoot, "server.mjs");
@@ -43,15 +43,15 @@ function restart() {
   child.kill();
 }
 
-function codeChanged(_event, name) {
-  const file = name ? basename(name) : "";
+function codeChanged(name) {
+  const file = basename(name);
   if (!file.endsWith(".mjs") || file.endsWith(".test.mjs") || file === "start.mjs") return;
   clearTimeout(timer);
   timer = setTimeout(restart, 200);
 }
 
-watch(viewerRoot, codeChanged);
-watch(resolve(viewerRoot, "..", "scripts"), codeChanged);
+watchChanges(viewerRoot, {}, codeChanged);
+watchChanges(resolve(viewerRoot, "..", "scripts"), {}, codeChanged);
 
 for (const signal of ["SIGINT", "SIGTERM"]) {
   process.on(signal, () => {

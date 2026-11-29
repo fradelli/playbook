@@ -1,7 +1,18 @@
 // Runs the real viewer on a copy of viewer/ and scripts/, in a temporary Git repository and its worktree.
 import assert from "node:assert/strict";
 import { execFileSync, spawn } from "node:child_process";
-import { appendFileSync, cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import {
+  appendFileSync,
+  cpSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  renameSync,
+  rmSync,
+  statSync,
+  utimesSync,
+  writeFileSync,
+} from "node:fs";
 import { get } from "node:http";
 import { createServer } from "node:net";
 import { tmpdir } from "node:os";
@@ -11,6 +22,15 @@ import { after, before, describe, test } from "node:test";
 
 const playbookRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const TIMEOUT = 15_000;
+const WHOLE_SECOND = new Date("2026-01-01T00:00:00Z");
+const READ = [
+  "viewer/server.mjs",
+  "viewer/start.mjs",
+  "viewer/app.js",
+  "viewer/styles.css",
+  "scripts/roadmap-map.mjs",
+  "projects/playbook/README.md",
+];
 let base;
 let main;
 let worktree;
@@ -58,7 +78,12 @@ function listenTo(url) {
   const seen = [];
   let closed = false;
   let request;
+  let waiting = null;
+  const again = () => {
+    waiting ??= setTimeout(connect, 100);
+  };
   const connect = () => {
+    waiting = null;
     if (closed) return;
     request = get(`${url}events`, (response) => {
       let text = "";
@@ -71,10 +96,10 @@ function listenTo(url) {
           if (name) seen.push({ name, data: part.match(/^data: (.*)$/m)?.[1] });
         }
       });
-      response.on("close", () => setTimeout(connect, 100));
+      response.on("close", again);
       response.on("error", () => {});
     });
-    request.on("error", () => setTimeout(connect, 100));
+    request.on("error", again);
   };
   connect();
   return {
@@ -117,6 +142,8 @@ for (const place of ["main checkout", "worktree"]) {
 
     before(async () => {
       cwd = place === "worktree" ? worktree : main;
+      // A whole second survives utimes, which keeps milliseconds only.
+      for (const file of READ) utimesSync(join(cwd, file), WHOLE_SECOND, WHOLE_SECOND);
       port = await freePort();
       url = `http://127.0.0.1:${port}/`;
       viewer = await startViewer(cwd, ["--port", String(port)]);
@@ -129,6 +156,40 @@ for (const place of ["main checkout", "worktree"]) {
     after(async () => {
       live.close();
       await stopViewer(viewer);
+    });
+
+    // On Windows a read updates an old access time, and the file watcher reports that as a change.
+    test("ignores a file that is only read", async () => {
+      const start = live.seen.length;
+      for (const file of READ) {
+        const path = join(cwd, file);
+        const { mtimeMs } = statSync(path);
+        utimesSync(path, new Date(Date.now() - 5 * 3600_000), WHOLE_SECOND);
+        assert.equal(statSync(path).mtimeMs, mtimeMs, "only the access time changes");
+        readFileSync(path);
+      }
+      await new Promise((done) => setTimeout(done, 2000));
+      assert.deepEqual(live.seen.slice(start), []);
+      assert.doesNotMatch(viewer.output, /Viewer code changed/);
+    });
+
+    test("sees a new folder, a renamed file, and a deleted file", async () => {
+      const folder = join(cwd, "projects", "playbook", "epics", "E00-new");
+      for (const act of [
+        () => {
+          mkdirSync(folder, { recursive: true });
+          writeFileSync(join(folder, "README.md"), "# New\n");
+        },
+        () => renameSync(join(folder, "README.md"), join(folder, "OTHER.md")),
+        () => rmSync(join(folder, "OTHER.md")),
+        () => writeFileSync(join(folder, "LAST.md"), "# Last\n"),
+        () => rmSync(folder, { recursive: true }),
+      ]) {
+        const start = live.seen.length;
+        act();
+        await until(() => live.names().slice(start).includes("change"), "a change event");
+        await quiet();
+      }
     });
 
     test("redraws, without a reload, when a roadmap file changes", async () => {
