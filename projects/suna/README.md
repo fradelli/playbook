@@ -15,6 +15,7 @@ Migration pending: [PB-E01-T03](../playbook/epics/E01-project-migration/T03-crea
 | ID | Status | Epic | Outcome |
 | --- | --- | --- | --- |
 | SU-E01 | READY | [Progressive web app](epics/E01-progressive-web-app/README.md) | Suna installs, works offline as its offline map allows, and notifies players through push |
+| SU-E02 | READY | [Design system alignment](epics/E02-design-system-alignment/README.md) | The Suna frontend follows the icon rule of the design system |
 
 ## Tasks
 
@@ -26,3 +27,4 @@ Migration pending: [PB-E01-T03](../playbook/epics/E01-project-migration/T03-crea
 | SU-E01-T04 | PLANNED | P0 | [Add the service worker and the offline app shell](epics/E01-progressive-web-app/T04-add-service-worker.md) | SU-E01-T01, SU-E01-T03, PB-E02-T06 |
 | SU-E01-T05 | PLANNED | P0 | [Store push subscriptions and send notifications](epics/E01-progressive-web-app/T05-store-push-subscriptions.md) | SU-E01-T01 |
 | SU-E01-T06 | PLANNED | P0 | [Subscribe to push notifications](epics/E01-progressive-web-app/T06-subscribe-to-push.md) | SU-E01-T04, SU-E01-T05 |
+| SU-E02-T01 | READY | P3 | [Replace the Phosphor icons with Lucide](epics/E02-design-system-alignment/T01-replace-phosphor-with-lucide.md) | — |

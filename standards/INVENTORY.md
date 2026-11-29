@@ -1,8 +1,8 @@
 # Rule inventory
 
-Classifies each section of the Kaizen rule documents, and of the shared engineering documents already in the playbook, before any rule moves. The maintainer approves rows here; PB-E02-T02 and PB-E02-T03 write the approved ones.
+Classifies each section of the Kaizen rule documents, and of the shared engineering documents already in the playbook, before any rule moves. PB-E02-T02 and PB-E02-T03 write the rules at their targets.
 
-Every class and target is a proposal until the maintainer approves it. No rule moves with this document, and each source stays in force.
+The maintainer approved every class and target, the layout, and the conflict decisions below on 2026-11-29. The text of each rule is reviewed in the pull request that writes it. Until then, each source stays in force.
 
 ## Sources
 
@@ -188,30 +188,30 @@ A section that mixes classes has one row per part. A project-only target names t
 
 ## Conflicts
 
-| ID | Subject | Kaizen | Suna or another source | Proposal |
+| ID | Subject | Kaizen | Suna or another source | Decision of 2026-11-29 |
 | --- | --- | --- | --- | --- |
-| C-01 | Exact published versions | TA and SG ask for them, but `@fradelli/ui` is a local tarball at `1ff0949` | `@fradelli/ui` `0.5.0`; `package.json` has ranges such as `^5.101.0` | Keep the rule; DS-E04-T03 and KZ-E10-T10 remove the Kaizen exception; decide for Suna whether a lockfile is enough |
+| C-01 | Exact published versions | TA and SG ask for them, but `@fradelli/ui` is a local tarball at `1ff0949` | `@fradelli/ui` `0.5.0`; `package.json` has ranges such as `^5.101.0` | Exact versions in every `package.json`, with a lockfile. DS-E04-T03 and KZ-E10-T10 remove the Kaizen exception; Suna adapts when it resumes |
 | C-02 | Package manager | pnpm | npm in both repositories | Let each project choose; the rule is one manager, pinned, with a lockfile |
 | C-03 | Server boundary | Server Actions; no internal REST or OpenAPI | Separate NestJS API, OpenAPI, and Orval; no `use server` file | Profile rules; no general rule |
-| C-04 | Layer and folder names | `domain`, `application`, `data`, `ui` by feature | API: `domain`, `application`, `infrastructure`, `presentation` by module | General rule for direction; each profile names its layers |
+| C-04 | Layer and folder names | `domain`, `application`, `data`, `ui` by feature | API: `domain`, `application`, `infrastructure`, `presentation` by module | One general rule for the direction of dependencies; each profile keeps its folder names, and no code is renamed |
 | C-05 | Code names | `handle` and `process` are avoided when they hide the purpose; `*.utils.ts` imports no React | `handle...` is accepted near the event; `.helpers.ts` is accepted too | Merge into one rule: accepted near the event, avoided elsewhere; `.utils.ts` for pure functions |
 | C-06 | Remote data on the client | Server Components; TanStack Query rejected | TanStack Query | Profile rule |
 | C-07 | Error contract | Typed action result, error category, and request ID | HTTP envelope with `code` and `requestId` | General: stable code and request ID; the form is a profile rule |
 | C-08 | Authentication | None, by decision, with a fixed workspace | Accounts, sessions, and Google sign-in | Server-side ownership is shared; authentication is project-only |
 | C-09 | Generated code | Prisma Client is not committed | Orval output and the OpenAPI artifact are committed | One rule: commit generated code only when it is a contract between repositories; never edit it |
-| C-10 | Branches and promotion | `developer`, `staging`, `master` | Both Suna repositories run CI on `developer` and `staging` | `standards/general/branches-and-releases.md` already decides; KZ-E00-T23 covers Kaizen; Suna has no task |
-| C-11 | Icons | Lucide | `@phosphor-icons/react` | Lucide, as the design system asks; Suna needs a task |
+| C-10 | Branches and promotion | `developer`, `staging`, `master` | Both Suna repositories run CI on `developer` and `staging` | `standards/general/branches-and-releases.md` applies; KZ-E00-T23 covers Kaizen; no Suna task for now |
+| C-11 | Icons | Lucide | `@phosphor-icons/react` | Lucide, as the design system asks; SU-E02-T01 covers Suna |
 | C-12 | Background surface | About `#191919` in the guide | Design system token `--fd-color-background` is `#0b0b0c` at `v0.7.0` | Tokens win; remove values from the guide |
-| C-13 | Documentation folders and header | Folder by type and a three-field header | `docs/ai` and `docs/frontend`; front matter in the shared documents | Decide one form before PB-E02-T03 |
+| C-13 | Documentation folders and header | Folder by type and a three-field header | `docs/ai` and `docs/frontend`; front matter in the shared documents | The Kaizen form for every project: folder by type and the three-field header. Suna adapts when it resumes; historical documents are not rewritten |
 | C-14 | Language | TA, SG, and most of DS are in Portuguese | Playbook rule: English | Written in English at the target; KZ-E00-T18 covers Kaizen |
 | C-15 | Changelog | A record when a task finishes | `standards/general/branches-and-releases.md`: four sections, dated on release | The standard wins; KZ-E00-T23 covers Kaizen |
-| C-16 | Internal HTTP | TA-31 forbids internal REST, but `src/app/workout/calendar-day/route.ts` returns JSON for a date at `1ff0949` | The API is the only HTTP source | Decide whether the rule allows a read for client navigation or the route is a violation; register a `KZ-` task either way |
+| C-16 | Internal HTTP | TA-31 forbids internal REST, but `src/app/workout/calendar-day/route.ts` returns JSON for a date at `1ff0949` | The API is the only HTTP source | The rule allows an internal route that only reads, for navigation on the client. Writes stay in Server Actions, and the Kaizen code does not change |
 
 `standards/general/dependency-security-remediation.md` has no Kaizen counterpart among these sources, so there is nothing to compare. `standards/general/pull-requests.md` differs from the Kaizen page only in PR-03 to PR-05.
 
 ## Layout
 
-The planned `general/`, `frontend/`, `backend/`, and `profiles/` folders fit every row, with three proposed changes:
+The planned `general/`, `frontend/`, `backend/`, and `profiles/` folders fit every row, with three changes approved on 2026-11-29:
 
 - NestJS and API contract rules go to `profiles/next-plus-api.md`, not to `backend/`, because only that stack has a separate API.
 - `backend/` holds persistence, database, Prisma, migrations, transactions, security, and observability, which Kaizen needs inside Next.js.
@@ -219,5 +219,5 @@ The planned `general/`, `frontend/`, `backend/`, and `profiles/` folders fit eve
 
 ## Not covered
 
-- No NestJS rule appears in the sources. The architecture documents of `fradelli/nestjs-suna-api` are outside the inputs of PB-E02-T01, so PB-E02-T02 lacks them for `next-plus-api.md`.
+- No NestJS rule appears in the sources. The architecture documents of `fradelli/nestjs-suna-api` are outside the inputs of PB-E02-T01, so PB-E02-T02 reads them as its own inputs for `next-plus-api.md`.
 - Suna's own frontend rules were not classified. They were read only for the facts in the conflicts.

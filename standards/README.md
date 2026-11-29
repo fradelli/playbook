@@ -2,19 +2,19 @@
 
 Shared rules for every Fradelli project. Product business rules stay in each product repository.
 
-This folder is being built by [PB-E02](../projects/playbook/epics/E02-shared-standards/README.md). Planned layout, to be confirmed by [PB-E02-T01](../projects/playbook/epics/E02-shared-standards/T01-inventory-kaizen-rules.md):
+This folder is being built by [PB-E02](../projects/playbook/epics/E02-shared-standards/README.md). Approved layout, from [PB-E02-T01](../projects/playbook/epics/E02-shared-standards/T01-inventory-kaizen-rules.md):
 
 ```txt
 standards/
-  general/      code semantics, documentation, pull requests, Git
-  frontend/     React component organization, design system usage, style guide
-  backend/      NestJS, Prisma, API contracts
+  general/      code semantics, layers, testing, dependencies, documentation, pull requests, Git, agents
+  frontend/     React component organization, Next.js App Router, design system usage, style guide
+  backend/      persistence, Prisma, migrations, transactions, security, observability
   profiles/
     next-fullstack.md   Next.js with Server Actions and no separate backend (Kaizen)
     next-plus-api.md    Next.js with a separate NestJS API and a generated client (Suna)
 ```
 
-The [rule inventory](INVENTORY.md) proposes where each existing rule goes and three changes to this layout; the maintainer has not approved it yet.
+The [rule inventory](INVENTORY.md) says where each existing rule goes. The maintainer approved it on 2026-11-29.
 
 Each project declares the profile it follows. General rules apply to every project.
 
