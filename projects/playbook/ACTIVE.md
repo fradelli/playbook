@@ -1,19 +1,17 @@
 # Active task
 
-- **Task:** [PB-E04-T01](epics/E04-task-priority/T01-add-task-priority.md)
+- **Task:** [PB-E03-T04](epics/E03-roadmap-viewer/T04-use-design-system-tokens.md)
 - **Status:** IN_PROGRESS
-- **Branch:** `claude/PB-E04-T01-add-task-priority`
-- **Main input:** `CLAUDE.md`, sections "Project index" and "ACTIVE"; the tasks tables of the four project indexes
-- **Next action:** confirm the priority model with the owner, add the `Priority` column and its check, and set a priority for every open task.
-
-- **Task:** [PB-E02-T07](epics/E02-shared-standards/T07-create-branch-and-release-standard.md)
-- **Status:** IN_PROGRESS
-- **Branch:** `claude/PB-E02-T07-create-branch-and-release-standard`
-- **Main input:** `standards/general/pull-requests.md`, section "Merge"
-- **Next action:** write `standards/general/branches-and-releases.md` and update the pull request standard and `standards/README.md`.
+- **Branch:** `claude/PB-E03-T04-use-design-system-tokens`
+- **Main input:** `viewer/styles.css`, the copied tokens and hard-coded values
+- **Next action:** PR #47 is merged. Run the `Design system check` workflow once by hand, prove that it opens an issue when the tag is behind, then finish the task. Then [PB-E02-T01](epics/E02-shared-standards/T01-inventory-kaizen-rules.md) (`P2`), the next `READY` task by priority.
 
 ## Resumption and parallel work
 
+- 2026-11-28: PB-E03-T03 done (PR #48); the viewer has the `Map` tab. The Kaizen phases and areas are approved for now and change in `projects/kaizen/OVERVIEW.md`.
+- 2026-11-28: PB-E04-T02 done (PR #46); the viewer shows a `P0` badge, `P1` to `P3` labels, and orders tasks by priority. PB-E04 is done.
+- 2026-11-28: PB-E02-T07 done (PR #42); deployed apps follow `standards/general/branches-and-releases.md`, and KZ-E00-T23 applies it in Kaizen.
+- 2026-11-28: PB-E04-T01 done (PR #43); every open task has a priority `P0` to `P3`, and the next candidate follows it. Then [PB-E04-T02](epics/E04-task-priority/T02-show-priority-in-viewer.md).
 - 2026-11-28: PB-E03-T02 done (PR #40); the viewer shows the Fradelli FDLL symbol and lockup, and `viewer/server.mjs` serves `.svg`.
 - 2026-11-28: PB-E00-T07 done (PR #39); status changes stay local until the daily status commit (`status: <YYYY-MM-DD>`).
 - 2026-11-28: PB-E00-T08 added the `/update-roadmap` skill (PR #34); use it for status and planning changes.
