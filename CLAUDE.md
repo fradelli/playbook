@@ -35,7 +35,7 @@ Finished tasks are evidence, not default context. A selected task that is alread
 projects/<project>/
   README.md     canonical status of epics and tasks
   ACTIVE.md     selected task and next action
-  OVERVIEW.md   map by area (optional)
+  OVERVIEW.md   map by area, and the viewer map tables (optional)
   epics/E00-<slug>/README.md
   epics/E00-<slug>/T01-<slug>.md
 ```
@@ -160,6 +160,7 @@ The check enforces:
 - The seven sections are present and in order, relative links are valid, and `ACTIVE.md` lists every `IN_PROGRESS` task with the index status and, when more than one task is listed, a `Branch`.
 - No `READY` task has an open dependency.
 - Every open task has a priority from `P0` to `P3`, every `DONE` or `CANCELLED` task shows `—`, and no open task depends on an open task of a lower priority.
+- A `Map` table in a project `OVERVIEW.md` places every epic of the project exactly once, in a phase of its `Phases` table.
 - Open tasks have at least one acceptance criterion, only allowed optional sections, and no "not recorded" placeholder. Known debt is listed in `scripts/writing-baseline.json`, which may only shrink.
 
 Links under `docs/` are not checked until the legacy Suna documents move out ([PB-E00-T03](projects/playbook/epics/E00-repository-foundation/T03-relocate-suna-product-docs.md)).

@@ -24,6 +24,9 @@ The roadmap viewer shows each project as a map of areas by phase, where pointing
 
 - 2026-11-26, maintainer: one map per project, starting with Kaizen and Suna.
 - 2026-11-26, maintainer: pointing at an epic shows the epics it is linked to and its prerequisites.
+- 2026-11-28, maintainer, for now and open to change: a station is an epic, and the tables use the proposed `Phases` and `Map` formats.
+- 2026-11-28, maintainer, for now and open to change: the Kaizen phases are Foundation, Daily use, Installable app, Release, and Evolution. A backend migration phase is added when the migration is planned.
+- 2026-11-28, maintainer, for now and open to change: lanes are product modules: Training, Nutrition, Schedule, Sleep and activities, and Platform for the epics that cut across modules. KZ-E00, KZ-E03, KZ-E04, KZ-E05, and KZ-E12 are prerequisites.
 
 ## Inputs
 
@@ -60,15 +63,15 @@ The roadmap viewer shows each project as a map of areas by phase, where pointing
 
 ## Subtasks
 
-- [ ] Record in `Decisions` the maintainer's choice of the Kaizen phases, the lanes, the table format, and whether a station is an epic or a task.
-- [ ] Write the `Phases` and `Map` tables in `projects/kaizen/OVERVIEW.md`.
-- [ ] Parse the tables in the generator and derive the epic-to-epic links from task dependencies.
-- [ ] Place each prerequisite in the column of the earliest phase that waits on it.
-- [ ] Validate the tables in `roadmap-check.mjs`, with tests for a missing epic, a repeated epic, and an unknown phase.
-- [ ] Draw the map in SVG with lanes, phase columns, stations, the prerequisite band, and arrows.
-- [ ] Add the highlight on pointer and keyboard focus, and the click to the epic page.
-- [ ] Show the empty-map message for a project without tables.
-- [ ] Document the tables in `README.md`.
+- [x] Record in `Decisions` the maintainer's choice of the Kaizen phases, the lanes, the table format, and whether a station is an epic or a task.
+- [x] Write the `Phases` and `Map` tables in `projects/kaizen/OVERVIEW.md`.
+- [x] Parse the tables in the generator and derive the epic-to-epic links from task dependencies.
+- [x] Place each prerequisite in the column of the earliest phase that waits on it.
+- [x] Validate the tables in `roadmap-check.mjs`, with tests for a missing epic, a repeated epic, and an unknown phase.
+- [x] Draw the map in SVG with lanes, phase columns, stations, the prerequisite band, and arrows.
+- [x] Add the highlight on pointer and keyboard focus, and the click to the epic page.
+- [x] Show the empty-map message for a project without tables.
+- [x] Document the tables in `README.md`.
 
 ## Validation
 
@@ -81,11 +84,11 @@ The roadmap viewer shows each project as a map of areas by phase, where pointing
 
 ## Acceptance criteria
 
-- [ ] The viewer has a `Map` tab that shows Kaizen epics by area and phase.
-- [ ] Pointing at or focusing an epic highlights its linked epics and its prerequisites, including epics of other projects.
-- [ ] Every link on the map comes from task `depends_on`; no file repeats a dependency for the map.
-- [ ] `npm run roadmap:check` rejects a `Map` table with a missing, repeated, or unknown-phase epic.
-- [ ] No horizontal page scroll at 390 and 320 px.
+- [x] The viewer has a `Map` tab that shows Kaizen epics by area and phase.
+- [x] Pointing at or focusing an epic highlights its linked epics and its prerequisites, including epics of other projects.
+- [x] Every link on the map comes from task `depends_on`; no file repeats a dependency for the map.
+- [x] `npm run roadmap:check` rejects a `Map` table with a missing, repeated, or unknown-phase epic.
+- [x] No horizontal page scroll at 390 and 320 px.
 
 ## Out of scope
 
@@ -100,4 +103,10 @@ The roadmap viewer shows each project as a map of areas by phase, where pointing
 
 ## Result
 
-Not started.
+- The viewer has the `#/map` tab (`viewer/map.js`). `scripts/roadmap-map.mjs` parses the tables and derives 26 epic links from task `depends_on`.
+- Kaizen: each of the 15 epics appears once, plus DS-E04, PB-E01, and PB-E02 as prerequisites from other projects.
+- KZ-E04 and KZ-E05 are phase 1 in the table and appear in phase 2, the earliest phase that waits on them.
+- Pointing at KZ-E10 highlights KZ-E06 and DS-E04. Tab reaches the 18 nodes, each with its links highlighted. Clicking KZ-E06 opens its page. Suna shows the empty message.
+- At 390 and 320 px the page has no horizontal scroll, and only the map container scrolls.
+- On the real Kaizen table, a missing epic, a repeated epic, and an unknown phase each failed `npm run roadmap:check` with the epic ID.
+- `npm run roadmap:check` and `npm test` (69 tests) pass. Not tested: other browsers and a screen reader.

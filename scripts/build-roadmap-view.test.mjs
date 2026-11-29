@@ -258,6 +258,42 @@ describe("buildRoadmapData", () => {
     assert.equal(data.tasks.find((item) => item.id === "DS-E04-T01").priority, null);
   });
 
+  test("builds the map from the tables and derives links from task dependencies", () => {
+    write(
+      "projects/kaizen/README.md",
+      "# Kaizen roadmap\n\n| KZ-E01 | DONE | [Base](x) | Out |\n| KZ-E02 | READY | [Health](x) | Out |\n| KZ-E10 | READY | [Adopt](x) | Out |\n| KZ-E11 | READY | [Later](x) | Out |\n",
+    );
+    for (const epic of ["E01", "E02", "E11"]) write(`projects/kaizen/epics/${epic}-x/README.md`, `# KZ-${epic}\n`);
+    write("projects/kaizen/epics/E01-x/T01-a.md", task("KZ-E01-T01"));
+    write("projects/kaizen/epics/E02-x/T01-a.md", task("KZ-E02-T01"));
+    write("projects/kaizen/epics/E11-x/T01-a.md", task("KZ-E11-T01", "[KZ-E01-T01, KZ-E10-T01]"));
+    write(
+      "projects/kaizen/OVERVIEW.md",
+      "# O\n\n## Phases\n\n| Phase | Name | Milestone |\n| --- | --- | --- |\n| 1 | Base | A |\n| 2 | Use | B |\n| 3 | Later | C |\n\n## Map\n\n| Epic | Area | Phase | Kind |\n| --- | --- | --- | --- |\n| KZ-E01 | — | 1 | prerequisite |\n| KZ-E02 | — | 2 | prerequisite |\n| KZ-E10 | App | 2 | product |\n| KZ-E11 | App | 3 | product |\n\n## Next\n\n| KZ-E99 | App | 1 | product |\n",
+    );
+
+    const { map } = buildRoadmapData(root).projects.find((project) => project.id === "kaizen");
+
+    assert.deepEqual(map.lanes, ["App"]);
+    assert.deepEqual(map.phases.map((phase) => phase.name), ["Base", "Use", "Later"]);
+    assert.deepEqual(map.stations.map((station) => [station.epic, station.phase]), [["KZ-E10", "2"], ["KZ-E11", "3"]]);
+    assert.deepEqual(map.links, [
+      { from: "DS-E04", to: "KZ-E10" },
+      { from: "KZ-E01", to: "KZ-E11" },
+      { from: "KZ-E10", to: "KZ-E11" },
+    ]);
+    // KZ-E01 moves to the phase that waits on it, KZ-E02 keeps its own, and DS-E04 is from another project.
+    assert.deepEqual(map.prerequisites, [
+      { epic: "KZ-E01", phase: "3" },
+      { epic: "KZ-E02", phase: "2" },
+      { epic: "DS-E04", phase: "2" },
+    ]);
+  });
+
+  test("has no map without a Map table", () => {
+    assert.ok(buildRoadmapData(root).projects.every((project) => project.map === null));
+  });
+
   test("shows a task blocked by another project", () => {
     const kaizen = buildRoadmapData(root).tasks.find((item) => item.id === "KZ-E10-T01");
 
@@ -278,6 +314,9 @@ describe("buildRoadmapData", () => {
     assert.ok(data.tasks.every((item) => item.id.startsWith(data.projects.find((p) => p.id === item.project).prefix)));
     assert.ok(data.tasks.every((item) => item.dependsOn.every((id) => ids.has(id))));
     assert.ok(data.documents.some((document) => document.path.startsWith("standards/")));
+    const { map } = data.projects.find((project) => project.id === "kaizen");
+    assert.ok(map.links.some((link) => link.from === "DS-E04" && link.to === "KZ-E10"));
+    assert.ok(map.prerequisites.some((item) => item.epic === "DS-E04"));
   });
 });
 

@@ -3,6 +3,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { mapProblems, parseMapTables } from "./roadmap-map.mjs";
 
 export const PROJECT_PREFIXES = {
   "design-system": "DS-",
@@ -189,6 +190,15 @@ export function checkRoadmap(root) {
       else if (!PRIORITIES.includes(priority)) errors.push(`${at(path)}: ${id} has an unknown priority ${priority}`);
       index.set(id, { project, status, priority, dependsOn: normalize(cells[hasPriority ? 4 : 3]) });
     }
+  }
+
+  // Project maps: the Phases and Map tables of OVERVIEW.md, when the project has them.
+  for (const project of Object.keys(PROJECT_PREFIXES)) {
+    const path = join(root, "projects", project, "OVERVIEW.md");
+    const tables = existsSync(path) ? parseMapTables(readFileSync(path, "utf8")) : null;
+    if (!tables) continue;
+    const epicIds = new Set([...epicIndex].filter(([, epic]) => epic.project === project).map(([id]) => id));
+    for (const problem of mapProblems(tables, epicIds)) errors.push(`${at(path)}: ${problem}`);
   }
 
   // Task files.

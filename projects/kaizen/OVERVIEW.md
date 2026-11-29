@@ -17,6 +17,40 @@ An entry point by area to find what exists, what needs validation, and the futur
 | Governance and agent | [Current documentation standard](https://github.com/fradelli/nextjs-kaizen-app/blob/developer/docs/DOCUMENTATION-STANDARD.md) | [KZ-E00-T12 to KZ-E00-T16: Claude, cleanup, documentation, and CI](epics/E00-repository-governance/README.md) |
 | Code health | Technical audit of 2026-11-23, recorded in the tasks | [KZ-E12: boundaries, validation, state, and tests](epics/E12-code-health/README.md) |
 
+## Phases
+
+The columns of the viewer map, in order. A phase is a stage of the product; what to start first is the priority in the [roadmap](README.md).
+
+| Phase | Name | Milestone |
+| --- | --- | --- |
+| 1 | Foundation | Data, architecture, and database are in place |
+| 2 | Daily use | Training and nutrition are usable every day |
+| 3 | Installable app | Kaizen is installed and works offline as its map allows |
+| 4 | Release | Preview and production are verified |
+| 5 | Evolution | The backlog after the personal MVP |
+
+## Map
+
+The place of each epic in the viewer map. The area is a product module; `Platform` holds the epics that cut across modules. A prerequisite has no area, and the viewer moves it to the earliest phase that waits on it. Links come from task dependencies.
+
+| Epic | Area | Phase | Kind |
+| --- | --- | --- | --- |
+| KZ-E00 | — | 1 | prerequisite |
+| KZ-E01 | Training | 1 | product |
+| KZ-E02 | Nutrition | 1 | product |
+| KZ-E03 | — | 1 | prerequisite |
+| KZ-E04 | — | 1 | prerequisite |
+| KZ-E05 | — | 1 | prerequisite |
+| KZ-E06 | Training | 2 | product |
+| KZ-E07 | Nutrition | 2 | product |
+| KZ-E11 | Schedule | 5 | product |
+| KZ-E09 | Sleep and activities | 5 | product |
+| KZ-E08 | Platform | 4 | product |
+| KZ-E10 | Platform | 2 | product |
+| KZ-E12 | — | 2 | prerequisite |
+| KZ-E13 | Platform | 3 | product |
+| KZ-E14 | Platform | 3 | product |
+
 ## Points that need a decision
 
 The [general reconciliation](https://github.com/fradelli/nextjs-kaizen-app/blob/developer/docs/plans/RECONCILIATION.md#próximos-refinamentos-de-planejamento) identifies missing task links, overlap in the rest backlog, disagreement on plan versions, and limits of the language policy. These are visible planning gaps, with no automatic task closure.
