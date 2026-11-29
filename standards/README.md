@@ -14,6 +14,8 @@ standards/
     next-plus-api.md    Next.js with a separate NestJS API and a generated client (Suna)
 ```
 
+The [rule inventory](INVENTORY.md) proposes where each existing rule goes and three changes to this layout; the maintainer has not approved it yet.
+
 Each project declares the profile it follows. General rules apply to every project.
 
 ## Available now
@@ -24,4 +26,4 @@ Each project declares the profile it follows. General rules apply to every proje
 - [Branches and releases](general/branches-and-releases.md): long-lived branches, environments, promotion, hotfixes, the optional `release` stage, and the changelog of deployed apps.
 - [Playbook integration](general/playbook-integration.md): the section each project repository copies, reading order, rule placement, status changes, and local setup.
 
-The pull request and dependency standards came from the former Sandicts shared docs in PB-E00-T02, without Jira. PB-E02-T01 still compares them with the Kaizen versions (`docs/delivery/PULL-REQUEST-STANDARD.md`).
+The pull request and dependency standards came from the former Sandicts shared docs in PB-E00-T02, without Jira. The [rule inventory](INVENTORY.md) compares them with the Kaizen versions.

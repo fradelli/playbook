@@ -27,10 +27,10 @@ Classify each Kaizen rule document, and the shared engineering documents already
 
 ## Subtasks
 
-- [ ] List the rule sections of each input.
-- [ ] Classify each section and propose a target path.
-- [ ] Record conflicts, such as Server Actions versus a separate API.
-- [ ] Confirm the planned `standards/` layout or propose a change.
+- [x] List the rule sections of each input.
+- [x] Classify each section and propose a target path.
+- [x] Record conflicts, such as Server Actions versus a separate API.
+- [x] Confirm the planned `standards/` layout or propose a change.
 
 ## Validation
 
@@ -39,8 +39,12 @@ Classify each Kaizen rule document, and the shared engineering documents already
 
 ## Acceptance criteria
 
-- [ ] `standards/INVENTORY.md` gives every row a class and a target path, so the owner can approve each rule from it.
+- [x] `standards/INVENTORY.md` gives every row a class and a target path, so the owner can approve each rule from it.
 
 ## Result
 
-Not started.
+- `standards/INVENTORY.md` classifies 91 sections in 120 rows: 32 general, 14 frontend, 10 backend, 25 profile, and 39 project-only. A section that mixes classes has one row per part.
+- A script compared the headings of every source with the rows at the recorded commits: none missing, none unknown.
+- `AGENTS.md` has no rules since KZ-E00-T17, so `CLAUDE.md` of Kaizen was inventoried too.
+- 16 conflicts are recorded with a proposal. The planned layout is kept with three proposed changes.
+- Open points: the maintainer has approved no row yet; CS-05 waits for PB-E00-T03; no NestJS rule is in the inputs, so PB-E02-T02 lacks that source; Suna has no task for C-10 and C-11.
