@@ -15,7 +15,7 @@ Read [CLAUDE.md](../../CLAUDE.md) first, then [ACTIVE.md](ACTIVE.md).
 | PB-E00 | BLOCKED | [Repository foundation](epics/E00-repository-foundation/README.md) | The former Suna docs repository works as the shared playbook |
 | PB-E01 | PLANNED | [Project migration](epics/E01-project-migration/README.md) | Design system, Kaizen, and Suna roadmaps live here |
 | PB-E02 | IN_PROGRESS | [Shared standards](epics/E02-shared-standards/README.md) | Architecture and organization rules shared across projects |
-| PB-E03 | IN_PROGRESS | [Roadmap viewer](epics/E03-roadmap-viewer/README.md) | The interactive viewer reads every project from this repository, carries the Fradelli logo, and maps each project by area and phase |
+| PB-E03 | READY | [Roadmap viewer](epics/E03-roadmap-viewer/README.md) | The interactive viewer reads every project from this repository, carries the Fradelli logo, and maps each project by area and phase |
 | PB-E04 | DONE | [Task priority](epics/E04-task-priority/README.md) | Every open task has a priority, validated by the check and shown in the viewer |
 
 ## Tasks
@@ -44,7 +44,7 @@ Read [CLAUDE.md](../../CLAUDE.md) first, then [ACTIVE.md](ACTIVE.md).
 | PB-E03-T01 | DONE | — | [Move the roadmap viewer](epics/E03-roadmap-viewer/T01-move-roadmap-viewer.md) | PB-E01-T01, PB-E01-T02 |
 | PB-E03-T02 | DONE | — | [Apply the Fradelli logo to the roadmap viewer](epics/E03-roadmap-viewer/T02-apply-fradelli-logo.md) | PB-E03-T01 |
 | PB-E03-T03 | DONE | — | [Add the project map view to the roadmap viewer](epics/E03-roadmap-viewer/T03-add-project-map-view.md) | PB-E03-T01 |
-| PB-E03-T04 | IN_PROGRESS | P2 | [Use the design system tokens in the roadmap viewer](epics/E03-roadmap-viewer/T04-use-design-system-tokens.md) | PB-E03-T01 |
+| PB-E03-T04 | DONE | — | [Use the design system tokens in the roadmap viewer](epics/E03-roadmap-viewer/T04-use-design-system-tokens.md) | PB-E03-T01 |
 | PB-E03-T05 | READY | P3 | [Use Lucide icons in the roadmap viewer](epics/E03-roadmap-viewer/T05-use-lucide-icons.md) | PB-E03-T01 |
 | PB-E03-T06 | READY | P1 | [Reload the roadmap viewer on code changes and open it to the local network](epics/E03-roadmap-viewer/T06-reload-viewer-and-open-local-network.md) | PB-E03-T01 |
 | PB-E04-T01 | DONE | — | [Add priority levels to roadmap tasks](epics/E04-task-priority/T01-add-task-priority.md) | — |

@@ -1,13 +1,13 @@
 # Active task
 
-- **Task:** [PB-E03-T04](epics/E03-roadmap-viewer/T04-use-design-system-tokens.md)
-- **Status:** IN_PROGRESS
-- **Branch:** `claude/PB-E03-T04-use-design-system-tokens`
-- **Main input:** `viewer/styles.css`, the copied tokens and hard-coded values
-- **Next action:** PR #47 is merged. Run the `Design system check` workflow once by hand, prove that it opens an issue when the tag is behind, then finish the task. Then [PB-E02-T01](epics/E02-shared-standards/T01-inventory-kaizen-rules.md) (`P2`), the next `READY` task by priority.
+- **Task:** No task selected
+- **Status:** —
+- **Main input:** —
+- **Next action:** start [PB-E03-T06](epics/E03-roadmap-viewer/T06-reload-viewer-and-open-local-network.md) (`P1`). Then [PB-E02-T01](epics/E02-shared-standards/T01-inventory-kaizen-rules.md) (`P2`) and [PB-E03-T05](epics/E03-roadmap-viewer/T05-use-lucide-icons.md) (`P3`).
 
 ## Resumption and parallel work
 
+- 2026-11-28: PB-E03-T04 done (PR #47); the viewer follows the design system tokens of a pinned release, and the weekly workflow was proven by hand.
 - 2026-11-28: PB-E03-T03 done (PR #48); the viewer has the `Map` tab. The Kaizen phases and areas are approved for now and change in `projects/kaizen/OVERVIEW.md`.
 - 2026-11-28: PB-E04-T02 done (PR #46); the viewer shows a `P0` badge, `P1` to `P3` labels, and orders tasks by priority. PB-E04 is done.
 - 2026-11-28: PB-E02-T07 done (PR #42); deployed apps follow `standards/general/branches-and-releases.md`, and KZ-E00-T23 applies it in Kaizen.

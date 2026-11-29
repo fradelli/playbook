@@ -62,7 +62,7 @@ The roadmap viewer reads its style values from the `@fradelli/ui` tokens of a pi
 
 - [x] `viewer/index.html` loads `tokens.generated.css` from exactly one pinned `fradelli/design-system` tag.
 - [x] `rg -n "#[0-9a-fA-F]{3,8}" viewer/styles.css` finds hex colors only as `var(--fd-*, ...)` fallbacks.
-- [ ] The weekly workflow opens an issue when the pinned tag is older than the latest release or a fallback differs from the pinned token file.
+- [x] The weekly workflow opens an issue when the pinned tag is older than the latest release or a fallback differs from the pinned token file.
 - [x] The viewer works with no installed packages.
 
 ## Out of scope
@@ -80,6 +80,6 @@ The roadmap viewer reads its style values from the `@fradelli/ui` tokens of a pi
 - `viewer/index.html` links `tokens.generated.css` from `fradelli/design-system@v0.7.0` through jsDelivr. `viewer/styles.css` maps 42 values to `--fd-*` tokens with fallbacks: 22 colors, the hover border, radii, spacing, font sizes, the fast duration, and the font stack. 99 hard-coded spacing, font-size, radius, duration, and hover border values now use them.
 - Values with no token stay as written: `1px` borders, steps off the scale (`2px`, `6px`, `10px`, `13px`, `15px`, `11px`), breakpoints and widths, the `rgb(0 0 0 / 40%)` shadow, and the monospace stack. The font stack comes from `--fd-font-family-sans`, with `--font-ibm-plex-sans` and `--font-figtree` set at the root as the design system README asks.
 - `scripts/design-system-check.mjs` (`npm run design-system:check`) reports `v0.7.0` as the latest release, with 41 of 42 fallbacks matching and the font stack not compared because it uses `var()`. It has 11 tests.
-- `.github/workflows/design-system-check.yml` runs every Monday and on manual dispatch, and opens or updates one issue. Open point: it has never run, so opening an issue is not proven.
+- `.github/workflows/design-system-check.yml` runs every Monday and on manual dispatch, and opens or updates one issue. Manual runs on 2026-11-28: on `main` it opened nothing (run 46212217412); with `v0.6.0` pinned it opened issue #51 naming both versions (46212269359); run again, it kept the one issue (46212309924); with a wrong fallback it updated #51 with the token (46212340577). Issue #51 is closed and the test branch is deleted. The Monday schedule has not fired yet. Open point: the workflow does not close the issue when the viewer is back in sync.
 - Local viewer: computed styles match the previous viewer on the documents and task pages, except the font stack. With the token sheet disabled (not the whole network blocked), the overview, kanban, documents, task, and matrix pages keep the same computed values for the 16 properties compared. The matrix and overview were not compared with the previous viewer, because their data differed.
 - `npm run roadmap:check`, `npm test` (62 tests), and `git diff --check` pass.
