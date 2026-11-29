@@ -12,6 +12,12 @@ depends_on: [PB-E02-T02]
 
 Write the general, frontend, and backend rules in `standards/`, in English, from the approved inventory.
 
+## Decisions
+
+- 2026-11-29, maintainer: the classes, targets, layout, and conflict decisions of `standards/INVENTORY.md` are approved. The text of each rule is reviewed in its pull request.
+- 2026-11-29, maintainer: documentation follows the Kaizen form, with folders by type and the three-field header. Historical documents are not rewritten.
+- 2026-11-29, maintainer: versions are exact in every `package.json`.
+
 ## Inputs
 
 - `standards/INVENTORY.md` — rows classified as general, frontend, or backend, with their target paths.

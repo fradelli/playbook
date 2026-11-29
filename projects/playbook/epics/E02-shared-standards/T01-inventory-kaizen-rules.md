@@ -47,4 +47,5 @@ Classify each Kaizen rule document, and the shared engineering documents already
 - A script compared the headings of every source with the rows at the recorded commits: none missing, none unknown.
 - `AGENTS.md` has no rules since KZ-E00-T17, so `CLAUDE.md` of Kaizen was inventoried too.
 - 16 conflicts are recorded with a proposal. The planned layout is kept with three proposed changes.
-- Open points: the maintainer has approved no row yet; CS-05 waits for PB-E00-T03; no NestJS rule is in the inputs, so PB-E02-T02 lacks that source; Suna has no task for C-10 and C-11.
+- The maintainer approved the rows and decided the conflicts on 2026-11-29.
+- Open points: CS-05 waits for PB-E00-T03; Suna has no task for C-10.
