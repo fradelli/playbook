@@ -105,7 +105,7 @@ external: [Maintainer merges the version PR]   # conditions that are not tasks; 
 
 - The local checkout of this repository stays on `main`.
 - Status changes (status in the indexes, `ACTIVE.md`, and the checked items and `Result` of a finished task) are made in that checkout and stay uncommitted during the day. This keeps status independent from the code branch where the task is being built.
-- Planning changes (new epics or tasks, dependencies, scope, standards) go through a pull request with a `claude/<ID>-<description>` branch. Build the branch in a separate worktree from `origin/main`, for example `git worktree add ../playbook-<ID> -b claude/<ID>-<description> origin/main`, so that uncommitted status changes stay out of the pull request. Remove the worktree after the merge.
+- Planning changes (new epics or tasks, dependencies, scope, standards) go through a pull request with an `<agent>/<ID>-<description>` branch. Build the branch in a separate worktree from `origin/main`, for example `git worktree add ../playbook-<ID> -b <agent>/<ID>-<description> origin/main`, so that uncommitted status changes stay out of the pull request. Remove the worktree after the merge.
 - Make either kind of change with `/update-roadmap <ID> <what changed>` in Claude Code.
 
 ### Daily status commit
@@ -133,7 +133,7 @@ Commit earlier, in the same form, when another machine, a cloud session, or a pu
 
 Every repository, this one included, follows the [pull request standard](standards/general/pull-requests.md):
 
-- Branch: `claude/<ID>-<description>`, for example `claude/KZ-E10-T09-complete-mira-adoption`.
+- Branch: `<agent>/<ID>-<description>`, where `<agent>` is the agent that creates the branch (`claude` or `codex`), for example `claude/KZ-E10-T09-complete-mira-adoption`.
 - Commit and PR titles: `[<ID>] <type>(<scope>): <summary>`, for example `[KZ-E10-T09] feat(ui): complete the Mira adoption`.
 - Jira is no longer used. Older branches and PRs (`codex/E00-...`, `claude/E00-...`, `KAN-...`) stay as history; only new work uses the prefixed IDs.
 

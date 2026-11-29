@@ -27,10 +27,13 @@ Rules:
 ## Branch
 
 ```text
-claude/<task ID>-<short-description>
+<agent>/<task ID>-<short-description>
 ```
 
-The description is lowercase kebab-case, for example `claude/KZ-E10-T09-complete-mira-adoption`.
+Rules:
+
+- `<agent>` is the agent that creates the branch: `claude` for Claude Code, `codex` for Codex.
+- Write the description in lowercase kebab-case, for example `claude/KZ-E10-T09-complete-mira-adoption` or `codex/SU-E01-T01-map-offline-areas`.
 
 ## Commits
 

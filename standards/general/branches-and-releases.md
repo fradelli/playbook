@@ -8,7 +8,7 @@ Branch names, pull request titles, and merge methods follow the [pull request st
 
 | Branch | Environment | Receives |
 | --- | --- | --- |
-| `claude/<ID>-<description>` | None, or a per-branch preview when the host offers one | Work on one task |
+| `<agent>/<ID>-<description>` | None, or a per-branch preview when the host offers one | Work on one task |
 | `develop` | Preview | Squash merges of task pull requests |
 | `main` | Production | Promotion merges from `develop`, and hotfixes |
 
@@ -30,7 +30,7 @@ Promote by merge only. When a single change has to reach `main` without the rest
 
 A hotfix fixes production when `develop` holds changes that aren't ready to release.
 
-1. Cut `claude/<ID>-hotfix-<description>` from `main`.
+1. Cut `<agent>/<ID>-hotfix-<description>` from `main`.
 2. Open its pull request against `main`, with the changelog entry and a dated release section.
 3. After the merge, merge `main` back into `develop`, so the fix isn't lost on the next promotion.
 

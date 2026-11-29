@@ -14,7 +14,7 @@ Start `projects/suna/` with the first `SU-` epics and tasks, replacing Jira as t
 
 ## Context
 
-Suna was paused while Kaizen moved ahead. Its planning lived in Jira (`KAN-` keys) and in `docs/product/` of this repository. Suna has a separate frontend and API, so each task names one of the two repositories.
+Suna was paused while Kaizen moved ahead. Its planning lived in Jira (`KAN-` keys) and in `docs/product/` of this repository. Suna has a separate frontend and API, so each task names one of the two repositories. [SU-E00](../../../suna/epics/E00-repository-governance/README.md) holds the tasks that point both repositories to the playbook.
 
 ## Inputs
 
@@ -25,7 +25,6 @@ Suna was paused while Kaizen moved ahead. Its planning lived in Jira (`KAN-` key
 ## Deliverables
 
 - `projects/suna/README.md`, `ACTIVE.md`, and `epics/`.
-- A `SU-` task per Suna repository to point its agent instructions to the playbook.
 - `SU-` tasks to translate the remaining Portuguese documentation to English, following `CLAUDE.md` (section "Language"): 13 Markdown files in `fradelli/nextjs-suna-app` and 1 in `fradelli/nestjs-suna-api` on 2026-11-23.
 
 ## Subtasks

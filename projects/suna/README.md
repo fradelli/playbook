@@ -14,6 +14,7 @@ Migration pending: [PB-E01-T03](../playbook/epics/E01-project-migration/T03-crea
 
 | ID | Status | Epic | Outcome |
 | --- | --- | --- | --- |
+| SU-E00 | PLANNED | [Repository governance](epics/E00-repository-governance/README.md) | Both Suna repositories take tasks from the playbook and accept Claude and Codex branches in CI |
 | SU-E01 | READY | [Progressive web app](epics/E01-progressive-web-app/README.md) | Suna installs, works offline as its offline map allows, and notifies players through push |
 | SU-E02 | READY | [Design system alignment](epics/E02-design-system-alignment/README.md) | The Suna frontend follows the icon rule of the design system |
 
@@ -21,6 +22,8 @@ Migration pending: [PB-E01-T03](../playbook/epics/E01-project-migration/T03-crea
 
 | ID | Status | Priority | Task | Depends on |
 | --- | --- | --- | --- | --- |
+| SU-E00-T01 | PLANNED | P1 | [Connect the Suna frontend to the playbook](epics/E00-repository-governance/T01-connect-frontend-to-playbook.md) | PB-E02-T08 |
+| SU-E00-T02 | PLANNED | P1 | [Connect the Suna API to the playbook](epics/E00-repository-governance/T02-connect-api-to-playbook.md) | PB-E02-T08 |
 | SU-E01-T01 | READY | P0 | [Map every Suna area for offline use](epics/E01-progressive-web-app/T01-map-offline-areas.md) | — |
 | SU-E01-T02 | PLANNED | P0 | [Plan the Suna offline work from the map](epics/E01-progressive-web-app/T02-plan-offline-work.md) | SU-E01-T01 |
 | SU-E01-T03 | READY | P0 | [Make Suna installable](epics/E01-progressive-web-app/T03-make-suna-installable.md) | — |
