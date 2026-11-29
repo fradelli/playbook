@@ -33,7 +33,7 @@ The interactive roadmap viewer built in Kaizen (`KZ-E00-T10` and `KZ-E00-T11`) r
 | PB-E03-T05 | PB-E03-T01 | The viewer draws its icons with Lucide, without installed packages |
 | PB-E03-T06 | PB-E03-T01 | Open pages follow changes to the viewer code and the commit, without a manual reload or restart, and `--host` opens the viewer to the local network |
 | PB-E03-T07 | PB-E03-T03 | The maintainer approves the design of a visual map with the next tasks and what they do |
-| PB-E03-T08 | PB-E03-T07, DS-E01-T06, Maintainer approves the React rewrite | Every viewer component, the tooltip included, comes from `@fradelli/ui` |
+| PB-E03-T08 | PB-E03-T07, DS-E01-T06 | Every viewer component, the tooltip included, comes from `@fradelli/ui` |
 
 Status lives only in the project `README.md`.
 

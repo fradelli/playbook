@@ -4,7 +4,6 @@ epic: PB-E03
 project: playbook
 repository: fradelli/playbook
 depends_on: [PB-E03-T07, DS-E01-T06]
-external: [Maintainer approves the React rewrite]
 ---
 
 # Use design system components in the roadmap viewer
@@ -24,7 +23,8 @@ Every interface component of the roadmap viewer, the tooltip included, is a `@fr
 
 - 2026-11-29, maintainer: every component of the playbook comes from the design system. Priority `P3`.
 - 2026-11-29, maintainer: install the package without a token; DS-E01-T06 makes it possible.
-- Proposal, waiting for the maintainer: rewrite the page in React with Vite, after PB-E03-T07, so that the pages are written once.
+- 2026-11-29, maintainer: rewrite the page in React. The viewer may need installed packages and a build; `npm run roadmap:check` may not.
+- Proposal: build with Vite, after PB-E03-T07, so that the pages are written once.
 
 ## Inputs
 
@@ -72,7 +72,7 @@ Every interface component of the roadmap viewer, the tooltip included, is a `@fr
 
 ## Risks
 
-- The viewer stops working with no installed packages, which PB-E03-T04 required. The approval of the rewrite also covers this change.
+- The viewer stops working with no installed packages, which PB-E03-T04 required. The maintainer accepted this with the rewrite.
 - The Mira migration (DS-E03) changes recipes. Pin an exact version and update it in its own pull request.
 
 ## Result
