@@ -43,6 +43,7 @@ Public repository with governed branches, documentation, content publication, an
 | [KZ-E00-T21](T21-run-ci-after-merge.md) | KZ-E00-T23 | Merged results on `develop` and `main` are validated by CI |
 | [KZ-E00-T22](T22-extract-ci-setup-action.md) | KZ-E00-T21 | One composite action holds the CI setup used by every job |
 | [KZ-E00-T23](T23-adopt-develop-and-main-release-flow.md) | PB-E02-T07, Maintainer points the preview and production deployments to the new branches | Preview on `develop`, production on `main`, changelog dated on each release |
+| [KZ-E00-T24](T24-accept-codex-branches.md) | PB-E02-T08 | Governance accepts `claude/` and `codex/` task branches |
 
 Status lives only in the project `README.md`.
 

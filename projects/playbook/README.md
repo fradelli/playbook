@@ -41,6 +41,7 @@ Read [CLAUDE.md](../../CLAUDE.md) first, then [ACTIVE.md](ACTIVE.md).
 | PB-E02-T05 | DONE | — | [Apply the writing standard to open tasks](epics/E02-shared-standards/T05-apply-writing-standard-to-open-tasks.md) | PB-E02-T04 |
 | PB-E02-T06 | PLANNED | P0 | [Create the progressive web app standard](epics/E02-shared-standards/T06-create-pwa-standard.md) | KZ-E14-T01 |
 | PB-E02-T07 | DONE | — | [Create the branch and release standard](epics/E02-shared-standards/T07-create-branch-and-release-standard.md) | PB-E02-T04 |
+| PB-E02-T08 | READY | P1 | [Define the branch prefix per agent](epics/E02-shared-standards/T08-define-agent-branch-prefix.md) | PB-E02-T07 |
 | PB-E03-T01 | DONE | — | [Move the roadmap viewer](epics/E03-roadmap-viewer/T01-move-roadmap-viewer.md) | PB-E01-T01, PB-E01-T02 |
 | PB-E03-T02 | DONE | — | [Apply the Fradelli logo to the roadmap viewer](epics/E03-roadmap-viewer/T02-apply-fradelli-logo.md) | PB-E03-T01 |
 | PB-E03-T03 | DONE | — | [Add the project map view to the roadmap viewer](epics/E03-roadmap-viewer/T03-add-project-map-view.md) | PB-E03-T01 |

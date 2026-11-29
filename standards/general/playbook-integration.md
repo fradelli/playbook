@@ -54,7 +54,7 @@ A session working in a project repository updates the roadmap in the local playb
 3. Run `npm run roadmap:check` in the clone.
 4. Leave the changes uncommitted. The [daily status commit](../../CLAUDE.md#daily-status-commit) takes them to `main`. When the project pull request or CI needs the new status sooner, make that commit now.
 
-Planning changes (new tasks, scope, dependencies, standards) use a `claude/<ID>-<description>` branch and a playbook pull request instead, built in a separate worktree from `origin/main` as the playbook `CLAUDE.md` describes. The clone itself stays on `main`, because other sessions share it and its uncommitted status changes.
+Planning changes (new tasks, scope, dependencies, standards) use an `<agent>/<ID>-<description>` branch and a playbook pull request instead, built in a separate worktree from `origin/main` as the playbook `CLAUDE.md` describes. The clone itself stays on `main`, because other sessions share it and its uncommitted status changes.
 
 ## Local setup
 

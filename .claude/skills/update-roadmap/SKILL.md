@@ -81,7 +81,7 @@ Run `npm run roadmap:check`. Run `npm test` too when `scripts/` changed.
 | --- | --- | --- |
 | Status | The local checkout on `main` | None now. The change stays uncommitted until the [daily status commit](../../../CLAUDE.md#daily-status-commit). |
 | Daily status commit | `main`, after `git pull --rebase --autostash` | `status: <YYYY-MM-DD>`, with one body line per task event, such as `- KZ-E14-T01: start` |
-| Planning | `claude/<ID>-<description>` in a separate worktree from `origin/main` | `[<ID>] docs(roadmap): <summary>` |
+| Planning | `<agent>/<ID>-<description>` in a separate worktree from `origin/main` | `[<ID>] docs(roadmap): <summary>` |
 
 Run the daily status commit when the request asks for it (for example `/update-roadmap status commit`), or when another machine, a cloud session, or a pull request needs the new status. List the events from `git diff` of the status files.
 
