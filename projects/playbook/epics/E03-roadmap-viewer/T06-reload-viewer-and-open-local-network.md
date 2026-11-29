@@ -84,5 +84,6 @@ An open roadmap viewer, on this computer or on another one in the local network,
 - `scripts/viewer-server.test.mjs` runs the real viewer in a temporary repository and in its worktree: redraw, reload, restart, recovery from an error, commit, pull, fixed port, and wrong options. `npm test` passes three times in a row (83 tests).
 - Built-in browser: a roadmap edit and a commit updated the page without a reload; edits to `styles.css`, `app.js`, and `build-roadmap-view.mjs` showed without a manual step.
 - One computer: without `--host` its four LAN addresses were refused; with `--host` the LAN address answered `200` and `127.0.0.1` was refused. Killing `start.mjs` left no process.
+- Fix: on Windows, reading a file with an old access time restarted the server, reloaded, or redrew the page. `viewer/watch-changes.mjs` now compares modification time and size, with a test that failed before it.
 - Open point: access from a second computer is not proven. Ctrl+C in a terminal was not tested.
-- A change to `viewer/start.mjs` or `package.json` still needs a manual restart.
+- A change to `viewer/start.mjs`, `viewer/watch-changes.mjs`, or `package.json` still needs a manual restart.

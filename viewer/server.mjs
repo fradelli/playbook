@@ -5,13 +5,13 @@
 // Listens on 127.0.0.1 unless --host says otherwise. viewer/start.mjs restarts it when its code changes.
 import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
-import { watch } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { networkInterfaces } from "node:os";
 import { dirname, extname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildRoadmapData } from "../scripts/build-roadmap-view.mjs";
+import { watchChanges } from "./watch-changes.mjs";
 
 const viewerRoot = fileURLToPath(new URL(".", import.meta.url));
 const repositoryRoot = resolve(viewerRoot, "..");
@@ -74,15 +74,15 @@ const pageChanged = afterBurst(() => send("reload"));
 
 for (const target of watched) {
   try {
-    watch(join(repositoryRoot, target), { recursive: true }, changed);
+    watchChanges(join(repositoryRoot, target), { recursive: true }, changed);
   } catch {
     // A missing folder (templates/, for example) is simply not watched.
   }
 }
 
 // Page files. start.mjs handles the server's own modules.
-watch(viewerRoot, { recursive: true }, (_event, name) => {
-  if (name && types[extname(name)]) pageChanged();
+watchChanges(viewerRoot, { recursive: true }, (name) => {
+  if (types[extname(name)]) pageChanged();
 });
 
 // The checked-out commit: Git appends to this log on a commit, pull, checkout, or reset. In a worktree
@@ -93,7 +93,7 @@ try {
     encoding: "utf8",
     stdio: ["ignore", "pipe", "ignore"],
   }).trim();
-  watch(dirname(resolve(repositoryRoot, log)), (_event, name) => {
+  watchChanges(dirname(resolve(repositoryRoot, log)), {}, (name) => {
     if (name === "HEAD") changed();
   });
 } catch {

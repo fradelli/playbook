@@ -60,7 +60,7 @@ Project repositories point agents to this clone for the active task and shared s
 | A roadmap file, or the checked-out commit | Open pages redraw |
 | A page file in `viewer/` | Open pages reload |
 | `viewer/server.mjs` or `scripts/` | The server restarts on the same port, and open pages reload |
-| `viewer/start.mjs` or `package.json` | Nothing: stop the viewer with Ctrl+C and start it again |
+| `viewer/start.mjs`, `viewer/watch-changes.mjs`, or `package.json` | Stop the viewer with Ctrl+C and start it again |
 
 To open the viewer from another computer in the local network, start it with the address of this computer, for example `npm run roadmap:view -- --host 192.168.0.10`, and open the address it prints. Every device in the network can then read the page, including uncommitted text; without `--host` only this computer can. On Windows, allow the port once, in PowerShell as administrator, for private networks and the local subnet only. The rule has no effect while Windows treats the network as public:
 
