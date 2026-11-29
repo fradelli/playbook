@@ -12,6 +12,8 @@ The interactive roadmap viewer built in Kaizen (`KZ-E00-T10` and `KZ-E00-T11`) r
 - Show each project as a map of areas by phase.
 - Take style values from the tokens of a pinned design system release.
 - Draw icons with Lucide, as the design system asks.
+- Reload open pages when the viewer code changes.
+- Open the viewer from another computer in the local network, on request.
 
 ## Out of scope
 
@@ -27,6 +29,7 @@ The interactive roadmap viewer built in Kaizen (`KZ-E00-T10` and `KZ-E00-T11`) r
 | PB-E03-T03 | PB-E03-T01 | A map tab shows each project by area and phase, with linked epics and prerequisites on pointer |
 | PB-E03-T04 | PB-E03-T01 | The viewer uses the `@fradelli/ui` tokens of a pinned release, and a weekly job reports a newer release |
 | PB-E03-T05 | PB-E03-T01 | The viewer draws its icons with Lucide, without installed packages |
+| PB-E03-T06 | PB-E03-T01 | Open pages follow changes to the viewer code and the commit, without a manual reload or restart, and `--host` opens the viewer to the local network |
 
 Status lives only in the project `README.md`.
 
