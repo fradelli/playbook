@@ -2,6 +2,7 @@
 // viewer/server.mjs) and redraws whenever the server reports a file change over /events.
 // The page computes no status: waves, pending dependencies, and readiness come from the generator.
 // Hash routes: #/ · #/epic/KZ-E06 · #/matrix · #/kanban · #/map · #/task/KZ-E06-T26 · #/docs · #/doc/<path> · ?a=<anchor>
+import { icon, iconMask } from "./icons.js";
 import { events } from "./live.js";
 import { drawMap, watchMap } from "./map.js";
 import { escapeHtml as h, render as renderMarkdown } from "./markdown.js";
@@ -141,7 +142,7 @@ function markdown(source, fromPath, route) {
       }
       const path = normalizePath(`${base ? `${base}/` : ""}${decoded}`);
       const target = routeFor(path, anchor);
-      return target ? { href: target } : { className: "file-link", href: editorHref(path) };
+      return target ? { href: target } : { after: icon("external-link"), className: "file-link", href: editorHref(path) };
     },
   });
 
@@ -238,6 +239,7 @@ function pageHeader(eyebrow, title, extra = "") {
 }
 
 const sectionTitle = (text) => `<h2 class="section-title">${text}</h2>`;
+const crumb = ` ${icon("chevron-right")} `;
 const link = (href, text, className = "") => `<a class="link ${className}" href="${h(href)}">${text}</a>`;
 
 function taskRow(task, aside, from) {
@@ -391,7 +393,7 @@ function epicPage(route) {
   const result = markdown(epic.markdown, epic.path, route);
 
   return `${pageHeader(
-    `${link("#/", "Overview")} › ${h(projectName(epic.project))}`,
+    `${link("#/", "Overview")}${crumb}${h(projectName(epic.project))}`,
     `${h(epic.id)} · ${t(epic.title)}`,
     `<div class="row muted small">${statusBadge(epic.status)} ${epic.counts.DONE} of ${epic.total - epic.counts.CANCELLED} done</div>`,
   )}
@@ -402,7 +404,7 @@ function epicPage(route) {
         .map((wave) => {
           const list = tasks.filter((task) => task.wave === wave);
           return `<details class="card card-sm"${wave === "done" ? "" : " open"}>
-            <summary>${waveLabel(wave)} · ${list.length}</summary>
+            <summary>${icon("chevron-right")}${waveLabel(wave)} · ${list.length}</summary>
             <div class="stack mt-3">${list
               .map((task) =>
                 taskRow(task, task.pending.length ? `waits for ${task.pending.map((id) => chipOrId(id, task.id)).join(" ")}` : "", task.id),
@@ -434,19 +436,19 @@ function filterBar(page, finalLabel, showLane) {
   return `<div class="card card-sm filters">
     ${projectFilter()}
     <div class="field"><label class="label" for="${page}-epic">Epic</label>
-      <select id="${page}-epic" data-filter="${page}.epic">
+      <span class="select"><select id="${page}-epic" data-filter="${page}.epic">
         <option value="all">All (${total})</option>
         ${epics.map((epic) => `<option value="${h(epic.id)}"${filters.epic === epic.id ? " selected" : ""}>${h(epic.id)} · ${h(epic.title.replaceAll("`", ""))} (${epic.total})</option>`).join("")}
-      </select></div>
+      </select>${icon("chevron-down")}</span></div>
     <div class="field grow"><label class="label" for="${page}-query">Search</label>
       <input id="${page}-query" type="search" placeholder="Task ID or title" value="${h(filters.query)}" data-filter="${page}.query" /></div>
     ${
       showLane
         ? `<div class="field"><label class="label" for="${page}-lane">Lanes</label>
-      <select id="${page}-lane" data-filter="${page}.lane">
+      <span class="select"><select id="${page}-lane" data-filter="${page}.lane">
         <option value="epic"${filters.lane === "epic" ? " selected" : ""}>By epic</option>
         <option value="wave"${filters.lane === "wave" ? " selected" : ""}>By wave</option>
-      </select></div>`
+      </select>${icon("chevron-down")}</span></div>`
         : ""
     }
     <label class="switch"><input type="checkbox" role="switch" id="${page}-ready" data-filter="${page}.onlyReady"${filters.onlyReady ? " checked" : ""} /><span></span>Only ready to start</label>
@@ -565,7 +567,7 @@ function taskPage(route) {
   const crossTag = (item) => (item.project !== task.project ? ` <span class="badge outline">${h(projectName(item.project))}</span>` : "");
 
   return `${pageHeader(
-    `${link("#/", "Overview")} › ${h(projectName(task.project))} › ${link(`#/epic/${task.epic}`, `${h(task.epic)} · ${h(epic?.title ?? "")}`)}`,
+    `${link("#/", "Overview")}${crumb}${h(projectName(task.project))}${crumb}${link(`#/epic/${task.epic}`, `${h(task.epic)} · ${h(epic?.title ?? "")}`)}`,
     `${h(task.id)} · ${t(task.title)}`,
     `<div class="row muted small">${statusBadge(task.status)}${priorityMark(task)}<span>${waveLabel(task.wave)}</span>${block ? `<span>· active${block.branch ? ` on <code>${h(block.branch)}</code>` : ""}</span>` : ""}</div>`,
   )}
@@ -593,15 +595,15 @@ function taskPage(route) {
         <code class="xsmall break">${h(task.path)}</code>
         ${task.repository ? `<span class="small"><span class="muted">Work happens in </span><code>${h(task.repository)}</code></span>` : ""}
         <div class="row">
-          <a class="button" href="${h(editorHref(task.path))}">Open in editor ↗</a>
+          <a class="button" href="${h(editorHref(task.path))}">Open in editor${icon("external-link")}</a>
           <button type="button" class="button" data-copy="${h(task.id)}">${state.copied === task.id ? "Copied" : "Copy ID"}</button>
         </div>
       </div></section>
     </div>
     <div class="mt-4">${markdownArticle(result, route)}</div>
     <nav class="pager small" aria-label="Tasks of the epic">
-      ${position > 0 ? link(`#/task/${siblings[position - 1].id}`, `← ${h(siblings[position - 1].id)} · ${t(siblings[position - 1].title)}`) : "<span></span>"}
-      ${position < siblings.length - 1 ? link(`#/task/${siblings[position + 1].id}`, `${h(siblings[position + 1].id)} · ${t(siblings[position + 1].title)} →`, "right") : ""}
+      ${position > 0 ? link(`#/task/${siblings[position - 1].id}`, `${icon("arrow-left")} ${h(siblings[position - 1].id)} · ${t(siblings[position - 1].title)}`) : "<span></span>"}
+      ${position < siblings.length - 1 ? link(`#/task/${siblings[position + 1].id}`, `${h(siblings[position + 1].id)} · ${t(siblings[position + 1].title)} ${icon("arrow-right")}`, "right") : ""}
     </nav>`;
 }
 
@@ -619,9 +621,9 @@ function documentsPage() {
   return `${pageHeader("Documentation", "Documents", `<p class="muted small measure">Shared standards, each project's index, active tasks, and overview, and the repository rules.</p>`)}
     <div class="card card-sm filters">
       <div class="field"><label class="label" for="doc-kind">Kind</label>
-        <select id="doc-kind" data-filter="docs.kind"><option value="all">All (${data.documents.length})</option>${kinds
+        <span class="select"><select id="doc-kind" data-filter="docs.kind"><option value="all">All (${data.documents.length})</option>${kinds
           .map((kind) => `<option value="${h(kind)}"${filters.kind === kind ? " selected" : ""}>${h(kind)}</option>`)
-          .join("")}</select></div>
+          .join("")}</select>${icon("chevron-down")}</span></div>
       <div class="field grow"><label class="label" for="doc-query">Search</label>
         <input id="doc-query" type="search" placeholder="Title or path" value="${h(filters.query)}" data-filter="docs.query" /></div>
       <span class="muted small">${documents.length} documents</span>
@@ -646,9 +648,9 @@ function documentPage(route) {
   if (!document) return notFound(`Document ${path}`);
   const result = markdown(document.markdown, document.path, route);
   return `${pageHeader(
-    `${link("#/docs", "Documents")} › <code>${h(document.folder)}</code>`,
+    `${link("#/docs", "Documents")}${crumb}<code>${h(document.folder)}</code>`,
     t(document.title),
-    `<div class="row muted small">${h(document.kind)}<a class="button" href="${h(editorHref(document.path))}">Open in editor ↗</a></div>`,
+    `<div class="row muted small">${h(document.kind)}<a class="button" href="${h(editorHref(document.path))}">Open in editor${icon("external-link")}</a></div>`,
   )}
     ${markdownArticle(result, route)}`;
 }
@@ -728,6 +730,8 @@ window.addEventListener("keydown", (event) => {
 });
 
 // ---------- Drawing ----------
+
+document.documentElement.style.setProperty("--icon-x", iconMask("x"));
 
 const main = document.getElementById("main");
 

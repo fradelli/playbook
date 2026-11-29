@@ -332,4 +332,14 @@ describe("viewer Markdown renderer", () => {
     assert.deepEqual(headings, [{ id: "title", level: 2, text: "Title" }]);
     assert.equal(escapeHtml('"<&>'), "&quot;&lt;&amp;&gt;");
   });
+
+  test("draws a check only on a done checklist item, and the mark of a link after its label", () => {
+    const { html } = render("- [x] Done\n- [ ] Open\n\n[a](b.md)", {
+      resolveLink: () => ({ after: "<svg></svg>", href: "#" }),
+    });
+
+    assert.equal(html.match(/<svg class="icon"/g).length, 1);
+    assert.match(html, /aria-hidden="true"/);
+    assert.match(html, /<a href="#">a<svg><\/svg><\/a>/);
+  });
 });

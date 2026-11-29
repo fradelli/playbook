@@ -2,6 +2,7 @@
 // Covers what the roadmap documents use: headings, paragraphs, lists (with checklists), tables,
 // quotes, code, horizontal rules, links, bold, italic, and inline code.
 // Document HTML is always escaped; HTML comments are dropped.
+import { icon } from "./icons.js";
 
 
 export function escapeHtml(text) {
@@ -33,7 +34,7 @@ function inline(text, options) {
     const target = options.resolveLink ? options.resolveLink(href.replace(/&amp;/g, "&")) : { href: href };
     const attributes = target.external ? ' target="_blank" rel="noopener"' : "";
     const className = target.className ? ' class="' + target.className + '"' : "";
-    return '<a href="' + escapeHtml(target.href) + '"' + className + attributes + ">" + label + "</a>";
+    return '<a href="' + escapeHtml(target.href) + '"' + className + attributes + ">" + label + (target.after ?? "") + "</a>";
   });
   html = html
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
@@ -89,7 +90,7 @@ function renderList(lines, options) {
         '<li class="md-task' +
         (checked ? " done" : "") +
         '"><span class="md-check" aria-hidden="true">' +
-        (checked ? "✓" : "") +
+        (checked ? icon("check") : "") +
         '</span><span class="sr-only">' +
         (checked ? "Done: " : "Open: ") +
         "</span>" +
