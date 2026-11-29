@@ -23,25 +23,27 @@ Show the Kaizen sun without the black square in the browser tab, while the home 
 
 - 2026-11-24, maintainer: the browser tab and the header show the sun without a background.
 - 2026-11-24, maintainer: `apple-icon.png` and `maskable-512.png` keep the black background, because the home screen icon cannot be transparent on iOS and the maskable icon must fill its whole square.
+- 2026-11-29, owner: cut the sun out of the opaque 1254 px dark source of the brand kit, which has no transparent file. This meets the external condition of the task.
+- 2026-11-29, owner: the tab and the `any` icons show the sun without the glow, at about 94 % of the image. The home screen icons keep the glow, with the sun at about 66 % in `apple-icon.png` and 60 % in `maskable-512.png`.
 
 ## Inputs
 
 - `src/app/icon.png` and `src/app/apple-icon.png` — icons that Next.js turns into `<link rel="icon">` and `<link rel="apple-touch-icon">`.
 - `src/app/favicon.ico` — legacy favicon.
-- `public/icons/` — `favicon-16.png`, `favicon-32.png`, `favicon-48.png`, `icon-192.png`, `icon-512.png`, and `maskable-512.png`.
+- `public/icons/` — `icon-192.png`, `icon-512.png`, and `maskable-512.png`. KZ-E00-T13 removed the 16, 32, and 48 px favicons.
 - `src/app/manifest.webmanifest` — `icons` list and their `purpose`.
 - `public/brand/kaizen-solar.png` — current transparent sun.
-- Transparent icon files that the owner sends when the task starts, with at least one 1024 px source.
+- The brand kit that the owner sent on 2026-11-29 — `sources/kaizen-dark-approved-1254.png`; it is not versioned.
 
 ## Deliverables
 
-- `src/app/icon.png`, `src/app/favicon.ico`, `public/icons/favicon-16.png`, `favicon-32.png`, `favicon-48.png`, `icon-192.png`, and `icon-512.png` as PNG or ICO files with alpha and no background.
+- `src/app/icon.png`, `src/app/favicon.ico`, `public/icons/icon-192.png`, and `public/icons/icon-512.png` as PNG or ICO files with alpha and no background.
 - `src/app/apple-icon.png` and `public/icons/maskable-512.png` with an opaque `#000000` background and the sun inside the maskable safe zone (the central 80 %).
 - A `CHANGELOG.md` entry.
 
 ## Subtasks
 
-- [ ] Generate every `any` icon from the owner's transparent source.
+- [ ] Generate every `any` icon from the sun cut out of the 1254 px source.
 - [ ] Generate `apple-icon.png` (180 px) and `maskable-512.png` on a `#000000` background, with the sun inside the central 80 %.
 - [ ] Replace `public/brand/kaizen-solar.png` if the owner's source is sharper at 256 px.
 - [ ] Keep `purpose: "any"` for `icon-192.png` and `icon-512.png` and `purpose: "maskable"` for `maskable-512.png`.
