@@ -8,6 +8,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { relative, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { PROJECT_PREFIXES, parseFrontmatter } from "./roadmap-check.mjs";
+import { buildProjectMap, parseMapTables } from "./roadmap-map.mjs";
 
 export const statusOrder = ["PLANNED", "READY", "IN_PROGRESS", "BLOCKED", "DONE", "CANCELLED"];
 export const priorityOrder = ["P0", "P1", "P2", "P3"];
@@ -146,6 +147,7 @@ function readProject(repositoryRoot, project, prefix) {
   const read = (path) => readFileSync(resolve(repositoryRoot, path), "utf8");
   const readmeText = existsSync(resolve(repositoryRoot, `${folder}/README.md`)) ? read(`${folder}/README.md`) : "";
   const activeText = existsSync(resolve(repositoryRoot, `${folder}/ACTIVE.md`)) ? read(`${folder}/ACTIVE.md`) : "";
+  const overviewText = existsSync(resolve(repositoryRoot, `${folder}/OVERVIEW.md`)) ? read(`${folder}/OVERVIEW.md`) : "";
   const index = parseStatusIndex(readmeText);
   const epicDirectory = resolve(repositoryRoot, folder, "epics");
   const epics = [];
@@ -193,6 +195,7 @@ function readProject(repositoryRoot, project, prefix) {
   return {
     active: parseActive(activeText),
     epics,
+    mapTables: parseMapTables(overviewText),
     project: {
       id: project,
       name: firstHeading(readmeText).replace(/\s+roadmap$/i, "") || project,
@@ -215,11 +218,13 @@ export function buildRoadmapData(repositoryRoot = process.cwd()) {
   const epics = [];
   const rawTasks = [];
   const active = [];
+  const mapTables = new Map();
 
   for (const [project, prefix] of Object.entries(PROJECT_PREFIXES)) {
     if (!existsSync(resolve(repositoryRoot, "projects", project))) continue;
     const result = readProject(repositoryRoot, project, prefix);
     projects.push(result.project);
+    mapTables.set(project, result.mapTables);
     epics.push(...result.epics);
     rawTasks.push(...result.tasks);
     active.push(...result.active.map((block) => ({ ...block, project })));
@@ -243,6 +248,7 @@ export function buildRoadmapData(repositoryRoot = process.cwd()) {
     project.counts = countByStatus(own);
     project.total = own.length;
     project.epics = epics.filter((epic) => epic.project === project.id).length;
+    project.map = buildProjectMap(mapTables.get(project.id), project.id, epics, tasks);
   }
 
   const documentPaths = [

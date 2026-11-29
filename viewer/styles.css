@@ -1052,3 +1052,129 @@ details.card summary {
   color: var(--muted-foreground);
   font-style: italic;
 }
+
+.map-scroll {
+  overflow-x: auto;
+  margin-bottom: var(--space-3);
+}
+.map {
+  display: block;
+}
+/* The outline keeps a label readable where an arrow crosses it. */
+.map text {
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 4px;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  fill: var(--foreground);
+}
+.map .map-muted,
+.map .map-title {
+  font-size: 11px;
+  fill: var(--muted-foreground);
+}
+.map .map-phase {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+.map .map-lane-name {
+  font-weight: 600;
+}
+.map .map-id {
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.map-id,
+.map-title {
+  text-anchor: middle;
+}
+.map-column {
+  fill: var(--surface-elevated);
+  opacity: 0.5;
+}
+.map-band {
+  stroke: var(--border);
+}
+.map-lane line {
+  stroke: var(--lane);
+  stroke-width: 3;
+  opacity: 0.35;
+}
+.map-ring {
+  fill: var(--surface);
+  stroke: var(--lane, var(--muted-foreground));
+  stroke-width: 3;
+}
+.map-node.prerequisite .map-ring {
+  stroke-width: 1.5;
+}
+.map-link {
+  fill: none;
+  stroke: var(--muted-foreground);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 4;
+  opacity: 0.35;
+}
+.map-link.on {
+  stroke: var(--primary);
+  stroke-width: 1.8;
+  opacity: 1;
+}
+#map-arrow path {
+  fill: context-stroke;
+}
+.map.focusing .map-node:not(.on),
+.map.focusing .map-link:not(.on) {
+  opacity: 0.12;
+}
+.map-node:focus-visible {
+  outline: none;
+}
+.map-node:focus-visible .map-ring {
+  stroke: var(--primary);
+  stroke-width: 5;
+}
+.dot-PLANNED {
+  fill: var(--muted-foreground);
+}
+.dot-READY {
+  fill: var(--info);
+}
+.dot-IN_PROGRESS {
+  fill: var(--warning);
+}
+.dot-BLOCKED {
+  fill: var(--destructive);
+}
+.dot-DONE {
+  fill: var(--success);
+}
+.dot-CANCELLED {
+  fill: var(--border);
+}
+.lane-0 {
+  --lane: var(--fd-color-category-blue-solid, #7da7f2);
+}
+.lane-1 {
+  --lane: var(--fd-color-category-green-solid, #7bc8a4);
+}
+.lane-2 {
+  --lane: var(--fd-color-category-orange-solid, #f0a866);
+}
+.lane-3 {
+  --lane: var(--fd-color-category-purple-solid, #b79af2);
+}
+.lane-4 {
+  --lane: var(--fd-color-category-cyan-solid, #65c8d0);
+}
+.lane-5 {
+  --lane: var(--fd-color-category-pink-solid, #e58ab7);
+}
+.lane-6 {
+  --lane: var(--fd-color-category-yellow-solid, #f2cf63);
+}
+.lane-7 {
+  --lane: var(--fd-color-category-red-solid, #f07878);
+}

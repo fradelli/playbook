@@ -321,4 +321,40 @@ describe("writing rules on open tasks", () => {
     write({ "scripts/writing-baseline.json": JSON.stringify({ "PB-E00-T02": ["placeholder"] }) });
     expectError(/remove "placeholder" from PB-E00-T02/);
   });
+
+  const OVERVIEW = "projects/playbook/OVERVIEW.md";
+  const BY_AREA = "# Overview\n\n## Map by area\n\n| A | B | C |\n| --- | --- | --- |\n| x | y | z |\n";
+  const overview = (...rows) =>
+    `${BY_AREA}\n## Phases\n\n| Phase | Name | Milestone |\n| --- | --- | --- |\n| 1 | Base | Ready |\n\n## Map\n\n| Epic | Area | Phase | Kind |\n| --- | --- | --- | --- |\n${rows.join("\n")}\n`;
+
+  test("accepts a valid map, and an overview without a map", () => {
+    write({ [OVERVIEW]: overview("| PB-E00 | Core | 1 | product |") });
+    assert.deepEqual(errorsOf(), []);
+    write({ [OVERVIEW]: BY_AREA });
+    assert.deepEqual(errorsOf(), []);
+  });
+
+  test("rejects a map that names a missing epic", () => {
+    write({ [OVERVIEW]: overview("| PB-E00 | Core | 1 | product |", "| PB-E77 | Core | 1 | product |") });
+    expectError(/OVERVIEW\.md: Map names PB-E77, which is not an epic/);
+  });
+
+  test("rejects a map that repeats an epic", () => {
+    write({ [OVERVIEW]: overview("| PB-E00 | Core | 1 | product |", "| PB-E00 | Core | 1 | product |") });
+    expectError(/Map lists PB-E00 twice/);
+  });
+
+  test("rejects a map with an unknown phase, an unknown kind, or no area", () => {
+    write({ [OVERVIEW]: overview("| PB-E00 | Core | 9 | product |") });
+    expectError(/Map puts PB-E00 in the unknown phase 9/);
+    write({ [OVERVIEW]: overview("| PB-E00 | Core | 1 | other |") });
+    expectError(/Map gives PB-E00 the unknown kind other/);
+    write({ [OVERVIEW]: overview("| PB-E00 | — | 1 | product |") });
+    expectError(/product epic PB-E00 no area/);
+  });
+
+  test("rejects a map that leaves an epic out", () => {
+    write({ [OVERVIEW]: overview() });
+    expectError(/Map does not place PB-E00/);
+  });
 });

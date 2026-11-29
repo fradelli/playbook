@@ -1,7 +1,8 @@
 // Roadmap viewer page. Reads /data.json (built by scripts/build-roadmap-view.mjs through
 // viewer/server.mjs) and redraws whenever the server reports a file change over /events.
 // The page computes no status: waves, pending dependencies, and readiness come from the generator.
-// Hash routes: #/ · #/epic/KZ-E06 · #/matrix · #/kanban · #/task/KZ-E06-T26 · #/docs · #/doc/<path> · ?a=<anchor>
+// Hash routes: #/ · #/epic/KZ-E06 · #/matrix · #/kanban · #/map · #/task/KZ-E06-T26 · #/docs · #/doc/<path> · ?a=<anchor>
+import { drawMap, watchMap } from "./map.js";
 import { escapeHtml as h, render as renderMarkdown } from "./markdown.js";
 
 const STATUS_LABEL = {
@@ -36,7 +37,7 @@ function store(key, value) {
   }
 }
 
-// Filter state. The project filter is shared by the overview, matrix, and kanban.
+// Filter state. The project filter is shared by the overview, matrix, kanban, and map.
 const state = {
   project: stored("roadmap.project", "all"),
   matrix: { epic: "all", query: "", onlyReady: false, showFinal: true, lane: "epic" },
@@ -262,15 +263,16 @@ function markdownArticle(result, route) {
   return `<div class="article-grid${toc ? "" : " no-toc"}"><article class="card"><div class="md">${result.html}</div></article>${toc}</div>`;
 }
 
-function projectFilter() {
-  const options = [{ id: "all", label: `All (${data.tasks.length})` }].concat(
+// `selected` without "all" is for a page that shows one project at a time.
+function projectFilter(selected = state.project, withAll = true) {
+  const options = (withAll ? [{ id: "all", label: `All (${data.tasks.length})` }] : []).concat(
     data.projects.map((project) => ({ id: project.id, label: `${project.name} (${project.total})` })),
   );
   return `<div class="field"><span class="label" id="project-filter-label">Project</span>
     <div class="segmented" role="group" aria-labelledby="project-filter-label">${options
       .map(
         (option) =>
-          `<button type="button" data-project="${h(option.id)}" aria-pressed="${state.project === option.id}">${h(option.label)}</button>`,
+          `<button type="button" data-project="${h(option.id)}" aria-pressed="${selected === option.id}">${h(option.label)}</button>`,
       )
       .join("")}</div></div>`;
 }
@@ -532,6 +534,21 @@ function kanbanPage() {
     <div class="kanban">${columns}</div>`;
 }
 
+// One project at a time. With the filter on "all", the first project that has a map.
+function mapPage() {
+  const project =
+    index.projectsById.get(state.project) ?? data.projects.find((item) => item.map) ?? data.projects[0];
+  const overview = `projects/${project.id}/OVERVIEW.md`;
+  const body = project.map
+    ? `<p class="muted small measure">Lines are areas and columns are phases. An arrow goes from an epic to one that depends on it. Point at or focus an epic to see its links; click to open it.</p>
+      ${drawMap(project.map, index.epicsById, STATUS_LABEL, projectName)}
+      ${statusLegend()}`
+    : `<div class="card card-sm">${emptyState(`${h(project.name)} has no map. Add the <code>Phases</code> and <code>Map</code> tables to <code>${h(overview)}</code>.`)}</div>`;
+  return `${pageHeader("Epics", `${h(project.name)} map`)}
+    <div class="card card-sm mb-3">${projectFilter(project.id, false)}</div>
+    ${body}`;
+}
+
 function taskPage(route) {
   const task = index.tasksById.get(route.path[1] ?? "");
   if (!task) return notFound(`Task ${route.path[1] ?? ""}`);
@@ -714,7 +731,7 @@ window.addEventListener("keydown", (event) => {
 const main = document.getElementById("main");
 
 function tabOf(kind) {
-  if (kind === "matrix" || kind === "kanban") return kind;
+  if (kind === "matrix" || kind === "kanban" || kind === "map") return kind;
   if (kind === "docs" || kind === "doc") return "docs";
   return "overview";
 }
@@ -738,7 +755,7 @@ function draw() {
   }
   if (!data) return;
 
-  const pages = { epic: epicPage, matrix: matrixPage, kanban: kanbanPage, task: taskPage, docs: documentsPage, doc: documentPage };
+  const pages = { epic: epicPage, matrix: matrixPage, kanban: kanbanPage, map: mapPage, task: taskPage, docs: documentsPage, doc: documentPage };
   main.innerHTML = kind === undefined ? overviewPage(route) : (pages[kind]?.(route) ?? notFound(`The page ${route.raw}`));
 
   if (focus) {
@@ -756,6 +773,8 @@ function draw() {
     document.title = heading ? `${heading} · Fradelli roadmap` : "Roadmap · Fradelli";
   }
 }
+
+watchMap(main);
 
 main.addEventListener("input", (event) => {
   const target = event.target.closest("[data-filter]");
