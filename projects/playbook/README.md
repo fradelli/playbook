@@ -47,5 +47,7 @@ Read [CLAUDE.md](../../CLAUDE.md) first, then [ACTIVE.md](ACTIVE.md).
 | PB-E03-T04 | DONE | — | [Use the design system tokens in the roadmap viewer](epics/E03-roadmap-viewer/T04-use-design-system-tokens.md) | PB-E03-T01 |
 | PB-E03-T05 | READY | P3 | [Use Lucide icons in the roadmap viewer](epics/E03-roadmap-viewer/T05-use-lucide-icons.md) | PB-E03-T01 |
 | PB-E03-T06 | READY | P1 | [Reload the roadmap viewer on code changes and open it to the local network](epics/E03-roadmap-viewer/T06-reload-viewer-and-open-local-network.md) | PB-E03-T01 |
+| PB-E03-T07 | READY | P2 | [Design the visual map for developers](epics/E03-roadmap-viewer/T07-design-visual-map-for-developers.md) | PB-E03-T03 |
+| PB-E03-T08 | PLANNED | P3 | [Use design system components in the roadmap viewer](epics/E03-roadmap-viewer/T08-use-design-system-components.md) | PB-E03-T07, DS-E01-T06 |
 | PB-E04-T01 | DONE | — | [Add priority levels to roadmap tasks](epics/E04-task-priority/T01-add-task-priority.md) | — |
 | PB-E04-T02 | DONE | — | [Show task priority in the roadmap viewer](epics/E04-task-priority/T02-show-priority-in-viewer.md) | PB-E04-T01 |

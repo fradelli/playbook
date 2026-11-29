@@ -10,6 +10,7 @@ The published package declares what consumers really need and its checks derive 
 - Export, tarball, and client boundary checks.
 - Generated theme mapping.
 - Coverage gate.
+- Installation without a token.
 
 ## Out of scope
 
@@ -24,6 +25,7 @@ The published package declares what consumers really need and its checks derive 
 | [DS-E01-T03](T03-generate-theme-from-tokens.md)          | DS-E03-T02    | Theme mapping generated from tokens    |
 | [DS-E01-T04](T04-enable-coverage-thresholds.md)          | —          | Coverage measured and enforced         |
 | [DS-E01-T05](T05-plan-development-dependency-upgrades.md) | DS-E00-T09 | Order of the development tool majors decided |
+| [DS-E01-T06](T06-install-without-token.md) | — | An exact version installs without a token |
 
 Status lives only in the project `README.md`.
 
