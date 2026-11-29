@@ -16,7 +16,7 @@ The roadmap viewer draws its icons with the Lucide drawings that the design syst
 
 - `fradelli/design-system: docs/governance/shared-ui-style.md` asks for Lucide icons. The viewer uses text characters (`↗`, `←`, `→`, `›`, `✓`) and the browser's own arrow on selects and `details`.
 - The icons of `@fradelli/ui` are React components in a restricted package. Its `lucide-icons` entry exports only `Trash2` on 2026-11-28, and its larger catalog is the older Phosphor set.
-- The design system pins `lucide-react` `1.71.0`, under the ISC license, which requires the copyright and permission notice in every copy.
+- The design system pins `lucide-react` `1.71.0`, under the ISC license, which requires the copyright and permission notice in every copy. The Lucide license lists every drawing the viewer uses as derived from Feather, which adds the MIT notice.
 
 ## Decisions
 
@@ -37,10 +37,10 @@ The roadmap viewer draws its icons with the Lucide drawings that the design syst
 
 ## Subtasks
 
-- [ ] Choose the Lucide drawing for each character: external link, previous, next, breadcrumb separator, check, select arrow, and `details` arrow.
-- [ ] Add the drawings to `viewer/icons.js` at the version that the design system pins, with the ISC notice.
-- [ ] Replace the characters and the browser arrows.
-- [ ] Hide each decorative icon from assistive technology and keep the visible label of each control.
+- [x] Choose the Lucide drawing for each character: external link, previous, next, breadcrumb separator, check, select arrow, and `details` arrow.
+- [x] Add the drawings to `viewer/icons.js` at the version that the design system pins, with the ISC notice.
+- [x] Replace the characters and the browser arrows.
+- [x] Hide each decorative icon from assistive technology and keep the visible label of each control.
 
 ## Validation
 
@@ -51,10 +51,10 @@ The roadmap viewer draws its icons with the Lucide drawings that the design syst
 
 ## Acceptance criteria
 
-- [ ] Every icon in the viewer is a Lucide drawing from `viewer/icons.js`, except the Fradelli logo and the status, live, and map shapes.
-- [ ] `viewer/icons.js` names the Lucide version and includes the ISC copyright and permission notice.
-- [ ] Each icon takes its color from the text around it.
-- [ ] The viewer works with no installed packages, and the icons load without a network connection.
+- [x] Every icon in the viewer is a Lucide drawing from `viewer/icons.js`, except the Fradelli logo and the status, live, and map shapes.
+- [x] `viewer/icons.js` names the Lucide version and includes the ISC copyright and permission notice.
+- [x] Each icon takes its color from the text around it.
+- [x] The viewer works with no installed packages, and the icons load without a network connection.
 
 ## Out of scope
 
@@ -67,4 +67,9 @@ The roadmap viewer draws its icons with the Lucide drawings that the design syst
 
 ## Result
 
-Not started.
+- `viewer/icons.js` has seven drawings (arrow left and right, check, chevron down and right, external link, x), the version, and the ISC and MIT notices. Each path equals the one in the `lucide-react` `1.71.0` installed in the design system.
+- Replaced: the five characters, the arrows of the three selects and of `details`, and the clear button of the search fields, which the inputs did not list.
+- Built-in browser: on eight pages every icon is visible or inside a closed section, takes the text color, and is hidden from assistive technology. The file link and the search clear button were seen on their pages.
+- At 390 and 320 px the overview, matrix, kanban, map, documents, task, and epic pages have no horizontal scroll.
+- The drawings are in a local file with no external address; the page was not loaded with the network blocked. The clear button was checked in Chromium only.
+- `npm test` (84 tests) and `npm run roadmap:check` pass, and `viewer/` has none of the five characters in its code.

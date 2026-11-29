@@ -145,6 +145,14 @@ select {
   white-space: nowrap;
 }
 
+/* Lucide drawings from icons.js, in the color and size of the text around them. */
+.icon {
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+  vertical-align: -0.2em;
+}
+
 .link {
   color: var(--foreground);
   text-underline-offset: 2px;
@@ -408,6 +416,27 @@ select:hover {
 }
 select {
   max-width: 100%;
+  padding-right: 36px;
+  appearance: none;
+}
+.select {
+  position: relative;
+  display: block;
+}
+.select .icon {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+input[type="search"]::-webkit-search-cancel-button {
+  width: 16px;
+  height: 16px;
+  appearance: none;
+  background: currentColor;
+  mask: var(--icon-x) center / contain no-repeat;
+  cursor: pointer;
 }
 
 .button {
@@ -566,9 +595,20 @@ h3.card-title {
 }
 
 details.card summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
   cursor: pointer;
   font-weight: 600;
   font-size: var(--font-size-sm);
+}
+
+details.card summary::-webkit-details-marker {
+  display: none;
+}
+details.card[open] > summary .icon {
+  transform: rotate(90deg);
 }
 
 .item {
@@ -994,10 +1034,8 @@ details.card summary {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
-.md a.file-link::after {
-  content: " ↗";
-  font-size: 0.8em;
-  color: var(--muted-foreground);
+.md a.file-link .icon {
+  margin-left: 3px;
 }
 .md code {
   background: var(--surface-interactive);
