@@ -24,7 +24,7 @@ Every interface component of the roadmap viewer, the tooltip included, is a `@fr
 - 2026-11-29, maintainer: every component of the playbook comes from the design system. Priority `P3`.
 - 2026-11-29, maintainer: install the package without a token; DS-E01-T06 makes it possible.
 - 2026-11-29, maintainer: rewrite the page in React. The viewer may need installed packages and a build; `npm run roadmap:check` may not.
-- Proposal: build with Vite, after PB-E03-T07, so that the pages are written once.
+- Implementation choice: build with Vite after PB-E03-T07, preserving existing routes; new operational features follow the contract task sequence.
 
 ## Inputs
 

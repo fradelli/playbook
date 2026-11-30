@@ -14,8 +14,10 @@ The interactive roadmap viewer built in Kaizen (`KZ-E00-T10` and `KZ-E00-T11`) r
 - Draw icons with Lucide, as the design system asks.
 - Reload open pages when the viewer code changes.
 - Open the viewer from another computer in the local network, on request.
-- Design a visual map for developers.
+- Define the operational viewer contract without prototypes.
 - Use the components of the design system.
+- Show operational conditions, contextual prompts, and task dependencies.
+- Recover live snapshots after invalid edits and server restarts.
 
 ## Out of scope
 
@@ -32,8 +34,15 @@ The interactive roadmap viewer built in Kaizen (`KZ-E00-T10` and `KZ-E00-T11`) r
 | PB-E03-T04 | PB-E03-T01 | The viewer uses the `@fradelli/ui` tokens of a pinned release, and a weekly job reports a newer release |
 | PB-E03-T05 | PB-E03-T01 | The viewer draws its icons with Lucide, without installed packages |
 | PB-E03-T06 | PB-E03-T01 | Open pages follow changes to the viewer code and the commit, without a manual reload or restart, and `--host` opens the viewer to the local network |
-| PB-E03-T07 | PB-E03-T03 | The maintainer approves the design of a visual map with the next tasks and what they do |
+| PB-E03-T07 | PB-E03-T03 | The operational viewer has an approved behavior contract and implementation task sequence |
 | PB-E03-T08 | PB-E03-T07, DS-E01-T06 | Every viewer component, the tooltip included, comes from `@fradelli/ui` |
+
+| PB-E03-T09 | PB-E03-T07 | Task eligibility, ranking, and dependency impact use one deterministic domain implementation. |
+| PB-E03-T10 | PB-E03-T09 | Validated operational conditions explain why each task can start or finish. |
+| PB-E03-T11 | PB-E03-T10 | Each task produces a Portuguese harness prompt that matches its verified action context. |
+| PB-E03-T12 | PB-E03-T08, PB-E03-T11 | The maintainer can identify active work, next work, and required actions and copy a task prompt from the React interface. |
+| PB-E03-T13 | PB-E03-T12 | The maintainer can inspect task prerequisites and dependents without losing the operational context. |
+| PB-E03-T14 | PB-E03-T13 | Open viewers converge on valid local changes and explain stale data, disconnections, and required recovery actions. |
 
 Status lives only in the project `README.md`.
 

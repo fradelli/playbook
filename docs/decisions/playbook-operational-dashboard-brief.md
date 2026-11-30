@@ -1,5 +1,7 @@
 # Playbook operational dashboard and agent coordination implementation brief
 
+> Historical audit and initial recommendations. The [operational viewer contract](roadmap-visual-map.md) supersedes implementation choices here, including prototype comparisons, prompt language, and the delivery sequence. Follow that contract for implementation.
+
 Prepared for the Codex implementation session on 2026-11-30. Repository: `fradelli/playbook`.
 
 Make the Playbook the place where the maintainer can understand current work, choose the next task, identify what needs intervention, and hand a task to a coding harness. Preserve the existing roadmap and standards. Build on the current implementation and registered tasks before introducing another tracker or an execution service.
