@@ -5,6 +5,8 @@ import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { mapProblems, parseMapTables } from "./roadmap-map.mjs";
 
+import { isDependencySatisfied, priorityOrder } from "./roadmap-task-state.mjs";
+
 export const PROJECT_PREFIXES = {
   "design-system": "DS-",
   kaizen: "KZ-",
@@ -43,7 +45,7 @@ export const WRITING_RULES = {
 const STATES = new Set(["PLANNED", "READY", "IN_PROGRESS", "BLOCKED", "DONE", "CANCELLED"]);
 const FINAL_STATES = new Set(["DONE", "CANCELLED"]);
 // Priority levels from CLAUDE.md, section "Priority"; the index of each level is its rank (P0 first).
-export const PRIORITIES = ["P0", "P1", "P2", "P3"];
+export const PRIORITIES = priorityOrder;
 const NO_PRIORITY = "—";
 const TASK_ID = /^[A-Z]{2}-E\d{2}-T\d{2}$/;
 const EPIC_ID = /^[A-Z]{2}-E\d{2}$/;
@@ -303,7 +305,7 @@ export function checkRoadmap(root) {
     if (index.get(id)?.status === "READY") {
       for (const dependency of task.depends) {
         const status = index.get(dependency)?.status;
-        if (status && status !== "DONE") errors.push(`${at(task.file)}: ${id} is READY but ${dependency} is ${status}`);
+        if (status && !isDependencySatisfied(status)) errors.push(`${at(task.file)}: ${id} is READY but ${dependency} is ${status}`);
       }
     }
   }

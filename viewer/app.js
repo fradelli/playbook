@@ -335,7 +335,7 @@ function overviewPage(route) {
       : "";
 
   const groups = [
-    { title: "Ready to start", list: ready, empty: "No READY task with every dependency met.", aside: (task) => waveLabel(task.wave) },
+    { title: "Ready to start", list: ready, empty: "No task is eligible to start.", aside: (task) => waveLabel(task.wave) },
     { title: "Blocked", list: blocked, empty: "No BLOCKED task.", aside: () => "" },
     {
       title: "Waiting on another project",
@@ -344,10 +344,13 @@ function overviewPage(route) {
       aside: (task) => `waits for ${task.crossProjectPending.map((id) => chipOrId(id, task.id)).join(" ")}`,
     },
     {
-      title: "Ready, but waiting for a dependency",
+      title: "Ready status, with prerequisites to verify",
       list: readyWaiting,
       empty: "None.",
-      aside: (task) => `waits for ${task.pending.map((id) => chipOrId(id, task.id)).join(" ")}`,
+      aside: (task) => [
+        ...task.pending.map((id) => chipOrId(id, task.id)),
+        ...task.external.map((condition) => h(condition)),
+      ].join(" · "),
     },
   ];
 
@@ -480,7 +483,7 @@ function matrixPage() {
   return `${pageHeader(
     "Tasks",
     "Wave × status matrix",
-    `<p class="muted small measure">The wave is the dependency level: a task sits one wave after the highest wave of its open dependencies, across projects. Tasks in the same wave can run in parallel. Faded: waiting for a dependency. Yellow outline: an active task.</p>`,
+    `<p class="muted small measure">The wave is the dependency level: a task sits one wave after the highest wave of its open dependencies, across projects. A wave groups dependencies by level. Faded: waiting for a dependency. Yellow outline: an active task.</p>`,
   )}
     ${filterBar("matrix", "Show finished")}
     <div class="card card-sm"><div class="table-scroll"><table class="table matrix">
@@ -493,7 +496,7 @@ function matrixPage() {
         .map((status) => `<td>${counts[status]} <span class="muted">(${percent(counts[status], tasks.length)})</span></td>`)
         .join("")}<td class="num">${tasks.length}</td></tr></tfoot>
     </table></div></div>
-    <p class="muted xsmall mt-3">A dependency is met when it is DONE or CANCELLED. "Ready to start": READY with no open dependency.</p>`;
+    <p class="muted xsmall mt-3">A dependency is met when it is DONE. Ready to start requires READY status and verified prerequisites.</p>`;
 }
 
 function kanbanPage() {
@@ -572,7 +575,7 @@ function taskPage(route) {
     `<div class="row muted small">${statusBadge(task.status)}${priorityMark(task)}<span>${waveLabel(task.wave)}</span>${block ? `<span>· active${block.branch ? ` on <code>${h(block.branch)}</code>` : ""}</span>` : ""}</div>`,
   )}
     ${next ? `<div class="card card-sm mb-3 small"><strong>Next action: </strong>${inlineMarkdown(next)}</div>` : ""}
-    ${task.canStart ? `<p class="callout success">Ready to start: every dependency is done or cancelled.</p>` : ""}
+    ${task.canStart ? `<p class="callout success">Ready to start. All task dependencies are done.</p>` : ""}
     ${
       task.pending.length && !isFinal(task.status)
         ? `<p class="callout danger">Waiting for ${task.pending.map((id) => chipOrId(id, task.id)).join(" ")}${
@@ -588,7 +591,7 @@ function taskPage(route) {
         ${missing.map((id) => `<span class="small">${h(id)} <span class="muted">(not found)</span></span>`).join("")}
         ${task.external.length ? `<span class="small"><span class="muted">External condition: </span>${h(task.external.join(", "))}</span>` : ""}
       </div></section>
-      <section class="card card-sm"><h2 class="muted small">Unblocks</h2><div class="stack">
+      <section class="card card-sm"><h2 class="muted small">Direct dependents</h2><p class="muted xsmall">${task.openDependentCount} open · ${task.dependencyReleaseCount} with this sole unmet task dependency</p><div class="stack">
         ${unblocks.map((item) => taskRow(item, crossTag(item), task.id)).join("") || emptyState("No task depends on this one")}
       </div></section>
       <section class="card card-sm"><h2 class="muted small">File</h2><div class="stack">

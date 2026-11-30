@@ -8,11 +8,11 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { relative, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { PROJECT_PREFIXES, parseFrontmatter } from "./roadmap-check.mjs";
+import { byPriority, computeTaskState, priorityOrder } from "./roadmap-task-state.mjs";
 import { buildProjectMap, parseMapTables } from "./roadmap-map.mjs";
 
 export const statusOrder = ["PLANNED", "READY", "IN_PROGRESS", "BLOCKED", "DONE", "CANCELLED"];
-export const priorityOrder = ["P0", "P1", "P2", "P3"];
-const finalStatuses = new Set(["DONE", "CANCELLED"]);
+export { byPriority, computeTaskState, priorityOrder };
 const TASK_ID = /^[A-Z]{2}-E\d{2}-T\d{2}$/;
 const EPIC_ID = /^[A-Z]{2}-E\d{2}$/;
 // Documents shown in the documents tab, besides each project's README, ACTIVE, and OVERVIEW.
@@ -97,46 +97,6 @@ export function parseActive(markdown) {
 
 // "P0" to "P3" from the index, or null for "—", a missing column, or an unknown value.
 export const normalizePriority = (value) => (priorityOrder.includes(value) ? value : null);
-
-// Higher priority first, then the lower ID. A task without a priority goes last.
-export function byPriority(a, b) {
-  const rank = (task) => (task.priority ? priorityOrder.indexOf(task.priority) : priorityOrder.length);
-  return rank(a) - rank(b) || a.id.localeCompare(b.id);
-}
-
-// Wave: a final task is in "done"; any other task sits one wave after the highest wave among its
-// open dependencies. A dependency is met when it is DONE or CANCELLED. IDs are unique across
-// projects, so cross-project dependencies resolve like any other.
-export function computeTaskState(tasks) {
-  const byId = new Map(tasks.map((task) => [task.id, task]));
-  const waves = new Map();
-
-  function waveOf(id, trail = new Set()) {
-    if (waves.has(id)) return waves.get(id);
-    const task = byId.get(id);
-    if (!task || finalStatuses.has(task.status)) return 0;
-    if (trail.has(id)) return 1;
-    trail.add(id);
-    const wave = 1 + Math.max(0, ...task.dependsOn.map((dependency) => waveOf(dependency, trail)));
-    trail.delete(id);
-    waves.set(id, wave);
-    return wave;
-  }
-
-  return tasks.map((task) => {
-    const pending = task.dependsOn.filter((id) => !finalStatuses.has(byId.get(id)?.status));
-    const final = finalStatuses.has(task.status);
-    return {
-      ...task,
-      canStart: task.status === "READY" && pending.length === 0,
-      crossProjectPending: pending.filter((id) => id.slice(0, 3) !== task.id.slice(0, 3)),
-      pending,
-      unblocks: tasks.filter((other) => other.dependsOn.includes(task.id)).map((other) => other.id),
-      waiting: !final && task.status !== "IN_PROGRESS" && pending.length > 0,
-      wave: final ? "done" : String(waveOf(task.id)),
-    };
-  });
-}
 
 function countByStatus(tasks) {
   return Object.fromEntries(statusOrder.map((status) => [status, tasks.filter((task) => task.status === status).length]));
@@ -230,10 +190,8 @@ export function buildRoadmapData(repositoryRoot = process.cwd()) {
     active.push(...result.active.map((block) => ({ ...block, project })));
   }
 
-  // Every list the page filters by status keeps this order: priority, then ID.
-  rawTasks.sort(byPriority);
   epics.sort((a, b) => a.id.localeCompare(b.id));
-  const tasks = computeTaskState(rawTasks);
+  const tasks = computeTaskState(rawTasks).sort(byPriority);
 
   for (const epic of epics) {
     const own = tasks.filter((task) => task.epic === epic.id);
