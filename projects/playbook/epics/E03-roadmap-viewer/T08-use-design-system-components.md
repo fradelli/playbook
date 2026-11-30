@@ -33,6 +33,7 @@ Every interface component of the roadmap viewer, the tooltip included, is a `@fr
 - `docs/decisions/roadmap-visual-map.md` — the approved design from PB-E03-T07.
 - `scripts/design-system-check.mjs` and `.github/workflows/design-system-check.yml` — the pinned tag to compare.
 - `README.md` — section "Roadmap viewer".
+- `docs/decisions/playbook-operational-dashboard-brief.md` — "15. Confirmed live update requirement": preserve automatic updates and verify served-checkout changes during the React migration.
 - `fradelli/design-system: README.md` — sections "Tokens and Storybook" and "Components".
 - `fradelli/design-system: src/components/tooltip/index.tsx` — the tooltip API.
 
@@ -49,7 +50,7 @@ Every interface component of the roadmap viewer, the tooltip included, is a `@fr
 - [ ] Set up Vite, Tailwind CSS, and the package under `viewer/`, with `npm run roadmap:view` as the only command after the install.
 - [ ] Rewrite the pages one at a time, the tooltip first, keeping every route.
 - [ ] Remove the copied component styles.
-- [ ] Keep the live reload and the `--host` option.
+- [ ] Keep the live reload and the `--host` option; preserve automatic data/UI updates, server restart on its assigned port, and browser reconnection when the served checkout changes.
 
 ## Validation
 
@@ -58,12 +59,16 @@ Every interface component of the roadmap viewer, the tooltip included, is a `@fr
 - Pointing at and focusing a task chip shows the `@fradelli/ui` tooltip.
 - The pages at 390 and 320 px have no horizontal scroll.
 
+- Verify the scenarios in the brief section "15. Confirmed live update requirement" in an isolated worktree: data, UI, server/generator, pull/merge, and compatible branch changes update the existing page automatically; manifest/bootstrap changes expose any required action.
+
 ## Acceptance criteria
 
 - [ ] `rg -n "title=" viewer --glob '!node_modules'` finds no native tooltip on a status, priority, or task chip.
 - [ ] Every row of the component table names a `@fradelli/ui` component or an exception that the maintainer approved.
 - [ ] `npm run roadmap:check` runs in a fresh clone with no install.
 - [ ] Installing the viewer needs no token.
+
+- [ ] The live update scenarios pass without manual page refresh for supported changes; dependency/bootstrap exceptions identify any required install or restart.
 
 ## Out of scope
 
