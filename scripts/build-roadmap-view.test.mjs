@@ -168,6 +168,38 @@ describe("computeTaskState", () => {
     assert.deepEqual(state[0].unblocks, ["KZ-E10-T10"]);
   });
 
+  test("keeps cancelled prerequisites and unverified external conditions out of recommendations", () => {
+    const [cancelled, dependent, external] = computeTaskState([
+      base("PB-E01-T01", "CANCELLED"),
+      base("PB-E01-T02", "READY", ["PB-E01-T01"]),
+      { ...base("PB-E01-T03", "READY"), external: ["Review is pending"] },
+    ]);
+
+    assert.deepEqual(dependent.pending, [cancelled.id]);
+    assert.equal(dependent.canStart, false);
+    assert.equal(external.canStart, false);
+    assert.equal(external.waiting, true);
+  });
+
+  test("ranks eligible tasks by priority, open dependents, and numeric ID", () => {
+    const ready = (number, priority) => ({ ...base(`PB-E01-T${number}`, "READY"), priority });
+    const tasks = computeTaskState([
+      ready(100, "P1"), ready(10, "P1"), ready(20, "P1"), ready(30, "P0"),
+      base("PB-E01-T40", "PLANNED", ["PB-E01-T20"]),
+      base("PB-E01-T50", "PLANNED", ["PB-E01-T20", "PB-E01-T10"]),
+      base("PB-E01-T60", "CANCELLED", ["PB-E01-T10", "PB-E01-T100"]),
+      base("PB-E01-T70", "PLANNED", ["PB-E01-T100"]),
+    ]);
+    assert.deepEqual(tasks.filter((task) => task.canStart).sort(byPriority).map((task) => task.id), [
+      "PB-E01-T30", "PB-E01-T20", "PB-E01-T10", "PB-E01-T100",
+    ]);
+    const byId = new Map(tasks.map((task) => [task.id, task]));
+    assert.equal(byId.get("PB-E01-T20").openDependentCount, 2);
+    assert.equal(byId.get("PB-E01-T20").dependencyReleaseCount, 1);
+    assert.equal(byId.get("PB-E01-T10").openDependentCount, 1);
+    assert.equal(byId.get("PB-E01-T10").dependencyReleaseCount, 0);
+  });
+
   test("survives a dependency cycle", () => {
     const state = computeTaskState([base("PB-E01-T01", "PLANNED", ["PB-E01-T02"]), base("PB-E01-T02", "PLANNED", ["PB-E01-T01"])]);
     assert.ok(state.every((item) => Number(item.wave) >= 1));

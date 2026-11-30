@@ -42,6 +42,8 @@ Use one pure domain implementation for derived viewer rules and reuse it in vali
 6. Report immediate releases separately: a dependent becomes dependency-ready when this task finishes and its other prerequisites are DONE. Do not promise it becomes startable when its status or external conditions still prevent starting.
 7. Do not change priority, preempt active work, or infer that independent graph nodes can safely run concurrently. Shared-file conflicts require a separate check.
 
+The viewer data exposes `canStart`, `openDependentCount`, and `dependencyReleaseCount` on each task. The release count measures task dependencies only. Recommendations retain the generator's ordering when filtered by `canStart`.
+
 Validation must cover READY with a pending prerequisite, a CANCELLED prerequisite, unknown start conditions, completion-only conditions, priority ties, numeric ID ties, and multiple prerequisites.
 
 ## 4. Canonical data and operational conditions
