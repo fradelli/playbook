@@ -138,6 +138,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E09-T07 | PLANNED | P3 | [Migrate documentation and delivery to English](epics/E09-future-evolution/T07-migrate-documentation-to-english.md) | KZ-E09-T05 |
 | KZ-E09-T08 | PLANNED | P3 | [Validate multilingual experience](epics/E09-future-evolution/T08-validate-multilingual-experience.md) | KZ-E09-T06, KZ-E09-T07 |
 | KZ-E09-T09 | DONE | — | [Internationalize the current interface in Portuguese and English](epics/E09-future-evolution/T09-localize-current-interface.md) | — |
+| KZ-E09-T10 | PLANNED | P3 | [Explore gamification and friend challenges](epics/E09-future-evolution/T10-explore-gamification-and-friend-challenges.md) | KZ-E08-T05 |
 | KZ-E10-T01 | DONE | — | [Integrate the portfolio visual language into Kaizen](epics/E10-portfolio-visual-alignment/T01-implement-portfolio-visual-alignment.md) | KZ-E06-T25 |
 | KZ-E10-T02 | DONE | — | [Player and activity record in a modal](epics/E10-portfolio-visual-alignment/T02-activity-player-and-completion-modal.md) | KZ-E10-T01 |
 | KZ-E10-T03 | DONE | — | [Fix navigation and standardize dialog actions](epics/E10-portfolio-visual-alignment/T03-dialog-actions.md) | KZ-E10-T02 |

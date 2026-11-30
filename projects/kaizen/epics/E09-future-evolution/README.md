@@ -26,6 +26,7 @@ privacy, contracts, risks, exact inputs, and success criterion.
 | KZ-E09-T07 | KZ-E09-T05                     | Documentation and delivery flow migrated to English           |
 | KZ-E09-T08 | KZ-E09-T06, KZ-E09-T07            | Multilingual experience and fallback validated                |
 | [KZ-E09-T09](T09-localize-current-interface.md) | — | Current interface internationalized in Portuguese and English (anticipated) |
+| [KZ-E09-T10](T10-explore-gamification-and-friend-challenges.md) | KZ-E08-T05 | Personal streaks, badges, and friend challenges evaluated |
 
 Sleep and general activities come before i18n so that the four product
 journeys (workouts, nutrition, sleep, and activities) share the same localization
