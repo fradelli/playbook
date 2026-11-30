@@ -47,11 +47,18 @@ export function computeTaskState(tasks) {
     const final = finalStatuses.has(task.status);
     const dependents = dependentsById.get(task.id) ?? [];
     const openDependents = dependents.filter((other) => !finalStatuses.has(other.status));
-    // Legacy external conditions have no resolution evidence. T10 adds structured conditions.
-    const hasExternalCondition = Boolean(task.external?.length);
+    const conditions = task.conditions ?? [];
+    const startConditions = conditions.filter((condition) => condition.stage === "start");
+    const completionConditions = conditions.filter((condition) => condition.stage === "completion");
+    const startConditionsMet = startConditions.every((condition) => condition.state === "resolved");
+    const completionConditionsMet = completionConditions.every((condition) => condition.state === "resolved");
     return {
       ...task,
-      canStart: task.status === "READY" && pending.length === 0 && !hasExternalCondition,
+      canStart: task.status === "READY" && pending.length === 0 && startConditionsMet,
+      startConditions,
+      completionConditions,
+      startConditionsMet,
+      completionConditionsMet,
       crossProjectPending: pending.filter((id) => id.slice(0, 3) !== task.id.slice(0, 3)),
       pending,
       unblocks: dependents.map((other) => other.id),
@@ -60,7 +67,7 @@ export function computeTaskState(tasks) {
         const unmet = pendingById.get(other.id);
         return unmet.length === 1 && unmet[0] === task.id;
       }).length,
-      waiting: !final && task.status !== "IN_PROGRESS" && (pending.length > 0 || hasExternalCondition),
+      waiting: !final && task.status !== "IN_PROGRESS" && (pending.length > 0 || !startConditionsMet || !completionConditionsMet),
       wave: final ? "done" : String(waveOf(task.id)),
     };
   });
