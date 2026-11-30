@@ -71,3 +71,13 @@ Claude Code reads files outside the project only from added directories. Add the
 - Use the absolute path of your clone. Whether the setting accepts relative paths is an unknown; the Claude Code documentation does not state it.
 - Reading files in an added directory needs no prompt; edits follow the session's permission mode.
 - For a single session, `claude --add-dir <path>` or `/add-dir <path>` has the same effect.
+
+### Codex and shared workflows
+
+Read the playbook [shared rules](../../docs/agents/rules.md) and [roadmap workflow](../../docs/agents/workflows/update-roadmap.md) from the local clone. The playbook AGENTS.md and CLAUDE.md lead to the same rules.
+
+Use the playbook's `.agents/skills/update-roadmap` entry point when it is available in the session. Do not assume a skill in a sibling repository is automatically discovered; read the workflow directly when it is not.
+
+Keep the project repository and the playbook accessible under the current session's workspace permissions. Request narrowly scoped access when required by the host; do not copy Claude permission settings into Codex or disable sandboxing. Skills do not grant filesystem access.
+
+Coordinate shared index, ACTIVE, and Git synchronization changes with other sessions before writing. Use authenticated GitHub CLI when an available connector lacks the required operation or permission.

@@ -6,71 +6,63 @@ repository: fradelli/playbook
 depends_on: [PB-E03-T03]
 ---
 
-# Design the visual map for developers
+# Define the operational viewer contract
 
 ## Objective
 
-The maintainer approves one design of the viewer as a visual map where a developer sees which tasks come next and what each one does.
-
-## Context
-
-- The overview lists ready tasks by title, and the `Map` tab shows epics, not tasks. Neither says what a task does or what it unlocks.
-- The data already exists: the `Objective` of each task is one sentence, and `depends_on` and the priority are in the roadmap.
-- The maintainer is still thinking about the form, so this task proposes and does not build.
+The operational viewer has an approved behavior contract and an executable implementation roadmap.
 
 ## Decisions
 
-- 2026-11-29, maintainer: reorganize the playbook as a visual map for the person who develops. The next tasks and what they do must be easier to see. The design is open.
-- 2026-11-29, maintainer: priority `P2`.
+- 2026-11-30, maintainer: implement directly after defining rules; static mockups and prototypes are not required.
+- 2026-11-30, maintainer: use an operational home, task side panel, task graph, Portuguese contextual prompts, and a React interface with the design system.
+- 2026-11-30, maintainer: unknown start conditions prevent recommendations; copying prompts does not mutate status, and harness actions record actual progress.
+- 2026-11-30, maintainer: the viewer follows supported data, UI, and server changes in the served checkout automatically.
 
-- 2026-11-30, maintainer: merge the operational dashboard brief before starting this design task. Keep the task READY until execution begins.
-- 2026-11-30, maintainer: the viewer follows data, UI, and server changes in its served checkout automatically; the brief section "15. Confirmed live update requirement" defines the boundaries.
+- 2026-11-30, maintainer: deliver shared agent rules and roadmap skill adapters together with this implementation plan.
 
 ## Inputs
 
-- `viewer/app.js` — `overviewPage`, the task page, and the kanban: what a developer sees today.
-- `viewer/map.js` — the epic map.
-- `scripts/build-roadmap-view.mjs` — `buildRoadmapData`: which task fields the page receives.
-- `projects/playbook/epics/E03-roadmap-viewer/T03-add-project-map-view.md` — "Decisions": the map choices that are open to change.
-- `https://github.com/moul/depviz`, `https://github.com/gastownhall/beads`, `https://github.com/MrLesk/Backlog.md`, and `https://linear.app/docs/timeline` — references for ready work, dependencies, and timelines.
-
-- `docs/decisions/playbook-operational-dashboard-brief.md` — sections 2 to 12 and 15: user goals, verified gaps, design options, prompt handoff, data semantics, implementation sequence, and live update requirements.
-- `projects/playbook/epics/E03-roadmap-viewer/T08-use-design-system-components.md` — "Decisions" and "Out of scope": coordinate the approved React migration without building the new interface twice.
+- `docs/decisions/playbook-operational-dashboard-brief.md` — historical audit and alternatives.
+- `docs/decisions/roadmap-visual-map.md` — current product decisions and implementation contract.
+- `scripts/build-roadmap-view.mjs` — derived task data and recommendation rules.
+- `viewer/app.js` and `viewer/map.js` — current navigation and epic graph.
+- `viewer/server.mjs` and `viewer/start.mjs` — existing update lifecycle.
+- `projects/playbook/epics/E03-roadmap-viewer/T08-use-design-system-components.md` — React migration and design system prerequisites.
 
 ## Deliverables
 
-- `docs/decisions/roadmap-visual-map.md`: the questions a developer asks the viewer, the references studied, the options with their cost, and the approved design.
-- One static mockup for each option, with real tasks, under `docs/decisions/roadmap-visual-map/`.
-- Tasks registered for the approved design.
+- `docs/decisions/roadmap-visual-map.md` with behavior, sources, architecture boundaries, and validation scenarios.
+- Implementation tasks in the project index and epic order table.
+- A research brief that points to the current contract instead of prescribing superseded prototypes.
+
+- `docs/agents/rules.md`, the shared roadmap workflow, and thin Claude/Codex entry points.
 
 ## Subtasks
 
-- [ ] List, with the maintainer, the questions the page must answer, such as "what do I start now?" and "what does this unlock?".
-- [ ] Study the references and record what each one answers.
-- [ ] Draw at least two options. Candidates (proposals): a "now, next, waiting" home with the objective of each task and the number of tasks it unlocks; a task-level map that opens from an epic; a focus view with one task, its prerequisites, and what it unlocks.
-- [ ] Say for each option which tabs stay, merge, or leave, and which data is missing.
-- [ ] Compare an operational home with a focused task graph against a graph-first workspace using the same real tasks; include blocker reasons, next actions, and contextual copy prompts.
-- [ ] Separate file freshness from agent runtime state and assign the live update verification scenarios to the implementation tasks.
-- [ ] Record the choice of the maintainer and register the tasks to build it.
+- [ ] Extract shared rules and workflow; preserve existing rule links and validate both skill adapters.
+- [ ] Record approved home, task panel, graph, and prompt behavior.
+- [ ] Define eligibility, ranking, condition ownership, and source precedence.
+- [ ] Assign live update and recovery scenarios to implementation tasks.
+- [ ] Register tasks after the maintainer sets their priorities and check the complete dependency chain.
 
 ## Validation
 
-- Each mockup opens in a browser at 1440 and 390 px, with the text of real tasks.
 - `npm run roadmap:check` passes with the registered tasks.
+- `git diff --check` passes.
+- Inspect the contract and task chain for an owner for every acceptance scenario.
 
 ## Acceptance criteria
 
-- [ ] `docs/decisions/roadmap-visual-map.md` compares at least two options and names the one the maintainer approved.
-- [ ] Every mockup shows the next tasks with what each one does in words, not only its ID.
-- [ ] The tasks that build the approved design are in the project index.
-
-- [ ] Both options show a blocker reason or an explicit unknown, the next action, and a contextual prompt-copy action for a selected task.
-- [ ] The design assigns automatic data/UI updates, server restart, and served-checkout change verification to implementation tasks, with installation/restart boundaries documented.
+- [ ] The contract records approved behavior without requiring prototypes.
+- [ ] Eligibility, unknown conditions, ranking, and prompt side effects have deterministic rules.
+- [ ] Data refresh, UI refresh, restart, checkout changes, and invalid-data recovery have assigned verification tasks.
+- [ ] Implementation tasks exist in both roadmap tables with valid priorities and dependencies.
+- [ ] The research brief points to the current contract as the implementation authority.
 
 ## Out of scope
 
-- Changing the viewer; the registered tasks do it.
-- Changing status from the page and publishing the page, as in the epic.
+- Viewer application changes, direct agent control, and package publication.
 
 ## Result
 

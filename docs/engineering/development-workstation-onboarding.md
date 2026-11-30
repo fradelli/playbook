@@ -1,5 +1,7 @@
 # Sandicts Development Workstation Onboarding
 
+> Scope: this guide describes the legacy Sandicts workspace. Do not apply its repository layout or Jira setup to the current Fradelli playbook. For current agent rules and roadmap operations, follow [shared rules](../agents/rules.md) and the [integration standard](../../standards/general/playbook-integration.md).
+
 ## Purpose
 
 Use this guide to prepare a machine for ongoing Sandicts development with
@@ -24,7 +26,7 @@ sandicts/
 | Codex | Sign in and authorize the required plugins | Personal `~/.codex` or `%USERPROFILE%\.codex` state |
 | GitHub | Authenticate GitHub CLI and the Codex GitHub plugin | Personal tokens and credential stores |
 | Jira | Authorize the Codex Atlassian Rovo plugin when Jira work is needed | Personal Atlassian credentials |
-| Repository instructions and skills | Clone or update the repositories | Versioned `AGENTS.md` and `.codex/skills` files |
+| Repository instructions and skills | Clone or update the repositories | Versioned `AGENTS.md` and `.agents/skills` files |
 | Local runtimes | Install Node.js, npm, Docker, and repository dependencies | Each repository's `.nvmrc`, `package.json`, and README |
 | Local environment | Create ignored files from `.env.example` | Local values and secrets; never another machine's `.env` |
 | Vercel | Optional login and link for a deployment operator only | Vercel project, environment variables, domains, and access controls |
