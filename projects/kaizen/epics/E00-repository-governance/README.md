@@ -12,6 +12,7 @@ Public repository with governed branches, documentation, content publication, an
 - Minimal context and an executable roadmap before the MVP.
 - Migration of the development agent to Claude, repository hygiene, and CI gates (audit of 2026-11-23).
 - Local and post-merge CI parity and CI setup reuse (sweep of 2026-11-24).
+- Pre-commit code gate, with the same validations as the Suna frontend.
 
 ## Out of scope
 - Migration of personal data.
@@ -44,6 +45,7 @@ Public repository with governed branches, documentation, content publication, an
 | [KZ-E00-T22](T22-extract-ci-setup-action.md) | KZ-E00-T21 | One composite action holds the CI setup used by every job |
 | [KZ-E00-T23](T23-adopt-develop-and-main-release-flow.md) | PB-E02-T07, Maintainer points the preview and production deployments to the new branches | Preview on `develop`, production on `main`, changelog dated on each release |
 | [KZ-E00-T24](T24-accept-codex-branches.md) | PB-E02-T08 | Governance accepts `claude/` and `codex/` task branches |
+| [KZ-E00-T25](T25-add-pre-commit-gate.md) | — | Commits with lint or type errors are rejected locally |
 
 Status lives only in the project `README.md`.
 

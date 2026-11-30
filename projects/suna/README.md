@@ -24,6 +24,7 @@ Migration pending: [PB-E01-T03](../playbook/epics/E01-project-migration/T03-crea
 | --- | --- | --- | --- | --- |
 | SU-E00-T01 | PLANNED | P1 | [Connect the Suna frontend to the playbook](epics/E00-repository-governance/T01-connect-frontend-to-playbook.md) | PB-E02-T08 |
 | SU-E00-T02 | PLANNED | P1 | [Connect the Suna API to the playbook](epics/E00-repository-governance/T02-connect-api-to-playbook.md) | PB-E02-T08 |
+| SU-E00-T03 | PLANNED | P1 | [Add the pre-commit code gate](epics/E00-repository-governance/T03-add-pre-commit-gate.md) | SU-E00-T01 |
 | SU-E01-T01 | READY | P0 | [Map every Suna area for offline use](epics/E01-progressive-web-app/T01-map-offline-areas.md) | — |
 | SU-E01-T02 | PLANNED | P0 | [Plan the Suna offline work from the map](epics/E01-progressive-web-app/T02-plan-offline-work.md) | SU-E01-T01 |
 | SU-E01-T03 | READY | P0 | [Make Suna installable](epics/E01-progressive-web-app/T03-make-suna-installable.md) | — |

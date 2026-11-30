@@ -9,10 +9,12 @@ Both Suna repositories take tasks from the playbook, guide Claude and Codex to i
 - Agent instructions that point to the playbook.
 - CI governance for `SU-` task IDs and one branch prefix per agent.
 - Pull request templates and delivery documents that match the CI rules.
+- Pre-commit code gate in the frontend, with the same validations as Kaizen.
 
 ## Out of scope
 
 - Renaming the long-lived branches or changing the release flow.
+- A pre-commit gate in the API, whose backend moves to C# later.
 - Relocating the Suna product documents, which is [PB-E00-T03](../../../playbook/epics/E00-repository-foundation/T03-relocate-suna-product-docs.md).
 - Translating documents, which [PB-E01-T03](../../../playbook/epics/E01-project-migration/T03-create-suna-roadmap.md) plans.
 
@@ -22,6 +24,7 @@ Both Suna repositories take tasks from the playbook, guide Claude and Codex to i
 | --- | --- | --- |
 | [SU-E00-T01](T01-connect-frontend-to-playbook.md) | PB-E02-T08 | The frontend points to the playbook and accepts `SU-` work |
 | [SU-E00-T02](T02-connect-api-to-playbook.md) | PB-E02-T08 | The API points to the playbook and accepts `SU-` work |
+| [SU-E00-T03](T03-add-pre-commit-gate.md) | SU-E00-T01 | Frontend commits with lint or type errors are rejected locally |
 
 Status lives only in the project `README.md`.
 
