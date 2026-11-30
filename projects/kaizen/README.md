@@ -59,6 +59,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E00-T23 | PLANNED | P2 | [Adopt the develop and main release flow](epics/E00-repository-governance/T23-adopt-develop-and-main-release-flow.md) | PB-E02-T07, Maintainer points the preview and production deployments to the new branches |
 | KZ-E00-T24 | PLANNED | P1 | [Accept Codex branches in the governance check](epics/E00-repository-governance/T24-accept-codex-branches.md) | PB-E02-T08 |
 | KZ-E00-T25 | READY | P1 | [Add the pre-commit code gate](epics/E00-repository-governance/T25-add-pre-commit-gate.md) | — |
+| KZ-E00-T26 | READY | P2 | [Remove the manual input templates](epics/E00-repository-governance/T26-remove-manual-input-templates.md) | — |
 | KZ-E01-T01 | DONE | — | [Freeze source snapshot](epics/E01-training-data-migration/T01-freeze-source-snapshot.md) | KZ-E00-T05 |
 | KZ-E01-T02 | DONE | — | [Migrate canonical training data](epics/E01-training-data-migration/T02-migrate-canonical-training-data.md) | KZ-E01-T01 |
 | KZ-E01-T03 | DONE | — | [Migrate training history](epics/E01-training-data-migration/T03-migrate-training-history.md) | KZ-E01-T02 |

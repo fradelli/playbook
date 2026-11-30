@@ -46,6 +46,7 @@ Public repository with governed branches, documentation, content publication, an
 | [KZ-E00-T23](T23-adopt-develop-and-main-release-flow.md) | PB-E02-T07, Maintainer points the preview and production deployments to the new branches | Preview on `develop`, production on `main`, changelog dated on each release |
 | [KZ-E00-T24](T24-accept-codex-branches.md) | PB-E02-T08 | Governance accepts `claude/` and `codex/` task branches |
 | [KZ-E00-T25](T25-add-pre-commit-gate.md) | — | Commits with lint or type errors are rejected locally |
+| [KZ-E00-T26](T26-remove-manual-input-templates.md) | — | Repository without the root `templates/` folder |
 
 Status lives only in the project `README.md`.
 
