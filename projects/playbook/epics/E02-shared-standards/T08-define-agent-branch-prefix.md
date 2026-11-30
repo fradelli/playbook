@@ -36,8 +36,8 @@ The standards allow only `claude/`, and Codex also works on Fradelli tasks, star
 
 ## Subtasks
 
-- [ ] Replace the fixed prefix in the five files.
-- [ ] Create the adoption tasks.
+- [x] Replace the fixed prefix in the five files.
+- [x] Create the adoption tasks.
 
 ## Validation
 
@@ -46,9 +46,9 @@ The standards allow only `claude/`, and Codex also works on Fradelli tasks, star
 
 ## Acceptance criteria
 
-- [ ] `standards/general/pull-requests.md` names `claude` and `codex` as the allowed agents.
-- [ ] No rule in `CLAUDE.md`, `standards/`, or `.claude/skills/` requires `claude/` for every branch.
-- [ ] Kaizen and both Suna repositories have an adoption task.
+- [x] `standards/general/pull-requests.md` names `claude` and `codex` as the allowed agents.
+- [x] No rule in `CLAUDE.md`, `standards/`, or `.claude/skills/` requires `claude/` for every branch.
+- [x] Kaizen and both Suna repositories have an adoption task.
 
 ## Out of scope
 
@@ -56,4 +56,8 @@ The standards allow only `claude/`, and Codex also works on Fradelli tasks, star
 
 ## Result
 
-Not started.
+Done in PR #59 (`3b72209`, merged 2026-11-29).
+
+- The five files in Inputs use `<agent>/<ID>-<description>`; `standards/general/pull-requests.md` names `claude` and `codex`.
+- KZ-E00-T24, SU-E00-T01, and SU-E00-T02 adopt the rule.
+- `npm run roadmap:check` passed with 228 tasks, `npm test` passed 88 tests, and `rg -n "claude/<" CLAUDE.md standards .claude/skills` found nothing.

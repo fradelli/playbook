@@ -29,9 +29,9 @@ Connect the approved slice of the POC to the existing commands for common activi
 
 ## Subtasks
 
-- [ ] Record the POC approval and resolve its blocking limitations.
-- [ ] Use create/update/move_activity, reserve/reserve_new, and change_list according to the intent.
-- [ ] Integrate parent confirmations, pending states, and failure reconciliation.
+- [x] Record the POC approval and resolve its blocking limitations.
+- [x] Use create/update/move_activity, reserve/reserve_new, and change_list according to the intent.
+- [x] Integrate parent confirmations, pending states, and failure reconciliation.
 
 ## Validation
 
@@ -40,10 +40,10 @@ Connect the approved slice of the POC to the existing commands for common activi
 
 ## Acceptance criteria
 
-- [ ] A confirmed valid gesture produces an idempotent operation; pointer movement does not write.
-- [ ] Resubmission, concurrency, and transactional failure do not duplicate tasks/reservations or overwrite more recent revisions.
-- [ ] Keep/shift and group change respect the distinction between an internal activity and a to-do reservation.
-- [ ] Reload preserves the result; after a gesture, the cache updates only the affected dates.
+- [x] A confirmed valid gesture produces an idempotent operation; pointer movement does not write.
+- [x] Resubmission, concurrency, and transactional failure do not duplicate tasks/reservations or overwrite more recent revisions.
+- [x] Keep/shift and group change respect the distinction between an internal activity and a to-do reservation.
+- [x] Reload preserves the result; after a gesture, the cache updates only the affected dates.
 
 ## Out of scope
 
@@ -51,4 +51,8 @@ Connect the approved slice of the POC to the existing commands for common activi
 
 ## Result
 
-Not started. Backlog recorded on 2026-11-21 during the documentation reconciliation. Status lives only in the roadmap index.
+Done in `fradelli/nextjs-kaizen-app` PR #102 (`95639a6`, merged 2026-11-30).
+
+- Select, move, resize, task drop, and group change save on drop through the schedule commands. The POC approval and the resolution of its limitations are in [docs/evidence/agenda/KZ-E11-T03-GESTURE-PERSISTENCE.md](https://github.com/fradelli/nextjs-kaizen-app/blob/developer/docs/evidence/agenda/KZ-E11-T03-GESTURE-PERSISTENCE.md).
+- Recorded in the task branch on 2026-11-29: 669 unit tests, 86 integration tests (PostgreSQL 17), and 13 browser tests (Chromium) passed. All 7 CI checks of the PR passed; the browser tests do not run in CI.
+- Not checked: Safari on iOS, Chrome on Android, and screen readers. A task still cannot be dragged to a hidden date; the form accepts any date.

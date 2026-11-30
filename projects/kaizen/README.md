@@ -25,10 +25,10 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E08 | PLANNED | [Personal release](epics/E08-personal-release/README.md) | Local, preview, and production verified |
 | KZ-E09 | PLANNED | [Future evolution](epics/E09-future-evolution/README.md) | Backlog after the personal MVP |
 | KZ-E10 | READY | [Visual alignment with the portfolio](epics/E10-portfolio-visual-alignment/README.md) | Historical base delivered; Mira adoption being completed |
-| KZ-E11 | PLANNED | [Schedule evolution](epics/E11-schedule-evolution/README.md) | Validate the integrated base and evolve interactions while preserving history |
+| KZ-E11 | READY | [Schedule evolution](epics/E11-schedule-evolution/README.md) | Validate the integrated base and evolve interactions while preserving history |
 | KZ-E12 | READY | [Technical code health](epics/E12-code-health/README.md) | Code aligned with the architecture after the technical audit |
-| KZ-E13 | PLANNED | [Installable web app](epics/E13-installable-web-app/README.md) | Transparent browser icon and a mobile hint to add Kaizen to the home screen |
-| KZ-E14 | READY | [Progressive web app](epics/E14-progressive-web-app/README.md) | Installed Kaizen works offline as its offline map allows and sends workout reminders |
+| KZ-E13 | IN_PROGRESS | [Installable web app](epics/E13-installable-web-app/README.md) | Transparent browser icon and a mobile hint to add Kaizen to the home screen |
+| KZ-E14 | IN_PROGRESS | [Progressive web app](epics/E14-progressive-web-app/README.md) | Installed Kaizen works offline as its offline map allows and sends workout reminders |
 
 ## Tasks
 
@@ -57,7 +57,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E00-T21 | PLANNED | P2 | [Run CI after merges to the long-lived branches](epics/E00-repository-governance/T21-run-ci-after-merge.md) | KZ-E00-T23 |
 | KZ-E00-T22 | PLANNED | P3 | [Extract the repeated CI setup into a composite action](epics/E00-repository-governance/T22-extract-ci-setup-action.md) | KZ-E00-T21 |
 | KZ-E00-T23 | PLANNED | P2 | [Adopt the develop and main release flow](epics/E00-repository-governance/T23-adopt-develop-and-main-release-flow.md) | PB-E02-T07, Maintainer points the preview and production deployments to the new branches |
-| KZ-E00-T24 | PLANNED | P1 | [Accept Codex branches in the governance check](epics/E00-repository-governance/T24-accept-codex-branches.md) | PB-E02-T08 |
+| KZ-E00-T24 | READY | P1 | [Accept Codex branches in the governance check](epics/E00-repository-governance/T24-accept-codex-branches.md) | PB-E02-T08 |
 | KZ-E00-T25 | READY | P1 | [Add the pre-commit code gate](epics/E00-repository-governance/T25-add-pre-commit-gate.md) | — |
 | KZ-E00-T26 | READY | P2 | [Remove the manual input templates](epics/E00-repository-governance/T26-remove-manual-input-templates.md) | — |
 | KZ-E01-T01 | DONE | — | [Freeze source snapshot](epics/E01-training-data-migration/T01-freeze-source-snapshot.md) | KZ-E00-T05 |
@@ -150,11 +150,11 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E10-T08 | DONE | — | [Adjust Today and the app entry](epics/E10-portfolio-visual-alignment/T08-today-navigation.md) | KZ-E10-T07 |
 | KZ-E10-T09 | READY | P1 | [Complete the adoption of the Mira design system](epics/E10-portfolio-visual-alignment/T09-complete-mira-adoption.md) | KZ-E10-T08 |
 | KZ-E10-T10 | PLANNED | P1 | [Install the published corrective release of `@fradelli/ui`](epics/E10-portfolio-visual-alignment/T10-install-published-ui-release.md) | DS-E04-T03 |
-| KZ-E11-T01 | PLANNED | P3 | [Validate the integrated schedule base](epics/E11-schedule-evolution/T01-validate-integrated-schedule.md) | — |
-| KZ-E11-T02 | PLANNED | P3 | [Validate the selection and drag-and-drop POC](epics/E11-schedule-evolution/T02-prototype-calendar-interactions.md) | KZ-E11-T01 |
-| KZ-E11-T03 | PLANNED | P3 | [Integrate the approved gestures with persistence](epics/E11-schedule-evolution/T03-persist-calendar-interactions.md) | KZ-E11-T02 |
-| KZ-E11-T04 | PLANNED | P3 | [Move and resize an individual reservation](epics/E11-schedule-evolution/T04-edit-individual-reservations.md) | KZ-E11-T03 |
-| KZ-E11-T05 | PLANNED | P3 | [Link and unlink common activities](epics/E11-schedule-evolution/T05-link-common-activities.md) | KZ-E11-T03 |
+| KZ-E11-T01 | DONE | — | [Validate the integrated schedule base](epics/E11-schedule-evolution/T01-validate-integrated-schedule.md) | — |
+| KZ-E11-T02 | DONE | — | [Validate the selection and drag-and-drop POC](epics/E11-schedule-evolution/T02-prototype-calendar-interactions.md) | KZ-E11-T01 |
+| KZ-E11-T03 | DONE | — | [Integrate the approved gestures with persistence](epics/E11-schedule-evolution/T03-persist-calendar-interactions.md) | KZ-E11-T02 |
+| KZ-E11-T04 | READY | P3 | [Move and resize an individual reservation](epics/E11-schedule-evolution/T04-edit-individual-reservations.md) | KZ-E11-T03 |
+| KZ-E11-T05 | DONE | — | [Link and unlink common activities](epics/E11-schedule-evolution/T05-link-common-activities.md) | KZ-E11-T03 |
 | KZ-E11-T06 | PLANNED | P3 | [Define the schedule interaction extensions](epics/E11-schedule-evolution/T06-define-calendar-extension-rules.md) | — |
 | KZ-E11-T07 | PLANNED | P3 | [Detail recurrence and time records](epics/E11-schedule-evolution/T07-plan-recurrence-and-time-records.md) | — |
 | KZ-E11-T08 | PLANNED | P3 | [Define overlap presentation and the grouper](epics/E11-schedule-evolution/T08-define-overlap-presentation.md) | — |
@@ -179,9 +179,9 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E12-T19 | PLANNED | P2 | [Decide whether the foundations showcase route ships to production](epics/E12-code-health/T19-decide-foundations-route-exposure.md) | — |
 | KZ-E12-T20 | PLANNED | P2 | [Split the oversized training UI components](epics/E12-code-health/T20-split-oversized-training-components.md) | KZ-E12-T13 |
 | KZ-E12-T21 | PLANNED | P2 | [Triage the open dependency updates and plan the major upgrades](epics/E12-code-health/T21-triage-dependency-updates.md) | KZ-E12-T01 |
-| KZ-E13-T01 | PLANNED | P0 | [Remove the background from the Kaizen browser icon](epics/E13-installable-web-app/T01-remove-icon-background.md) | Owner sends the Kaizen icon files with a transparent background |
+| KZ-E13-T01 | IN_PROGRESS | P0 | [Remove the background from the Kaizen browser icon](epics/E13-installable-web-app/T01-remove-icon-background.md) | Owner sends the Kaizen icon files with a transparent background |
 | KZ-E13-T02 | PLANNED | P0 | [Show an install hint on mobile](epics/E13-installable-web-app/T02-show-install-hint-on-mobile.md) | KZ-E13-T01 |
-| KZ-E14-T01 | READY | P0 | [Map every Kaizen area for offline use](epics/E14-progressive-web-app/T01-map-offline-areas.md) | — |
+| KZ-E14-T01 | IN_PROGRESS | P0 | [Map every Kaizen area for offline use](epics/E14-progressive-web-app/T01-map-offline-areas.md) | — |
 | KZ-E14-T02 | PLANNED | P0 | [Plan the Kaizen offline work from the map](epics/E14-progressive-web-app/T02-plan-offline-work.md) | KZ-E14-T01 |
 | KZ-E14-T03 | PLANNED | P0 | [Add the service worker and the offline app shell](epics/E14-progressive-web-app/T03-add-service-worker.md) | KZ-E14-T01, KZ-E13-T02 |
 | KZ-E14-T04 | PLANNED | P0 | [Subscribe to push notifications](epics/E14-progressive-web-app/T04-subscribe-to-push.md) | KZ-E14-T03 |

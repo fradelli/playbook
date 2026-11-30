@@ -1,12 +1,21 @@
 # Active task
 
-- **Task:** No task selected
-- **Status:** —
-- **Main input:** —
-- **Next action:** start [KZ-E14-T01](epics/E14-progressive-web-app/T01-map-offline-areas.md), the owner priority since 2026-11-28; it writes only `docs/plans/pwa/OFFLINE-MAP.md`. Then [KZ-E00-T18](epics/E00-repository-governance/T18-adopt-english-only-rule.md). [KZ-E12-T01](epics/E12-code-health/T01-sanitize-dependencies-and-overrides.md) is also `READY`; it touches `package.json` and `pnpm-workspace.yaml`, not the files KZ-E00-T18 translates.
+- **Task:** [KZ-E13-T01](epics/E13-installable-web-app/T01-remove-icon-background.md)
+- **Status:** IN_PROGRESS
+- **Branch:** `claude/KZ-E13-T01-remove-icon-background`
+- **Main input:** `src/app/icon.png`
+- **Next action:** `fradelli/nextjs-kaizen-app` PR #101 is merged. Check the tab in Chrome and Safari and the maskable preview, then finish the task, which makes KZ-E13-T02 `READY`.
+
+- **Task:** [KZ-E14-T01](epics/E14-progressive-web-app/T01-map-offline-areas.md)
+- **Status:** IN_PROGRESS
+- **Branch:** `claude/KZ-E14-T01-map-offline-areas`
+- **Main input:** `src/app/workout/training-actions.ts`
+- **Next action:** write `docs/plans/pwa/OFFLINE-MAP.md` with the proposed classes and ask the owner to approve them.
 
 ## Resumption and parallel work
 
+- 2026-11-30: KZ-E11-T03 and KZ-E11-T05 done (PR #102, `95639a6`); KZ-E11-T04 is READY. Physical iOS and Android checks remain open.
+- 2026-11-29: PR #101 (`63fb62b`) merged for KZ-E13-T01, which stays open for the visual checks.
 - 2026-11-24: KZ-E00-T13 done (PR #100, `1ff0949`); the `scripts/` reorganization moved to KZ-E00-T19 (playbook PR #33).
 - 2026-11-24: KZ-E00-T17 done (PR #98, `67443f0`). Kaizen has no local roadmap; its CI validates `KZ-` IDs against this index.
 

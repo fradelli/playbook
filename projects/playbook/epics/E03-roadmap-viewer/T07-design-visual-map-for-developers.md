@@ -40,11 +40,11 @@ The operational viewer has an approved behavior contract and an executable imple
 
 ## Subtasks
 
-- [ ] Extract shared rules and workflow; preserve existing rule links and validate both skill adapters.
-- [ ] Record approved home, task panel, graph, and prompt behavior.
-- [ ] Define eligibility, ranking, condition ownership, and source precedence.
-- [ ] Assign live update and recovery scenarios to implementation tasks.
-- [ ] Register tasks after the maintainer sets their priorities and check the complete dependency chain.
+- [x] Extract shared rules and workflow; preserve existing rule links and validate both skill adapters.
+- [x] Record approved home, task panel, graph, and prompt behavior.
+- [x] Define eligibility, ranking, condition ownership, and source precedence.
+- [x] Assign live update and recovery scenarios to implementation tasks.
+- [x] Register tasks after the maintainer sets their priorities and check the complete dependency chain.
 
 ## Validation
 
@@ -54,11 +54,11 @@ The operational viewer has an approved behavior contract and an executable imple
 
 ## Acceptance criteria
 
-- [ ] The contract records approved behavior without requiring prototypes.
-- [ ] Eligibility, unknown conditions, ranking, and prompt side effects have deterministic rules.
-- [ ] Data refresh, UI refresh, restart, checkout changes, and invalid-data recovery have assigned verification tasks.
-- [ ] Implementation tasks exist in both roadmap tables with valid priorities and dependencies.
-- [ ] The research brief points to the current contract as the implementation authority.
+- [x] The contract records approved behavior without requiring prototypes.
+- [x] Eligibility, unknown conditions, ranking, and prompt side effects have deterministic rules.
+- [x] Data refresh, UI refresh, restart, checkout changes, and invalid-data recovery have assigned verification tasks.
+- [x] Implementation tasks exist in both roadmap tables with valid priorities and dependencies.
+- [x] The research brief points to the current contract as the implementation authority.
 
 ## Out of scope
 
@@ -66,4 +66,4 @@ The operational viewer has an approved behavior contract and an executable imple
 
 ## Result
 
-Not started.
+[PR #64](https://github.com/fradelli/playbook/pull/64) merged as `dcb0fb9`. It records the approved contract, P1 implementation chain, and shared agent workflow. Roadmap validation passed with 238 tasks. Both skill entry points passed static metadata and reference checks; fresh-session invocation remains unverified.

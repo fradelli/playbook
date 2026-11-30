@@ -70,4 +70,8 @@ Show the Kaizen sun without the black square in the browser tab, while the home 
 
 ## Result
 
-Not started.
+In progress. `fradelli/nextjs-kaizen-app` PR #101 is merged (`63fb62b`, 2026-11-29), with all 7 CI checks passed.
+
+- PNG headers of the merged files: alpha in `icon.png`, `icon-192.png`, and `icon-512.png`; none in `apple-icon.png` and `maskable-512.png`. The PR records transparent corners in the tab and `any` icons and the sun disk inside the central 62 % of `maskable-512.png`.
+- `public/brand/kaizen-solar.png` was kept: the header animation depends on its glow and margin.
+- Open: the tab in Chrome and Safari, and the maskable.app preview.

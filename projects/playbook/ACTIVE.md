@@ -1,12 +1,23 @@
 # Active task
 
-- **Task:** No task selected
-- **Status:** —
-- **Main input:** —
-- **Next action:** start [PB-E03-T06](epics/E03-roadmap-viewer/T06-reload-viewer-and-open-local-network.md) (`P1`). Then [PB-E02-T01](epics/E02-shared-standards/T01-inventory-kaizen-rules.md) (`P2`) and [PB-E03-T05](epics/E03-roadmap-viewer/T05-use-lucide-icons.md) (`P3`).
+- **Task:** [PB-E03-T06](epics/E03-roadmap-viewer/T06-reload-viewer-and-open-local-network.md)
+- **Status:** IN_PROGRESS
+- **Branch:** `claude/PB-E03-T06-implement-viewer-reload`
+- **Main input:** `viewer/server.mjs`
+- **Next action:** PRs #52 and #54 are merged. Open the viewer from a second computer with `--host` and confirm that an edit under `projects/` shows there; then finish the task.
+
+- **Task:** [PB-E03-T09](epics/E03-roadmap-viewer/T09-unify-task-eligibility.md)
+- **Status:** IN_PROGRESS
+- **Branch:** `codex/PB-E03-T09-unify-task-eligibility`
+- **Main input:** `scripts/build-roadmap-view.mjs`
+- **Next action:** Implement and validate shared eligibility, recommendation ranking, and dependency impact.
 
 ## Resumption and parallel work
 
+- 2026-11-30: PB-E03-T07 done (PR #64); PB-E03-T09 starts. PB-E03-T08 still requires DS-E01-T06.
+- 2026-11-29: PB-E02-T08 done (PR #59); branches start with `claude/` or `codex/`. KZ-E00-T24, SU-E00-T01, and SU-E00-T02 are READY.
+- 2026-11-29: PB-E02-T01 done (PR #55); `standards/INVENTORY.md` gives class and target of each rule. The maintainer approved it on 2026-11-29 (PR #56); PB-E02-T02 is READY.
+- 2026-11-28: PB-E03-T05 done (PR #53); the viewer draws its icons with Lucide.
 - 2026-11-28: PB-E03-T04 done (PR #47); the viewer follows the design system tokens of a pinned release, and the weekly workflow was proven by hand.
 - 2026-11-28: PB-E03-T03 done (PR #48); the viewer has the `Map` tab. The Kaizen phases and areas are approved for now and change in `projects/kaizen/OVERVIEW.md`.
 - 2026-11-28: PB-E04-T02 done (PR #46); the viewer shows a `P0` badge, `P1` to `P3` labels, and orders tasks by priority. PB-E04 is done.

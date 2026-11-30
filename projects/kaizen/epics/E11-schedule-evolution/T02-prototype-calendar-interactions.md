@@ -29,9 +29,9 @@ Build, after implementation is authorized, a local POC with no database writes f
 
 ## Subtasks
 
-- [ ] Check the version and public API of @dnd-kit/react; define the geometry and a single snap policy.
-- [ ] Integrate the provider, sensors, and local preview while preserving click, checkbox, focus, and scrolling.
-- [ ] Validate multi-day selection and the simulated intents of the first increment; record touch and keyboard limitations.
+- [x] Check the version and public API of @dnd-kit/react; define the geometry and a single snap policy.
+- [x] Integrate the provider, sensors, and local preview while preserving click, checkbox, focus, and scrolling.
+- [x] Validate multi-day selection and the simulated intents of the first increment; record touch and keyboard limitations.
 
 ## Validation
 
@@ -40,11 +40,11 @@ Build, after implementation is authorized, a local POC with no database writes f
 
 ## Acceptance criteria
 
-- [ ] 21:00 to 12:00 the next day and five days represent a single interval with visual segments.
-- [ ] Movement preserves the duration and the offset of the held point; bottom resize preserves the start.
-- [ ] Cancellation, an invalid target, and an operation with no change do not send persistent commands.
-- [ ] Autoscroll, a grid with variable days, and internal controls work without global per-pixel updates.
-- [ ] The click/touch alternative and mobile behavior are demonstrated or identified as an approval blocker.
+- [x] 21:00 to 12:00 the next day and five days represent a single interval with visual segments.
+- [x] Movement preserves the duration and the offset of the held point; bottom resize preserves the start.
+- [x] Cancellation, an invalid target, and an operation with no change do not send persistent commands.
+- [x] Autoscroll, a grid with variable days, and internal controls work without global per-pixel updates.
+- [x] The click/touch alternative and mobile behavior are demonstrated or identified as an approval blocker.
 
 ## Out of scope
 
@@ -53,4 +53,4 @@ Build, after implementation is authorized, a local POC with no database writes f
 
 ## Result
 
-Not started. Backlog recorded on 2026-11-21 during the documentation reconciliation. Status lives only in the roadmap index.
+Reconciled on 2026-11-29 from the completed isolated branch `codex/E11-T01-agenda-dnd` (`863bdaa`). The base validation and POC were delivered on 2026-11-21: 63 schedule tests, 16 PostgreSQL integration tests, and 9 Chromium scenarios passed. These are historical results, not checks repeated today. The owner confirms the POC evaluation and authorizes persistence integration on 2026-11-29. Physical-device checks remain unclaimed.

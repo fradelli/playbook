@@ -32,9 +32,9 @@ This is a residual validation task, not a rebuild of the schedule.
 
 ## Subtasks
 
-- [ ] Check activity creation/editing, groups, tasks, and reservations in the integrated base.
-- [ ] Check the cache when shrinking/expanding days, a lost response, and the update of affected dates.
-- [ ] Run proportional regressions and record results and browser/device limitations.
+- [x] Check activity creation/editing, groups, tasks, and reservations in the integrated base.
+- [x] Check the cache when shrinking/expanding days, a lost response, and the update of affected dates.
+- [x] Run proportional regressions and record results and browser/device limitations.
 
 ## Validation
 
@@ -43,9 +43,9 @@ This is a residual validation task, not a rebuild of the schedule.
 
 ## Acceptance criteria
 
-- [ ] The report distinguishes existing code, executed tests, and validation not performed.
-- [ ] List, reservation, and card preserve identity after reload; internal occupancy and independent overlap are verified.
-- [ ] Parent movement and group change preserve times, links, and history according to the rules.
+- [x] The report distinguishes existing code, executed tests, and validation not performed.
+- [x] List, reservation, and card preserve identity after reload; internal occupancy and independent overlap are verified.
+- [x] Parent movement and group change preserve times, links, and history according to the rules.
 
 ## Out of scope
 
@@ -54,4 +54,4 @@ This is a residual validation task, not a rebuild of the schedule.
 
 ## Result
 
-Not started. Backlog recorded on 2026-11-21 during the documentation reconciliation. Status lives only in the roadmap index.
+Reconciled on 2026-11-29 from the completed isolated branch `codex/E11-T01-agenda-dnd` (`863bdaa`). The base validation and POC were delivered on 2026-11-21: 63 schedule tests, 16 PostgreSQL integration tests, and 9 Chromium scenarios passed. These are historical results, not checks repeated today. The owner confirms the POC evaluation and authorizes persistence integration on 2026-11-29. Physical-device checks remain unclaimed.
