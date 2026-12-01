@@ -35,6 +35,9 @@ jobs:
       - name: Check the roadmap
         run: npm run roadmap:check
 
+      - name: Check the skills
+        run: npm run skill:check
+
       - name: Check whitespace
         if: github.event_name == 'pull_request'
         run: |

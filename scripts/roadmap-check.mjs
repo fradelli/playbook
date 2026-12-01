@@ -3,6 +3,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { brokenLinks } from "./markdown-links.mjs";
 import { mapProblems, parseMapTables } from "./roadmap-map.mjs";
 
 import { isDependencySatisfied, priorityOrder } from "./roadmap-task-state.mjs";
@@ -158,12 +159,7 @@ export function checkRoadmap(root) {
     ...LINKED_FOLDERS.flatMap((folder) => markdownFiles(join(root, folder))),
   ];
   for (const file of linked) {
-    const text = readFileSync(file, "utf8").replace(/```[\s\S]*?```/g, "").replace(/`[^`\n]*`/g, "");
-    for (const match of text.matchAll(/\]\(([^)\s#]+)(?:#[^)]*)?\)/g)) {
-      const target = match[1];
-      if (/^[a-z]+:/i.test(target)) continue;
-      if (!existsSync(resolve(dirname(file), target))) errors.push(`${at(file)}: broken link ${target}`);
-    }
+    for (const target of brokenLinks(file)) errors.push(`${at(file)}: broken link ${target}`);
   }
 
   // Project indexes.
