@@ -294,7 +294,7 @@ function overviewPage(route) {
   const counted = tasks.length - counts.CANCELLED;
   const ready = tasks.filter((task) => task.canStart);
   const blocked = tasks.filter((task) => task.status === "BLOCKED");
-  const readyWaiting = tasks.filter((task) => task.status === "READY" && task.waiting);
+  const readyWaiting = tasks.filter((task) => task.status === "READY" && !task.canStart);
   const crossProject = tasks.filter((task) => !isFinal(task.status) && task.crossProjectPending.length);
   const stats = [
     { value: counts.DONE, label: `of ${counted} tasks done (${percent(counts.DONE, counted)})` },
@@ -349,7 +349,7 @@ function overviewPage(route) {
       empty: "None.",
       aside: (task) => [
         ...task.pending.map((id) => chipOrId(id, task.id)),
-        ...task.external.map((condition) => h(condition)),
+        ...task.startConditions.filter((condition) => condition.state !== "resolved").map((condition) => h(condition.reason)),
       ].join(" · "),
     },
   ];
@@ -587,9 +587,14 @@ function taskPage(route) {
     }
     <div class="grid grid-3">
       <section class="card card-sm"><h2 class="muted small">Depends on</h2><div class="stack">
-        ${dependencies.map((item) => taskRow(item, crossTag(item), task.id)).join("") || (missing.length ? "" : emptyState("No task"))}
+        ${dependencies.map((item) => taskRow(item, crossTag(item), task.id)).join("") || (missing.length || task.startConditions.length || task.completionConditions.length ? "" : emptyState("No task"))}
         ${missing.map((id) => `<span class="small">${h(id)} <span class="muted">(not found)</span></span>`).join("")}
-        ${task.external.length ? `<span class="small"><span class="muted">External condition: </span>${h(task.external.join(", "))}</span>` : ""}
+        ${[...task.startConditions, ...task.completionConditions].map((condition) =>
+          `<div class="small"><strong>${h(condition.stage === "start" ? "Start condition" : "Completion condition")}</strong>
+            <span class="muted">· ${h(condition.state)}</span>
+            <div>${h(condition.reason)}</div>
+            <div>${h(condition.action)}</div></div>`
+        ).join("")}
       </div></section>
       <section class="card card-sm"><h2 class="muted small">Direct dependents</h2><p class="muted xsmall">${task.openDependentCount} open · ${task.dependencyReleaseCount} with this sole unmet task dependency</p><div class="stack">
         ${unblocks.map((item) => taskRow(item, crossTag(item), task.id)).join("") || emptyState("No task depends on this one")}

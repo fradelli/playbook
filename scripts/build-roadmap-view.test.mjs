@@ -1,3 +1,4 @@
+import { attachOperations, parseOperations } from "./roadmap-operations.mjs";
 import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -169,11 +170,13 @@ describe("computeTaskState", () => {
   });
 
   test("keeps cancelled prerequisites and unverified external conditions out of recommendations", () => {
-    const [cancelled, dependent, external] = computeTaskState([
+    const tasks = [
       base("PB-E01-T01", "CANCELLED"),
       base("PB-E01-T02", "READY", ["PB-E01-T01"]),
       { ...base("PB-E01-T03", "READY"), external: ["Review is pending"] },
-    ]);
+    ];
+    attachOperations(tasks, []);
+    const [cancelled, dependent, external] = computeTaskState(tasks);
 
     assert.deepEqual(dependent.pending, [cancelled.id]);
     assert.equal(dependent.canStart, false);
@@ -204,6 +207,33 @@ describe("computeTaskState", () => {
     const state = computeTaskState([base("PB-E01-T01", "PLANNED", ["PB-E01-T02"]), base("PB-E01-T02", "PLANNED", ["PB-E01-T01"])]);
     assert.ok(state.every((item) => Number(item.wave) >= 1));
   });
+});
+
+const reviewCondition = {
+  id: "review", taskId: "KZ-E10-T01", kind: "review", stage: "completion",
+  state: "pending", reason: "Owner approves", action: "Request the owner's review",
+  externalText: "Owner approves",
+};
+const operations = (...conditions) => JSON.stringify({ schemaVersion: 1, conditions });
+
+test("validates operational conditions and exact legacy mappings", () => {
+  const tasks = [{ id: reviewCondition.taskId, external: ["Owner approves"] }];
+  assert.deepEqual(parseOperations(operations(reviewCondition), tasks), [reviewCondition]);
+  for (const [patch, error] of [
+    [{ taskId: "DS-E04-T01" }, /unknown task/],
+    [{ id: "bad id" }, /invalid or duplicate/],
+    [{ stage: "ready" }, /invalid kind, stage, or state/],
+    [{ priority: "P0" }, /unsupported fields/],
+    [{ externalText: "owner approves" }, /exactly once/],
+    [{ updatedAt: "2026-02-30T00:00:00Z" }, /timestamp/],
+    [{ state: "resolved" }, /require evidence/],
+    [{ evidence: ["../outside.md"] }, /repository-relative/],
+  ]) {
+    assert.throws(() => parseOperations(operations({ ...reviewCondition, ...patch }), tasks), error);
+  }
+  assert.throws(() => parseOperations(operations(reviewCondition, reviewCondition), tasks), /duplicate condition id/);
+  assert.throws(() => parseOperations(operations(reviewCondition, { ...reviewCondition, id: "second" }), tasks), /exactly once/);
+  assert.throws(() => parseOperations('{"schemaVersion":2,"conditions":[]}', tasks), /schemaVersion 1/);
 });
 
 describe("buildRoadmapData", () => {
@@ -258,6 +288,24 @@ describe("buildRoadmapData", () => {
     );
     assert.ok(data.documents.some((document) => document.path === "standards/general/writing.md" && document.kind === "Standard"));
     assert.ok(data.documents.some((document) => document.path === "projects/kaizen/ACTIVE.md" && document.project === "kaizen"));
+  });
+
+  test("maps a legacy start condition once and keeps completion conditions separate", () => {
+    write("projects/kaizen/epics/E10-adopt/T01-install.md", task("KZ-E10-T01", "[]", "external: [Owner approves]\n"));
+    const current = () => buildRoadmapData(root).tasks.find(({ id }) => id === reviewCondition.taskId);
+    assert.equal(current().canStart, false);
+    assert.equal(current().startConditions[0].state, "unknown");
+    write("projects/kaizen/operations.json", operations(reviewCondition));
+    const mapped = current();
+    assert.equal(mapped.canStart, true);
+    assert.deepEqual(mapped.startConditions, []);
+    assert.deepEqual(mapped.completionConditions, [reviewCondition]);
+    assert.equal(mapped.completionConditionsMet, false);
+    write("projects/kaizen/operations.json", operations({ ...reviewCondition, stage: "start", state: "resolved", evidence: ["docs/review.md"] }));
+    assert.equal(current().canStart, true);
+    assert.equal(current().startConditions.length, 1);
+    write("projects/kaizen/operations.json", operations({ ...reviewCondition, state: "resolved" }));
+    assert.throws(current, /projects\/kaizen\/operations.json: conditions\[0\]/);
   });
 
   test("carries the priority and orders tasks by it", () => {

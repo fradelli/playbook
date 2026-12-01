@@ -9,6 +9,8 @@ import { relative, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { PROJECT_PREFIXES, parseFrontmatter } from "./roadmap-check.mjs";
 import { byPriority, computeTaskState, priorityOrder } from "./roadmap-task-state.mjs";
+import { attachOperations } from "./roadmap-operations.mjs";
+import { readOperations } from "./read-roadmap-operations.mjs";
 import { buildProjectMap, parseMapTables } from "./roadmap-map.mjs";
 
 export const statusOrder = ["PLANNED", "READY", "IN_PROGRESS", "BLOCKED", "DONE", "CANCELLED"];
@@ -152,6 +154,7 @@ function readProject(repositoryRoot, project, prefix) {
     }
   }
 
+  attachOperations(tasks, readOperations(repositoryRoot, project, tasks));
   return {
     active: parseActive(activeText),
     epics,

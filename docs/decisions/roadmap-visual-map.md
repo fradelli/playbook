@@ -72,6 +72,28 @@ Reject unsupported schema versions, unknown task IDs, duplicate condition IDs, u
 
 Legacy external entries without structured records remain visible as unknown start conditions. Never infer resolution from prose or silently omit them. Map an existing entry to one condition through externalText; display the structured condition once. A start/completion change is an explicit data change. Introduce the file as optional so existing repositories remain readable.
 
+Example `projects/playbook/operations.json`:
+
+```json
+{
+  "schemaVersion": 1,
+  "conditions": [
+    {
+      "id": "second-device-check",
+      "taskId": "PB-E03-T06",
+      "kind": "manual_validation",
+      "stage": "completion",
+      "state": "pending",
+      "reason": "The viewer needs verification from a second computer.",
+      "action": "Connect from another computer and confirm that a roadmap edit appears.",
+      "owner": { "kind": "maintainer" }
+    }
+  ]
+}
+```
+
+Use a lowercase ID containing letters, digits, underscores, or hyphens, starting with a letter or digit. Use a timestamp with seconds and a timezone offset or `Z` for `updatedAt`. Evidence paths are repository-relative, use forward slashes, and may include a fragment. The viewer exposes `startConditions`, `completionConditions`, `startConditionsMet`, and `completionConditionsMet`. These fields describe the conditions alone. Canonical status and task dependency eligibility are evaluated independently.
+
 ## 5. Task panel and graph
 
 The panel shows ID, title, objective, canonical status, priority, eligibility explanation, conditions, dependencies, open dependents, acceptance criteria, source links, and the ACTIVE checkpoint where present. Distinguish absent data from a confirmed empty value. Preserve full task-document access.

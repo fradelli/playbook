@@ -7,6 +7,8 @@ import { mapProblems, parseMapTables } from "./roadmap-map.mjs";
 
 import { isDependencySatisfied, priorityOrder } from "./roadmap-task-state.mjs";
 
+import { readOperations } from "./read-roadmap-operations.mjs";
+
 export const PROJECT_PREFIXES = {
   "design-system": "DS-",
   kaizen: "KZ-",
@@ -234,7 +236,7 @@ export function checkRoadmap(root) {
       const external = fields.external === undefined ? [] : parseList(fields.external);
       if (depends === null) errors.push(`${at(file)}: depends_on is not a list`);
       if (external === null) errors.push(`${at(file)}: external is not a list`);
-      tasks.set(id, { project, file, depends: depends ?? [] });
+      tasks.set(id, { id, project, file, depends: depends ?? [], external: (external ?? []).map((entry) => entry.replace(/^["']|["']$/g, "")) });
 
       let previous = -1;
       for (const section of REQUIRED_SECTIONS) {
@@ -273,6 +275,14 @@ export function checkRoadmap(root) {
   }
 
   // Writing rules: open tasks follow standards/general/writing.md, except known debt in the baseline.
+  for (const project of Object.keys(PROJECT_PREFIXES)) {
+    try {
+      readOperations(root, project, [...tasks.values()].filter((task) => task.project === project));
+    } catch (error) {
+      errors.push(error.message);
+    }
+  }
+
   const baselinePath = join(root, "scripts", "writing-baseline.json");
   const baseline = existsSync(baselinePath) ? JSON.parse(readFileSync(baselinePath, "utf8")) : {};
   for (const [id, { file, rules }] of writingViolations) {
