@@ -17,6 +17,7 @@ Describe each stack in `standards/profiles/`, so a project can declare one profi
 - 2026-11-29, maintainer: the architecture documents of `fradelli/nestjs-suna-api` are sources for `next-plus-api.md`. They are only read.
 - 2026-11-29, maintainer: each profile keeps the layer folder names of its code. The direction of dependencies is a general rule.
 - 2026-11-29, maintainer: `next-fullstack.md` allows an internal route that only reads, for navigation on the client. Writes stay in Server Actions.
+- 2026-12-01, owner: the Suna API also moves to C#, later and with no task yet. `next-plus-api.md` holds the rules that do not depend on the API language, and marks every NestJS rule as transitional.
 
 ## Inputs
 
@@ -27,12 +28,14 @@ Describe each stack in `standards/profiles/`, so a project can declare one profi
 ## Deliverables
 
 - `standards/profiles/next-fullstack.md` — Next.js with Server Actions and no separate backend (Kaizen).
-- `standards/profiles/next-plus-api.md` — Next.js frontend with a separate NestJS API and a generated client (Suna).
+- `standards/profiles/next-plus-api.md` — Next.js frontend with a separate API and a generated client (Suna), with the NestJS rules in their own transitional section.
+- `standards/README.md` with the same description of `next-plus-api.md`.
 - Profile column of the projects table in `README.md` linked to the profile files.
 
 ## Subtasks
 
 - [ ] Write each profile from the inventory rows.
+- [ ] Separate the NestJS rules from the rules that do not depend on the API language.
 - [ ] State which general rules each profile overrides, if any.
 - [ ] Link each project to its profile.
 
@@ -44,6 +47,11 @@ Describe each stack in `standards/profiles/`, so a project can declare one profi
 ## Acceptance criteria
 
 - [ ] Kaizen and Suna each declare one profile.
+- [ ] Every NestJS rule in `next-plus-api.md` is in a section marked as transitional.
+
+## Out of scope
+
+- Rules for a C# API.
 
 ## Result
 

@@ -10,6 +10,7 @@ The repository is tracked by its own roadmap, governed for Claude Code only, doc
 - Local agent artifacts and Claude contract.
 - Stale documentation and documentation layout.
 - Quality gate reliability and duplication.
+- Breaking change checklist for the release review.
 
 ## Out of scope
 
@@ -30,6 +31,7 @@ The repository is tracked by its own roadmap, governed for Claude Code only, doc
 | [DS-E00-T09](T09-raise-dependency-audit-gate.md) | — | Audit blocks CI at the moderate level |
 | [DS-E00-T10](T10-type-check-repository-scripts.md) | — | Scripts covered by the type check |
 | [DS-E00-T11](T11-run-ci-on-version-pull-request.md) | — | CI runs on the version pull request without approval |
+| [DS-E00-T12](T12-add-breaking-change-checklist.md) | PB-E02-T09 | Release review checks every kind of breaking change |
 
 Status lives only in the project `README.md`.
 

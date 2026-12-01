@@ -35,6 +35,7 @@ Imported on 2026-11-23 by [PB-E01-T01](../playbook/epics/E01-project-migration/T
 | DS-E00-T09 | READY | P2 | [Raise the dependency audit gate to moderate](epics/E00-repository-governance/T09-raise-dependency-audit-gate.md) | — |
 | DS-E00-T10 | READY | P3 | [Type-check the repository scripts](epics/E00-repository-governance/T10-type-check-repository-scripts.md) | — |
 | DS-E00-T11 | DONE | — | [Run CI on the version pull request without manual approval](epics/E00-repository-governance/T11-run-ci-on-version-pull-request.md) | — |
+| DS-E00-T12 | PLANNED | P3 | [Add the breaking change checklist to the release review](epics/E00-repository-governance/T12-add-breaking-change-checklist.md) | PB-E02-T09 |
 | DS-E01-T01 | DONE | — | [Require the Tailwind CSS peer dependency](epics/E01-package-contract/T01-require-tailwind-peer.md) | — |
 | DS-E01-T02 | READY | P2 | [Derive export lists from one source](epics/E01-package-contract/T02-derive-export-lists-from-one-source.md) | — |
 | DS-E01-T03 | PLANNED | P2 | [Generate the Tailwind theme from tokens](epics/E01-package-contract/T03-generate-theme-from-tokens.md) | DS-E03-T02 |

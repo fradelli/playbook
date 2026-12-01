@@ -16,6 +16,7 @@ Kaizen holds the most recent rules (design, architecture, documentation, pull re
 - Writing standard for rules, documents, and tasks, and its application to open tasks.
 - Progressive web app rules for offline behavior, service workers, and push.
 - Branch prefix per agent.
+- Review method and finding format for pull requests.
 
 ## Out of scope
 
@@ -34,6 +35,7 @@ Kaizen holds the most recent rules (design, architecture, documentation, pull re
 | PB-E02-T06 | KZ-E14-T01 | `standards/general/progressive-web-apps.md` holds the offline, service worker, and push rules |
 | PB-E02-T07 | PB-E02-T04 | `standards/general/branches-and-releases.md` defines branches, environments, promotion, hotfix, and changelog for apps |
 | PB-E02-T08 | PB-E02-T07 | Task branches start with `claude/` or `codex/`, after the agent that creates them |
+| PB-E02-T09 | — | `standards/general/pull-request-review.md` defines the review order, finding format, and severities |
 
 Status lives only in the project `README.md`.
 

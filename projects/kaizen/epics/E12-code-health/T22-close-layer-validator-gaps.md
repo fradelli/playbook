@@ -1,0 +1,72 @@
+---
+id: KZ-E12-T22
+epic: KZ-E12
+project: kaizen
+repository: fradelli/nextjs-kaizen-app
+depends_on: []
+---
+
+# Close the gaps in the layer boundary validator
+
+## Objective
+
+`pnpm structure:check` rejects every import that the architecture forbids between layers.
+
+## Context
+
+Checked on 2026-12-01 against `developer` (`eeb0bbf`), with one fixture per case:
+
+- The validator accepts a package import in `domain`, `process.env` in `domain`, a dynamic import of `data` in `ui`, and an `application` file that imports `ui`.
+- It reads imports with a regular expression and skips package names and `import()` calls.
+- It does not look for import cycles. `src/` had none at runtime.
+
+## Decisions
+
+- 2026-12-01, owner: private material seen elsewhere is a source of ideas only. The code is written from scratch.
+- 2026-12-01, owner: priority `P2`.
+
+## Inputs
+
+- `scripts/validate-layer-boundaries.mjs` — current rules.
+- `scripts/validate-layer-boundaries.test.mjs` — current fixtures.
+- `docs/architecture/TARGET-ARCHITECTURE.md` — sections "Domínio" and "Dependências permitidas".
+- `package.json` — scripts `structure:check` and `test:ci-scripts`, and the installed TypeScript version.
+
+## Deliverables
+
+- `scripts/validate-layer-boundaries.mjs` reading imports, exports, and `import()` calls with the TypeScript parser.
+- Rules for packages and `process.env` in `domain`, for `application` importing `ui`, and for runtime import cycles.
+- A list of known violations that fails when an entry no longer matches, if the new rules find any.
+- `scripts/validate-layer-boundaries.test.mjs` with one rejected and one accepted fixture for each new rule.
+
+## Subtasks
+
+- [ ] Replace the regular expression with the TypeScript parser.
+- [ ] Add the package and `process.env` rules for `domain`.
+- [ ] Reject every direction that the "Dependências permitidas" table does not list.
+- [ ] Detect runtime import cycles, ignoring type-only imports.
+- [ ] Add the fixtures.
+- [ ] Run the validator on `src/` and fix or list each violation found.
+
+## Validation
+
+- `pnpm structure:check` and `pnpm test:ci-scripts` pass.
+- Each of the four cases in `Context` fails `pnpm structure:check` when added to `src/`.
+- `data` importing `application` still passes.
+
+## Acceptance criteria
+
+- [ ] The validator rejects the four cases in `Context`.
+- [ ] The validator rejects a runtime import cycle and accepts a type-only one.
+- [ ] Each of `domain`, `application`, `data`, and `ui` has a rejected fixture for a direction missing from the "Dependências permitidas" table.
+- [ ] A known violation that no longer exists in the code fails the validator.
+
+## Out of scope
+
+- Files that only tests import.
+- Moving or renaming `scripts/`: KZ-E00-T19.
+- The layers of any separate API.
+
+## Result
+
+Not started.
