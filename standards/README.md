@@ -24,6 +24,7 @@ Each project declares the profile it follows. General rules apply to every proje
 - [Pull request standard](general/pull-requests.md): titles, branches, commits, body, validation, and merge.
 - [Dependency security remediation](general/dependency-security-remediation.md): audit failures and their remediation.
 - [Branches and releases](general/branches-and-releases.md): long-lived branches, environments, promotion, hotfixes, the optional `release` stage, and the changelog of deployed apps.
+- [Delivery pipeline contract](../docs/agents/delivery-pipeline.md): stages, skill catalog, skill template, and repository map. The skills are being built by [PB-E05](../projects/playbook/epics/E05-delivery-pipeline/README.md).
 - [Playbook integration](general/playbook-integration.md): the section each project repository copies, reading order, rule placement, status changes, and local setup.
 
 The pull request and dependency standards came from the former Sandicts shared docs in PB-E00-T02, without Jira. The [rule inventory](INVENTORY.md) compares them with the Kaizen versions.

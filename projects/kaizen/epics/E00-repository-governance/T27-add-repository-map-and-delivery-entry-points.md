@@ -30,7 +30,7 @@ A session in the Kaizen repository delivers a task through the shared pipeline.
 - `docs/agents/repository-map.json`.
 - `.claude/skills/deliver-task/SKILL.md` and `.agents/skills/deliver-task/SKILL.md`, pointing to the playbook clone.
 - `CLAUDE.md` and `AGENTS.md` with the pipeline entry.
-- `.gitignore` that keeps local skills ignored and versions only `deliver-task`.
+- `.gitignore` that keeps local skills ignored, versions only `deliver-task`, and ignores `.delivery/`.
 
 ## Subtasks
 

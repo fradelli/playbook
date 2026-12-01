@@ -7,22 +7,7 @@ Claude and Codex plan, refine, and deliver any task through the same ordered ski
 ## Context
 
 - Rules and gates exist, but each session chooses its own order of work.
-- The proposed stages, which PB-E05-T01 details:
-
-| Stage | Skill | Done when |
-| --- | --- | --- |
-| Plan a new task | `plan-task` | The task exists and no open task covers the same outcome |
-| Close the gaps | `refine-task` | The task meets the definition of ready |
-| Start | `start-task` | The branch, the baseline, and the status exist |
-| Plan the change | `plan-change` | Each criterion has files and checks, with no open decision |
-| Implement | `implement-change`, or the stack skill | The plan is done and nothing is outside it |
-| Test and document | `write-tests`, `write-documentation` | Each new behavior has a test that failed before, and its document matches |
-| Verify | `verify-change` | Each gate and criterion has evidence |
-| Record and propose | `write-changelog`, `open-pull-request` | The pull request describes the final diff and CI has a result |
-| Review | `review-pull-request` | No finding blocks the merge |
-| Finish | `finish-task` | After the merge, the roadmap holds the proven result |
-
-`deliver-task` runs the stages in order. Stack skills: `build-interface` and `change-component` for interfaces; `create-endpoint`, `add-integration`, `add-logging`, and `change-database` for C# APIs. `map-repository` writes the map that adapts the stages to a repository.
+- The [contract](../../../../docs/agents/delivery-pipeline.md) holds the stages, the skill catalog, and the repository map.
 
 ## Decisions
 
