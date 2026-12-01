@@ -10,6 +10,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { PROJECT_PREFIXES, parseFrontmatter } from "./roadmap-check.mjs";
 import { byPriority, computeTaskState, priorityOrder } from "./roadmap-task-state.mjs";
 import { attachOperations } from "./roadmap-operations.mjs";
+import { buildTaskPrompt } from "./roadmap-task-prompt.mjs";
 import { readOperations } from "./read-roadmap-operations.mjs";
 import { buildProjectMap, parseMapTables } from "./roadmap-map.mjs";
 
@@ -144,6 +145,7 @@ function readProject(repositoryRoot, project, prefix) {
         external: parseList(fields.external),
         id: fields.id,
         markdown: body,
+        objective: body.split(/^## Objective[ \t]*\r?\n/m)[1]?.split(/^## /m)[0].trim() || null,
         path: toPosix(relative(repositoryRoot, file)),
         priority: normalizePriority(index.tasks.get(fields.id)?.priority),
         project,
@@ -194,7 +196,12 @@ export function buildRoadmapData(repositoryRoot = process.cwd()) {
   }
 
   epics.sort((a, b) => a.id.localeCompare(b.id));
-  const tasks = computeTaskState(rawTasks).sort(byPriority);
+  const generatedAt = new Date().toISOString();
+  const checkpoints = new Map(active.map((block) => [block.task, block]));
+  const tasks = computeTaskState(rawTasks).sort(byPriority).map((task) => ({
+    ...task,
+    prompt: buildTaskPrompt(task, { checkpoint: checkpoints.get(task.id), generatedAt }),
+  }));
 
   for (const epic of epics) {
     const own = tasks.filter((task) => task.epic === epic.id);
@@ -254,7 +261,7 @@ export function buildRoadmapData(repositoryRoot = process.cwd()) {
     counts: countByStatus(tasks),
     documents,
     epics,
-    generatedAt: new Date().toISOString(),
+    generatedAt,
     priorityOrder,
     projects,
     repositoryUrl: pathToFileURL(resolve(repositoryRoot)).href,
