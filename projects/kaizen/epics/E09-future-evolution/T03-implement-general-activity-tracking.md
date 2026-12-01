@@ -3,7 +3,7 @@ id: KZ-E09-T03
 epic: KZ-E09
 project: kaizen
 repository: fradelli/nextjs-kaizen-app
-depends_on: [KZ-E09-T01]
+depends_on: [KZ-E09-T01, KZ-E14-T08]
 ---
 
 # Implement general activity logging
@@ -18,6 +18,11 @@ Allow logging and viewing general activities according to the contract approved 
 - `docs/architecture/TARGET-ARCHITECTURE.md`: architecture rules.
 - `prisma/models/platform.prisma`: model to extend.
 - `src/lib/security/workspace.ts`: fixed workspace resolution.
+- `docs/plans/pwa/OFFLINE-MAP.md`: section "Planned areas".
+
+## Expected behavior
+
+- Offline, an activity gets an ID on the device and goes to the queue as "waiting to sync". The server wins on an edited record, and an overlap is a warning. KZ-E09-T01 confirms the rules (`write offline`).
 
 ## Deliverables
 

@@ -18,8 +18,8 @@ privacy, contracts, risks, exact inputs, and success criterion.
 | Task    | Depends on                  | Outcome                                                       |
 | ------- | --------------------------- | ------------------------------------------------------------- |
 | KZ-E09-T01 | KZ-E08-T05                     | Scope for sleep and general activities designed               |
-| KZ-E09-T02 | KZ-E09-T01                     | Usable sleep tracking                                         |
-| KZ-E09-T03 | KZ-E09-T01                     | Usable general activity logging                               |
+| KZ-E09-T02 | KZ-E09-T01, KZ-E14-T08 | Usable sleep tracking                                         |
+| KZ-E09-T03 | KZ-E09-T01, KZ-E14-T08 | Usable general activity logging                               |
 | KZ-E09-T04 | KZ-E09-T02, KZ-E09-T03            | Sleep and activity journeys validated                         |
 | KZ-E09-T05 | KZ-E06-T05, KZ-E07-T05, KZ-E09-T04   | i18n architecture and English-first policy approved            |
 | KZ-E09-T06 | KZ-E09-T05                     | Product and canonical content internationalized               |

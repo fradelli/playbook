@@ -21,6 +21,11 @@ Migrate the four product journeys to the approved i18n catalog, using English as
 - `data/active.json`: active workout plan pointer.
 - `data/nutrition/active.json`: active nutrition plan.
 - `src/app/layout.tsx`: locale and metadata entry point.
+- `docs/plans/pwa/OFFLINE-MAP.md`: section "Planned areas".
+
+## Expected behavior
+
+- Offline, the shell shows the catalog of the chosen language, and the previous URLs open (`read offline`).
 
 ## Deliverables
 

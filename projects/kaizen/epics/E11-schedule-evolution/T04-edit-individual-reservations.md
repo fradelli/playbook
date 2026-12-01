@@ -21,6 +21,11 @@ Create the missing contracts to edit only the selected reservation, without movi
 - [src/features/schedule/data/schedule-writer.ts](https://github.com/fradelli/nextjs-kaizen-app/blob/developer/src/features/schedule/data/schedule-writer.ts) — schedule writes.
 - [src/features/schedule/ui/components/reservation-editor/reservation-editor.tsx](https://github.com/fradelli/nextjs-kaizen-app/blob/developer/src/features/schedule/ui/components/reservation-editor/reservation-editor.tsx) — reservation editor.
 - [docs/architecture/TARGET-ARCHITECTURE.md](https://github.com/fradelli/nextjs-kaizen-app/blob/developer/docs/architecture/TARGET-ARCHITECTURE.md) — apply the sections relevant to the change before editing code.
+- [docs/plans/pwa/OFFLINE-MAP.md](https://github.com/fradelli/nextjs-kaizen-app/blob/developer/docs/plans/pwa/OFFLINE-MAP.md) — section "Planned areas".
+
+## Expected behavior
+
+- Offline, moving and resizing a reservation are disabled with the reason, and an open editor keeps its values (`online-only`).
 
 ## Deliverables
 
