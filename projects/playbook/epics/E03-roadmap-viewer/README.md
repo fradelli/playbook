@@ -35,7 +35,7 @@ The interactive roadmap viewer built in Kaizen (`KZ-E00-T10` and `KZ-E00-T11`) r
 | PB-E03-T05 | PB-E03-T01 | The viewer draws its icons with Lucide, without installed packages |
 | PB-E03-T06 | PB-E03-T01 | Open pages follow changes to the viewer code and the commit, without a manual reload or restart, and `--host` opens the viewer to the local network |
 | PB-E03-T07 | PB-E03-T03 | The operational viewer has an approved behavior contract and implementation task sequence |
-| PB-E03-T08 | PB-E03-T07, DS-E01-T06 | Every viewer component, the tooltip included, comes from `@fradelli/ui` |
+| PB-E03-T08 | PB-E03-T07, DS-E01-T06, DS-E02-T09, DS-E02-T10, DS-E02-T11, DS-E02-T12 | Every viewer component, the tooltip included, comes from `@fradelli/ui` |
 
 | PB-E03-T09 | PB-E03-T07 | Task eligibility, ranking, and dependency impact use one deterministic domain implementation. |
 | PB-E03-T10 | PB-E03-T09 | Validated operational conditions explain why each task can start or finish. |

@@ -51,6 +51,10 @@ Imported on 2026-11-23 by [PB-E01-T01](../playbook/epics/E01-project-migration/T
 | DS-E02-T06 | PLANNED | P3 | [Evaluate visual regression testing](epics/E02-component-quality/T06-evaluate-visual-regression.md) | DS-E02-T05 |
 | DS-E02-T07 | READY | P2 | [Lint React hooks and JSX accessibility](epics/E02-component-quality/T07-lint-react-hooks-and-accessibility.md) | — |
 | DS-E02-T08 | READY | P3 | [Record the Button cursor change](epics/E02-component-quality/T08-record-button-cursor-change.md) | — |
+| DS-E02-T09 | READY | P1 | [Add an accessible search control](epics/E02-component-quality/T09-add-search-control.md) | — |
+| DS-E02-T10 | READY | P1 | [Add a single-selection segmented control](epics/E02-component-quality/T10-add-segmented-control.md) | — |
+| DS-E02-T11 | READY | P1 | [Add a stacked distribution bar](epics/E02-component-quality/T11-add-distribution-bar.md) | — |
+| DS-E02-T12 | READY | P1 | [Export the roadmap viewer Lucide icons](epics/E02-component-quality/T12-export-viewer-lucide-icons.md) | — |
 | DS-E03-T01 | READY | P2 | [Record the Mira-only component decision](epics/E03-mira-adoption/T01-record-mira-only-adr.md) | — |
 | DS-E03-T02 | PLANNED | P2 | [Add shadcn token aliases and recipe configuration](epics/E03-mira-adoption/T02-add-shadcn-token-aliases.md) | DS-E03-T01 |
 | DS-E03-T03 | PLANNED | P2 | [Migrate overlays to Base UI Mira](epics/E03-mira-adoption/T03-migrate-overlays-to-mira.md) | DS-E03-T01, DS-E03-T02 |
