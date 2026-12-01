@@ -3,7 +3,7 @@ id: KZ-E07-T02
 epic: KZ-E07
 project: kaizen
 repository: fradelli/nextjs-kaizen-app
-depends_on: [KZ-E04-T04, KZ-E07-T01]
+depends_on: [KZ-E04-T04, KZ-E07-T01, KZ-E14-T08]
 ---
 
 # Create the diet page for the day
@@ -18,6 +18,11 @@ Show the structure of the date, allow choosing the day type, and navigate with g
 - `docs/product/P0.md`: P0 product rules.
 - `src/features/nutrition/application/nutrition-dto.ts`: DTOs from KZ-E07-T01.
 - `src/app/dieta/page.tsx`: page to create or change.
+- `docs/plans/pwa/OFFLINE-MAP.md`: section "Planned areas".
+
+## Expected behavior
+
+- Offline, the plan of the day opens from the device with the date and time of the data, and the chosen day type goes to the queue as "waiting to sync". When another day type is already saved, both are shown and the user chooses (`write offline`).
 
 ## Deliverables
 
