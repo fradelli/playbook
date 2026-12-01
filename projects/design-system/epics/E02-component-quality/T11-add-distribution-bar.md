@@ -3,42 +3,75 @@ id: DS-E02-T11
 epic: DS-E02
 project: design-system
 repository: fradelli/design-system
-depends_on: []
+depends_on: [DS-E02-T10]
 ---
 
 # Add a stacked distribution bar
 
 ## Objective
 
-Segments reflect their share of the total. A text legend exposes each label and count. A zero total produces an explicit empty state without invalid widths.
+Publish a bar that shows how a total is divided between named parts.
+
+## Context
+
+- The roadmap viewer draws this bar by hand on the overview and epic pages.
+- The Mira catalog has no recipe for this bar. The `chart` recipe adds `recharts`.
+- DS-E02-T10 changes the same registration files, so it finishes first.
+
+## Decisions
+
+- 2026-12-01, maintainer: build the bar with package tokens as a recorded exception to the Mira recipes, without `recharts`.
 
 ## Inputs
 
-- `package.json` — public exports and existing dependencies.
-- `docs/governance/shared-ui-style.md` and `docs/governance/iconography.md` — Mira tokens and icon conventions.
-- [shadcn/ui Charts](https://ui.shadcn.com/docs/components/base/chart) — recipe reference.
-- `fradelli/playbook: viewer/app.js` and `fradelli/playbook: viewer/index.html` — consumer behavior.
+- `docs/governance/shared-ui-style.md` — "Recipe source" and "Semantic colors".
+- `docs/governance/component-admission.md` — "Required checklist".
+- `docs/governance/base-mira-catalog.md` — "Color swatch", the record of a custom primitive.
+- `src/components/color-swatch/index.tsx` — palette names and tokens.
+- `package.json` — `exports`.
+- `scripts/validate-package.mjs` — `expectedFiles` and the `--entrypoints` list.
+- `src/testing/public-exports.test.ts` and `src/testing/client-boundaries.test.ts` — reviewed lists.
+- `fradelli/playbook: viewer/app.js` — `stackedBar` and `statusLegend`, the behavior to replace.
+
+## Expected behavior
+
+- The width of each segment is its share of the total, and a part with zero has no segment.
+- The legend shows the label and the count of each part as text.
+- The consumer supplies the label, the count, and the palette color of each part.
+- A total of zero shows the empty text that the consumer supplies.
 
 ## Deliverables
 
-- A typed public package entry or additive exports on the existing entry.
-- A catalog example and a Changeset for the public API.
+- `src/components/distribution-bar/` with a public subpath and a test.
+- `src/stories/components/distribution-bar/DistributionBar.stories.tsx`.
+- The admission record in `docs/governance/base-mira-catalog.md`, with the exception and its reason.
+- A minor Changeset.
 
 ## Subtasks
 
-- [ ] Check the published types and the shadcn/ui reference before changing the package.
-- [ ] Expose the minimum API using the existing Mira tokens and icon conventions.
-- [ ] Record the manual browser result and run the existing package gates.
+- [ ] Answer the admission checklist, and record why the bar is a fundamental primitive.
+- [ ] Add the component with the palette names of ColorSwatch.
+- [ ] Test the segments, the legend, the accessible name, and the zero total.
+- [ ] Register the subpath in `package.json`, `scripts/validate-package.mjs`, and the two lists under `src/testing/`.
 
 ## Validation
 
-Run `npm run ci` and `npm run pack:check`. Inspect the catalog example at 320 and 390 px and verify the behavior below.
+- `npm run ci` passes, including `pack:check` with the new subpath.
+- The story at 390 and 320 px has no horizontal page scroll.
+- `git diff origin/main -- package.json` adds no entry under `dependencies`, `devDependencies`, or `peerDependencies`.
 
 ## Acceptance criteria
 
-- [ ] Segments reflect their share of the total. A text legend exposes each label and count. A zero total produces an explicit empty state without invalid widths.
-- [ ] The public package entry and declarations are present in the tarball.
+- [ ] `npm pack --dry-run` lists the declarations and the module of the component.
+- [ ] A test covers each line of "Expected behavior", and no width is `NaN` or infinite with a total of zero.
+- [ ] Every count is readable without color, in text or in the accessible name.
+- [ ] The source has no task status, project name, or other product term.
+
+## Out of scope
+
+- Axes, tooltips, animation, and other chart types.
+- The status names and the order of the viewer, which stay in the consumer.
 
 ## Result
 
-Pending.
+Not started.

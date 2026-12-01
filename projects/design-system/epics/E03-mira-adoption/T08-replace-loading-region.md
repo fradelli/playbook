@@ -3,7 +3,7 @@ id: DS-E03-T08
 epic: DS-E03
 project: design-system
 repository: fradelli/design-system
-depends_on: [DS-E03-T04, DS-E03-T06]
+depends_on: [DS-E03-T04, DS-E02-T10]
 ---
 
 # Replace LoadingRegion with Skeleton, Spinner, and Empty
@@ -19,7 +19,7 @@ LoadingRegion renders a `section` with `aria-busy` and a screen reader status me
 ## Inputs
 
 - `src/components/loading-region/index.tsx` — current API and accessibility behavior.
-- `src/components/skeleton/index.tsx` and `src/components/spinner/`, `src/components/empty/` — created by DS-E03-T06.
+- `src/components/skeleton/index.tsx` and `src/components/spinner/`, `src/components/empty/` — created by DS-E02-T10.
 
 ## Deliverables
 

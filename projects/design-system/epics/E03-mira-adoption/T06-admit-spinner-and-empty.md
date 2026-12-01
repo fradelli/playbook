@@ -40,4 +40,4 @@ Add the official Mira Spinner and Empty recipes needed to replace PendingButton 
 
 ## Result
 
-Not started.
+Cancelled on 2026-12-01: DS-E02-T10 admits Spinner and Empty with the other navigation and display recipes.

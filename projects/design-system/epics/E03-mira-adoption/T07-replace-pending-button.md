@@ -3,7 +3,7 @@ id: DS-E03-T07
 epic: DS-E03
 project: design-system
 repository: fradelli/design-system
-depends_on: [DS-E03-T05, DS-E03-T06]
+depends_on: [DS-E03-T05, DS-E02-T10]
 ---
 
 # Replace PendingButton with Button and Spinner
@@ -20,7 +20,7 @@ PendingButton wraps Button with a Phosphor `SpinnerGap` icon and has no shadcn e
 
 - `src/components/pending-button/index.tsx` — current API and accessibility behavior.
 - `src/stories/components/pending-button/PendingButton.stories.tsx`.
-- `src/components/spinner/` — created by DS-E03-T06.
+- `src/components/spinner/` — created by DS-E02-T10.
 
 ## Deliverables
 
