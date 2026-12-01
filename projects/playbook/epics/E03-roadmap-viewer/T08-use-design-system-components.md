@@ -3,7 +3,7 @@ id: PB-E03-T08
 epic: PB-E03
 project: playbook
 repository: fradelli/playbook
-depends_on: [PB-E03-T07, DS-E01-T06]
+depends_on: [PB-E03-T07, DS-E01-T06, DS-E02-T09, DS-E02-T10, DS-E02-T11, DS-E02-T12]
 ---
 
 # Use design system components in the roadmap viewer
@@ -25,6 +25,9 @@ Every interface component of the roadmap viewer, the tooltip included, is a `@fr
 - 2026-11-29, maintainer: install the package without a token; DS-E01-T06 makes it possible.
 - 2026-11-29, maintainer: rewrite the page in React. The viewer may need installed packages and a build; `npm run roadmap:check` may not.
 - Implementation choice: build with Vite after PB-E03-T07, preserving existing routes; new operational features follow the contract task sequence.
+
+- Use the exact public release that includes all four design system prerequisites. Verify its declarations and anonymous installation before starting the migration.
+- Use the existing gates and manual browser checks.
 
 ## Inputs
 
