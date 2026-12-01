@@ -51,21 +51,21 @@ Imported on 2026-11-23 by [PB-E01-T01](../playbook/epics/E01-project-migration/T
 | DS-E02-T06 | PLANNED | P3 | [Evaluate visual regression testing](epics/E02-component-quality/T06-evaluate-visual-regression.md) | DS-E02-T05 |
 | DS-E02-T07 | READY | P2 | [Lint React hooks and JSX accessibility](epics/E02-component-quality/T07-lint-react-hooks-and-accessibility.md) | — |
 | DS-E02-T08 | READY | P3 | [Record the Button cursor change](epics/E02-component-quality/T08-record-button-cursor-change.md) | — |
-| DS-E02-T09 | READY | P1 | [Add an accessible search control](epics/E02-component-quality/T09-add-search-control.md) | — |
-| DS-E02-T10 | READY | P1 | [Add a single-selection segmented control](epics/E02-component-quality/T10-add-segmented-control.md) | — |
-| DS-E02-T11 | READY | P1 | [Add a stacked distribution bar](epics/E02-component-quality/T11-add-distribution-bar.md) | — |
-| DS-E02-T12 | READY | P1 | [Export the roadmap viewer Lucide icons](epics/E02-component-quality/T12-export-viewer-lucide-icons.md) | — |
+| DS-E02-T09 | READY | P1 | [Add the Mira form and selection recipes](epics/E02-component-quality/T09-add-form-and-selection-recipes.md) | — |
+| DS-E02-T10 | PLANNED | P1 | [Add the Mira navigation and display recipes](epics/E02-component-quality/T10-add-navigation-and-display-recipes.md) | DS-E02-T09 |
+| DS-E02-T11 | PLANNED | P1 | [Add a stacked distribution bar](epics/E02-component-quality/T11-add-distribution-bar.md) | DS-E02-T10 |
+| DS-E02-T12 | READY | P1 | [Export the complete Lucide catalog](epics/E02-component-quality/T12-export-complete-lucide-catalog.md) | — |
 | DS-E03-T01 | READY | P2 | [Record the Mira-only component decision](epics/E03-mira-adoption/T01-record-mira-only-adr.md) | — |
 | DS-E03-T02 | PLANNED | P2 | [Add shadcn token aliases and recipe configuration](epics/E03-mira-adoption/T02-add-shadcn-token-aliases.md) | DS-E03-T01 |
 | DS-E03-T03 | PLANNED | P2 | [Migrate overlays to Base UI Mira](epics/E03-mira-adoption/T03-migrate-overlays-to-mira.md) | DS-E03-T01, DS-E03-T02 |
 | DS-E03-T04 | PLANNED | P2 | [Migrate basic primitives to Mira](epics/E03-mira-adoption/T04-migrate-basic-primitives-to-mira.md) | DS-E03-T01, DS-E03-T02 |
 | DS-E03-T05 | PLANNED | P2 | [Align adapted recipes with Mira](epics/E03-mira-adoption/T05-align-adapted-recipes.md) | DS-E03-T01, DS-E03-T02, DS-E02-T01 |
-| DS-E03-T06 | PLANNED | P2 | [Admit the Spinner and Empty recipes](epics/E03-mira-adoption/T06-admit-spinner-and-empty.md) | DS-E03-T01, DS-E03-T02 |
-| DS-E03-T07 | PLANNED | P2 | [Replace PendingButton with Button and Spinner](epics/E03-mira-adoption/T07-replace-pending-button.md) | DS-E03-T05, DS-E03-T06 |
-| DS-E03-T08 | PLANNED | P2 | [Replace LoadingRegion with Skeleton, Spinner, and Empty](epics/E03-mira-adoption/T08-replace-loading-region.md) | DS-E03-T04, DS-E03-T06 |
+| DS-E03-T06 | CANCELLED | — | [Admit the Spinner and Empty recipes](epics/E03-mira-adoption/T06-admit-spinner-and-empty.md) | DS-E03-T01, DS-E03-T02 |
+| DS-E03-T07 | PLANNED | P2 | [Replace PendingButton with Button and Spinner](epics/E03-mira-adoption/T07-replace-pending-button.md) | DS-E03-T05, DS-E02-T10 |
+| DS-E03-T08 | PLANNED | P2 | [Replace LoadingRegion with Skeleton, Spinner, and Empty](epics/E03-mira-adoption/T08-replace-loading-region.md) | DS-E03-T04, DS-E02-T10 |
 | DS-E03-T09 | PLANNED | P2 | [Replace StatusBadge with Badge variants](epics/E03-mira-adoption/T09-replace-status-badge.md) | DS-E03-T04 |
 | DS-E03-T10 | PLANNED | P2 | [Replace NavigationItem with Button rendering a link](epics/E03-mira-adoption/T10-replace-navigation-item.md) | DS-E03-T05 |
-| DS-E03-T11 | PLANNED | P2 | [Admit the Drawer, Textarea, InputGroup, and ButtonGroup recipes](epics/E03-mira-adoption/T11-admit-form-and-layout-recipes.md) | DS-E03-T03, DS-E03-T05 |
+| DS-E03-T11 | PLANNED | P2 | [Admit the Drawer recipe](epics/E03-mira-adoption/T11-admit-drawer-recipe.md) | DS-E03-T03, DS-E03-T05 |
 | DS-E03-T12 | PLANNED | P3 | [Choose a single icon library](epics/E03-mira-adoption/T12-choose-single-icon-library.md) | DS-E03-T01 |
 | DS-E04-T01 | PLANNED | P2 | [Publish the consolidated release](epics/E04-consumer-release/T01-publish-consolidated-release.md) | DS-E01-T01, DS-E02-T02, DS-E02-T03, DS-E03-T03, DS-E03-T04, DS-E03-T05, DS-E03-T07, DS-E03-T08, DS-E03-T09, DS-E03-T10, Maintainer merges the version PR |
 | DS-E04-T02 | PLANNED | P2 | [Hand off the release to consumers](epics/E04-consumer-release/T02-hand-off-release-to-consumers.md) | DS-E04-T01 |

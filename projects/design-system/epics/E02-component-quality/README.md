@@ -11,6 +11,9 @@ Existing components are accessible, consistent, and fully cataloged before and d
 - Dark variant and CSS layers.
 - Semantic pastel tokens for ColorSwatch.
 - Stories, naming, and visual regression.
+- New form, selection, navigation, and display components from the Mira recipes.
+- A distribution bar, as a recorded exception to the Mira recipes.
+- The complete Lucide catalog.
 
 ## Out of scope
 
@@ -28,10 +31,10 @@ Existing components are accessible, consistent, and fully cataloged before and d
 | [DS-E02-T06](T06-evaluate-visual-regression.md)          | DS-E02-T05    | Visual regression decision recorded         |
 | [DS-E02-T07](T07-lint-react-hooks-and-accessibility.md) | — | Hook and JSX accessibility rules in lint |
 | [DS-E02-T08](T08-record-button-cursor-change.md) | — | Button cursor decided and announced |
-| [DS-E02-T09](T09-add-search-control.md) | — | Add an accessible search control |
-| [DS-E02-T10](T10-add-segmented-control.md) | — | Add a single-selection segmented control |
-| [DS-E02-T11](T11-add-distribution-bar.md) | — | Add a stacked distribution bar |
-| [DS-E02-T12](T12-export-viewer-lucide-icons.md) | — | Export the roadmap viewer Lucide icons |
+| [DS-E02-T09](T09-add-form-and-selection-recipes.md) | — | Textarea, InputGroup, Combobox, Toggle, ToggleGroup, and ButtonGroup published |
+| [DS-E02-T10](T10-add-navigation-and-display-recipes.md) | DS-E02-T09 | Tabs, Breadcrumb, Pagination, Avatar, Spinner, and Empty published |
+| [DS-E02-T11](T11-add-distribution-bar.md) | DS-E02-T10 | Distribution bar published |
+| [DS-E02-T12](T12-export-complete-lucide-catalog.md) | — | Every Lucide icon available from the package |
 
 Status lives only in the project `README.md`.
 
