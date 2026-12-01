@@ -40,7 +40,7 @@ One approved contract says which skill runs at each stage of a task, what it rec
 
 ## Subtasks
 
-- [ ] Write the stage table from the proposal in [PB-E05](README.md): trigger, input, output, done condition, and failure path of each stage.
+- [ ] Write the stage table: trigger, input, output, done condition, and failure path of each stage.
 - [ ] Decide which stages a documentation-only task skips.
 - [ ] Mark each skill in the catalog as planned or available. Each task that delivers a skill marks it as available.
 - [ ] Write the skill template: one role, when to use it, when not to, inputs, steps, done condition, output, and links to the standards. A skill links to a rule and never copies it.

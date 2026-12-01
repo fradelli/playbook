@@ -30,6 +30,8 @@ Every delivery opens with a known baseline and closes with proven results in the
 - `docs/agents/workflows/start-task.md`, with entry points in `.claude/skills/start-task/SKILL.md` and `.agents/skills/start-task/SKILL.md`.
 - `docs/agents/workflows/finish-task.md`, with entry points in `.claude/skills/finish-task/SKILL.md` and `.agents/skills/finish-task/SKILL.md`.
 
+- `.gitignore` with `.delivery/`.
+
 ## Subtasks
 
 - [ ] `map-repository`: write the map from facts read in the repository, and never read a secret file.

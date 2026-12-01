@@ -26,6 +26,7 @@ A session in the Suna frontend repository delivers a task through the shared pip
 - `docs/agents/repository-map.json`.
 - `.claude/skills/deliver-task/SKILL.md` and `.agents/skills/deliver-task/SKILL.md`, pointing to the playbook clone.
 - `CLAUDE.md` and `AGENTS.md` with the pipeline entry.
+- `.gitignore` and `.prettierignore` with `.delivery/`.
 
 ## Subtasks
 

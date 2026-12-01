@@ -29,11 +29,13 @@ A script rejects a skill or repository map that does not follow the pipeline con
 - `scripts/skill-check.mjs` and `scripts/skill-check.test.mjs`.
 - `package.json` with `skill:check`, and the new test file in `test`.
 - `.github/workflows/roadmap-check.yml` running `skill:check`.
+- `docs/agents/workflows/update-roadmap.md` in the skill template.
 
 ## Subtasks
 
 - [ ] Check that each skill marked as available in the catalog has one workflow and both entry points, and that no entry point is outside the catalog.
 - [ ] Check the frontmatter, the template sections, and the relative links.
+- [ ] Rewrite `docs/agents/workflows/update-roadmap.md` in the skill template, without changing its rules.
 - [ ] Check a repository map against the schema, with the path as an argument.
 - [ ] Reject local absolute paths in skills and maps.
 - [ ] Add one rejected fixture for each rule.
