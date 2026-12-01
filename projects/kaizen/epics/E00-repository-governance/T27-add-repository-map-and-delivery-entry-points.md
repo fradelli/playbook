@@ -18,7 +18,7 @@ A session in the Kaizen repository delivers a task through the shared pipeline.
 
 ## Inputs
 
-- `fradelli/playbook: docs/agents/workflows/deliver-task.md` — stage contract and repository map.
+- `fradelli/playbook: docs/agents/delivery-pipeline.md` — stage contract and repository map.
 - `fradelli/playbook: docs/agents/workflows/map-repository.md` — how to write the map.
 - `fradelli/playbook: standards/general/playbook-integration.md` — pipeline entry.
 - `CLAUDE.md` — context route and validation.

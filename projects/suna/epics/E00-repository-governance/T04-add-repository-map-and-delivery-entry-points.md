@@ -14,7 +14,7 @@ A session in the Suna frontend repository delivers a task through the shared pip
 
 ## Inputs
 
-- `fradelli/playbook: docs/agents/workflows/deliver-task.md` — stage contract and repository map.
+- `fradelli/playbook: docs/agents/delivery-pipeline.md` — stage contract and repository map.
 - `fradelli/playbook: docs/agents/workflows/map-repository.md` — how to write the map.
 - `fradelli/playbook: standards/general/playbook-integration.md` — pipeline entry.
 - `CLAUDE.md` — created by SU-E00-T01.
