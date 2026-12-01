@@ -3,7 +3,7 @@ id: KZ-E12-T22
 epic: KZ-E12
 project: kaizen
 repository: fradelli/nextjs-kaizen-app
-depends_on: []
+depends_on: [KZ-E00-T27]
 ---
 
 # Close the gaps in the layer boundary validator
@@ -24,6 +24,7 @@ Checked on 2026-12-01 against `developer` (`eeb0bbf`), with one fixture per case
 
 - 2026-12-01, owner: private material seen elsewhere is a source of ideas only. The code is written from scratch.
 - 2026-12-01, owner: priority `P2`.
+- 2026-12-01, owner: this task is the pilot of the [delivery pipeline](../../../playbook/epics/E05-delivery-pipeline/README.md).
 
 ## Inputs
 
@@ -47,6 +48,7 @@ Checked on 2026-12-01 against `developer` (`eeb0bbf`), with one fixture per case
 - [ ] Detect runtime import cycles, ignoring type-only imports.
 - [ ] Add the fixtures.
 - [ ] Run the validator on `src/` and fix or list each violation found.
+- [ ] Record in `Result` each pipeline stage, owner interruption, and review round.
 
 ## Validation
 
