@@ -1,3 +1,4 @@
+import { buildTaskPrompt } from "./roadmap-task-prompt.mjs";
 import { attachOperations, parseOperations } from "./roadmap-operations.mjs";
 import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -236,6 +237,36 @@ test("validates operational conditions and exact legacy mappings", () => {
   assert.throws(() => parseOperations('{"schemaVersion":2,"conditions":[]}', tasks), /schemaVersion 1/);
 });
 
+test("selects prompt actions from eligibility and canonical status", () => {
+  const base = {
+    id: "DS-E04-T01", title: "Publish", repository: "fradelli/design-system",
+    path: "projects/design-system/epics/E04-release/T01-publish.md",
+    objective: "Publish a release.", startConditions: [], completionConditions: [], pending: [],
+  };
+  const condition = { id: "review", state: "unknown", reason: "A revisão está pendente.", action: "Verifique a revisão." };
+  for (const [status, patch, expected] of [
+    ["READY", { canStart: true }, "start"],
+    ["READY", { startConditions: [condition] }, "verify"],
+    ["PLANNED", { pending: ["DS-E04-T02"] }, "verify"],
+    ["PLANNED", {}, "review_readiness"],
+    ["IN_PROGRESS", { startConditions: [condition] }, "resume"],
+    ["BLOCKED", { startConditions: [condition] }, "investigate"],
+    ["DONE", { startConditions: [condition] }, "review_evidence"],
+    ["CANCELLED", {}, "review_evidence"],
+  ]) {
+    const task = Object.freeze({ ...base, status, ...patch });
+    const prompt = buildTaskPrompt(task);
+    assert.equal(prompt.intent, expected);
+    assert.match(prompt.text, /roadmap atual antes de agir/);
+    assert.match(prompt.text, /apenas com evidência suficiente/);
+    assert.doesNotMatch(prompt.text, /Branch registrada|Responsável:|undefined/);
+  }
+  const { text } = buildTaskPrompt({ ...base, status: "READY", startConditions: [condition] });
+  assert.match(text, /review \(estado desconhecido\)/);
+  assert.match(text, /Verifique a revisão/);
+  assert.match(text, /Copiar este prompt não resolve nenhuma condição/);
+});
+
 describe("buildRoadmapData", () => {
   beforeEach(() => {
     root = mkdtempSync(join(tmpdir(), "roadmap-view-"));
@@ -261,6 +292,22 @@ describe("buildRoadmapData", () => {
   });
 
   afterEach(() => rmSync(root, { force: true, recursive: true }));
+
+  test("publishes a cross-repository prompt with its actual checkpoint and snapshot time", () => {
+    write("projects/design-system/ACTIVE.md", [
+      "# Active task", "", "- **Task:** DS-E04-T01 — Publish", "- **Status:** IN_PROGRESS",
+      "- **Branch:** codex/DS-E04-T01-publish", "- **Next action:** publish.",
+    ].join("\n"));
+    const snapshot = buildRoadmapData(root);
+    const task = snapshot.tasks.find(({ id }) => id === "DS-E04-T01");
+    assert.equal(task.prompt.intent, "resume");
+    assert.ok(task.prompt.text.includes("Tarefa no playbook (fradelli/playbook): " + task.path));
+    assert.match(task.prompt.text, /Repositório de execução: fradelli\/x/);
+    assert.match(task.prompt.text, /Objetivo: Text\./);
+    assert.match(task.prompt.text, /Próxima ação registrada: publish\./);
+    assert.match(task.prompt.text, /Branch registrada: codex\/DS-E04-T01-publish/);
+    assert.ok(task.prompt.text.includes(snapshot.generatedAt));
+  });
 
   test("reads every project, its active blocks, and the standards", () => {
     const data = buildRoadmapData(root);

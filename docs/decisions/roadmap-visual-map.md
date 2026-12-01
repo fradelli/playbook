@@ -134,6 +134,8 @@ Se houver dúvida que impeça uma decisão correta, explique a dúvida e me perg
 
 Include the canonical playbook task path and target repository separately when they differ. Include the snapshot revision or generation timestamp as context, never as evidence of current eligibility. For resume, include the recorded branch and checkpoint; for verification, name each relevant condition and prohibit treating the copy action as resolution. Do not synthesize a missing owner, branch, or runtime session.
 
+Each task exposes `prompt.intent` and `prompt.text` using the snapshot's `generatedAt`. The six intent values are `start`, `resume`, `verify`, `review_readiness`, `investigate`, and `review_evidence`. Tasks with unmet task dependencies use `verify` unless they are active, blocked, or closed.
+
 Clipboard success appears only after the write succeeds. On denied or unavailable clipboard access, show selectable prompt text with a manual-copy action. This is required for HTTP access from another computer, where clipboard APIs may be unavailable. Use a polite live region for feedback and keep copying idempotent.
 
 ## 7. Live update contract
