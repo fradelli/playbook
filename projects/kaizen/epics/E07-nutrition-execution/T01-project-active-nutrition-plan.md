@@ -3,7 +3,7 @@ id: KZ-E07-T01
 epic: KZ-E07
 project: kaizen
 repository: fradelli/nextjs-kaizen-app
-depends_on: [KZ-E05-T05]
+depends_on: [KZ-E05-T05, KZ-E16-T01]
 ---
 
 # Project the diet and the day's execution
@@ -11,6 +11,10 @@ depends_on: [KZ-E05-T05]
 ## Objective
 
 Create server-side projections, separate for the public plan and for the operational diet of the date in the fixed workspace.
+
+## Decisions
+
+- 2026-11-30, owner: nutrition starts in the C# API. KZ-E16-T01 rewrites this task before it starts.
 
 ## Inputs
 

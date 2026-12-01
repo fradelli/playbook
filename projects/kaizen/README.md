@@ -29,6 +29,8 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E12 | READY | [Technical code health](epics/E12-code-health/README.md) | Code aligned with the architecture after the technical audit |
 | KZ-E13 | IN_PROGRESS | [Installable web app](epics/E13-installable-web-app/README.md) | Transparent browser icon and a mobile hint to add Kaizen to the home screen |
 | KZ-E14 | IN_PROGRESS | [Progressive web app](epics/E14-progressive-web-app/README.md) | Installed Kaizen works offline as its offline map allows and sends workout reminders |
+| KZ-E15 | READY | [Accounts and C# API](epics/E15-accounts-and-csharp-api/README.md) | Invited people sign in through a C# API and reach only their own workspace |
+| KZ-E16 | PLANNED | [Backend migration to C#](epics/E16-backend-migration/README.md) | Every area reads and writes through the C# API |
 
 ## Tasks
 
@@ -120,16 +122,17 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E06-T24 | DONE | — | [Choose a warm-up and reschedule activities that have not started](epics/E06-training-execution/T24-select-preparation-and-reschedule-activities.md) | KZ-E06-T12, KZ-E06-T19 |
 | KZ-E06-T25 | DONE | — | [Add and edit activity modals with a local draft](epics/E06-training-execution/T25-activity-editor-modals-and-drafts.md) | KZ-E06-T24 |
 | KZ-E06-T26 | DONE | — | [Independent set execution and history](epics/E06-training-execution/T26-set-execution.md) | KZ-E06-T03, KZ-E09-T09 |
-| KZ-E07-T01 | PLANNED | P2 | [Project the diet and the day's execution](epics/E07-nutrition-execution/T01-project-active-nutrition-plan.md) | KZ-E05-T05 |
+| KZ-E07-T01 | PLANNED | P2 | [Project the diet and the day's execution](epics/E07-nutrition-execution/T01-project-active-nutrition-plan.md) | KZ-E05-T05, KZ-E16-T01 |
 | KZ-E07-T02 | PLANNED | P2 | [Create the diet page for the day](epics/E07-nutrition-execution/T02-create-nutrition-page.md) | KZ-E04-T04, KZ-E07-T01 |
 | KZ-E07-T03 | PLANNED | P2 | [Record choices, adherence, and comments](epics/E07-nutrition-execution/T03-record-meal-execution.md) | KZ-E07-T02 |
 | KZ-E07-T04 | PLANNED | P2 | [Show safety and provenance](epics/E07-nutrition-execution/T04-show-nutrition-safety.md) | KZ-E07-T03 |
 | KZ-E07-T05 | PLANNED | P2 | [Validate the nutrition flow](epics/E07-nutrition-execution/T05-validate-nutrition-flow.md) | KZ-E07-T04 |
-| KZ-E08-T01 | PLANNED | P2 | [Publish preview](epics/E08-personal-release/T01-deploy-preview.md) | KZ-E06-T05, KZ-E07-T05 |
-| KZ-E08-T02 | PLANNED | P2 | [Validate public exposure](epics/E08-personal-release/T02-protect-access.md) | KZ-E08-T01 |
+| KZ-E08-T01 | PLANNED | P2 | [Publish preview](epics/E08-personal-release/T01-deploy-preview.md) | KZ-E06-T05, KZ-E07-T05, KZ-E15-T07, KZ-E15-T08 |
+| KZ-E08-T02 | PLANNED | P2 | [Validate access control](epics/E08-personal-release/T02-protect-access.md) | KZ-E08-T01 |
 | KZ-E08-T03 | PLANNED | P2 | [Prepare production](epics/E08-personal-release/T03-prepare-production.md) | KZ-E08-T02, KZ-E05-T05 |
-| KZ-E08-T04 | PLANNED | P2 | [Validate operations and rollback](epics/E08-personal-release/T04-validate-operations-and-rollback.md) | KZ-E08-T03 |
+| KZ-E08-T04 | PLANNED | P2 | [Validate operations and rollback](epics/E08-personal-release/T04-validate-operations-and-rollback.md) | KZ-E08-T03, KZ-E08-T06 |
 | KZ-E08-T05 | PLANNED | P2 | [Release the personal MVP](epics/E08-personal-release/T05-release-personal-mvp.md) | KZ-E08-T04 |
+| KZ-E08-T06 | PLANNED | P2 | [Prepare the API production](epics/E08-personal-release/T06-prepare-api-production.md) | KZ-E08-T02, KZ-E15-T08 |
 | KZ-E09-T01 | PLANNED | P3 | [Design sleep and general activities](epics/E09-future-evolution/T01-design-sleep-and-general-activities.md) | KZ-E08-T05 |
 | KZ-E09-T02 | PLANNED | P3 | [Implement sleep tracking](epics/E09-future-evolution/T02-implement-sleep-tracking.md) | KZ-E09-T01 |
 | KZ-E09-T03 | PLANNED | P3 | [Implement general activity logging](epics/E09-future-evolution/T03-implement-general-activity-tracking.md) | KZ-E09-T01 |
@@ -186,5 +189,15 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E14-T03 | PLANNED | P0 | [Add the service worker and the offline app shell](epics/E14-progressive-web-app/T03-add-service-worker.md) | KZ-E14-T01, KZ-E13-T02 |
 | KZ-E14-T04 | PLANNED | P0 | [Subscribe to push notifications](epics/E14-progressive-web-app/T04-subscribe-to-push.md) | KZ-E14-T03 |
 | KZ-E14-T05 | PLANNED | P0 | [Send workout reminders](epics/E14-progressive-web-app/T05-send-workout-reminders.md) | KZ-E14-T04 |
+| KZ-E15-T01 | READY | P1 | [Define the C# API architecture](epics/E15-accounts-and-csharp-api/T01-define-csharp-api-architecture.md) | — |
+| KZ-E15-T02 | PLANNED | P1 | [Create the C# API repository](epics/E15-accounts-and-csharp-api/T02-create-csharp-api-repository.md) | KZ-E15-T01, Owner creates the API repository |
+| KZ-E15-T03 | PLANNED | P1 | [Implement accounts and sessions](epics/E15-accounts-and-csharp-api/T03-implement-accounts-and-sessions.md) | KZ-E15-T02 |
+| KZ-E15-T04 | PLANNED | P1 | [Implement magic link and Google sign-in](epics/E15-accounts-and-csharp-api/T04-implement-sign-in-methods.md) | KZ-E15-T03 |
+| KZ-E15-T05 | PLANNED | P1 | [Link workspaces to accounts](epics/E15-accounts-and-csharp-api/T05-link-workspaces-to-accounts.md) | KZ-E15-T01 |
+| KZ-E15-T06 | PLANNED | P1 | [Add sign-in to the web app](epics/E15-accounts-and-csharp-api/T06-add-sign-in-to-web-app.md) | KZ-E15-T04 |
+| KZ-E15-T07 | PLANNED | P1 | [Require a session for workspace data](epics/E15-accounts-and-csharp-api/T07-require-session-for-workspace-data.md) | KZ-E15-T05, KZ-E15-T06 |
+| KZ-E15-T08 | PLANNED | P1 | [Publish the API preview](epics/E15-accounts-and-csharp-api/T08-publish-api-preview.md) | KZ-E15-T04, Owner approves the API hosting |
+| KZ-E15-T09 | PLANNED | P1 | [Add accounts and sessions to the offline map](epics/E15-accounts-and-csharp-api/T09-add-accounts-to-offline-map.md) | KZ-E15-T01 |
+| KZ-E16-T01 | PLANNED | P2 | [Plan the backend migration by area](epics/E16-backend-migration/T01-plan-migration-by-area.md) | KZ-E15-T01 |
 
 When a task finishes, the Kaizen repository also records it in its `CHANGELOG.md`.
