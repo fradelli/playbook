@@ -44,7 +44,7 @@ Deliver an API that builds, tests, and runs locally with the approved layers and
 
 ## Validation
 
-- `dotnet format --verify-no-changes`, `dotnet build -warnaserror`, and `dotnet test` pass.
+- The approved format check, `dotnet build -warnaserror`, and `dotnet test` pass.
 - The migration applies to an empty PostgreSQL and changes no Prisma table.
 - A missing required setting stops the API with an error that shows no value.
 

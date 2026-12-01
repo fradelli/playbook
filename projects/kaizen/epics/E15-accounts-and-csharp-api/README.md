@@ -14,6 +14,7 @@ An invited person signs in to Kaizen through a new C# API and reads and changes 
 
 - 2026-11-30, owner: Kaizen comes first. Suna stays in NestJS for now.
 - 2026-11-30, owner: the C# API is the definitive Kaizen API, and authentication is its first module. No service exists only for authentication.
+- 2026-12-01, owner: one deployable API, with no separate backend for frontend and no microservices.
 - 2026-11-30, owner: every task of this epic is `P1`.
 
 ## Scope
@@ -35,7 +36,7 @@ An invited person signs in to Kaizen through a new C# API and reads and changes 
 
 | Task | Depends on | Outcome |
 | --- | --- | --- |
-| [KZ-E15-T01](T01-define-csharp-api-architecture.md) | Owner sends the prior C# API architecture | The C# API architecture and the sign-in design are approved |
+| [KZ-E15-T01](T01-define-csharp-api-architecture.md) | — | The C# API architecture and the sign-in design are approved |
 | [KZ-E15-T02](T02-create-csharp-api-repository.md) | KZ-E15-T01, Owner creates the API repository | The API builds, tests, and runs locally |
 | [KZ-E15-T03](T03-implement-accounts-and-sessions.md) | KZ-E15-T02 | The API creates, renews, and revokes sessions |
 | [KZ-E15-T04](T04-implement-sign-in-methods.md) | KZ-E15-T03 | Invited people sign in with a magic link or Google |
