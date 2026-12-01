@@ -150,9 +150,9 @@ Shared rules live in `standards/`. A rule that applies to one product only stays
 
 ## Validation
 
-Run `npm run roadmap:check` before every commit, including the daily status commit on `main`. CI runs it, its tests (`npm test`), and `git diff --check` on every pull request and every push to `main`. It needs Node.js 24 and no installed packages.
+Run `npm run roadmap:check` before every commit, including the daily status commit on `main`. Run `npm run skill:check` when a change touches a skill, a workflow, the [delivery pipeline contract](delivery-pipeline.md), or a repository map. CI runs both, their tests (`npm test`), and `git diff --check` on every pull request and every push to `main`. They need Node.js 24 and no installed packages.
 
-The check enforces:
+The roadmap check enforces:
 
 - IDs unique and with the right prefix for `project`; `epic` and the file name match the ID and the epic folder.
 - Every dependency exists (including across projects) and there are no cycles.

@@ -154,6 +154,18 @@ Example:
 - Use a stack skill only when the catalog marks it as available. Until then, `implement-change` does the work with the rules of the change type.
 - A path that no change type matches uses the repository instructions, and `plan-change` reports the gap in the map.
 
+## Check
+
+`npm run skill:check` rejects a catalog, skill, or map that breaks this contract:
+
+| Command | Checks |
+| --- | --- |
+| `npm run skill:check` | The catalog, the workflow and entry points of each available skill, and the map of the playbook when it has one |
+| `npm run skill:check -- <map file>` | One repository map |
+| `npm run skill:check -- <repository root>` | The map of a repository, the documents it names, and its `deliver-task` entry points |
+
+It checks structure: sections, links, frontmatter, schema, and local absolute paths. It does not judge the text.
+
 ## Reaching the skills from another repository
 
 - Each project repository has one entry point per agent, `deliver-task`, that points to the playbook clone. It holds no procedure.
