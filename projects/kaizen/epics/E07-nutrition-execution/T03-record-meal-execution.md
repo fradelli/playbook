@@ -19,6 +19,11 @@ Present the approved options and record the actual outcome of each meal.
 - `data/nutrition/active.json`: approved options and quantities.
 - `src/lib/security/authorization.ts`: authorization of mutations.
 - `src/features/nutrition/`: feature code from KZ-E07-T01 and KZ-E07-T02.
+- `docs/plans/pwa/OFFLINE-MAP.md`: section "Planned areas".
+
+## Expected behavior
+
+- Offline, each meal is recorded on its own and goes to the queue as "waiting to sync". The last record of the same meal wins with the same plan version; with another plan version, the user chooses (`write offline`).
 
 ## Deliverables
 

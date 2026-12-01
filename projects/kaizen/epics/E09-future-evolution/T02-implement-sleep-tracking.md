@@ -3,7 +3,7 @@ id: KZ-E09-T02
 epic: KZ-E09
 project: kaizen
 repository: fradelli/nextjs-kaizen-app
-depends_on: [KZ-E09-T01]
+depends_on: [KZ-E09-T01, KZ-E14-T08]
 ---
 
 # Implement sleep tracking
@@ -18,6 +18,11 @@ Allow logging and viewing sleep according to the contract approved in KZ-E09-T01
 - `docs/architecture/TARGET-ARCHITECTURE.md`: architecture rules.
 - `prisma/models/platform.prisma`: model to extend.
 - `src/lib/security/workspace.ts`: fixed workspace resolution.
+- `docs/plans/pwa/OFFLINE-MAP.md`: section "Planned areas".
+
+## Expected behavior
+
+- Offline, a sleep record goes to the queue as "waiting to sync", and the last record of the same night wins. KZ-E09-T01 confirms the key and whether the data may stay on the device (`write offline`).
 
 ## Deliverables
 

@@ -20,6 +20,11 @@ Show the version, origin, unknowns, and caveats of the nutrition content.
 - `docs/guides/NUTRITION.md`: nutrition guide.
 - `docs/migration/MIGRATION-MANIFEST.md`: origin of the migrated content.
 - `src/features/nutrition/`: feature code.
+- `docs/plans/pwa/OFFLINE-MAP.md`: section "Planned areas".
+
+## Expected behavior
+
+- Offline, the notices and the provenance are shown with the plan stored on the device (`read offline`).
 
 ## Deliverables
 

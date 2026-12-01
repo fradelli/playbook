@@ -19,7 +19,7 @@ Make installed Kaizen open without a connection and move users to a new version 
 
 ## Inputs
 
-- `docs/plans/pwa/OFFLINE-MAP.md` — which pages and data the shell caches.
+- `docs/plans/pwa/OFFLINE-MAP.md` — which pages the shell caches: rows `src/app/page.tsx`, `src/app/@workout/page.tsx`, `src/app/nutrition/page.tsx`, and `src/app/foundations/page.tsx`.
 - `src/app/manifest.webmanifest` and `src/app/layout.tsx` — manifest and metadata from KZ-E13.
 - `next.config.ts` — where the service worker build is registered.
 - `src/components/shared/app-shell/app-shell.tsx` — where the offline and update notices are mounted.
@@ -27,7 +27,7 @@ Make installed Kaizen open without a connection and move users to a new version 
 
 ## Expected behavior
 
-- Opened offline, installed Kaizen shows the app shell and the pages the map marks as offline.
+- Opened offline, installed Kaizen starts at `/` and shows the `/workout` shell; `/nutrition` shows its shell. The data of each area comes with KZ-E14-T06 and KZ-E14-T07.
 - A page the map marks as `online-only` shows an offline notice instead of a browser error.
 - When a new version is deployed, a notice offers to reload; reloading activates the new service worker.
 
@@ -41,7 +41,7 @@ Make installed Kaizen open without a connection and move users to a new version 
 
 - [ ] Confirm the service worker tool with the owner and record it in `Decisions`.
 - [ ] Precache the shell and the static assets, and add the offline fallback page.
-- [ ] Cache only the data the map marks as `read offline`, with a version in the cache name.
+- [ ] Cache only the app shell and the static assets, with a version in the cache name. User data goes to the device store of KZ-E14-T06, as the map decides.
 - [ ] Show the update notice when a waiting service worker exists.
 - [ ] Record the change in `CHANGELOG.md`.
 

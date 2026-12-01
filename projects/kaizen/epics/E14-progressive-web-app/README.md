@@ -8,7 +8,8 @@ Installed Kaizen opens without a connection, keeps every area working offline as
 
 - 2026-11-28, owner: this epic is a priority. Until [PB-E04-T01](../../../playbook/epics/E04-task-priority/T01-add-task-priority.md) adds priority levels, `ACTIVE.md` names it as the next candidate.
 - Kaizen has `src/app/manifest.webmanifest` and no service worker. [KZ-E13](../E13-installable-web-app/README.md) makes it installable; this epic adds offline use and push.
-- What works offline is not decided yet. KZ-E14-T01 maps every built and planned area first; built areas may need a redesign, and planned areas are designed offline from the start.
+- 2026-11-30, owner: `fradelli/nextjs-kaizen-app: docs/plans/pwa/OFFLINE-MAP.md` is approved and says what works offline. KZ-E14-T03 and KZ-E14-T06 to KZ-E14-T11 implement it for the built areas; planned areas are designed offline from the start, in their own tasks.
+- 2026-12-01: the map assumes access without login. [KZ-E15](../E15-accounts-and-csharp-api/README.md) adds accounts, [KZ-E15-T09](../E15-accounts-and-csharp-api/T09-add-accounts-to-offline-map.md) adds their rules to the map, and [KZ-E16](../E16-backend-migration/README.md) moves the backend to the C# API. Open decision, recorded in [KZ-E15](../E15-accounts-and-csharp-api/README.md): whether the write queue waits for KZ-E15-T09.
 
 ## Scope
 
@@ -31,6 +32,12 @@ Installed Kaizen opens without a connection, keeps every area working offline as
 | [KZ-E14-T03](T03-add-service-worker.md) | KZ-E14-T01, KZ-E13-T02 | Installed Kaizen opens offline and updates to new versions |
 | [KZ-E14-T04](T04-subscribe-to-push.md) | KZ-E14-T03 | The user can turn push notifications on and off |
 | [KZ-E14-T05](T05-send-workout-reminders.md) | KZ-E14-T04 | A planned workout triggers a reminder on the user's devices |
+| [KZ-E14-T06](T06-show-schedule-offline.md) | KZ-E14-T03 | The schedule and the task lists open offline with the last data seen |
+| [KZ-E14-T07](T07-open-workouts-offline.md) | KZ-E14-T03, KZ-E14-T06 | The workouts of today and tomorrow open offline before they are visited |
+| [KZ-E14-T08](T08-queue-offline-writes.md) | KZ-E14-T03, KZ-E14-T06 | Writes made offline wait on the device and are sent when the connection returns |
+| [KZ-E14-T09](T09-finish-workouts-offline.md) | KZ-E14-T03, KZ-E14-T07, KZ-E14-T08 | A workout finished offline syncs for up to 7 days |
+| [KZ-E14-T10](T10-create-and-check-tasks-offline.md) | KZ-E14-T03, KZ-E14-T06, KZ-E14-T08 | A task can be created and checked offline |
+| [KZ-E14-T11](T11-disable-online-only-writes.md) | KZ-E14-T03, KZ-E14-T06, KZ-E14-T07 | Writes that need a connection are disabled offline and keep what was typed |
 
 Status lives only in the project `README.md`.
 
