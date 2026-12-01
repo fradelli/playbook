@@ -1,26 +1,28 @@
 # Delivery pipeline decision
 
-Records why the [delivery pipeline contract](../agents/delivery-pipeline.md) has its current shape, for the owner who approves it and for whoever changes it later.
+Records why the [delivery pipeline contract](../agents/delivery-pipeline.md) has its current shape, for whoever changes it later.
 
-- **Status:** proposed. The owner has not approved it yet.
+- **Status:** approved by the owner on 2026-12-01.
 - **Date:** 2026-12-01
 - **Task:** PB-E05-T01
 
-## Already decided by the owner
+## Decided before the contract
 
 - 2026-12-01: deliveries follow ordered skills, from planning a task to its review. Each skill has one role.
 - 2026-12-01: skills follow the standards of the project: semantics, clean code, organization, separation of responsibilities, and gates.
 - 2026-12-01: private references are read for structure only. The contract and the skills are written from scratch.
 
-## Waiting for approval
+## Approved with the contract
 
-| Decision | Proposal | Reason | Rejected options |
+The owner approved these five decisions on 2026-12-01.
+
+| Decision | Choice | Reason | Rejected options |
 | --- | --- | --- | --- |
 | Documentation-only tasks | Skip Implement, Test, and Record | Their change is the document, and the gates of the map still run | The full path: three stages with nothing to deliver. No pipeline: these tasks also need a plan, evidence, and review |
 | Reaching the skills from another repository | One short entry point, `deliver-task`, per agent in each repository, which reads the workflows in the playbook clone | One copy of the procedure, and one file to keep in each repository | Copies of the skills: they drift apart. Global skills in the user folder: they are not versioned and do not reach other machines. A plugin: one more thing to publish before the pilot proves the skills |
 | Resuming a delivery | Derive the stage from Git, the pull request, and the roadmap, and keep working notes in an ignored `.delivery/` folder | The roadmap stays the only status. A lost note costs one repeated stage | A status file in Git: a second source that diverges. Notes inside the Git directory: an agent whose sandbox protects that directory cannot write them |
 | What starting a delivery authorizes | Status edits, branch, commits, push, and pull request. Merge, release, publication, and review posts always ask | Each of these can be undone before the merge, and CI and review need a pull request | Asking before each step: the owner becomes part of every stage. Merging on green CI: CI does not judge scope |
-| When a change plan needs approval | Only when it has an open decision | A plan without open decisions only repeats the approved task | Always: one interruption per task, even for small ones. Never: scope changes would pass unseen |
+| When a change plan needs approval | Only when it has an open decision, a change of scope, a new dependency, or a sensitive path that the task does not name | A plan without any of these only repeats the approved task | Always: one interruption per task, even for small ones. Never: scope changes would pass unseen |
 
 ## Choices inside the contract
 
