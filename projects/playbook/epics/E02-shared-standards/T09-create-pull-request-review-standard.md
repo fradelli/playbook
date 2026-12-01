@@ -63,7 +63,8 @@ Every pull request review in a Fradelli repository follows one method and report
 
 ## Out of scope
 
-- A review skill, a script, or a CI job.
+- The review skill, which is PB-E05-T08.
+- A CI job.
 
 ## Result
 

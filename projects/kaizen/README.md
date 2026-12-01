@@ -62,6 +62,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E00-T24 | READY | P1 | [Accept Codex branches in the governance check](epics/E00-repository-governance/T24-accept-codex-branches.md) | PB-E02-T08 |
 | KZ-E00-T25 | READY | P1 | [Add the pre-commit code gate](epics/E00-repository-governance/T25-add-pre-commit-gate.md) | — |
 | KZ-E00-T26 | READY | P2 | [Remove the manual input templates](epics/E00-repository-governance/T26-remove-manual-input-templates.md) | — |
+| KZ-E00-T27 | PLANNED | P2 | [Add the repository map and the delivery entry points](epics/E00-repository-governance/T27-add-repository-map-and-delivery-entry-points.md) | PB-E05-T09 |
 | KZ-E01-T01 | DONE | — | [Freeze source snapshot](epics/E01-training-data-migration/T01-freeze-source-snapshot.md) | KZ-E00-T05 |
 | KZ-E01-T02 | DONE | — | [Migrate canonical training data](epics/E01-training-data-migration/T02-migrate-canonical-training-data.md) | KZ-E01-T01 |
 | KZ-E01-T03 | DONE | — | [Migrate training history](epics/E01-training-data-migration/T03-migrate-training-history.md) | KZ-E01-T02 |
@@ -182,7 +183,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E12-T19 | PLANNED | P2 | [Decide whether the foundations showcase route ships to production](epics/E12-code-health/T19-decide-foundations-route-exposure.md) | — |
 | KZ-E12-T20 | PLANNED | P2 | [Split the oversized training UI components](epics/E12-code-health/T20-split-oversized-training-components.md) | KZ-E12-T13 |
 | KZ-E12-T21 | PLANNED | P2 | [Triage the open dependency updates and plan the major upgrades](epics/E12-code-health/T21-triage-dependency-updates.md) | KZ-E12-T01 |
-| KZ-E12-T22 | READY | P2 | [Close the gaps in the layer boundary validator](epics/E12-code-health/T22-close-layer-validator-gaps.md) | — |
+| KZ-E12-T22 | PLANNED | P2 | [Close the gaps in the layer boundary validator](epics/E12-code-health/T22-close-layer-validator-gaps.md) | KZ-E00-T27 |
 | KZ-E13-T01 | IN_PROGRESS | P0 | [Remove the background from the Kaizen browser icon](epics/E13-installable-web-app/T01-remove-icon-background.md) | Owner sends the Kaizen icon files with a transparent background |
 | KZ-E13-T02 | PLANNED | P0 | [Show an install hint on mobile](epics/E13-installable-web-app/T02-show-install-hint-on-mobile.md) | KZ-E13-T01 |
 | KZ-E14-T01 | IN_PROGRESS | P0 | [Map every Kaizen area for offline use](epics/E14-progressive-web-app/T01-map-offline-areas.md) | — |

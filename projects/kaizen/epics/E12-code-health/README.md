@@ -41,7 +41,7 @@ Application code aligned with the target architecture, with boundaries, validati
 | [KZ-E12-T19](T19-decide-foundations-route-exposure.md) | — | `/foundations` behaves as the owner decided in each environment |
 | [KZ-E12-T20](T20-split-oversized-training-components.md) | KZ-E12-T13 | The three largest training components are under 200 lines |
 | [KZ-E12-T21](T21-triage-dependency-updates.md) | KZ-E12-T01 | No stale Dependabot pull request and a plan for each major upgrade |
-| [KZ-E12-T22](T22-close-layer-validator-gaps.md) | — | The layer check rejects every import the architecture forbids |
+| [KZ-E12-T22](T22-close-layer-validator-gaps.md) | KZ-E00-T27 | The layer check rejects every import the architecture forbids |
 
 Status lives only in the project `README.md`.
 

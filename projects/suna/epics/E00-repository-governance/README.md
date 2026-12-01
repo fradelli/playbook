@@ -10,6 +10,7 @@ Both Suna repositories take tasks from the playbook, guide Claude and Codex to i
 - CI governance for `SU-` task IDs and one branch prefix per agent.
 - Pull request templates and delivery documents that match the CI rules.
 - Pre-commit code gate in the frontend, with the same validations as Kaizen.
+- Repository map and entry points of the delivery pipeline in the frontend.
 
 ## Out of scope
 
@@ -25,6 +26,7 @@ Both Suna repositories take tasks from the playbook, guide Claude and Codex to i
 | [SU-E00-T01](T01-connect-frontend-to-playbook.md) | PB-E02-T08 | The frontend points to the playbook and accepts `SU-` work |
 | [SU-E00-T02](T02-connect-api-to-playbook.md) | PB-E02-T08 | The API points to the playbook and accepts `SU-` work |
 | [SU-E00-T03](T03-add-pre-commit-gate.md) | SU-E00-T01 | Frontend commits with lint or type errors are rejected locally |
+| [SU-E00-T04](T04-add-repository-map-and-delivery-entry-points.md) | PB-E05-T10, SU-E00-T01 | Sessions in this repository reach the shared delivery pipeline |
 
 Status lives only in the project `README.md`.
 
