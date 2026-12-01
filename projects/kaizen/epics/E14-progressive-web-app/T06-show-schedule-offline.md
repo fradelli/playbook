@@ -12,6 +12,10 @@ depends_on: [KZ-E14-T03]
 
 Open the schedule without a connection with the last calendar range and task lists seen on the device.
 
+## Context
+
+- Kaizen has no accounts yet. [KZ-E15-T09](../E15-accounts-and-csharp-api/T09-add-accounts-to-offline-map.md) defines how each stored item belongs to an account and what sign-out does to it.
+
 ## Decisions
 
 - 2026-11-30, owner: the device keeps the last calendar range seen. The map is the source of the classes.

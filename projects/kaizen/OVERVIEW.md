@@ -13,6 +13,7 @@ An entry point by area to find what exists, what needs validation, and the futur
 | Design system | [Executor delivered and current candidate](https://github.com/fradelli/nextjs-kaizen-app/blob/developer/docs/plans/RECONCILIATION.md#design-system) | [KZ-E10-T09: full adoption](epics/E10-portfolio-visual-alignment/T09-complete-mira-adoption.md) |
 | Nutrition | [Foundation and current screen](https://github.com/fradelli/nextjs-kaizen-app/blob/developer/docs/plans/RECONCILIATION.md#alimentação) | [KZ-E07: lookup and logging](epics/E07-nutrition-execution/README.md) |
 | Languages | [PT/EN interface and limits](https://github.com/fradelli/nextjs-kaizen-app/blob/developer/docs/plans/RECONCILIATION.md#internacionalização) | [Editorial plan](https://github.com/fradelli/nextjs-kaizen-app/blob/developer/docs/plans/i18n/I18N-PT-EN-PLAN.md) and [KZ-E09](epics/E09-future-evolution/README.md) |
+| Accounts and API | Not built | [KZ-E15: C# API and sign-in](epics/E15-accounts-and-csharp-api/README.md) and [KZ-E16: backend migration](epics/E16-backend-migration/README.md) |
 | Release | [Limits of the local evidence](https://github.com/fradelli/nextjs-kaizen-app/blob/developer/docs/plans/RECONCILIATION.md#publicação) | [KZ-E08: preview, production, and operations](epics/E08-personal-release/README.md) |
 | Governance and agent | [Current documentation standard](https://github.com/fradelli/nextjs-kaizen-app/blob/developer/docs/DOCUMENTATION-STANDARD.md) | [KZ-E00-T12 to KZ-E00-T16: Claude, cleanup, documentation, and CI](epics/E00-repository-governance/README.md) |
 | Code health | Technical audit of 2026-11-23, recorded in the tasks | [KZ-E12: boundaries, validation, state, and tests](epics/E12-code-health/README.md) |
@@ -50,6 +51,8 @@ The place of each epic in the viewer map. The area is a product module; `Platfor
 | KZ-E12 | — | 2 | prerequisite |
 | KZ-E13 | Platform | 3 | product |
 | KZ-E14 | Platform | 3 | product |
+| KZ-E15 | Platform | 4 | product |
+| KZ-E16 | — | 5 | prerequisite |
 
 ## Points that need a decision
 

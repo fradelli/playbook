@@ -12,6 +12,10 @@ depends_on: [KZ-E14-T03, KZ-E14-T06]
 
 Open the workouts of today and tomorrow without a connection, even when the user did not open them before.
 
+## Context
+
+- Kaizen has no accounts yet. [KZ-E15-T09](../E15-accounts-and-csharp-api/T09-add-accounts-to-offline-map.md) defines the account rules of stored workouts and drafts.
+
 ## Decisions
 
 - 2026-11-30, owner: the device keeps the full workouts of today and tomorrow.

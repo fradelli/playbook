@@ -12,6 +12,12 @@ depends_on: [KZ-E14-T03, KZ-E14-T06]
 
 Keep writes made without a connection on the device and send them when the app is open with a connection.
 
+## Context
+
+- The queue calls the Next.js use cases of today, in the fixed workspace.
+- [KZ-E15-T09](../E15-accounts-and-csharp-api/T09-add-accounts-to-offline-map.md) defines how a waiting write belongs to an account, and what happens when the session ends or another account signs in. Open decision, recorded in [KZ-E15](../E15-accounts-and-csharp-api/README.md): whether this task waits for it, which raises KZ-E15-T09 and KZ-E15-T01 to `P0`.
+- [KZ-E16](../E16-backend-migration/README.md) moves the areas to the C# API. KZ-E16-T01 plans how queued writes reach it.
+
 ## Decisions
 
 - 2026-11-30, owner: one versioned Route Handler receives the queue, as an exception to the rule of no internal REST, for the queue only.
