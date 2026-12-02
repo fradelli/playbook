@@ -1,0 +1,213 @@
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { afterEach, beforeEach, describe, test } from "node:test";
+
+import { CLASS_STAGES, deliveryState, deriveStage, parseArtifact, parseWorktrees, sameCommit } from "./delivery-state.mjs";
+
+const HEAD = "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678";
+const OTHER = "ffffffffffffffffffffffffffffffffffffffff";
+const task = (status = "READY", openDependencies = []) => ({ id: "PB-E01-T01", status, openDependencies });
+const none = { exists: false };
+const artifacts = (overrides = {}) => ({ baseline: none, changePlan: none, evidence: none, findings: none, ...overrides });
+const branch = (overrides = {}) => ({ name: "claude/PB-E01-T01-x", exists: true, head: HEAD, commitsAhead: 0, uncommitted: 0, ...overrides });
+const baseline = { exists: true, commit: HEAD.slice(0, 7), current: true };
+const plan = (cls = "feature") => ({ exists: true, commit: HEAD, class: cls, current: true });
+
+describe("deriveStage follows the table of Resuming a delivery", () => {
+  test("a task that is not ready goes to refine-task", () => {
+    const result = deriveStage({ task: task("PLANNED", [{ id: "PB-E00-T09", status: "READY" }]), branch: null, artifacts: artifacts(), pullRequest: null });
+    assert.equal(result.skill, "refine-task");
+    assert.match(result.reason, /PB-E00-T09/);
+  });
+
+  test("a READY task with no branch goes to start-task", () => {
+    assert.equal(deriveStage({ task: task(), branch: null, artifacts: artifacts(), pullRequest: null }).skill, "start-task");
+  });
+
+  test("a branch without a baseline goes back to start-task", () => {
+    assert.equal(deriveStage({ task: task("IN_PROGRESS"), branch: branch(), artifacts: artifacts(), pullRequest: null }).skill, "start-task");
+  });
+
+  test("a branch with a baseline and no change plan goes to plan-change", () => {
+    assert.equal(deriveStage({ task: task("IN_PROGRESS"), branch: branch(), artifacts: artifacts({ baseline }), pullRequest: null }).skill, "plan-change");
+  });
+
+  test("a change plan without a known class goes back to plan-change", () => {
+    const result = deriveStage({ task: task("IN_PROGRESS"), branch: branch(), artifacts: artifacts({ baseline, changePlan: plan("other") }), pullRequest: null });
+    assert.equal(result.skill, "plan-change");
+  });
+
+  for (const [cls, stages] of Object.entries(CLASS_STAGES)) {
+    test(`a ${cls} plan with nothing changed starts at ${stages[0]}`, () => {
+      const result = deriveStage({ task: task("IN_PROGRESS"), branch: branch(), artifacts: artifacts({ baseline, changePlan: plan(cls) }), pullRequest: null });
+      assert.equal(result.skill, stages[0]);
+      assert.deepEqual(result.classStages, stages);
+    });
+  }
+
+  test("a plan with changes and no current evidence asks for the first missing output of the class", () => {
+    const result = deriveStage({
+      task: task("IN_PROGRESS"),
+      branch: branch({ commitsAhead: 2 }),
+      artifacts: artifacts({ baseline, changePlan: plan("fix"), evidence: { exists: true, commit: OTHER, current: false } }),
+      pullRequest: null,
+    });
+    assert.equal(result.skill, "change");
+    assert.deepEqual(result.classStages, CLASS_STAGES.fix);
+  });
+
+  test("current evidence and no pull request goes to open-pull-request", () => {
+    const evidence = { exists: true, commit: HEAD, current: true };
+    const result = deriveStage({ task: task("IN_PROGRESS"), branch: branch({ commitsAhead: 1 }), artifacts: artifacts({ baseline, changePlan: plan(), evidence }), pullRequest: null });
+    assert.equal(result.skill, "open-pull-request");
+  });
+
+  test("an unknown pull request says to check it before proposing", () => {
+    const evidence = { exists: true, commit: HEAD, current: true };
+    const result = deriveStage({ task: task("IN_PROGRESS"), branch: branch({ commitsAhead: 1 }), artifacts: artifacts({ baseline, changePlan: plan(), evidence }), pullRequest: "unknown" });
+    assert.equal(result.skill, "open-pull-request");
+    assert.match(result.reason, /Check first/);
+  });
+
+  test("an open pull request without findings for its last commit goes to review-pull-request", () => {
+    const findings = { exists: true, commit: OTHER, blocking: 0 };
+    const result = deriveStage({ task: task("IN_PROGRESS"), branch: branch(), artifacts: artifacts({ findings }), pullRequest: { state: "OPEN", head: HEAD } });
+    assert.equal(result.skill, "review-pull-request");
+  });
+
+  test("blocking findings send the work back to implement-change", () => {
+    const findings = { exists: true, commit: HEAD, blocking: 2 };
+    const result = deriveStage({ task: task("IN_PROGRESS"), branch: branch(), artifacts: artifacts({ findings }), pullRequest: { state: "OPEN", head: HEAD } });
+    assert.equal(result.skill, "implement-change");
+  });
+
+  test("findings that do not count the blocking ones are reviewed again", () => {
+    const findings = { exists: true, commit: HEAD, blocking: null };
+    assert.equal(deriveStage({ task: task("IN_PROGRESS"), branch: branch(), artifacts: artifacts({ findings }), pullRequest: { state: "OPEN", head: HEAD } }).skill, "review-pull-request");
+  });
+
+  test("a review without blocking findings leaves the merge to the owner", () => {
+    const findings = { exists: true, commit: HEAD, blocking: 0 };
+    assert.equal(deriveStage({ task: task("IN_PROGRESS"), branch: branch(), artifacts: artifacts({ findings }), pullRequest: { state: "OPEN", head: HEAD } }).skill, "owner-merge");
+  });
+
+  test("a merged pull request and a task that is not DONE goes to finish-task", () => {
+    assert.equal(deriveStage({ task: task("IN_PROGRESS"), branch: branch(), artifacts: artifacts(), pullRequest: { state: "MERGED" } }).skill, "finish-task");
+  });
+
+  test("a DONE task has no stage", () => {
+    assert.equal(deriveStage({ task: task("DONE"), branch: null, artifacts: artifacts(), pullRequest: null }).skill, "none");
+  });
+});
+
+describe("artifact and Git parsing", () => {
+  test("parseArtifact reads the header lines", () => {
+    assert.deepEqual(parseArtifact("# Findings\n\nCommit: abc1234\nBlocking: 3\n"), { commit: "abc1234", class: null, blocking: 3 });
+    assert.deepEqual(parseArtifact("Commit: abc1234\nClass: Tooling\n"), { commit: "abc1234", class: "tooling", blocking: null });
+  });
+
+  test("sameCommit accepts a short hash of seven characters or more", () => {
+    assert.equal(sameCommit(HEAD.slice(0, 7), HEAD), true);
+    assert.equal(sameCommit(HEAD.slice(0, 6), HEAD), false);
+    assert.equal(sameCommit(OTHER, HEAD), false);
+    assert.equal(sameCommit(null, HEAD), false);
+  });
+
+  test("parseWorktrees reads paths and branches", () => {
+    const porcelain = "worktree /a\nHEAD 1\nbranch refs/heads/main\n\nworktree /b\nHEAD 2\ndetached\n";
+    assert.deepEqual(parseWorktrees(porcelain), [{ path: "/a", branch: "main" }, { path: "/b", branch: null }]);
+  });
+});
+
+describe("deliveryState reads a fixture playbook and repository", () => {
+  let root;
+  let playbook;
+  let repo;
+  const write = (base, files) => {
+    for (const [name, content] of Object.entries(files)) {
+      mkdirSync(dirname(join(base, name)), { recursive: true });
+      writeFileSync(join(base, name), content);
+    }
+  };
+  const git = (cwd, ...args) => execFileSync("git", ["-c", "user.name=Test", "-c", "user.email=test@example.com", "-c", "commit.gpgsign=false", ...args], { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
+
+  beforeEach(() => {
+    root = mkdtempSync(join(tmpdir(), "delivery-state-"));
+    playbook = join(root, "playbook");
+    repo = join(root, "repo");
+    write(playbook, {
+      "projects/playbook/README.md": [
+        "| ID | Status | Priority | Task | Depends on |",
+        "| --- | --- | --- | --- | --- |",
+        "| PB-E01-T01 | IN_PROGRESS | P2 | [Build the thing](epics/E01-x/T01-build-thing.md) | PB-E01-T02 |",
+        "| PB-E01-T02 | DONE | — | [Plan the thing](epics/E01-x/T02-plan-thing.md) | — |",
+        "",
+      ].join("\n"),
+      "projects/playbook/ACTIVE.md": "# Active task\n\n- **Task:** [PB-E01-T01](epics/E01-x/T01-build-thing.md)\n- **Status:** IN_PROGRESS\n- **Branch:** `claude/PB-E01-T01-build-thing`\n- **Main input:** `x`\n- **Next action:** Plan the change.\n\n## Resumption and parallel work\n",
+      "projects/playbook/epics/E01-x/T01-build-thing.md": "---\nid: PB-E01-T01\nepic: PB-E01\nproject: playbook\nrepository: fradelli/example\ndepends_on: [PB-E01-T02]\n---\n\n# Build the thing\n",
+      "projects/playbook/epics/E01-x/T02-plan-thing.md": "---\nid: PB-E01-T02\nepic: PB-E01\nproject: playbook\nrepository: fradelli/example\ndepends_on: []\n---\n\n# Plan the thing\n",
+      "docs/agents/delivery-pipeline.md": "# Contract\n\n## Skill catalog\n\n| Skill | Role | Owns | State | Task |\n| --- | --- | --- | --- | --- |\n| `plan-change` | Plan | The change plan | available | PB-E05-T05 |\n| `implement-change` | Code | Code | planned | PB-E05-T05 |\n\n## Next\n",
+    });
+    mkdirSync(repo);
+    git(repo, "init", "-q", "-b", "main");
+    git(repo, "remote", "add", "origin", "https://github.com/fradelli/example.git");
+    write(repo, { "README.md": "example\n", ".gitignore": ".delivery/\n" });
+    git(repo, "add", ".");
+    git(repo, "commit", "-q", "-m", "init");
+    git(repo, "update-ref", "refs/remotes/origin/main", "HEAD");
+    git(repo, "symbolic-ref", "refs/remotes/origin/HEAD", "refs/remotes/origin/main");
+  });
+
+  afterEach(() => rmSync(root, { recursive: true, force: true }));
+
+  test("an IN_PROGRESS task whose branch is missing goes to start-task", () => {
+    const state = deliveryState("PB-E01-T01", { playbook, repo, offline: true });
+    assert.equal(state.task.title, "Build the thing");
+    assert.deepEqual(state.task.openDependencies, []);
+    assert.equal(state.active.branch, "claude/PB-E01-T01-build-thing");
+    assert.equal(state.repository.matchesTask, true);
+    assert.equal(state.repository.baseBranch, "main");
+    assert.equal(state.branch.exists, false);
+    assert.equal(state.stage.skill, "start-task");
+  });
+
+  test("a worktree with a baseline goes to plan-change, an available skill", () => {
+    const worktree = join(root, "worktree");
+    git(repo, "worktree", "add", "-q", "-b", "claude/PB-E01-T01-build-thing", worktree, "main");
+    const head = git(worktree, "rev-parse", "HEAD");
+    write(worktree, { ".delivery/PB-E01-T01/baseline.md": `# Baseline\n\nCommit: ${head}\n` });
+    const state = deliveryState("PB-E01-T01", { playbook, repo, offline: true });
+    assert.equal(state.branch.worktree.replaceAll("\\", "/").toLowerCase().endsWith("/worktree"), true);
+    assert.equal(state.branch.commitsAhead, 0);
+    assert.equal(state.branch.uncommitted, 0);
+    assert.equal(state.artifacts.baseline.current, true);
+    assert.deepEqual(state.stage, { skill: "plan-change", reason: "The branch has no change plan.", skillState: "available" });
+  });
+
+  test("a stopped delivery resumes at the first stage of its class", () => {
+    const worktree = join(root, "worktree");
+    git(repo, "worktree", "add", "-q", "-b", "claude/PB-E01-T01-build-thing", worktree, "main");
+    const head = git(worktree, "rev-parse", "HEAD");
+    write(worktree, {
+      ".delivery/PB-E01-T01/baseline.md": `Commit: ${head}\n`,
+      ".delivery/PB-E01-T01/change-plan.md": `Commit: ${head}\nClass: fix\n`,
+    });
+    const state = deliveryState("PB-E01-T01", { playbook, repo, pullRequest: () => null });
+    assert.equal(state.stage.skill, "write-tests");
+    assert.equal(state.stage.skillState, null);
+  });
+
+  test("a repository that is not the task repository is reported", () => {
+    git(repo, "remote", "set-url", "origin", "https://github.com/fradelli/other.git");
+    const state = deliveryState("PB-E01-T01", { playbook, repo, offline: true });
+    assert.equal(state.repository.matchesTask, false);
+    assert.ok(state.warnings.some((warning) => warning.includes("--repo")));
+  });
+
+  test("an unknown task returns an error", () => {
+    assert.match(deliveryState("PB-E01-T09", { playbook, repo }).error, /no task file/);
+  });
+});

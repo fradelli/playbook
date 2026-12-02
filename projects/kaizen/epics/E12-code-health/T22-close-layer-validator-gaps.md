@@ -3,7 +3,7 @@ id: KZ-E12-T22
 epic: KZ-E12
 project: kaizen
 repository: fradelli/nextjs-kaizen-app
-depends_on: [KZ-E00-T27]
+depends_on: [KZ-E00-T27, PB-E05-T03, PB-E05-T05, PB-E05-T06, PB-E05-T07, PB-E05-T08]
 ---
 
 # Close the gaps in the layer boundary validator

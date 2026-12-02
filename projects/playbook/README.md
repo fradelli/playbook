@@ -62,13 +62,13 @@ Read [CLAUDE.md](../../CLAUDE.md) first, then [ACTIVE.md](ACTIVE.md).
 | PB-E04-T02 | DONE | — | [Show task priority in the roadmap viewer](epics/E04-task-priority/T02-show-priority-in-viewer.md) | PB-E04-T01 |
 | PB-E05-T01 | READY | P2 | [Define the delivery pipeline contract](epics/E05-delivery-pipeline/T01-define-delivery-pipeline-contract.md) | — |
 | PB-E05-T02 | PLANNED | P2 | [Check the skills by script](epics/E05-delivery-pipeline/T02-check-skills-by-script.md) | PB-E05-T01 |
-| PB-E05-T03 | PLANNED | P2 | [Create the skills that plan and refine a task](epics/E05-delivery-pipeline/T03-create-task-planning-skills.md) | PB-E05-T02 |
+| PB-E05-T03 | PLANNED | P2 | [Create the skills that write a brief, plan a task, and refine it](epics/E05-delivery-pipeline/T03-create-task-planning-skills.md) | PB-E05-T02 |
 | PB-E05-T04 | PLANNED | P2 | [Create the skills that map a repository, start a task, and finish it](epics/E05-delivery-pipeline/T04-create-start-and-finish-skills.md) | PB-E05-T02 |
 | PB-E05-T05 | PLANNED | P2 | [Create the skills that plan, implement, and verify a change](epics/E05-delivery-pipeline/T05-create-change-skills.md) | PB-E05-T04 |
 | PB-E05-T06 | PLANNED | P2 | [Create the skills that write tests and documentation](epics/E05-delivery-pipeline/T06-create-test-and-documentation-skills.md) | PB-E05-T05 |
 | PB-E05-T07 | PLANNED | P2 | [Create the skills that write the changelog and open the pull request](epics/E05-delivery-pipeline/T07-create-changelog-and-pull-request-skills.md) | PB-E05-T04, PB-E02-T09 |
 | PB-E05-T08 | PLANNED | P2 | [Create the pull request review skill](epics/E05-delivery-pipeline/T08-create-review-skill.md) | PB-E05-T02, PB-E02-T09 |
-| PB-E05-T09 | PLANNED | P2 | [Create the delivery orchestrator](epics/E05-delivery-pipeline/T09-create-delivery-orchestrator.md) | PB-E05-T03, PB-E05-T05, PB-E05-T06, PB-E05-T07, PB-E05-T08 |
+| PB-E05-T09 | PLANNED | P2 | [Create the delivery orchestrator](epics/E05-delivery-pipeline/T09-create-delivery-orchestrator.md) | PB-E05-T02 |
 | PB-E05-T10 | PLANNED | P2 | [Apply the findings of the pilot delivery](epics/E05-delivery-pipeline/T10-apply-pilot-findings.md) | KZ-E12-T22 |
 | PB-E05-T11 | PLANNED | P2 | [Create the frontend and design system skills](epics/E05-delivery-pipeline/T11-create-frontend-skills.md) | PB-E05-T10, PB-E02-T03 |
 | PB-E05-T12 | PLANNED | P2 | [Create the C# API standard](epics/E05-delivery-pipeline/T12-create-csharp-api-standard.md) | KZ-E15-T02, PB-E02-T03 |

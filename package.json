@@ -10,7 +10,8 @@
     "roadmap:check": "node scripts/roadmap-check.mjs",
     "roadmap:view": "node viewer/start.mjs",
     "skill:check": "node scripts/skill-check.mjs",
-    "test": "node --test scripts/roadmap-check.test.mjs scripts/build-roadmap-view.test.mjs scripts/design-system-check.test.mjs scripts/viewer-server.test.mjs scripts/skill-check.test.mjs",
+    "delivery:state": "node scripts/delivery-state.mjs",
+    "test": "node --test scripts/roadmap-check.test.mjs scripts/build-roadmap-view.test.mjs scripts/design-system-check.test.mjs scripts/viewer-server.test.mjs scripts/skill-check.test.mjs scripts/delivery-state.test.mjs",
     "design-system:check": "node scripts/design-system-check.mjs"
   }
 }

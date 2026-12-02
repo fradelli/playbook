@@ -16,11 +16,14 @@ Claude and Codex plan, refine, and deliver any task through the same ordered ski
 - 2026-12-01, owner: reference skills are read for structure. Each skill here is written from scratch, in English, and copies no text, code, name, or address from them.
 - 2026-12-01, owner: the Suna API moves to C# later, so there are no NestJS skills.
 - 2026-12-01, owner: priority `P2`.
+- 2026-12-02, owner: the orchestrator comes first and runs a stage from its row in the contract until the stage skill exists. The pilot waits for the stage skills.
+- 2026-12-02, owner: a delivery can start from a brief, and the orchestrator proposes changes to skills and new skills for the owner to decide.
 
 ## Scope
 
 - The stage contract, the skill catalog, the repository map, and their check by script.
-- Skills that plan, refine, deliver, review, and finish a task.
+- Skills that write a brief, plan, refine, deliver, review, and finish a task.
+- An orchestrator that finds the stage of a task, names its skill, and proposes changes to skills.
 - Skills for interfaces, for the design system, and for C# APIs.
 - One pilot delivery in Kaizen, then the other repositories.
 
@@ -36,13 +39,13 @@ Claude and Codex plan, refine, and deliver any task through the same ordered ski
 | --- | --- | --- |
 | [PB-E05-T01](T01-define-delivery-pipeline-contract.md) | — | Stages, gates, skill catalog, and repository map are approved |
 | [PB-E05-T02](T02-check-skills-by-script.md) | PB-E05-T01 | CI rejects a skill that breaks the contract |
-| [PB-E05-T03](T03-create-task-planning-skills.md) | PB-E05-T02 | `plan-task` and `refine-task` take an idea to a task without gaps |
+| [PB-E05-T03](T03-create-task-planning-skills.md) | PB-E05-T02 | `write-brief`, `plan-task`, and `refine-task` take an idea to a task without gaps |
 | [PB-E05-T04](T04-create-start-and-finish-skills.md) | PB-E05-T02 | `map-repository`, `start-task`, and `finish-task` open and close a delivery |
 | [PB-E05-T05](T05-create-change-skills.md) | PB-E05-T04 | `plan-change`, `implement-change`, and `verify-change` take a task from criteria to evidence |
 | [PB-E05-T06](T06-create-test-and-documentation-skills.md) | PB-E05-T05 | `write-tests` and `write-documentation` cover behavior and contracts |
 | [PB-E05-T07](T07-create-changelog-and-pull-request-skills.md) | PB-E05-T04, PB-E02-T09 | `write-changelog` and `open-pull-request` describe the final diff |
 | [PB-E05-T08](T08-create-review-skill.md) | PB-E05-T02, PB-E02-T09 | `review-pull-request` applies the review standard in a clean context |
-| [PB-E05-T09](T09-create-delivery-orchestrator.md) | PB-E05-T03, PB-E05-T05, PB-E05-T06, PB-E05-T07, PB-E05-T08 | `deliver-task` runs the stages in order and resumes a delivery |
+| [PB-E05-T09](T09-create-delivery-orchestrator.md) | PB-E05-T02 | `deliver-task` finds the stage, names its skill, runs the stages in order, and resumes a delivery |
 | [PB-E05-T10](T10-apply-pilot-findings.md) | KZ-E12-T22 | The skills carry the corrections from one real delivery |
 | [PB-E05-T11](T11-create-frontend-skills.md) | PB-E05-T10, PB-E02-T03 | `build-interface` and `change-component` follow the frontend standards |
 | [PB-E05-T12](T12-create-csharp-api-standard.md) | KZ-E15-T02, PB-E02-T03 | `standards/backend/csharp-api.md` holds the rules shared by every C# API |
