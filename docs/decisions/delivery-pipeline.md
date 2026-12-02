@@ -55,6 +55,18 @@ Each input comes from the stage before it, or from the task.
 
 The walkthrough changed the contract in two points: Record writes a reason when there is no entry, and a documentation task gives its change to Document.
 
+## Changed after the contract
+
+The owner approved these changes on 2026-12-02, in PB-E05-T09.
+
+| Change | Reason |
+| --- | --- |
+| `deliver-task` comes before the stage skills, and runs a stage whose skill is planned from its row in the contract | The orchestrator guides deliveries from the first task, and each later skill task only switches its stage to the skill |
+| A Brief stage, with `write-brief`, comes before Plan the task | An idea needs its problem, outcome, and open decisions settled with the owner before it becomes a task |
+| The orchestrator proposes skill changes and new skills at Finish, and never edits a skill during a delivery. A new skill needs the same manual work in two deliveries and no owner in the catalog | Skills improve with use, rules do not change in the middle of a delivery, and two skills never own the same output |
+| `.delivery/` artifacts have fixed file names and header lines, and a branch without a baseline returns to Start | `scripts/delivery-state.mjs` decides the stage from these facts, so the agent judges only the rest |
+| The Kaizen pilot also waits for the stage skills | A pilot with only the orchestrator would not test the skills it exists to correct |
+
 ## Limits
 
 - The contract was checked on paper. KZ-E12-T22 is the first real delivery, and PB-E05-T10 applies its findings.

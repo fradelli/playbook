@@ -17,9 +17,12 @@ Paths written as code are relative to the playbook root, unless another reposito
 
 `Input` is the one artifact a stage receives from the owner or from an earlier stage. A skill also reads the task, the map, and the rules it links to. The stages before Start run when the task is missing or has gaps.
 
+`deliver-task` runs the stages. Until the catalog marks the skill of a stage as available, it runs that stage from its row below: the input, the output, the done condition, and what to do when it fails.
+
 | Stage | Skill | Input | Output | Done when | When it fails |
 | --- | --- | --- | --- | --- | --- |
-| Plan the task | `plan-task` | An idea from the owner | A task file | The task passes `npm run roadmap:check`, and no open task covers the same outcome | Point to the task that covers it |
+| Brief | `write-brief` | An idea from the owner | A brief: problem, outcome, projects, scope, what stays out, and open decisions | The owner approves the brief, and it has no open decision | Ask the owner the open decisions, with a proposal for each |
+| Plan the task | `plan-task` | A brief approved by the owner | A task file | The task passes `npm run roadmap:check`, and no open task covers the same outcome | Point to the task that covers it |
 | Refine the task | `refine-task` | A task file with gaps | A gap report, with the gaps it can close written in the task | Every item of the definition of ready is true | Ask the owner for the decisions, with a proposal for each |
 | Start | `start-task` | A `READY` task | A baseline: branch, worktree, and result of the gates before any edit | The branch comes from the base branch of the map, and each gate has a result | Hand a task with gaps to `refine-task`. Report a gate that already fails and ask how to proceed |
 | Plan the change | `plan-change` | The baseline | A change plan: class, and the files and checks of each acceptance criterion | Every criterion has a file and a check, and no decision is open | Ask the owner, or hand the gap to `refine-task` |
@@ -59,7 +62,8 @@ A skill is `available` when its workflow and both entry points exist. The task t
 | Skill | Role | Owns | State | Task |
 | --- | --- | --- | --- | --- |
 | `update-roadmap` | Keep the roadmap files in agreement | Status, indexes, `ACTIVE.md`, and roadmap pull requests | available | PB-E00-T08 |
-| `deliver-task` | Run the stages in order | The stage report | planned | PB-E05-T09 |
+| `deliver-task` | Find the stage of a task, name its skill, and run the stages in order | The stage report | available | PB-E05-T09 |
+| `write-brief` | Turn an idea into a brief the owner approves | The brief | planned | PB-E05-T03 |
 | `plan-task` | Turn an idea into a task | The text of a new task | planned | PB-E05-T03 |
 | `refine-task` | Close the gaps of a task | The gap report and the definition of ready | planned | PB-E05-T03 |
 | `map-repository` | Describe a repository to the pipeline | The repository map | planned | PB-E05-T04 |
@@ -179,9 +183,10 @@ There is no status file. Status stays in the roadmap, and `deliver-task` finds t
 
 | What exists | Stage to run |
 | --- | --- |
-| No task | Plan the task |
+| No task | Brief, or Plan the task when the owner already approved a brief |
 | A task with a gap | Refine the task |
 | A `READY` task and no branch | Start |
+| A branch and no baseline | Start, to record the baseline |
 | A branch and no change plan | Plan the change |
 | A change plan and a planned change that is not in the diff | The first stage of the class with missing output |
 | The planned diff and no evidence for the current commit | Verify |
@@ -191,6 +196,15 @@ There is no status file. Status stays in the roadmap, and `deliver-task` finds t
 | A merged pull request and a task that is not `DONE` | Finish |
 
 The baseline, the change plan, the evidence, and the findings stay in `.delivery/<task ID>/` in the worktree. Git ignores the folder, and it goes away with the worktree.
+
+| Artifact | File | Header lines |
+| --- | --- | --- |
+| Baseline | `baseline.md` | `Commit: <hash>` |
+| Change plan | `change-plan.md` | `Commit: <hash>`, `Class: <class>` |
+| Evidence | `evidence.md` | `Commit: <hash>` |
+| Findings | `findings.md` | `Commit: <hash>`, `Blocking: <count>` |
+
+`node scripts/delivery-state.mjs <task ID> --repo <repository root>` reads the roadmap, Git, these artifacts, and the pull request, and prints the stage as JSON. It writes nothing, and it reports `unknown` for what it cannot read, such as the pull request without `gh`.
 
 - Each artifact names the commit it describes. An artifact for another commit is stale, and its stage runs again. The change plan stays valid until the plan itself changes.
 - An artifact is missing on another machine or in a cloud session. Run its stage again.
@@ -209,6 +223,17 @@ The pipeline stops and asks before any of these:
 | A change to a path in `humanReview` that the task does not name | Plan the change, Implement |
 | Continuing with a gate that already fails in the baseline | Start |
 | Posting a review on GitHub | Review |
+| A change to a skill, or a new skill | Finish |
 | Merge, release, publication, and deletion of data | After Review |
 
 Starting a delivery authorizes the status edits, the task branch, its commits, its push, and its pull request. It authorizes nothing else in the table. Group the questions, and give each one a proposal.
+
+## Skill feedback
+
+`deliver-task` collects what slows a stage down, so that the skills improve with use and never during a delivery.
+
+- Record a finding in the stage report when a skill has an ambiguous step, contradicts a rule, reads more than the stage needs, or lacks a step. Do not stop the stage for it.
+- Name the skill, the stage, the problem, and a proposal: change the skill, or add a skill.
+- Propose a new skill only when the same manual work repeated in two deliveries and no skill in the catalog owns its output.
+- At Finish, list the open findings and ask the owner which ones become tasks. Plan each accepted one with `plan-task`, or with `update-roadmap` while `plan-task` is planned.
+- Never edit a skill, a workflow, or this contract during a delivery.
