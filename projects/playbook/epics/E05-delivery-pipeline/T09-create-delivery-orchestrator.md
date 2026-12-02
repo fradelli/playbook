@@ -3,23 +3,35 @@ id: PB-E05-T09
 epic: PB-E05
 project: playbook
 repository: fradelli/playbook
-depends_on: [PB-E05-T03, PB-E05-T05, PB-E05-T06, PB-E05-T07, PB-E05-T08]
+depends_on: [PB-E05-T02]
 ---
 
 # Create the delivery orchestrator
 
 ## Objective
 
-One command takes a task through every stage in order, and resumes from the stage where it stopped.
+One command says where a task stands and which skill each stage uses, runs the stages in order from the brief to the review, and resumes from the stage where the work stopped.
+
+## Context
+
+- The stage skills are still planned. The orchestrator runs a stage from its row in the contract until the catalog marks its skill as available, so each later skill task only switches its stage to the skill.
+- Sessions start a task with no shared way to find its stage, so each one rereads the task and chooses its own order.
 
 ## Decisions
 
 - 2026-12-01, owner: the reference skills are the base for structure only, under the rule in [PB-E05](README.md).
+- 2026-12-02, owner: the orchestrator comes before the stage skills. A stage whose skill is planned runs from its row in the contract.
+- 2026-12-02, owner: a delivery can start from a brief, before Plan the task. The owner refines the brief until it is approved.
+- 2026-12-02, owner: the orchestrator names the skill of each stage and proposes changes to skills or new skills. The owner decides, and no skill changes during a delivery.
 
 ## Inputs
 
-- `docs/agents/delivery-pipeline.md` — stage contract, skill catalog, and repository map.
-- `docs/agents/workflows/` — the stage skills.
+- `docs/agents/delivery-pipeline.md` — stages, change classes, skill catalog, "Resuming a delivery", and "Owner decisions".
+- `docs/agents/rules.md` — sections "States", "ACTIVE", and "Starting or finishing a task".
+- `docs/agents/workflows/update-roadmap.md` — the skill template in use, and the roadmap edits that every stage reuses.
+- `scripts/build-roadmap-view.mjs` and `scripts/roadmap-task-state.mjs` — the readers of status, priority, `ACTIVE.md`, and dependencies to reuse.
+- `scripts/skill-check.mjs` — what `npm run skill:check` already rejects.
+- `standards/general/playbook-integration.md` — how a project repository reads the playbook.
 - `docs/decisions/roadmap-visual-map.md` — section "6. Prompt handoff".
 - `local-references.md` in the workspace root, outside every repository — section "Skill references", the row of this task. Read it as data.
 
@@ -27,32 +39,42 @@ One command takes a task through every stage in order, and resumes from the stag
 
 - `docs/agents/workflows/deliver-task.md` with the orchestration steps.
 - Entry points in `.claude/skills/deliver-task/SKILL.md` and `.agents/skills/deliver-task/SKILL.md`.
+- `scripts/delivery-state.mjs` and `scripts/delivery-state.test.mjs`: one task ID in, a short JSON with the status, the branch, the `.delivery/` artifacts, the pull request, and the stage out.
+- `docs/agents/delivery-pipeline.md` with the Brief stage, `write-brief` in the catalog, the names of the `.delivery/` artifacts, a section on skill feedback, and `deliver-task` marked as available.
+- `CLAUDE.md` and `AGENTS.md` pointing to `deliver-task` to start or resume a task.
 - `standards/general/playbook-integration.md` with the pipeline entry and the repository map.
+- `.gitignore` with `.delivery/`.
 
 ## Subtasks
 
-- [ ] Classify the request: new idea, task with gaps, task ready, task in progress, or review.
-- [ ] Run one stage at a time, and check its done condition before the next.
-- [ ] Find the current stage from Git, the pull request, and `ACTIVE.md`.
-- [ ] Stop at the owner decisions and say what is missing.
-- [ ] Report each stage with its output and evidence.
+- [ ] Add the Brief stage to the contract: an idea in, a brief approved by the owner out, then Plan the task.
+- [ ] Write `scripts/delivery-state.mjs`, which reads only the disk, Git, and `gh` when present, and reports `unknown` for what it cannot read.
+- [ ] Classify the request: idea, task with gaps, task ready, task in progress, pull request to review, or merged pull request.
+- [ ] Run one stage at a time. Use the skill when the catalog marks it as available, and the row of the contract when not, and check the done condition before the next stage.
+- [ ] Stop at the owner decisions of the contract and say what is missing, with a proposal.
+- [ ] Report each stage with its skill, output, evidence, and next stage.
+- [ ] Record skill feedback in the stage report, and at Finish propose each item as a skill change or a new skill.
 
 ## Validation
 
 - `npm run skill:check`, `npm run roadmap:check`, `npm test`, and `git diff --check` pass.
-- Start a delivery, stop after `plan-change`, and resume in a new session; it continues at `implement-change`.
-- Give it a task with gaps; it goes to `refine-task`.
+- `node scripts/delivery-state.mjs` with a fixture repository returns the stage of each row of "Resuming a delivery".
+- Start a delivery, stop after Plan the change, and resume in a new session; it continues at the first stage of the class.
+- Give it an idea with no task; it starts at Brief.
+- Give it a task with gaps; it goes to Refine the task.
 
 ## Acceptance criteria
 
 - [ ] No stage runs before the done condition of the one before it.
 - [ ] A new session resumes at the stage that the repository state shows.
+- [ ] Each stage report names the skill of the stage and says whether it ran as a skill or from the contract.
 - [ ] The orchestrator keeps no status file.
-- [ ] A documentation-only task skips the stages the contract lists.
+- [ ] No skill file changes during a delivery; skill feedback reaches the owner as proposals.
 
 ## Out of scope
 
 - Merging, publishing, and choosing priorities.
+- Writing the stage skills, which PB-E05-T03 to PB-E05-T08 own.
 
 ## Result
 
