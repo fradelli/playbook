@@ -38,12 +38,12 @@ Decide, area by area, what Kaizen does without a connection, for the parts alrea
 
 ## Subtasks
 
-- [ ] Define three classes in the map: `online-only`, `read offline` (last data seen, marked as possibly stale), and `write offline` (queued, then synced).
-- [ ] List every route and every exported action, with what it reads and writes.
-- [ ] List every open task in KZ-E07, KZ-E09, and KZ-E11 that adds a screen or a write.
-- [ ] Propose a class for each row and the redesign a built area needs.
-- [ ] For each `write offline` row, state the idempotency key and what wins when the server data changed meanwhile.
-- [ ] Review the classes with the owner and record the decision date in the map.
+- [x] Define three classes in the map: `online-only`, `read offline` (last data seen, marked as possibly stale), and `write offline` (queued, then synced).
+- [x] List every route and every exported action, with what it reads and writes.
+- [x] List every open task in KZ-E07, KZ-E09, and KZ-E11 that adds a screen or a write.
+- [x] Propose a class for each row and the redesign a built area needs.
+- [x] For each `write offline` row, state the idempotency key and what wins when the server data changed meanwhile.
+- [x] Review the classes with the owner and record the decision date in the map.
 
 ## Validation
 
@@ -52,10 +52,10 @@ Decide, area by area, what Kaizen does without a connection, for the parts alrea
 
 ## Acceptance criteria
 
-- [ ] `docs/plans/pwa/OFFLINE-MAP.md` has a row for every route and every exported action.
-- [ ] Every open task of KZ-E07, KZ-E09, and KZ-E11 that adds a screen or a write appears in the map.
-- [ ] Every `write offline` row names its idempotency key and its conflict rule.
-- [ ] The map records the date the owner approved the classes.
+- [x] `docs/plans/pwa/OFFLINE-MAP.md` has a row for every route and every exported action.
+- [x] Every open task of KZ-E07, KZ-E09, and KZ-E11 that adds a screen or a write appears in the map.
+- [x] Every `write offline` row names its idempotency key and its conflict rule.
+- [x] The map records the date the owner approved the classes.
 
 ## Out of scope
 
@@ -64,4 +64,8 @@ Decide, area by area, what Kaizen does without a connection, for the parts alrea
 
 ## Result
 
-Not started.
+Done on 2026-11-30 in `fradelli/nextjs-kaizen-app` PR #104 (`eeb0bbf`), with the seven CI checks green. The owner approved the classes, the sync notices, and four decisions on 2026-11-30.
+
+- `docs/plans/pwa/OFFLINE-MAP.md` covers 8 pages, 9 exported actions, 18 schedule command kinds, and 7 planned areas. A one-off script compared the pages, actions, and command kinds with the source and found none missing.
+- Built writes that work offline in the first release: finish a workout, retrospective record, new task, and task checkbox.
+- The code was read, not run offline. Open: whether a workout draft survives days without use in an installed iPhone app, and how many calendar days fit on the device.

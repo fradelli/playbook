@@ -57,12 +57,12 @@ Publish the official Mira recipes `textarea`, `input-group`, `combobox`, `toggle
 
 ## Subtasks
 
-- [ ] Answer the admission checklist for each component.
-- [ ] Add `textarea`, `input-group`, and `button-group`.
-- [ ] Add `combobox`, and test the behavior above by keyboard and pointer.
-- [ ] Add `toggle` and `toggle-group`, and test the single-selection pattern by keyboard and pointer.
-- [ ] Register the six subpaths in `package.json`, `scripts/validate-package.mjs`, and the two lists under `src/testing/`.
-- [ ] Record the recipes in the catalog.
+- [x] Answer the admission checklist for each component.
+- [x] Add `textarea`, `input-group`, and `button-group`.
+- [x] Add `combobox`, and test the behavior above by keyboard and pointer.
+- [x] Add `toggle` and `toggle-group`, and test the single-selection pattern by keyboard and pointer.
+- [x] Register the six subpaths in `package.json`, `scripts/validate-package.mjs`, and the two lists under `src/testing/`.
+- [x] Record the recipes in the catalog.
 
 ## Validation
 
@@ -72,11 +72,11 @@ Publish the official Mira recipes `textarea`, `input-group`, `combobox`, `toggle
 
 ## Acceptance criteria
 
-- [ ] `npm pack --dry-run` lists the declarations and the module of the six components.
-- [ ] Each component has the parts exported by its recipe, and the catalog lists every difference.
-- [ ] A test covers each line of "Expected behavior".
-- [ ] `package.json` has no new dependency.
-- [ ] The pull request changes no file that DS-E02-T12 owns.
+- [x] `npm pack --dry-run` lists the declarations and the module of the six components.
+- [x] Each component has the parts exported by its recipe, and the catalog lists every difference.
+- [x] A test covers each line of "Expected behavior".
+- [x] `package.json` has no new dependency.
+- [x] The pull request changes no file that DS-E02-T12 owns.
 
 ## Out of scope
 
@@ -90,4 +90,11 @@ Publish the official Mira recipes `textarea`, `input-group`, `combobox`, `toggle
 
 ## Result
 
-Not started.
+Done on 2026-12-02 in `fradelli/design-system` PR #33 (`fc6ead4`).
+
+- Six subpaths with source, unit test, and story: `textarea`, `input-group`, `combobox`, `toggle`, `toggle-group`, `button-group`. Minor Changeset; release pending in PR #36 (0.9.0).
+- CI `Validate package` passed on `db56cf8`. Local: 94 unit tests, 89 Storybook tests, `pack:check` validated 3,127 files, audit clean.
+- The 14 stories have no horizontal scroll at 390 and 320 px; their play functions assert it.
+- `package.json` adds only `exports` entries, no dependency.
+- Catalog differences: colors mapped by hand (`muted` and `accent` to `surface-interactive`, `popover` to `surface-elevated`, `ring` to `focus-ring`, `destructive` to `status-destructive`); Combobox trigger nesting reversed because Button has no `render` prop; orientation variants keyed on `data-orientation`.
+- Open: Combobox arrow keys wrap through the input, so one press past either end highlights no result. No consumer uses the components yet.

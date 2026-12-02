@@ -43,9 +43,9 @@ Make every icon of the pinned `lucide-react` version available from `@fradelli/u
 
 ## Subtasks
 
-- [ ] Replace the entry and add the test.
-- [ ] Compare the client JavaScript of the Next.js fixture with named exports and with `export *`.
-- [ ] Add the story and the governance section.
+- [x] Replace the entry and add the test.
+- [x] Compare the client JavaScript of the Next.js fixture with named exports and with `export *`.
+- [x] Add the story and the governance section.
 - [ ] Stop and ask the maintainer when the Next.js bundle includes icons that the fixture does not import.
 
 ## Validation
@@ -55,11 +55,11 @@ Make every icon of the pinned `lucide-react` version available from `@fradelli/u
 
 ## Acceptance criteria
 
-- [ ] The packed entry and its declarations export the seven viewer icons, `Trash2`, and every other name that `lucide-react` exports, except `default`.
-- [ ] The Next.js client JavaScript has no icon that the fixture does not import.
-- [ ] `docs/governance/iconography.md` forbids the `icons` map and namespace lookup for Lucide.
-- [ ] `package.json` and the generated Phosphor files are unchanged.
-- [ ] The pull request changes only the files of "Deliverables", and `scripts/test-icon-next-fixture.mjs` when the check needs it.
+- [x] The packed entry and its declarations export the seven viewer icons, `Trash2`, and every other name that `lucide-react` exports, except `default`.
+- [x] The Next.js client JavaScript has no icon that the fixture does not import.
+- [x] `docs/governance/iconography.md` forbids the `icons` map and namespace lookup for Lucide.
+- [x] `package.json` and the generated Phosphor files are unchanged.
+- [x] The pull request changes only the files of "Deliverables", and `scripts/test-icon-next-fixture.mjs` when the check needs it.
 
 ## Out of scope
 
@@ -73,4 +73,10 @@ Make every icon of the pinned `lucide-react` version available from `@fradelli/u
 
 ## Result
 
-Not started.
+Done on 2026-12-02 in `fradelli/design-system` PR #34 (`0c0f3a8`).
+
+- `src/lucide-icons/index.ts` re-exports every name of `lucide-react` 1.71.0 except `default`; `lucide-icons.test.tsx` renders the seven viewer icons and `Trash2`.
+- Next.js fixture: the client bundle has the same size with `export *` and with named exports, and holds only the three imported Lucide icons. `scripts/test-icon-next-fixture.mjs` now fails on any other Lucide module or on the `icons` map.
+- `docs/governance/iconography.md` has a Lucide section: named imports only, no `icons` map or namespace lookup, breaking-change review for a removed name.
+- CI `Validate package` passed; `package.json` and the Phosphor files are unchanged. Minor Changeset; release pending in PR #36 (0.9.0).
+- The stop-and-ask subtask did not apply: no unimported icon reached the bundle.

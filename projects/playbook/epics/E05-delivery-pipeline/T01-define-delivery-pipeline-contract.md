@@ -40,14 +40,14 @@ One approved contract says which skill runs at each stage of a task, what it rec
 
 ## Subtasks
 
-- [ ] Write the stage table: trigger, input, output, done condition, and failure path of each stage.
-- [ ] Decide which stages a documentation-only task skips.
-- [ ] Mark each skill in the catalog as planned or available. Each task that delivers a skill marks it as available.
-- [ ] Write the skill template: one role, when to use it, when not to, inputs, steps, done condition, output, and links to the standards. A skill links to a rule and never copies it.
-- [ ] Define the repository map: base branch, commands by gate, change types with their rule documents and skill, changelog tool, and paths that need a human look.
-- [ ] Decide how a session in another repository reaches the skills. Proposal: short entry points in each repository that point to the playbook clone.
-- [ ] Decide how a delivery resumes. Proposal: read Git, the pull request, and `ACTIVE.md`, with no second status file.
-- [ ] State the owner decisions: open decisions in a plan, priority, and merge.
+- [x] Write the stage table: trigger, input, output, done condition, and failure path of each stage.
+- [x] Decide which stages a documentation-only task skips.
+- [x] Mark each skill in the catalog as planned or available. Each task that delivers a skill marks it as available.
+- [x] Write the skill template: one role, when to use it, when not to, inputs, steps, done condition, output, and links to the standards. A skill links to a rule and never copies it.
+- [x] Define the repository map: base branch, commands by gate, change types with their rule documents and skill, changelog tool, and paths that need a human look.
+- [x] Decide how a session in another repository reaches the skills. Proposal: short entry points in each repository that point to the playbook clone.
+- [x] Decide how a delivery resumes. Proposal: read Git, the pull request, and `ACTIVE.md`, with no second status file.
+- [x] State the owner decisions: open decisions in a plan, priority, and merge.
 
 ## Validation
 
@@ -56,11 +56,11 @@ One approved contract says which skill runs at each stage of a task, what it rec
 
 ## Acceptance criteria
 
-- [ ] The owner approved `docs/decisions/delivery-pipeline.md`.
-- [ ] Every stage has one skill, one input, one output, and a done condition that can be answered with yes or no.
-- [ ] No two skills in the catalog own the same output.
-- [ ] `docs/agents/repository-map.schema.json` accepts a map for a frontend, a package, and an API.
-- [ ] The contract states how a session in another repository reaches the skills.
+- [x] The owner approved `docs/decisions/delivery-pipeline.md`.
+- [x] Every stage has one skill, one input, one output, and a done condition that can be answered with yes or no.
+- [x] No two skills in the catalog own the same output.
+- [x] `docs/agents/repository-map.schema.json` accepts a map for a frontend, a package, and an API.
+- [x] The contract states how a session in another repository reaches the skills.
 
 ## Out of scope
 
@@ -69,4 +69,9 @@ One approved contract says which skill runs at each stage of a task, what it rec
 
 ## Result
 
-Not started.
+Done on 2026-12-01 in PR #72 (`6c2210b`), with CI green. The owner approved the five decisions of `docs/decisions/delivery-pipeline.md` on 2026-12-01.
+
+- `docs/agents/delivery-pipeline.md` has 12 stages, 5 change classes, and 21 skills. A one-off script found no repeated stage skill, stage output, or owned output, and no stage skill outside the catalog.
+- `docs/agents/repository-map.schema.json`, checked with Ajv 8, accepts the example and one map each for an app, a package, and an API, and rejects 14 invalid maps. These maps are not versioned.
+- KZ-E12-T22 and DS-E00-T12 were walked through the stages on paper; the table is in the decision document.
+- Open: the pipeline has not run. Discovery of `deliver-task` in new sessions is checked at adoption, and the pilot is KZ-E12-T22.

@@ -186,8 +186,8 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E12-T22 | PLANNED | P2 | [Close the gaps in the layer boundary validator](epics/E12-code-health/T22-close-layer-validator-gaps.md) | KZ-E00-T27, PB-E05-T03, PB-E05-T05, PB-E05-T06, PB-E05-T07, PB-E05-T08 |
 | KZ-E13-T01 | IN_PROGRESS | P0 | [Remove the background from the Kaizen browser icon](epics/E13-installable-web-app/T01-remove-icon-background.md) | Owner sends the Kaizen icon files with a transparent background |
 | KZ-E13-T02 | PLANNED | P0 | [Show an install hint on mobile](epics/E13-installable-web-app/T02-show-install-hint-on-mobile.md) | KZ-E13-T01 |
-| KZ-E14-T01 | IN_PROGRESS | P0 | [Map every Kaizen area for offline use](epics/E14-progressive-web-app/T01-map-offline-areas.md) | — |
-| KZ-E14-T02 | PLANNED | P0 | [Plan the Kaizen offline work from the map](epics/E14-progressive-web-app/T02-plan-offline-work.md) | KZ-E14-T01 |
+| KZ-E14-T01 | DONE | — | [Map every Kaizen area for offline use](epics/E14-progressive-web-app/T01-map-offline-areas.md) | — |
+| KZ-E14-T02 | IN_PROGRESS | P0 | [Plan the Kaizen offline work from the map](epics/E14-progressive-web-app/T02-plan-offline-work.md) | KZ-E14-T01 |
 | KZ-E14-T03 | PLANNED | P0 | [Add the service worker and the offline app shell](epics/E14-progressive-web-app/T03-add-service-worker.md) | KZ-E14-T01, KZ-E13-T02 |
 | KZ-E14-T04 | PLANNED | P0 | [Subscribe to push notifications](epics/E14-progressive-web-app/T04-subscribe-to-push.md) | KZ-E14-T03 |
 | KZ-E14-T05 | PLANNED | P0 | [Send workout reminders](epics/E14-progressive-web-app/T05-send-workout-reminders.md) | KZ-E14-T04 |

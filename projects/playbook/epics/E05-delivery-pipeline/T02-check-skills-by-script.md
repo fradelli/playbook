@@ -33,12 +33,12 @@ A script rejects a skill or repository map that does not follow the pipeline con
 
 ## Subtasks
 
-- [ ] Check that each skill marked as available in the catalog has one workflow and both entry points, and that no entry point is outside the catalog.
-- [ ] Check the frontmatter, the template sections, and the relative links.
-- [ ] Rewrite `docs/agents/workflows/update-roadmap.md` in the skill template, without changing its rules.
-- [ ] Check a repository map against the schema, with the path as an argument.
-- [ ] Reject local absolute paths in skills and maps.
-- [ ] Add one rejected fixture for each rule.
+- [x] Check that each skill marked as available in the catalog has one workflow and both entry points, and that no entry point is outside the catalog.
+- [x] Check the frontmatter, the template sections, and the relative links.
+- [x] Rewrite `docs/agents/workflows/update-roadmap.md` in the skill template, without changing its rules.
+- [x] Check a repository map against the schema, with the path as an argument.
+- [x] Reject local absolute paths in skills and maps.
+- [x] Add one rejected fixture for each rule.
 
 ## Validation
 
@@ -47,9 +47,9 @@ A script rejects a skill or repository map that does not follow the pipeline con
 
 ## Acceptance criteria
 
-- [ ] `npm run skill:check` fails for a missing entry point, a missing section, a broken link, an invalid map, and a local absolute path.
-- [ ] CI runs `skill:check` on every pull request.
-- [ ] `update-roadmap` passes the check.
+- [x] `npm run skill:check` fails for a missing entry point, a missing section, a broken link, an invalid map, and a local absolute path.
+- [x] CI runs `skill:check` on every pull request.
+- [x] `update-roadmap` passes the check.
 
 ## Out of scope
 
@@ -57,4 +57,5 @@ A script rejects a skill or repository map that does not follow the pipeline con
 
 ## Result
 
-Not started.
+- 2026-12-01: [PR #73](https://github.com/fradelli/playbook/pull/73) merged. `npm run skill:check` validates the catalog, skills, links, frontmatter, local absolute paths, and repository maps, with one rejected fixture per rule; CI runs it in `.github/workflows/roadmap-check.yml`.
+- `npm test` passed with 128 tests. Without the Codex entry point of `update-roadmap` the check failed, and it passed after the file was restored.

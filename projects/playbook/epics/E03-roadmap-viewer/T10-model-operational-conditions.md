@@ -30,9 +30,9 @@ Validated operational conditions explain why each task can start or finish.
 
 ## Subtasks
 
-- [ ] Define the versioned operations.json schema and document a minimal example.
-- [ ] Parse and validate optional project conditions and exact legacy external mappings.
-- [ ] Derive start and completion eligibility without duplicating canonical status or ACTIVE data.
+- [x] Define the versioned operations.json schema and document a minimal example.
+- [x] Parse and validate optional project conditions and exact legacy external mappings.
+- [x] Derive start and completion eligibility without duplicating canonical status or ACTIVE data.
 
 ## Validation
 
@@ -42,11 +42,11 @@ Validated operational conditions explain why each task can start or finish.
 
 ## Acceptance criteria
 
-- [ ] Unknown start conditions exclude a READY task from recommendations.
-- [ ] Completion-only conditions do not prevent starting.
-- [ ] Unmapped legacy external entries appear once as unknown start conditions.
-- [ ] Invalid IDs, enum values, duplicate mappings, dates, or resolved conditions without evidence fail validation.
-- [ ] Projects without operations.json remain readable.
+- [x] Unknown start conditions exclude a READY task from recommendations.
+- [x] Completion-only conditions do not prevent starting.
+- [x] Unmapped legacy external entries appear once as unknown start conditions.
+- [x] Invalid IDs, enum values, duplicate mappings, dates, or resolved conditions without evidence fail validation.
+- [x] Projects without operations.json remain readable.
 
 ## Out of scope
 
@@ -54,4 +54,4 @@ Validated operational conditions explain why each task can start or finish.
 
 ## Result
 
-Not started.
+[PR #66](https://github.com/fradelli/playbook/pull/66) merged as `0222e2d`. The checker and viewer validate the optional operations file and preserve unmapped external conditions. Start and completion conditions are evaluated separately. All 92 tests and the roadmap check passed. Manual browser verification remains open.

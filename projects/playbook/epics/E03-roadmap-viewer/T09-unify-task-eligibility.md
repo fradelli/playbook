@@ -30,9 +30,9 @@ Task eligibility, ranking, and dependency impact use one deterministic domain im
 
 ## Subtasks
 
-- [ ] Extract pure domain functions without filesystem, DOM, or React imports.
-- [ ] Align dependency satisfaction with DONE only and distinguish open dependents from dependency releases.
-- [ ] Use the same applicable rules in the generator and checker without adding an install requirement.
+- [x] Extract pure domain functions without filesystem, DOM, or React imports.
+- [x] Align dependency satisfaction with DONE only and distinguish open dependents from dependency releases.
+- [x] Use the same applicable rules in the generator and checker without adding an install requirement.
 
 ## Validation
 
@@ -42,10 +42,10 @@ Task eligibility, ranking, and dependency impact use one deterministic domain im
 
 ## Acceptance criteria
 
-- [ ] A CANCELLED prerequisite never satisfies a dependency.
-- [ ] Eligible tasks sort by priority, direct open dependents, and numeric task ID.
-- [ ] Multi-prerequisite fixtures distinguish open dependents from immediate dependency releases.
-- [ ] The checker and domain tests run without viewer packages.
+- [x] A CANCELLED prerequisite never satisfies a dependency.
+- [x] Eligible tasks sort by priority, direct open dependents, and numeric task ID.
+- [x] Multi-prerequisite fixtures distinguish open dependents from immediate dependency releases.
+- [x] The checker and domain tests run without viewer packages.
 
 ## Out of scope
 
@@ -53,4 +53,4 @@ Task eligibility, ranking, and dependency impact use one deterministic domain im
 
 ## Result
 
-Not started.
+[PR #65](https://github.com/fradelli/playbook/pull/65) merged as `7c5e4ca`. The viewer and checker share dependency satisfaction. Recommendation ranking and dependency impact are covered by regression tests. All 90 tests and the roadmap check passed. No manual browser check was recorded.

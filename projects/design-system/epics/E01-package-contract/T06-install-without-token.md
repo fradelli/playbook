@@ -56,9 +56,9 @@ The first public publication and the license need the approval of the maintainer
 
 ## Acceptance criteria
 
-- [ ] A clean install of an exact version succeeds with no token.
-- [ ] `package.json` states the license that the maintainer chose.
-- [ ] The decision record names the place of publication and replaces the private rule of ADR 0001.
+- [x] A clean install of an exact version succeeds with no token.
+- [x] `package.json` states the license that the maintainer chose.
+- [x] The decision record names the place of publication and replaces the private rule of ADR 0001.
 
 ## Out of scope
 
@@ -66,4 +66,6 @@ The first public publication and the license need the approval of the maintainer
 
 ## Result
 
-Not started.
+- Design System PR #29 adds MIT licensing and public npm distribution. Version PR #25 releases `0.8.0`.
+- npm automated review initially delayed public availability, so the release job's immediate install check returned HTTP 404.
+- On 2026-12-01, a clean install of `@fradelli/ui@0.8.0` succeeded without a token using empty npm configuration files. The lockfile records the exact version, MIT license, public registry tarball, and integrity hash.

@@ -1,11 +1,22 @@
 # Active task
 
-- **Task:** No task selected
-- **Status:** —
-- **Main input:** —
-- **Next action:** start [DS-E04-T03](epics/E04-consumer-release/T03-publish-corrective-release.md). Version PR #25 already holds only the three Changesets it expects.
+- **Task:** [DS-E02-T10](epics/E02-component-quality/T10-add-navigation-and-display-recipes.md)
+- **Status:** IN_PROGRESS
+- **Branch:** `claude/DS-E02-T10-add-navigation-and-display-recipes`
+- **Main input:** `https://ui.shadcn.com/r/styles/base-mira/tabs.json`
+- **Next action:** Implement the six recipes in their own worktree and open the pull request. DS-E02-T11 starts after the merge. PR #36 (0.9.0) is still open.
 
 ## Resumption and parallel work
+
+- 2026-12-02: DS-E02-T10 starts.
+
+- 2026-12-02: DS-E02-T09 done (PR #33, `fc6ead4`) and DS-E02-T12 done (PR #34, `0c0f3a8`). DS-E02-T10 is READY. PR #32 published 0.8.1; version PR #36 prepares 0.9.0.
+
+- 2026-12-02: `fradelli/design-system` PR #35 (`238e01a`) refreshed `ws` to 8.23.1 under DS-E00-T09 and cleared the `high` audit failure (GHSA-37g9-w4hg-h9qr) that blocked PRs #33 and #34. DS-E00-T09 stays READY for the `moderate` gate and its 11 remaining advisories.
+
+- 2026-12-01: PR #75 refined DS-E02-T09 to DS-E02-T12. DS-E02-T09 and DS-E02-T12 start in parallel; they own different files. DS-E04-T03 stays READY.
+
+- 2026-12-01: DS-E01-T06 done. Public npm serves `@fradelli/ui@0.8.0` under MIT. A clean anonymous install passed and recorded the public registry URL and integrity in the lockfile. PB-E03-T08 is READY.
 
 - 2026-11-28: DS-E00-T11 done (PR #27); the version PR CI now starts on its own with the `fradelli-release` App token.
 - 2026-11-24: DS-E02-T02 done in `fradelli/design-system` PR #28 (`ca10a01`). DS-E00-T11 merged in PR #27; it closes once the maintainer sets up the release GitHub App and a CI run starts on its own on the version PR.

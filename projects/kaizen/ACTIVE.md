@@ -6,14 +6,15 @@
 - **Main input:** `src/app/icon.png`
 - **Next action:** `fradelli/nextjs-kaizen-app` PR #101 is merged. Check the tab in Chrome and Safari and the maskable preview, then finish the task, which makes KZ-E13-T02 `READY`.
 
-- **Task:** [KZ-E14-T01](epics/E14-progressive-web-app/T01-map-offline-areas.md)
+- **Task:** [KZ-E14-T02](epics/E14-progressive-web-app/T02-plan-offline-work.md)
 - **Status:** IN_PROGRESS
-- **Branch:** `claude/KZ-E14-T01-map-offline-areas`
-- **Main input:** `src/app/workout/training-actions.ts`
-- **Next action:** write `docs/plans/pwa/OFFLINE-MAP.md` with the proposed classes and ask the owner to approve them.
+- **Branch:** `claude/KZ-E14-T02-plan-offline-work`
+- **Main input:** `fradelli/nextjs-kaizen-app: docs/plans/pwa/OFFLINE-MAP.md`
+- **Next action:** the owner approved the priority and the dependencies of KZ-E14-T06 to KZ-E14-T11, and `fradelli/playbook` PR #69 is open. Merge it, then finish the task.
 
 ## Resumption and parallel work
 
+- 2026-11-30: KZ-E14-T01 done (PR #104, `eeb0bbf`).
 - 2026-11-30: KZ-E11-T03 and KZ-E11-T05 done (PR #102, `95639a6`); KZ-E11-T04 is READY. Physical iOS and Android checks remain open.
 - 2026-11-29: PR #101 (`63fb62b`) merged for KZ-E13-T01, which stays open for the visual checks.
 - 2026-11-24: KZ-E00-T13 done (PR #100, `1ff0949`); the `scripts/` reorganization moved to KZ-E00-T19 (playbook PR #33).

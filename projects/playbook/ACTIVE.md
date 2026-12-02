@@ -6,14 +6,24 @@
 - **Main input:** `viewer/server.mjs`
 - **Next action:** PRs #52 and #54 are merged. Open the viewer from a second computer with `--host` and confirm that an edit under `projects/` shows there; then finish the task.
 
-- **Task:** [PB-E03-T09](epics/E03-roadmap-viewer/T09-unify-task-eligibility.md)
+- **Task:** [PB-E03-T11](epics/E03-roadmap-viewer/T11-generate-contextual-task-prompts.md)
 - **Status:** IN_PROGRESS
-- **Branch:** `codex/PB-E03-T09-unify-task-eligibility`
-- **Main input:** `scripts/build-roadmap-view.mjs`
-- **Next action:** Implement and validate shared eligibility, recommendation ranking, and dependency impact.
+- **Branch:** `codex/PB-E03-T11-generate-task-prompts`
+- **Main input:** `docs/decisions/roadmap-visual-map.md`
+- **Next action:** Review [PR #67](https://github.com/fradelli/playbook/pull/67). The contextual prompt formatter passes 94 tests. Merge before closing PB-E03-T11. PB-E03-T12 also requires PB-E03-T08.
+
+- **Task:** [PB-E02-T02](epics/E02-shared-standards/T02-define-stack-profiles.md)
+- **Status:** IN_PROGRESS
+- **Branch:** `codex/PB-E02-T02-define-stack-profiles`
+- **Main input:** `standards/INVENTORY.md`
+- **Next action:** Reconcile the inventory with the Kaizen and Suna architecture sources and draft both stack profiles.
 
 ## Resumption and parallel work
 
+- 2026-12-02: PB-E05-T02 done (PR #73); `npm run skill:check` runs in CI. PB-E05-T03 and PB-E05-T04 are READY.
+- 2026-12-01: PB-E05-T01 done (PR #72); PB-E05-T02 is READY.
+- 2026-11-30: PB-E03-T10 done (PR #66); PB-E03-T11 is READY.
+- 2026-11-30: PB-E03-T09 done (PR #65); PB-E03-T10 is READY.
 - 2026-11-30: PB-E03-T07 done (PR #64); PB-E03-T09 starts. PB-E03-T08 still requires DS-E01-T06.
 - 2026-11-29: PB-E02-T08 done (PR #59); branches start with `claude/` or `codex/`. KZ-E00-T24, SU-E00-T01, and SU-E00-T02 are READY.
 - 2026-11-29: PB-E02-T01 done (PR #55); `standards/INVENTORY.md` gives class and target of each rule. The maintainer approved it on 2026-11-29 (PR #56); PB-E02-T02 is READY.
