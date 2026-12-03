@@ -19,7 +19,7 @@ The owner approved these five decisions on 2026-12-01.
 | Decision | Choice | Reason | Rejected options |
 | --- | --- | --- | --- |
 | Documentation-only tasks | Skip Implement, Test, and Record | Their change is the document, and the gates of the map still run | The full path: three stages with nothing to deliver. No pipeline: these tasks also need a plan, evidence, and review |
-| Reaching the skills from another repository | One short entry point, `deliver-task`, per agent in each repository, which reads the workflows in the playbook clone | One copy of the procedure, and one file to keep in each repository | Copies of the skills: they drift apart. Global skills in the user folder: they are not versioned and do not reach other machines. A plugin: one more thing to publish before the pilot proves the skills |
+| Reaching the skills from another repository | One short entry point, `fradelli`, per agent in each repository, which reads the workflows in the playbook clone | One copy of the procedure, and one file to keep in each repository | Copies of the skills: they drift apart. Global skills in the user folder: they are not versioned and do not reach other machines. A plugin: one more thing to publish before the pilot proves the skills |
 | Resuming a delivery | Derive the stage from Git, the pull request, and the roadmap, and keep working notes in an ignored `.delivery/` folder | The roadmap stays the only status. A lost note costs one repeated stage | A status file in Git: a second source that diverges. Notes inside the Git directory: an agent whose sandbox protects that directory cannot write them |
 | What starting a delivery authorizes | Status edits, branch, commits, push, and pull request. Merge, release, publication, and review posts always ask | Each of these can be undone before the merge, and CI and review need a pull request | Asking before each step: the owner becomes part of every stage. Merging on green CI: CI does not judge scope |
 | When a change plan needs approval | Only when it has an open decision, a change of scope, a new dependency, or a sensitive path that the task does not name | A plan without any of these only repeats the approved task | Always: one interruption per task, even for small ones. Never: scope changes would pass unseen |
@@ -61,15 +61,16 @@ The owner approved these changes on 2026-12-02, in PB-E05-T09.
 
 | Change | Reason |
 | --- | --- |
-| `deliver-task` comes before the stage skills, and runs a stage whose skill is planned from its row in the contract | The orchestrator guides deliveries from the first task, and each later skill task only switches its stage to the skill |
+| `fradelli` comes before the stage skills, and runs a stage whose skill is planned from its row in the contract | The orchestrator guides deliveries from the first task, and each later skill task only switches its stage to the skill |
 | A Brief stage, with `write-brief`, comes before Plan the task | An idea needs its problem, outcome, and open decisions settled with the owner before it becomes a task |
 | The orchestrator proposes skill changes and new skills at Finish, and never edits a skill during a delivery. A new skill needs the same manual work in two deliveries and no owner in the catalog | Skills improve with use, rules do not change in the middle of a delivery, and two skills never own the same output |
 | `.delivery/` artifacts have fixed file names and header lines, and a branch without a baseline returns to Start | `scripts/delivery-state.mjs` decides the stage from these facts, so the agent judges only the rest |
 | The Kaizen pilot also waits for the stage skills | A pilot with only the orchestrator would not test the skills it exists to correct |
+| The orchestrator is named `fradelli`, the Fradelli agent, instead of `deliver-task`, and its workflow is `docs/agents/workflows/fradelli.md` | The owner asked for an agent name. `playbook` is taken by a user skill for other projects, and the skill check requires the workflow file to carry the skill name |
 
 ## Limits
 
 - The contract was checked on paper. KZ-E12-T22 is the first real delivery, and PB-E05-T10 applies its findings.
 - The same process does not make two agents reason alike. The contract compares outputs and evidence.
-- Discovery of `deliver-task` in a new Claude session and in a new Codex session is checked when each repository adopts it.
+- Discovery of `fradelli` in a new Claude session and in a new Codex session is checked when each repository adopts it.
 - Whether the sandbox of an agent can write `.delivery/` and read the playbook clone depends on the permissions of its session.

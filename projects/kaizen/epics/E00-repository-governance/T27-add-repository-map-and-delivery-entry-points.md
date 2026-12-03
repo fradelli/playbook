@@ -28,16 +28,16 @@ A session in the Kaizen repository delivers a task through the shared pipeline.
 ## Deliverables
 
 - `docs/agents/repository-map.json`.
-- `.claude/skills/deliver-task/SKILL.md` and `.agents/skills/deliver-task/SKILL.md`, pointing to the playbook clone.
+- `.claude/skills/fradelli/SKILL.md` and `.agents/skills/fradelli/SKILL.md`, pointing to the playbook clone.
 - `CLAUDE.md` and `AGENTS.md` with the pipeline entry.
-- `.gitignore` that keeps local skills ignored, versions only `deliver-task`, and ignores `.delivery/`.
+- `.gitignore` that keeps local skills ignored, versions only `fradelli`, and ignores `.delivery/`.
 
 ## Subtasks
 
 - [ ] Run `map-repository` and review each fact of the map.
-- [ ] Version only the `deliver-task` entry point in `.claude/skills/`.
+- [ ] Version only the `fradelli` entry point in `.claude/skills/`.
 - [ ] Add the entry points without copying the procedure.
-- [ ] Start a Claude session and a Codex session, and confirm that each one finds `deliver-task`.
+- [ ] Start a Claude session and a Codex session, and confirm that each one finds `fradelli`.
 
 ## Validation
 
@@ -48,7 +48,7 @@ A session in the Kaizen repository delivers a task through the shared pipeline.
 
 - [ ] The map passes the check of the playbook.
 - [ ] `git ls-files` lists the map and both entry points.
-- [ ] Claude and Codex find `deliver-task` in a new session.
+- [ ] Claude and Codex find `fradelli` in a new session.
 - [ ] The entry points hold no procedure and no local absolute path.
 
 ## Out of scope

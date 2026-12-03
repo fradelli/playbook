@@ -37,9 +37,9 @@ Do not read the project index, finished tasks, or other standards unless the tas
 
 ## Delivery pipeline
 
-Sessions in a project repository start, continue, and resume tasks with `deliver-task`, which reads every workflow from the playbook clone. The [delivery pipeline contract](../../docs/agents/delivery-pipeline.md) defines the stages.
+Sessions in a project repository start, continue, and resume tasks with `fradelli`, which reads every workflow from the playbook clone. The [delivery pipeline contract](../../docs/agents/delivery-pipeline.md) defines the stages.
 
-- Keep one entry point per agent, in `.claude/skills/deliver-task/SKILL.md` and `.agents/skills/deliver-task/SKILL.md`, with the `name` and `description` of the playbook entry points. Write the clone path as text, not as a link, because CI has no clone.
+- Keep one entry point per agent, in `.claude/skills/fradelli/SKILL.md` and `.agents/skills/fradelli/SKILL.md`, with the `name` and `description` of the playbook entry points. Write the clone path as text, not as a link, because CI has no clone.
 - Keep `docs/agents/repository-map.json`, following the contract section "Repository map".
 - Ignore `.delivery/` in `.gitignore`.
 - Check the map and both entry points from the playbook clone with `npm run skill:check -- <repository root>`.
@@ -47,9 +47,9 @@ Sessions in a project repository start, continue, and resume tasks with `deliver
 Body of the entry point, after the frontmatter:
 
 ```markdown
-# Deliver a task
+# Fradelli agent
 
-Find the playbook clone with the path in the `Playbook` section of this repository's `CLAUDE.md`, starting at the main worktree. Read `docs/agents/rules.md` there, then follow `docs/agents/workflows/deliver-task.md`, and run `scripts/delivery-state.mjs` from the clone with `--repo` set to this repository.
+Find the playbook clone with the path in the `Playbook` section of this repository's `CLAUDE.md`, starting at the main worktree. Read `docs/agents/rules.md` there, then follow `docs/agents/workflows/fradelli.md`, and run `scripts/delivery-state.mjs` from the clone with `--repo` set to this repository.
 
 Stop and say so when the clone is missing or this session cannot read it. This file contains only the agent entry point.
 ```

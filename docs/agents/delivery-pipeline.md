@@ -17,7 +17,7 @@ Paths written as code are relative to the playbook root, unless another reposito
 
 `Input` is the one artifact a stage receives from the owner or from an earlier stage. A skill also reads the task, the map, and the rules it links to. The stages before Start run when the task is missing or has gaps.
 
-`deliver-task` runs the stages. Until the catalog marks the skill of a stage as available, it runs that stage from its row below: the input, the output, the done condition, and what to do when it fails.
+`fradelli` runs the stages. Until the catalog marks the skill of a stage as available, it runs that stage from its row below: the input, the output, the done condition, and what to do when it fails.
 
 | Stage | Skill | Input | Output | Done when | When it fails |
 | --- | --- | --- | --- | --- | --- |
@@ -62,7 +62,7 @@ A skill is `available` when its workflow and both entry points exist. The task t
 | Skill | Role | Owns | State | Task |
 | --- | --- | --- | --- | --- |
 | `update-roadmap` | Keep the roadmap files in agreement | Status, indexes, `ACTIVE.md`, and roadmap pull requests | available | PB-E00-T08 |
-| `deliver-task` | Find the stage of a task, name its skill, and run the stages in order | The stage report | available | PB-E05-T09 |
+| `fradelli` | Find the stage of a task, name its skill, and run the stages in order | The stage report | available | PB-E05-T09 |
 | `write-brief` | Turn an idea into a brief the owner approves | The brief | planned | PB-E05-T03 |
 | `plan-task` | Turn an idea into a task | The text of a new task | planned | PB-E05-T03 |
 | `refine-task` | Close the gaps of a task | The gap report and the definition of ready | planned | PB-E05-T03 |
@@ -105,7 +105,7 @@ The workflow has these sections, in this order:
 | `Standards` | Links to the rules it applies |
 
 - Write a skill in English and in the imperative, following the [writing standard](../../standards/general/writing.md). Talk to the user in the language of the conversation.
-- Name a skill with a verb and an object, in kebab-case.
+- Name a skill with a verb and an object, in kebab-case. The orchestrator, `fradelli`, is the one exception: it carries the name of the agent.
 - Move text that only some runs need to a separate file, and say when to read it.
 
 ## Repository map
@@ -166,20 +166,20 @@ Example:
 | --- | --- |
 | `npm run skill:check` | The catalog, the workflow and entry points of each available skill, and the map of the playbook when it has one |
 | `npm run skill:check -- <map file>` | One repository map |
-| `npm run skill:check -- <repository root>` | The map of a repository, the documents it names, and its `deliver-task` entry points |
+| `npm run skill:check -- <repository root>` | The map of a repository, the documents it names, and its `fradelli` entry points |
 
 It checks structure: sections, links, frontmatter, schema, and local absolute paths. It does not judge the text.
 
 ## Reaching the skills from another repository
 
-- Each project repository has one entry point per agent, `deliver-task`, that points to the playbook clone. It holds no procedure.
+- Each project repository has one entry point per agent, `fradelli`, that points to the playbook clone. It holds no procedure.
 - Find the clone with the relative path of the `Playbook` section in the repository `CLAUDE.md`, starting at the main worktree. The main worktree is the parent of `git rev-parse --path-format=absolute --git-common-dir`, so that any worktree finds the same clone.
 - Stop and say so when the clone is missing or when the session cannot read it. A skill never grants access.
-- `deliver-task` reads the other workflows from the clone, so the other skills need no entry point outside the playbook.
+- `fradelli` reads the other workflows from the clone, so the other skills need no entry point outside the playbook.
 
 ## Resuming a delivery
 
-There is no status file. Status stays in the roadmap, and `deliver-task` finds the stage from the repository:
+There is no status file. Status stays in the roadmap, and `fradelli` finds the stage from the repository:
 
 | What exists | Stage to run |
 | --- | --- |
@@ -230,7 +230,7 @@ Starting a delivery authorizes the status edits, the task branch, its commits, i
 
 ## Skill feedback
 
-`deliver-task` collects what slows a stage down, so that the skills improve with use and never during a delivery.
+`fradelli` collects what slows a stage down, so that the skills improve with use and never during a delivery.
 
 - Record a finding in the stage report when a skill has an ambiguous step, contradicts a rule, reads more than the stage needs, or lacks a step. Do not stop the stage for it.
 - Name the skill, the stage, the problem, and a proposal: change the skill, or add a skill.

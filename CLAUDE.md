@@ -4,7 +4,7 @@ Read and follow [the shared playbook rules](docs/agents/rules.md) before acting.
 
 For roadmap changes, use `/update-roadmap` or read [the shared workflow](docs/agents/workflows/update-roadmap.md) directly.
 
-To start, continue, or resume a task, or to turn an idea into one, use `/deliver-task` or read [the delivery workflow](docs/agents/workflows/deliver-task.md) directly. It says where the task stands and which skill each stage uses.
+To start, continue, or resume a task, or to turn an idea into one, use `/fradelli` or read [the delivery workflow](docs/agents/workflows/fradelli.md) directly. It says where the task stands and which skill each stage uses.
 
 The section links below preserve existing references; rules live only in the shared document.
 

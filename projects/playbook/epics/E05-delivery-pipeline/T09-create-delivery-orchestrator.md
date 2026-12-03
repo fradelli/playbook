@@ -23,6 +23,7 @@ One command says where a task stands and which skill each stage uses, runs the s
 - 2026-12-02, owner: the orchestrator comes before the stage skills. A stage whose skill is planned runs from its row in the contract.
 - 2026-12-02, owner: a delivery can start from a brief, before Plan the task. The owner refines the brief until it is approved.
 - 2026-12-02, owner: the orchestrator names the skill of each stage and proposes changes to skills or new skills. The owner decides, and no skill changes during a delivery.
+- 2026-12-02, owner: the orchestrator is the Fradelli agent, `fradelli`, instead of `deliver-task`. The name `playbook` is taken by a user skill.
 
 ## Inputs
 
@@ -37,11 +38,11 @@ One command says where a task stands and which skill each stage uses, runs the s
 
 ## Deliverables
 
-- `docs/agents/workflows/deliver-task.md` with the orchestration steps.
-- Entry points in `.claude/skills/deliver-task/SKILL.md` and `.agents/skills/deliver-task/SKILL.md`.
+- `docs/agents/workflows/fradelli.md` with the orchestration steps.
+- Entry points in `.claude/skills/fradelli/SKILL.md` and `.agents/skills/fradelli/SKILL.md`.
 - `scripts/delivery-state.mjs` and `scripts/delivery-state.test.mjs`: one task ID in, a short JSON with the status, the branch, the `.delivery/` artifacts, the pull request, and the stage out.
-- `docs/agents/delivery-pipeline.md` with the Brief stage, `write-brief` in the catalog, the names of the `.delivery/` artifacts, a section on skill feedback, and `deliver-task` marked as available.
-- `CLAUDE.md` and `AGENTS.md` pointing to `deliver-task` to start or resume a task.
+- `docs/agents/delivery-pipeline.md` with the Brief stage, `write-brief` in the catalog, the names of the `.delivery/` artifacts, a section on skill feedback, and `fradelli` marked as available.
+- `CLAUDE.md` and `AGENTS.md` pointing to `fradelli` to start or resume a task.
 - `standards/general/playbook-integration.md` with the pipeline entry and the repository map.
 - `.gitignore` with `.delivery/`.
 
