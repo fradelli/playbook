@@ -1,6 +1,6 @@
 // Small compositions of @fradelli/ui components that several pages share. Each one only arranges design
 // system components with roadmap data; none of them restyles a component into another.
-import { Badge, type BadgeProps } from "@fradelli/ui/badge";
+import { Badge } from "@fradelli/ui/badge";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -14,15 +14,16 @@ import { cn } from "@fradelli/ui/cn";
 import { ColorSwatch } from "@fradelli/ui/color-swatch";
 import { DistributionBar } from "@fradelli/ui/distribution-bar";
 import { Empty, EmptyDescription } from "@fradelli/ui/empty";
-import { Item, ItemActions, ItemContent, ItemDescription, ItemTitle } from "@fradelli/ui/item";
+import { Item, ItemContent, ItemDescription, ItemTitle } from "@fradelli/ui/item";
+import { Info } from "@fradelli/ui/lucide-icons";
 import { Progress, ProgressLabel, ProgressValue } from "@fradelli/ui/progress";
 import { StatusBadge } from "@fradelli/ui/status-badge";
 import { ToggleGroup, ToggleGroupItem } from "@fradelli/ui/toggle-group";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@fradelli/ui/tooltip";
-import { Fragment, type ReactNode } from "react";
+import { Fragment, useId, type ReactNode } from "react";
 import type { Counts, Status, Task } from "../data/types";
 import { projectName, useRoadmapContext } from "../lib/context";
-import { PRIORITY_DETAIL, STATUS_COLOR, STATUS_LABEL, STATUS_TONE } from "../lib/roadmap";
+import { PRIORITY_DETAIL, PROJECT_COLOR, STATUS_COLOR, STATUS_LABEL, STATUS_TONE } from "../lib/roadmap";
 
 // Titles may carry inline code (`@fradelli/ui`); the rest is text.
 export function Title({ text }: { text: string }) {
@@ -39,13 +40,13 @@ export function RoadmapStatus({ status }: { status: Status }) {
   return <StatusBadge label={STATUS_LABEL[status] ?? status} tone={STATUS_TONE[status]} />;
 }
 
-// P0 stands out as a badge; P1 to P3 show a quieter label. Finished tasks have no priority.
+// P0 stands out as a red (destructive) badge; P1 to P3 show a quieter label. Finished tasks have no priority.
 // show: "all", "badge" (P0 only, next to a task chip), or "label" (P1 to P3 only).
 export function PriorityMark({ task, show = "all" }: { task: Task; show?: "all" | "badge" | "label" }) {
   if (!task.priority) return null;
   if (task.priority === "P0") {
     return show === "label" ? null : (
-      <Badge variant="default">
+      <Badge variant="destructive">
         P0<span className="sr-only">: {PRIORITY_DETAIL.P0}</span>
       </Badge>
     );
@@ -58,19 +59,10 @@ export function PriorityMark({ task, show = "all" }: { task: Task; show?: "all" 
   );
 }
 
-const CHIP_VARIANT: Record<Status, BadgeProps["variant"]> = {
-  PLANNED: "secondary",
-  READY: "info",
-  IN_PROGRESS: "warning",
-  BLOCKED: "destructive",
-  DONE: "success",
-  CANCELLED: "outline",
-};
-
 // A task ID that links to its page, or to `href`; pointing at or focusing it shows the details in a Tooltip.
+// The ID is neutral: the status shows as a StatusBadge where there is room, and in the Tooltip everywhere.
 export function TaskChip({ task, from, href }: { task: Task; from?: string; href?: string }) {
   const roadmap = useRoadmapContext();
-  const active = roadmap.index.activeTaskIds.has(task.id);
   const other = from && from.slice(0, 3) !== task.id.slice(0, 3);
   const details = [
     `${task.id} · ${STATUS_LABEL[task.status]}${task.priority ? ` · ${task.priority}` : ""}`,
@@ -83,14 +75,13 @@ export function TaskChip({ task, from, href }: { task: Task; from?: string; href
     "font-mono whitespace-nowrap",
     task.waiting && "opacity-50",
     task.status === "CANCELLED" && "line-through",
-    active && "ring-2 ring-primary",
   );
   return (
     <span className="inline-flex items-center gap-1">
       <Tooltip>
         <TooltipTrigger
           render={(props) => (
-            <Badge asChild variant={CHIP_VARIANT[task.status]} className={className}>
+            <Badge asChild variant="outline" className={className}>
               <a {...props} href={href ?? `#/task/${task.id}`} aria-label={details.join(". ")} />
             </Badge>
           )}
@@ -150,8 +141,19 @@ export function StatusLegend() {
   );
 }
 
-export function StatusMark({ status }: { status: Status }) {
-  return <ColorSwatch color={STATUS_COLOR[status]} aria-hidden="true" />;
+// The project color before a project name. The name stays as text, so the swatch is decorative.
+export function ProjectMark({ project }: { project: string }) {
+  return <ColorSwatch color={PROJECT_COLOR[project] ?? "neutral"} aria-hidden="true" />;
+}
+
+export function ProjectName({ project }: { project: string }) {
+  const roadmap = useRoadmapContext();
+  return (
+    <span className="inline-flex items-center gap-1.5">
+      <ProjectMark project={project} />
+      {projectName(roadmap, project)}
+    </span>
+  );
 }
 
 export function ProgressBar({ value, label }: { value: number; label: string }) {
@@ -165,26 +167,54 @@ export function ProgressBar({ value, label }: { value: number; label: string }) 
 
 export type Crumb = { label: ReactNode; href?: string };
 
-export function PageHeader({ crumbs, heading, children }: { crumbs: Crumb[]; heading: ReactNode; children?: ReactNode }) {
+// A description kept off the page: an Info button after a title shows it in a Tooltip on pointer or keyboard focus.
+// The text is also linked to the button, so a screen reader announces it.
+export function InfoTip({ label, text }: { label: string; text: ReactNode }) {
+  const id = useId();
+  return (
+    <>
+      <Tooltip>
+        <TooltipTrigger render={<Button variant="ghost" size="icon-xs" aria-label={label} aria-describedby={id} />}>
+          <Info aria-hidden="true" />
+        </TooltipTrigger>
+        <TooltipContent className="max-w-[min(20rem,calc(100vw-1rem))]">
+          {/* One inline run, so a StatusBadge sits inside the sentence. */}
+          <span>{text}</span>
+        </TooltipContent>
+      </Tooltip>
+      <span id={id} className="sr-only">
+        {text}
+      </span>
+    </>
+  );
+}
+
+export function PageHeader({ crumbs, heading, info, children }: { crumbs: Crumb[]; heading: ReactNode; info?: ReactNode; children?: ReactNode }) {
   return (
     <header className="mb-4 flex flex-col gap-2">
-      <Breadcrumb aria-label="Location">
-        <BreadcrumbList>
-          {crumbs.map((crumb, position) => (
-            <Fragment key={position}>
-              {position > 0 ? <BreadcrumbSeparator /> : null}
-              <BreadcrumbItem>
-                {crumb.href ? (
-                  <BreadcrumbLink href={crumb.href}>{crumb.label}</BreadcrumbLink>
-                ) : (
-                  <BreadcrumbPage>{crumb.label}</BreadcrumbPage>
-                )}
-              </BreadcrumbItem>
-            </Fragment>
-          ))}
-        </BreadcrumbList>
-      </Breadcrumb>
-      <h1 className="font-heading text-2xl font-semibold text-balance break-words">{heading}</h1>
+      {/* A path of one level repeats the page title, so only nested pages show a breadcrumb. */}
+      {crumbs.length > 1 ? (
+        <Breadcrumb aria-label="Location">
+          <BreadcrumbList>
+            {crumbs.map((crumb, position) => (
+              <Fragment key={position}>
+                {position > 0 ? <BreadcrumbSeparator /> : null}
+                <BreadcrumbItem>
+                  {crumb.href ? (
+                    <BreadcrumbLink href={crumb.href}>{crumb.label}</BreadcrumbLink>
+                  ) : (
+                    <BreadcrumbPage>{crumb.label}</BreadcrumbPage>
+                  )}
+                </BreadcrumbItem>
+              </Fragment>
+            ))}
+          </BreadcrumbList>
+        </Breadcrumb>
+      ) : null}
+      <div className="flex min-w-0 items-center gap-1">
+        <h1 className="min-w-0 font-heading text-2xl font-semibold text-balance break-words">{heading}</h1>
+        {info ? <InfoTip label="About this page" text={info} /> : null}
+      </div>
       {children}
     </header>
   );
@@ -208,8 +238,8 @@ export function ProjectFilter({ selected, withAll = true }: { selected?: string;
   const roadmap = useRoadmapContext();
   const value = selected ?? roadmap.view.project;
   const options = (withAll ? [{ id: "all", label: `All (${roadmap.data.tasks.length})` }] : []).concat(
-    roadmap.data.projects.map((project) => ({ id: project.id, label: `${project.name} (${project.total})` })),
-  );
+    roadmap.data.projects.map((project) => ({ id: project.id, label: `${project.name} (${project.total})`, project: project.id })),
+  ) as { id: string; label: string; project?: string }[];
   return (
     <div className="flex min-w-0 flex-col gap-1.5">
       <span className="text-xs font-medium text-muted-foreground" id="project-filter-label">
@@ -229,6 +259,7 @@ export function ProjectFilter({ selected, withAll = true }: { selected?: string;
       >
         {options.map((option) => (
           <ToggleGroupItem key={option.id} value={option.id}>
+            {option.project ? <ProjectMark project={option.project} /> : null}
             {option.label}
           </ToggleGroupItem>
         ))}
@@ -244,15 +275,13 @@ export function TaskRow({ task, aside, from }: { task: Task; aside?: ReactNode; 
         <ItemTitle className="flex-wrap">
           <TaskChip task={task} from={from} />
           <PriorityMark task={task} show="label" />
+          <RoadmapStatus status={task.status} />
           <TextLink href={`#/task/${task.id}`}>
             <Title text={task.title} />
           </TextLink>
         </ItemTitle>
         {aside ? <ItemDescription className="flex flex-wrap items-center gap-1">{aside}</ItemDescription> : null}
       </ItemContent>
-      <ItemActions>
-        <RoadmapStatus status={task.status} />
-      </ItemActions>
     </Item>
   );
 }

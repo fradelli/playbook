@@ -10,11 +10,11 @@ import {
   TableRow,
 } from "@fradelli/ui/table";
 import { FilterBar } from "../components/FilterBar";
-import { PageHeader, StatusMark, TaskChip } from "../components/pieces";
+import { PageHeader, RoadmapStatus, TaskChip } from "../components/pieces";
 import type { Task } from "../data/types";
 import type { Filters, Roadmap } from "../lib/context";
 import { inProject, useRoadmapContext } from "../lib/context";
-import { countStatuses, isFinal, matchesTask, percent, STATUS_LABEL, waveLabel, wavesOf } from "../lib/roadmap";
+import { countStatuses, isFinal, matchesTask, percent, waveLabel, wavesOf } from "../lib/roadmap";
 
 export function applyFilters(roadmap: Roadmap, tasks: Task[], filters: Filters): Task[] {
   return tasks.filter(
@@ -35,11 +35,12 @@ export function MatrixPage() {
 
   return (
     <>
-      <PageHeader crumbs={[{ label: "Tasks" }]} heading="Wave × status matrix">
-        <p className="max-w-3xl text-xs text-muted-foreground">
-          The wave is the dependency level: a task sits one wave after the highest wave of its open dependencies, across
-          projects. A wave groups dependencies by level. Faded: waiting for a dependency. Yellow outline: an active task.
-        </p>
+      <PageHeader
+        crumbs={[{ label: "Tasks" }]}
+        heading="Wave × status matrix"
+        info="The wave is the dependency level: a task sits one wave after the highest wave of its open dependencies, across projects. A wave groups dependencies by level."
+      >
+        <p className="text-xs text-muted-foreground">Faded: waiting for a dependency.</p>
       </PageHeader>
       <FilterBar page="matrix" finalLabel="Show finished" />
       <Card size="sm" surface="solid" className="min-w-0">
@@ -51,10 +52,7 @@ export function MatrixPage() {
                 <TableHead scope="col">Wave</TableHead>
                 {data.statusOrder.map((status) => (
                   <TableHead key={status} scope="col">
-                    <span className="inline-flex items-center gap-1.5">
-                      <StatusMark status={status} />
-                      {STATUS_LABEL[status]}
-                    </span>
+                    <RoadmapStatus status={status} />
                   </TableHead>
                 ))}
                 <TableHead scope="col" className="text-right">
@@ -115,7 +113,8 @@ export function MatrixPage() {
         </CardContent>
       </Card>
       <p className="mt-3 text-xs text-muted-foreground">
-        A dependency is met when it is DONE. Ready to start requires READY status and verified prerequisites.
+        A dependency is met when it is <RoadmapStatus status="DONE" />. Ready to start requires <RoadmapStatus status="READY" /> status
+        and verified prerequisites.
       </p>
     </>
   );

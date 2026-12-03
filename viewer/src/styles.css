@@ -204,12 +204,14 @@
 .map.focusing .map-link:not(.on) {
   opacity: 0.12;
 }
+/* The node draws its own focus: fd-focus-managed turns off the design system outline, and the ring takes the focus color. */
 .map-node:focus-visible {
   outline: none;
 }
 .map-node:focus-visible .map-ring {
-  stroke: var(--fd-color-primary);
-  stroke-width: 5;
+  stroke: var(--fd-color-focus-ring);
+  stroke-width: 3;
+  filter: drop-shadow(0 0 2px var(--fd-color-focus-ring));
 }
 /* The same palette colors as the status bar (STATUS_COLOR in src/lib/roadmap.ts). */
 .dot-PLANNED {

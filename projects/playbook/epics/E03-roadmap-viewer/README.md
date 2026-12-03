@@ -43,6 +43,7 @@ The interactive roadmap viewer built in Kaizen (`KZ-E00-T10` and `KZ-E00-T11`) r
 | PB-E03-T12 | PB-E03-T08, PB-E03-T11 | The maintainer can identify active work, next work, and required actions and copy a task prompt from the React interface. |
 | PB-E03-T13 | PB-E03-T12 | The maintainer can inspect task prerequisites and dependents without losing the operational context. |
 | PB-E03-T14 | PB-E03-T13 | Open viewers converge on valid local changes and explain stale data, disconnections, and required recovery actions. |
+| PB-E03-T15 | PB-E03-T12 | Color in the viewer marks only status, priority, focus, and project, and the header tabs show no scroll bar. |
 
 Status lives only in the project `README.md`.
 

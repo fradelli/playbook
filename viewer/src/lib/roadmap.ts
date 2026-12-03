@@ -22,6 +22,15 @@ export const STATUS_COLOR: Record<Status, ColorSwatchColor> = {
   CANCELLED: "rose",
 };
 
+// One palette color per project, apart from the status colors above and the primary yellow. A new project adds its
+// color here; until then it shows the neutral swatch. Card backgrounds stay neutral: only the swatch carries the color.
+export const PROJECT_COLOR: Record<string, ColorSwatchColor> = {
+  "design-system": "purple",
+  kaizen: "cyan",
+  suna: "orange",
+  playbook: "pink",
+};
+
 // StatusBadge has no rose tone, so CANCELLED keeps the neutral one.
 export const STATUS_TONE: Record<Status, StatusBadgeTone> = {
   PLANNED: "neutral",
@@ -48,7 +57,6 @@ export type RoadmapIndex = {
   epicsByPath: Map<string, Epic>;
   documentsByPath: Map<string, RoadmapDocument>;
   projectsById: Map<string, Project>;
-  activeTaskIds: Set<string>;
 };
 
 export function createIndex(data: RoadmapData): RoadmapIndex {
@@ -59,7 +67,6 @@ export function createIndex(data: RoadmapData): RoadmapIndex {
     epicsByPath: new Map(data.epics.map((epic) => [epic.path, epic])),
     documentsByPath: new Map(data.documents.map((document) => [document.path, document])),
     projectsById: new Map(data.projects.map((project) => [project.id, project])),
-    activeTaskIds: new Set(data.active.map((block) => block.task).filter((id): id is string => Boolean(id))),
   };
 }
 

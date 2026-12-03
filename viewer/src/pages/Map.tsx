@@ -11,7 +11,11 @@ export function MapPage() {
   const overview = `projects/${project.id}/OVERVIEW.md`;
   return (
     <>
-      <PageHeader crumbs={[{ label: "Epics" }]} heading={`${project.name} map`} />
+      <PageHeader
+        crumbs={[{ label: "Epics" }]}
+        heading={`${project.name} map`}
+        info="One project at a time, by area and phase. Point at or focus an epic to see its links; click to open it."
+      />
       <Card size="sm" surface="solid" className="mb-3">
         <CardContent>
           <ProjectFilter selected={project.id} withAll={false} />
@@ -20,8 +24,7 @@ export function MapPage() {
       {project.map ? (
         <>
           <p className="mb-3 max-w-3xl text-xs text-muted-foreground">
-            Lines are areas and columns are phases. An arrow goes from an epic to one that depends on it. Point at or focus an epic to
-            see its links; click to open it.
+            Lines are areas and columns are phases. An arrow goes from an epic to one that depends on it.
           </p>
           <ProjectMap map={project.map} epicsById={index.epicsById} projectName={(id) => projectName(roadmap, id)} />
           <StatusLegend />

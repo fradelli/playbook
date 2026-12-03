@@ -12,8 +12,9 @@ import { Kbd } from "@fradelli/ui/kbd";
 import { NavigationItem } from "@fradelli/ui/navigation-item";
 import { StatusIndicator } from "@fradelli/ui/status-indicator";
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { RoadmapData } from "../data/types";
+import type { RoadmapData, Status } from "../data/types";
 import { matchesTask, STATUS_LABEL } from "../lib/roadmap";
+import { RoadmapStatus } from "./pieces";
 
 const TABS = [
   { id: "home", href: "#/", label: "Home" },
@@ -24,7 +25,8 @@ const TABS = [
   { id: "docs", href: "#/docs", label: "Documents" },
 ];
 
-type Hit = { href: string; title: string; kind: string };
+// A task shows its status as a badge; an epic or a document shows its kind as text.
+type Hit = { href: string; title: string; kind: string; status?: Status };
 
 // The viewer filters the results itself; the Combobox receives them with filter={null}.
 function searchHits(data: RoadmapData | null, query: string): Hit[] {
@@ -33,7 +35,7 @@ function searchHits(data: RoadmapData | null, query: string): Hit[] {
   return [
     ...data.tasks
       .filter((task) => matchesTask(task, normalized))
-      .map((task) => ({ href: `#/task/${task.id}`, title: `${task.id} · ${task.title}`, kind: STATUS_LABEL[task.status] })),
+      .map((task) => ({ href: `#/task/${task.id}`, title: `${task.id} · ${task.title}`, kind: STATUS_LABEL[task.status], status: task.status })),
     ...data.epics
       .filter((epic) => `${epic.id} ${epic.title}`.toLowerCase().includes(normalized))
       .map((epic) => ({ href: `#/epic/${epic.id}`, title: `${epic.id} · ${epic.title}`, kind: "Epic" })),
@@ -101,7 +103,13 @@ function GlobalSearch({ data }: { data: RoadmapData | null }) {
           {(hit: Hit) => (
             <ComboboxItem key={hit.href} value={hit} className="justify-between gap-3 pr-2">
               <span className="min-w-0 truncate">{hit.title}</span>
-              <span className="shrink-0 text-muted-foreground">{hit.kind}</span>
+              {hit.status ? (
+                <span className="shrink-0">
+                  <RoadmapStatus status={hit.status} />
+                </span>
+              ) : (
+                <span className="shrink-0 text-muted-foreground">{hit.kind}</span>
+              )}
             </ComboboxItem>
           )}
         </ComboboxList>
@@ -129,8 +137,8 @@ export function Header({ tab, data, live }: { tab: string; data: RoadmapData | n
             {live.text}
           </span>
         </div>
-        <nav aria-label="Roadmap sections" className="relative col-span-2 -mx-1 overflow-x-auto lg:order-2 lg:col-span-1">
-          <ul className="flex gap-1 px-1">
+        <nav aria-label="Roadmap sections" className="relative col-span-2 -mx-1 overflow-x-auto overflow-y-hidden lg:order-2 lg:col-span-1">
+          <ul className="flex gap-1 px-1 py-1">
             {TABS.map((item) => (
               <li key={item.id}>
                 <NavigationItem
