@@ -70,8 +70,8 @@ A skill is `available` when its workflow and both entry points exist. The task t
 | `write-brief` | Turn an idea into a brief the owner approves | The brief | available | PB-E05-T03 |
 | `plan-task` | Turn an idea into a task | The text of a new task | available | PB-E05-T03 |
 | `refine-task` | Close the gaps of a task | The gap report and the definition of ready | available | PB-E05-T03 |
-| `map-repository` | Describe a repository to the pipeline | The repository map | planned | PB-E05-T04 |
-| `start-task` | Open a delivery | The baseline | planned | PB-E05-T04 |
+| `map-repository` | Describe a repository to the pipeline | The repository map | available | PB-E05-T04 |
+| `start-task` | Open a delivery | The baseline | available | PB-E05-T04 |
 | `plan-change` | Link criteria to files and checks | The change plan | planned | PB-E05-T05 |
 | `implement-change` | Carry out the plan, or hand it to the stack skill | Code with no stack skill | planned | PB-E05-T05 |
 | `write-tests` | Prove behavior | Tests | planned | PB-E05-T06 |
@@ -80,7 +80,7 @@ A skill is `available` when its workflow and both entry points exist. The task t
 | `verify-change` | Collect proof | The evidence table | planned | PB-E05-T05 |
 | `open-pull-request` | Propose the change | The pull request | planned | PB-E05-T07 |
 | `review-pull-request` | Judge the change in a clean context | The findings report | planned | PB-E05-T08 |
-| `finish-task` | Close a delivery | The task `Result` | planned | PB-E05-T04 |
+| `finish-task` | Close a delivery | The task `Result` | available | PB-E05-T04 |
 | `build-interface` | Build screens | Interface code in an app | planned | PB-E05-T11 |
 | `change-component` | Change the design system | Component code and stories | planned | PB-E05-T11 |
 | `create-endpoint` | Add a use case behind an endpoint | Endpoint and handler code in a C# API | planned | PB-E05-T13 |
