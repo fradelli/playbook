@@ -9,8 +9,10 @@ import { useRoadmap } from "./data/live";
 import { RoadmapContext, type Roadmap, type ViewState } from "./lib/context";
 import { createIndex } from "./lib/roadmap";
 import { parseRoute, tabOf, useHash } from "./lib/route";
+import { EpicPage } from "./pages/Epic";
 import { NotFound } from "./pages/NotFound";
 import { OverviewPage } from "./pages/Overview";
+import { TaskPage } from "./pages/Task";
 
 function stored(key: string, fallback: string): string {
   try {
@@ -29,6 +31,8 @@ function store(key: string, value: string) {
 }
 
 const PAGES: Record<string, () => ReactNode> = {
+  epic: EpicPage,
+  task: TaskPage,
 };
 
 export function App() {
