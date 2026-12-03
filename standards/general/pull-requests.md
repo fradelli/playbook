@@ -54,6 +54,7 @@ Use these sections, in this order:
 
 Rules:
 
+- Describe the final diff against the base branch (`git diff <base>...<head>`), not the commits that led to it. Leave out work that a later commit reverted or replaced, and work that is not committed.
 - Fill every section with evidence from this pull request before opening or updating it. Never leave a blank body, template placeholders, or a shortened alternative such as `What changed` and `Why`.
 - Keep the headings and order of the repository template.
 - Never check a validation item that did not run and pass. Record skipped or non-applicable checks with the reason.
