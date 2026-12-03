@@ -14,6 +14,7 @@ Existing components are accessible, consistent, and fully cataloged before and d
 - New form, selection, navigation, and display components from the Mira recipes.
 - A distribution bar, as a recorded exception to the Mira recipes.
 - The complete Lucide catalog.
+- Improvements found by the roadmap viewer.
 
 ## Out of scope
 
@@ -35,6 +36,7 @@ Existing components are accessible, consistent, and fully cataloged before and d
 | [DS-E02-T10](T10-add-navigation-and-display-recipes.md) | DS-E02-T09 | Tabs, Breadcrumb, Pagination, Avatar, Spinner, and Empty published |
 | [DS-E02-T11](T11-add-distribution-bar.md) | DS-E02-T10 | Distribution bar published |
 | [DS-E02-T12](T12-export-complete-lucide-catalog.md) | — | Every Lucide icon available from the package |
+| [DS-E02-T13](T13-collect-roadmap-viewer-improvements.md) | — | Design system gaps found by the roadmap viewer decided and published, starting with a lilac StatusBadge tone |
 
 Status lives only in the project `README.md`.
 
