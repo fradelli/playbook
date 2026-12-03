@@ -1,19 +1,22 @@
 // The operational home: four sections that answer what needs the maintainer, what is in progress, what to
 // start next, and what is waiting (docs/decisions/roadmap-visual-map.md, section 2). Membership and reasons
-// come from scripts/roadmap-home.mjs; this page only filters and draws them. Filters live in the URL.
+// come from scripts/roadmap-home.mjs; this page only filters and draws them. Filters and the selected task
+// live in the URL. Selecting a task opens the task panel; it does not copy or start anything.
 import { Badge } from "@fradelli/ui/badge";
 import { Button } from "@fradelli/ui/button";
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@fradelli/ui/card";
 import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@fradelli/ui/item";
 import { ToggleGroup, ToggleGroupItem } from "@fradelli/ui/toggle-group";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { conditionLabel, ConditionText, Unknown } from "../components/conditions";
 import { FilterCard, SearchField, SelectField } from "../components/FilterBar";
 import { ChipOrId, EmptyNote, PageHeader, PriorityMark, RoadmapStatus, TaskChip, TextLink, Title } from "../components/pieces";
 import type { Condition, HomeSections, Status, Task } from "../data/types";
 import { projectName, useRoadmapContext, type Roadmap } from "../lib/context";
 import { matchesTask, STATUS_LABEL } from "../lib/roadmap";
-import { replaceQuery } from "../lib/route";
+import { queryHref, replaceQuery } from "../lib/route";
 import { InlineMarkdown } from "../markdown/Markdown";
+import { TaskPanel } from "../components/TaskPanel";
 
 type SectionId = keyof HomeSections;
 
@@ -46,13 +49,6 @@ const SECTIONS: { id: SectionId; title: string; description: string; empty: stri
 
 const LIMIT = 5;
 const PRIORITIES = ["P0", "P1", "P2", "P3"];
-const KIND_LABEL: Record<Condition["kind"], string> = {
-  decision: "Decision",
-  review: "Review",
-  manual_validation: "Manual check",
-  external: "External condition",
-};
-const OWNER_LABEL = { maintainer: "you", agent: "an agent", external: "someone outside the project" } as const;
 
 export type HomeFilters = { project: string; status: string; priority: string; query: string };
 
@@ -80,25 +76,10 @@ function Line({ label, children }: { label?: string; children: ReactNode }) {
   );
 }
 
-// Condition texts come from task files and may lack a final period.
-const sentence = (text: string) => (/[.!?]$/.test(text.trim()) ? text.trim() : `${text.trim()}.`);
-
-const Unknown = ({ children }: { children: ReactNode }) => <span className="italic">{children}</span>;
-
 function ConditionLine({ condition, task }: { condition: Condition; task: Task }) {
-  const owner = condition.owner ? (condition.owner.label ?? OWNER_LABEL[condition.owner.kind]) : null;
   return (
-    <Line label={`${KIND_LABEL[condition.kind]}, ${condition.stage === "start" ? "before start" : "before completion"}`}>
-      {sentence(condition.reason)} <span className="text-foreground">Action:</span> {sentence(condition.action)}{" "}
-      {owner ? <>Who acts: {owner}. </> : <Unknown>Who acts: not recorded. </Unknown>}
-      {condition.evidence?.length ? (
-        <>
-          Evidence:{" "}
-          <InlineMarkdown source={condition.evidence.map((item) => `\`${item}\``).join(", ")} fromPath={task.path} />
-        </>
-      ) : condition.state === "unknown" ? (
-        <Unknown>State unknown.</Unknown>
-      ) : null}
+    <Line label={conditionLabel(condition)}>
+      <ConditionText condition={condition} task={task} />
     </Line>
   );
 }
@@ -161,13 +142,14 @@ function Reasons({ task, section }: { task: Task; section: SectionId }) {
 }
 
 function HomeTask({ task, section, roadmap, showProject }: { task: Task; section: SectionId; roadmap: Roadmap; showProject: boolean }) {
+  const select = queryHref(roadmap.route, { task: task.id });
   return (
     <Item variant="outline" size="sm">
       <ItemContent className="min-w-0">
         <ItemTitle className="flex-wrap">
-          <TaskChip task={task} />
+          <TaskChip task={task} href={select} />
           <PriorityMark task={task} show="label" />
-          <TextLink href={`#/task/${task.id}`}>
+          <TextLink href={select}>
             <Title text={task.title} />
           </TextLink>
         </ItemTitle>
@@ -223,6 +205,29 @@ function Section({ id, title, description, empty, tasks, roadmap, showProject }:
   );
 }
 
+// Remembers the link that selected a task, so that closing the panel returns the focus to it.
+function useSelectionOpener(selected: string | null) {
+  const opener = useRef<HTMLElement | null>(null);
+  const previous = useRef<string | null>(null);
+  if (selected !== previous.current) {
+    if (selected && !previous.current) {
+      const active = document.activeElement;
+      opener.current = active instanceof HTMLElement && active.closest("main") ? active : null;
+    }
+    previous.current = selected;
+  }
+  return {
+    restore(id: string | null) {
+      window.requestAnimationFrame(() => {
+        const target =
+          opener.current?.isConnected ? opener.current : id ? document.querySelector<HTMLElement>(`main a[href$="task=${id}"]`) : null;
+        target?.focus();
+        opener.current = null;
+      });
+    },
+  };
+}
+
 export function HomePage() {
   const roadmap = useRoadmapContext();
   const { data, index, route } = roadmap;
@@ -238,6 +243,8 @@ export function HomePage() {
       q: next.query,
     });
   };
+  const selected = route.query.get("task");
+  const opener = useSelectionOpener(selected);
   // The search field keeps its own text while typing; the URL follows it and wins when it changes elsewhere.
   const [draft, setDraft] = useState(filters.query);
   useEffect(() => setDraft(filters.query), [filters.query]);
@@ -310,6 +317,13 @@ export function HomePage() {
           <Section key={section.id} {...section} tasks={members[section.id]} roadmap={roadmap} showProject={filters.project === "all"} />
         ))}
       </div>
+      <TaskPanel
+        taskId={selected}
+        onClose={() => {
+          replaceQuery(route, { task: "" });
+          opener.restore(selected);
+        }}
+      />
     </>
   );
 }

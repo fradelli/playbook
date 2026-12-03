@@ -67,8 +67,8 @@ const CHIP_VARIANT: Record<Status, BadgeProps["variant"]> = {
   CANCELLED: "outline",
 };
 
-// A task ID that links to its page; pointing at or focusing it shows the details in a Tooltip.
-export function TaskChip({ task, from }: { task: Task; from?: string }) {
+// A task ID that links to its page, or to `href`; pointing at or focusing it shows the details in a Tooltip.
+export function TaskChip({ task, from, href }: { task: Task; from?: string; href?: string }) {
   const roadmap = useRoadmapContext();
   const active = roadmap.index.activeTaskIds.has(task.id);
   const other = from && from.slice(0, 3) !== task.id.slice(0, 3);
@@ -91,7 +91,7 @@ export function TaskChip({ task, from }: { task: Task; from?: string }) {
         <TooltipTrigger
           render={(props) => (
             <Badge asChild variant={CHIP_VARIANT[task.status]} className={className}>
-              <a {...props} href={`#/task/${task.id}`} aria-label={details.join(". ")} />
+              <a {...props} href={href ?? `#/task/${task.id}`} aria-label={details.join(". ")} />
             </Badge>
           )}
         >
