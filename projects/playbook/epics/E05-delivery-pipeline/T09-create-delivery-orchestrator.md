@@ -25,6 +25,8 @@ One command says where a task stands and which skill each stage uses, runs the s
 - 2026-12-02, owner: the orchestrator names the skill of each stage and proposes changes to skills or new skills. The owner decides, and no skill changes during a delivery.
 - 2026-12-02, owner: the orchestrator is the Fradelli agent, `fradelli`, instead of `deliver-task`. The name `playbook` is taken by a user skill.
 
+- 2026-12-03, owner: Fradelli must be a configured agent that orchestrates skills and tasks, following the structural separation of the Azul agent example. Skill entry points alone do not meet this requirement.
+
 ## Inputs
 
 - `docs/agents/delivery-pipeline.md` — stages, change classes, skill catalog, "Resuming a delivery", and "Owner decisions".
@@ -39,7 +41,7 @@ One command says where a task stands and which skill each stage uses, runs the s
 ## Deliverables
 
 - `docs/agents/workflows/fradelli.md` with the orchestration steps.
-- Entry points in `.claude/skills/fradelli/SKILL.md` and `.agents/skills/fradelli/SKILL.md`.
+- Native agent definitions in `.claude/agents/fradelli.md` and `.codex/agents/fradelli.toml`, with invocation adapters in `.claude/skills/fradelli/SKILL.md` and `.agents/skills/fradelli/SKILL.md`.
 - `scripts/delivery-state.mjs` and `scripts/delivery-state.test.mjs`: one task ID in, a short JSON with the status, the branch, the `.delivery/` artifacts, the pull request, and the stage out.
 - `docs/agents/delivery-pipeline.md` with the Brief stage, `write-brief` in the catalog, the names of the `.delivery/` artifacts, a section on skill feedback, and `fradelli` marked as available.
 - `CLAUDE.md` and `AGENTS.md` pointing to `fradelli` to start or resume a task.
@@ -69,7 +71,7 @@ One command says where a task stands and which skill each stage uses, runs the s
 - [ ] No stage runs before the done condition of the one before it.
 - [ ] A new session resumes at the stage that the repository state shows.
 - [ ] Each stage report names the skill of the stage and says whether it ran as a skill or from the contract.
-- [ ] The orchestrator keeps no status file.
+- [ ] Both hosts have a Fradelli agent definition linked to the shared workflow; invocation adapters route to it without recursive delegation, and the orchestrator keeps no status file.
 - [ ] No skill file changes during a delivery; skill feedback reaches the owner as proposals.
 
 ## Out of scope

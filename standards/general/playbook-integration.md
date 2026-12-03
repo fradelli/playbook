@@ -40,6 +40,8 @@ Do not read the project index, finished tasks, or other standards unless the tas
 Sessions in a project repository start, continue, and resume tasks with `fradelli`, which reads every workflow from the playbook clone. The [delivery pipeline contract](../../docs/agents/delivery-pipeline.md) defines the stages.
 
 - Keep one entry point per agent, in `.claude/skills/fradelli/SKILL.md` and `.agents/skills/fradelli/SKILL.md`, with the `name` and `description` of the playbook entry points. Write the clone path as text, not as a link, because CI has no clone.
+- Keep native agent adapters in `.claude/agents/fradelli.md` and `.codex/agents/fradelli.toml`. Use the playbook definitions as the format reference, but resolve the playbook clone through the repository's `Playbook` section rather than copying its workflow. Do not assume a sibling repository's agent is discovered automatically.
+- In Claude, route `/fradelli` with `context: fork`, `agent: fradelli`, and `background: false`. In Codex, delegate to the custom agent when supported; report any fallback to a generic subagent or the current conversation. Pass existing decisions and authorization with the request. The agent reads the workflow directly instead of invoking its own adapter again.
 - Keep `docs/agents/repository-map.json`, following the contract section "Repository map".
 - Ignore `.delivery/` in `.gitignore`.
 - Check the map and both entry points from the playbook clone with `npm run skill:check -- <repository root>`.

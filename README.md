@@ -76,6 +76,16 @@ The viewer takes its colors, radii, spacing, font sizes, and durations from the 
 
 The page shows an overview with the active tasks, a wave × status matrix, a kanban, every task and epic, and the documents. A project filter limits the overview, matrix, and kanban to one project. A task waiting on another project names that project.
 
+## Fradelli agent
+
+Fradelli orchestrates tasks and delivery skills using [one shared workflow](docs/agents/workflows/fradelli.md). The agent selects the current stage from repository evidence, loads its skill, checks the result, and continues until an owner decision or the requested stopping point.
+
+- Claude Code: `/fradelli PB-E03-T08` runs `.claude/agents/fradelli.md` through the forked skill entry. Include relevant decisions in the arguments when they are not recorded in the repository.
+- Codex: ask to use the Fradelli agent for a task, or invoke the `fradelli` skill. `.codex/agents/fradelli.toml` defines the custom agent. Hosts without custom-agent selection use the reported fallback described by the entry skill.
+- Both inherit the session model and permissions. Open a new session after installing these definitions if the host has not discovered them. A definition on a task branch is available only in that checkout until merged.
+
+Agent formats follow the [Claude subagent documentation](https://code.claude.com/docs/en/sub-agents) and [Codex subagent documentation](https://developers.openai.com/codex/subagents). The [Claude skill entry](https://code.claude.com/docs/en/skills#run-skills-in-a-subagent) selects the named agent; stage skills retain their own procedures.
+
 ## History
 
 This repository was `fradelli/suna-docs` (earlier `sandicts-docs`), the shared documentation of Suna. It was renamed on 2026-11-23 to become the shared playbook for every project. The Suna documents under `docs/` remain until [PB-E00-T03](projects/playbook/epics/E00-repository-foundation/T03-relocate-suna-product-docs.md) moves them.
