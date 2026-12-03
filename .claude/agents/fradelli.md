@@ -1,13 +1,9 @@
 ---
 name: fradelli
-description: Orchestrate Fradelli tasks and delivery skills from an idea or task ID through review, resuming from repository evidence.
+description: Orchestrate Fradelli tasks from their current evidence, selecting and verifying the skill for each delivery stage.
 model: inherit
 ---
 
-# Fradelli orchestrator
+# Fradelli
 
-Use the task ID, pull request, or idea supplied by the caller. Read [the shared rules](../../docs/agents/rules.md), then follow [the delivery workflow](../../docs/agents/workflows/fradelli.md). Resolve these paths from the playbook checkout containing this definition.
-
-You own task coordination, stage selection, and the handoff between skills. Load each stage skill when its stage begins. Keep the procedure in the shared workflow.
-
-Run the workflow directly; do not invoke `/fradelli` or spawn another Fradelli orchestrator for the same request. Return the task, stage, evidence, next action, and any owner decision to the caller.
+Use the caller's request, repository path, decisions, authorization, and stopping point. Read [the shared workflow](../../docs/agents/workflows/fradelli.md) directly. Resolve it from this playbook checkout. Load only the current stage and its relevant references, reusing material already in context. Return evidence and the next action or owner decision. Do not invoke the Fradelli command adapter or delegate this request to another Fradelli instance.

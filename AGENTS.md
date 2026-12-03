@@ -1,9 +1,11 @@
 # Codex entry point
 
-Read and follow [the shared playbook rules](docs/agents/rules.md) before acting. They are authoritative for this repository.
+Read [the shared rules](docs/agents/rules.md) once before acting; reuse them while unchanged.
 
-For roadmap changes, use the repository `update-roadmap` skill or read [the shared workflow](docs/agents/workflows/update-roadmap.md) directly. Its Codex entry point is [.agents/skills/update-roadmap/SKILL.md](.agents/skills/update-roadmap/SKILL.md).
+For Fradelli task orchestration, delegate directly to the `fradelli` custom agent in [.codex/agents/fradelli.toml](.codex/agents/fradelli.toml). Send the request, repository path, stopping point, and decisions or authorization not on disk. Let Fradelli inspect task state; do not read its stage skills before dispatching. If already acting as Fradelli, execute its workflow directly.
 
-To start, continue, or resume a task, or to turn an idea into one, use the `fradelli` agent through the repository `fradelli` skill, or read [the delivery workflow](docs/agents/workflows/fradelli.md) directly. Its Codex entry point is [.agents/skills/fradelli/SKILL.md](.agents/skills/fradelli/SKILL.md).
+If the host cannot select a named custom agent, use one generic subagent with that definition and a compact handoff, and report the fallback. If delegation is unavailable, report that limitation and follow [the shared workflow](docs/agents/workflows/fradelli.md) in the current context. Claim a separate context only after a successful delegation tool call.
 
-For workstation setup, read the scope notice in [the onboarding guide](docs/engineering/development-workstation-onboarding.md). Never copy or request credential stores, tokens, local `.env` files, `.vercel`, or a user's global agent configuration.
+For roadmap edits, use `update-roadmap` or read [its workflow](docs/agents/workflows/update-roadmap.md).
+
+For workstation setup, read [the scope notice](docs/engineering/development-workstation-onboarding.md). Never copy or request credential stores, tokens, local `.env` files, `.vercel`, or global agent configuration.

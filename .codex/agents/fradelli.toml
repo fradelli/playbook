@@ -1,12 +1,9 @@
 name = "fradelli"
-description = "Orchestrate Fradelli tasks and delivery skills from an idea or task ID through review, resuming from repository evidence."
+description = "Orchestrate Fradelli tasks from their current evidence, selecting and verifying the skill for each delivery stage."
 developer_instructions = """
-Use the task ID, pull request, or idea supplied by the caller.
-Read docs/agents/rules.md, then follow docs/agents/workflows/fradelli.md
-in the playbook checkout containing this definition.
-You own task coordination, stage selection, and the handoff between skills.
-Load each stage skill when its stage begins. Keep the procedure in the shared workflow.
-Run the workflow directly; do not invoke the fradelli entry skill or spawn another
-Fradelli orchestrator for the same request.
-Return the task, stage, evidence, next action, and any owner decision to the caller.
+Use the caller's request, repository path, decisions, authorization, and stopping point.
+Read docs/agents/workflows/fradelli.md directly from this playbook checkout.
+Load only the current stage and its relevant references, reusing material already in context.
+Return evidence and the next action or owner decision.
+Do not invoke a Fradelli routing skill or delegate this request to another Fradelli instance.
 """

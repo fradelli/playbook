@@ -41,9 +41,9 @@ One command says where a task stands and which skill each stage uses, runs the s
 ## Deliverables
 
 - `docs/agents/workflows/fradelli.md` with the orchestration steps.
-- Native agent definitions in `.claude/agents/fradelli.md` and `.codex/agents/fradelli.toml`, with invocation adapters in `.claude/skills/fradelli/SKILL.md` and `.agents/skills/fradelli/SKILL.md`.
+- Native agent definitions in `.claude/agents/fradelli.md` and `.codex/agents/fradelli.toml`, with a minimal Claude command adapter in `.claude/skills/fradelli/SKILL.md` and direct Codex dispatch. PB-E05-T03 removes the redundant Codex skill adapter.
 - `scripts/delivery-state.mjs` and `scripts/delivery-state.test.mjs`: one task ID in, a short JSON with the status, the branch, the `.delivery/` artifacts, the pull request, and the stage out.
-- `docs/agents/delivery-pipeline.md` with the Brief stage, `write-brief` in the catalog, the names of the `.delivery/` artifacts, a section on skill feedback, and `fradelli` marked as available.
+- `docs/agents/delivery-pipeline.md` with the Brief stage, `write-brief` in the catalog, the names of the `.delivery/` artifacts, a section on skill feedback, and Fradelli documented as an agent separate from the skill catalog.
 - `CLAUDE.md` and `AGENTS.md` pointing to `fradelli` to start or resume a task.
 - `standards/general/playbook-integration.md` with the pipeline entry and the repository map.
 - `.gitignore` with `.delivery/`.

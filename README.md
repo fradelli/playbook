@@ -81,8 +81,10 @@ The page shows an overview with the active tasks, a wave × status matrix, a kan
 Fradelli orchestrates tasks and delivery skills using [one shared workflow](docs/agents/workflows/fradelli.md). The agent selects the current stage from repository evidence, loads its skill, checks the result, and continues until an owner decision or the requested stopping point.
 
 - Claude Code: `/fradelli PB-E03-T08` runs `.claude/agents/fradelli.md` through the forked skill entry. Include relevant decisions in the arguments when they are not recorded in the repository.
-- Codex: ask to use the Fradelli agent for a task, or invoke the `fradelli` skill. `.codex/agents/fradelli.toml` defines the custom agent. Hosts without custom-agent selection use the reported fallback described by the entry skill.
+- Codex: ask "Delegate PB-E03-T08 to the Fradelli agent". `.codex/agents/fradelli.toml` is the direct entry; no dispatch-only Codex skill is loaded. Hosts without custom-agent selection use the explicit fallback in AGENTS.md. A successful subagent tool call, not a promise in chat, confirms delegation.
 - Both inherit the session model and permissions. Open a new session after installing these definitions if the host has not discovered them. A definition on a task branch is available only in that checkout until merged.
+
+Preparation skills are grouped in the [skill families](docs/agents/delivery-pipeline.md#skill-families); each uses a semantic verb-object name and loads only its current workflow. The [routing decision](docs/decisions/fradelli-skill-routing.md) records the plan and limits.
 
 Agent formats follow the [Claude subagent documentation](https://code.claude.com/docs/en/sub-agents) and [Codex subagent documentation](https://developers.openai.com/codex/subagents). The [Claude skill entry](https://code.claude.com/docs/en/skills#run-skills-in-a-subagent) selects the named agent; stage skills retain their own procedures.
 
