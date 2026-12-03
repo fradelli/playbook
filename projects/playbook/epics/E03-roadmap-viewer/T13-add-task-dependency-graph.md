@@ -15,6 +15,7 @@ The maintainer can inspect task prerequisites and dependents without losing the 
 ## Decisions
 
 - 2026-11-30, maintainer: Codex implements this delivery sequence; other work remains assigned to Claude.
+- 2026-12-03, maintainer: Claude delivers PB-E03-T12, PB-E03-T13, and PB-E03-T14 instead of Codex.
 
 ## Inputs
 

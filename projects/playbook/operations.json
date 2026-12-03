@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "conditions": [
+    {
+      "id": "second-device-check",
+      "taskId": "PB-E03-T06",
+      "kind": "manual_validation",
+      "stage": "completion",
+      "state": "pending",
+      "reason": "The viewer needs verification from a second computer.",
+      "action": "Open the viewer with --host from another computer and confirm that an edit under projects/ appears there.",
+      "owner": { "kind": "maintainer" }
+    }
+  ]
+}
