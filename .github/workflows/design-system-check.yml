@@ -1,7 +1,7 @@
 name: Design system check
 
-# Weekly: is the roadmap viewer on the latest fradelli/design-system release, and do its token
-# fallbacks match the pinned tag? When not, open an issue, or update the one already open.
+# Weekly: does the roadmap viewer install the latest @fradelli/ui release from public npm?
+# When not, open an issue, or update the one already open.
 on:
   schedule:
     - cron: "0 9 * * 1"
@@ -36,8 +36,6 @@ jobs:
       # Exit code 1 means out of date and opens the issue; exit code 2 (network) fails the run.
       - name: Compare the viewer with the design system
         id: check
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set +e
           node scripts/design-system-check.mjs --report report.md
