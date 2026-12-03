@@ -134,6 +134,8 @@ before(() => {
   mkdirSync(join(main, "projects", "playbook"), { recursive: true });
   writeFileSync(join(main, "projects", "playbook", "README.md"), "# Playbook roadmap\n");
   writeFileSync(join(main, "package.json"), '{ "type": "module" }\n');
+  mkdirSync(join(main, "docs", "agents"), { recursive: true });
+  writeFileSync(join(main, "docs", "agents", "rules.md"), "# Shared rules\n");
   git(main, "init", "-q");
   git(main, "add", "-A");
   git(main, "commit", "-q", "-m", "first");
@@ -208,6 +210,16 @@ for (const place of ["main checkout", "worktree"]) {
       await until(() => live.names().slice(start).includes("change"), "a change event");
       await quiet();
       assert.deepEqual([...new Set(live.names().slice(start))], ["change"]);
+    });
+
+    test("redraws and updates a guide when watched library content changes", async () => {
+      const since = live.seen.length;
+      const path = "docs/agents/rules.md";
+      appendFileSync(join(cwd, path), "\nUpdated library guide.\n");
+      await until(() => live.names().slice(since).includes("change"), "library change event");
+      const guide = (await json(url)).documents.find((document) => document.path === path);
+      assert.equal(guide.section, "Guides");
+      assert.match(guide.markdown, /Updated library guide/);
     });
 
     test("reloads when the built page changes", async () => {

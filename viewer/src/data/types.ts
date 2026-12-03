@@ -76,6 +76,11 @@ export type RoadmapDocument = {
   kind: string;
   folder: string;
   markdown: string;
+  section?: "Guides" | "Standards" | "Skills" | "Agents" | "Templates" | null;
+  group?: string;
+  description?: string;
+  prompt?: string;
+  usage?: { client: string; instruction: string; path: string }[];
 };
 
 export type ProjectMap = {
