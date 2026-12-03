@@ -43,6 +43,7 @@ Imported on 2026-11-23 by [PB-E01-T01](../playbook/epics/E01-project-migration/T
 | DS-E01-T04 | READY | P2 | [Enable coverage with thresholds](epics/E01-package-contract/T04-enable-coverage-thresholds.md) | — |
 | DS-E01-T05 | PLANNED | P3 | [Plan the development dependency major upgrades](epics/E01-package-contract/T05-plan-development-dependency-upgrades.md) | DS-E00-T09 |
 | DS-E01-T06 | DONE | — | [Publish the package for installation without a token](epics/E01-package-contract/T06-install-without-token.md) | — |
+| DS-E01-T07 | READY | P2 | [Make the public npm release rerunnable](epics/E01-package-contract/T07-make-public-npm-release-rerunnable.md) | — |
 | DS-E02-T01 | DONE | — | [Fix the menu shortcut highlight](epics/E02-component-quality/T01-fix-menu-shortcut-highlight.md) | — |
 | DS-E02-T02 | DONE | — | [Require accessible close labels](epics/E02-component-quality/T02-require-accessible-close-labels.md) | — |
 | DS-E02-T03 | READY | P2 | [Resolve the dark variant and CSS layers](epics/E02-component-quality/T03-resolve-dark-variant-and-css-layers.md) | — |
