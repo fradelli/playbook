@@ -30,6 +30,8 @@ Sections can overlap: an active task awaiting review appears in both In progress
 
 Show global work across projects by default. Provide project, status, and priority filters and text search; encode shareable filters and task selection in the URL. Empty sections explain that there is no matching work. Missing owners never imply that the maintainer owns a blocker.
 
+Each task exposes `home`, built by `scripts/roadmap-home.mjs`, with one key per section: `attention` (the IDs of the open maintainer conditions), `inProgress` (`branch` and `nextAction` from ACTIVE, `null` when absent), `next` (`openDependentCount` and `dependencyReleaseCount`), and `waiting` (`pending` task IDs, unresolved condition IDs, and `unknownCause` for a BLOCKED task with no recorded cause). A key is `null` when the task is not a member. Each task also exposes `acceptanceCriteria`: the checkboxes of its "Acceptance criteria" section as `{ checked, text }`, or `null` when the section is missing.
+
 ## 3. Eligibility and recommendation rules
 
 Use one pure domain implementation for derived viewer rules and reuse it in validation where the rule applies. The canonical roadmap status remains independent of derived eligibility.

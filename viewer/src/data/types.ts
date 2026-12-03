@@ -4,11 +4,27 @@ export type Counts = Record<Status, number>;
 
 export type Condition = {
   id: string;
+  taskId: string;
+  kind: "decision" | "review" | "manual_validation" | "external";
   stage: "start" | "completion";
-  state: string;
+  state: "pending" | "resolved" | "unknown";
   reason: string;
   action: string;
+  owner?: { kind: "maintainer" | "agent" | "external"; label?: string };
+  evidence?: string[];
+  updatedAt?: string;
+  externalText?: string;
 };
+
+// Home section membership from scripts/roadmap-home.mjs; null means "not a member".
+export type HomeSections = {
+  attention: { conditions: string[] } | null;
+  inProgress: { branch: string | null; nextAction: string | null } | null;
+  next: { openDependentCount: number; dependencyReleaseCount: number } | null;
+  waiting: { pending: string[]; conditions: string[]; unknownCause: boolean } | null;
+};
+
+export type PromptIntent = "start" | "resume" | "verify" | "review_readiness" | "investigate" | "review_evidence";
 
 export type Task = {
   id: string;
@@ -32,6 +48,13 @@ export type Task = {
   completionConditions: Condition[];
   openDependentCount: number;
   dependencyReleaseCount: number;
+  objective: string | null;
+  startConditionsMet: boolean;
+  completionConditionsMet: boolean;
+  // null when the task has no "Acceptance criteria" section.
+  acceptanceCriteria: { checked: boolean; text: string }[] | null;
+  home: HomeSections;
+  prompt: { intent: PromptIntent; text: string };
 };
 
 export type Epic = {

@@ -1,4 +1,5 @@
 import { buildTaskPrompt } from "./roadmap-task-prompt.mjs";
+import { acceptanceCriteria, homeSections } from "./roadmap-home.mjs";
 import { attachOperations, parseOperations } from "./roadmap-operations.mjs";
 import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -268,6 +269,78 @@ test("selects prompt actions from eligibility and canonical status", () => {
   assert.match(text, /Copiar este prompt não resolve nenhuma condição/);
 });
 
+describe("home sections", () => {
+  const condition = (id, kind, stage, state, owner) => ({
+    id, taskId: "x", kind, stage, state, reason: id, action: id, ...(owner ? { owner: { kind: owner } } : {}),
+  });
+  const state = (rows) => {
+    const tasks = rows.map(([id, status, dependsOn = [], conditions = []]) => ({ dependsOn, external: [], id, status, conditions }));
+    return Object.fromEntries(computeTaskState(tasks).map((task) => [task.id, task]));
+  };
+  const members = (sections) => Object.keys(sections).filter((name) => sections[name]);
+
+  test("puts an active task with a pending maintainer review in two sections", () => {
+    const byId = state([["PB-E01-T01", "IN_PROGRESS", [], [condition("review", "review", "completion", "pending", "maintainer")]]]);
+    const sections = homeSections(byId["PB-E01-T01"], { branch: "claude/PB-E01-T01-x", nextAction: "Review the PR." });
+    assert.deepEqual(members(sections), ["attention", "inProgress", "waiting"]);
+    assert.deepEqual(sections.attention, { conditions: ["review"] });
+    assert.deepEqual(sections.inProgress, { branch: "claude/PB-E01-T01-x", nextAction: "Review the PR." });
+    assert.deepEqual(homeSections(byId["PB-E01-T01"]).inProgress, { branch: null, nextAction: null });
+  });
+
+  test("never treats a missing owner, an agent, or an external kind as the maintainer", () => {
+    const byId = state([
+      ["PB-E01-T01", "READY", [], [condition("decision", "decision", "start", "pending")]],
+      ["PB-E01-T02", "READY", [], [condition("check", "manual_validation", "start", "unknown", "agent")]],
+      ["PB-E01-T03", "READY", [], [condition("vendor", "external", "start", "pending", "maintainer")]],
+      ["PB-E01-T04", "READY", [], [condition("done", "review", "start", "resolved", "maintainer")]],
+    ]);
+    for (const id of ["PB-E01-T01", "PB-E01-T02", "PB-E01-T03"]) {
+      const sections = homeSections(byId[id]);
+      assert.equal(sections.attention, null, id);
+      assert.equal(sections.next, null, id);
+      assert.equal(sections.waiting.conditions.length, 1, id);
+    }
+    assert.deepEqual(members(homeSections(byId["PB-E01-T04"])), ["next"]);
+  });
+
+  test("recommends only eligible READY tasks and never promotes PLANNED ones", () => {
+    const byId = state([
+      ["PB-E01-T01", "DONE"],
+      ["PB-E01-T02", "PLANNED", ["PB-E01-T01"]],
+      ["PB-E01-T03", "READY", ["PB-E01-T01"]],
+      ["PB-E01-T04", "READY", [], [condition("unknown", "external", "start", "unknown")]],
+      ["PB-E01-T05", "READY", ["PB-E01-T03"]],
+    ]);
+    assert.deepEqual(members(homeSections(byId["PB-E01-T02"])), []);
+    assert.deepEqual(homeSections(byId["PB-E01-T03"]).next, { openDependentCount: 1, dependencyReleaseCount: 1 });
+    assert.deepEqual(members(homeSections(byId["PB-E01-T04"])), ["waiting"]);
+    assert.deepEqual(homeSections(byId["PB-E01-T05"]).waiting, { pending: ["PB-E01-T03"], conditions: [], unknownCause: false });
+    assert.deepEqual(members(homeSections(byId["PB-E01-T01"])), []);
+  });
+
+  test("shows a BLOCKED task without a recorded cause as waiting for an unknown reason", () => {
+    const byId = state([
+      ["PB-E01-T01", "BLOCKED"],
+      ["PB-E01-T02", "BLOCKED", [], [condition("vendor", "external", "start", "pending")]],
+      ["PB-E01-T03", "CANCELLED", [], [condition("review", "review", "start", "pending", "maintainer")]],
+    ]);
+    assert.deepEqual(homeSections(byId["PB-E01-T01"]).waiting, { pending: [], conditions: [], unknownCause: true });
+    assert.equal(homeSections(byId["PB-E01-T02"]).waiting.unknownCause, false);
+    assert.deepEqual(members(homeSections(byId["PB-E01-T03"])), []);
+  });
+
+  test("reads acceptance criteria and tells a missing section from an empty one", () => {
+    const body = ["# T", "", "## Acceptance criteria", "", "- [ ] First `code`.", "- [x] Second.", "", "## Result", "", "- [ ] Not a criterion.", ""].join("\r\n");
+    assert.deepEqual(acceptanceCriteria(body), [
+      { checked: false, text: "First `code`." },
+      { checked: true, text: "Second." },
+    ]);
+    assert.deepEqual(acceptanceCriteria(["# T", "", "## Acceptance criteria", "", "None yet.", ""].join("\n")), []);
+    assert.equal(acceptanceCriteria(["# T", "", "## Objective", "", "Text.", ""].join("\n")), null);
+  });
+});
+
 describe("buildRoadmapData", () => {
   beforeEach(() => {
     root = mkdtempSync(join(tmpdir(), "roadmap-view-"));
@@ -308,6 +381,8 @@ describe("buildRoadmapData", () => {
     assert.match(task.prompt.text, /Próxima ação registrada: publish\./);
     assert.match(task.prompt.text, /Branch registrada: codex\/DS-E04-T01-publish/);
     assert.ok(task.prompt.text.includes(snapshot.generatedAt));
+    assert.deepEqual(task.home.inProgress, { branch: "codex/DS-E04-T01-publish", nextAction: "publish." });
+    assert.equal(task.acceptanceCriteria, null);
   });
 
   test("reads every project, its active blocks, and the standards", () => {

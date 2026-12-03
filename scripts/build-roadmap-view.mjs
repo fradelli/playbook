@@ -11,6 +11,7 @@ import { PROJECT_PREFIXES, parseFrontmatter } from "./roadmap-check.mjs";
 import { byPriority, computeTaskState, priorityOrder } from "./roadmap-task-state.mjs";
 import { attachOperations } from "./roadmap-operations.mjs";
 import { buildTaskPrompt } from "./roadmap-task-prompt.mjs";
+import { acceptanceCriteria, homeSections } from "./roadmap-home.mjs";
 import { readOperations } from "./read-roadmap-operations.mjs";
 import { buildProjectMap, parseMapTables } from "./roadmap-map.mjs";
 
@@ -200,6 +201,8 @@ export function buildRoadmapData(repositoryRoot = process.cwd()) {
   const checkpoints = new Map(active.map((block) => [block.task, block]));
   const tasks = computeTaskState(rawTasks).sort(byPriority).map((task) => ({
     ...task,
+    acceptanceCriteria: acceptanceCriteria(task.markdown),
+    home: homeSections(task, checkpoints.get(task.id)),
     prompt: buildTaskPrompt(task, { checkpoint: checkpoints.get(task.id), generatedAt }),
   }));
 

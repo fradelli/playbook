@@ -16,7 +16,8 @@ import type { RoadmapData } from "../data/types";
 import { matchesTask, STATUS_LABEL } from "../lib/roadmap";
 
 const TABS = [
-  { id: "overview", href: "#/", label: "Overview" },
+  { id: "home", href: "#/", label: "Home" },
+  { id: "projects", href: "#/projects", label: "Projects" },
   { id: "matrix", href: "#/matrix", label: "Matrix" },
   { id: "kanban", href: "#/kanban", label: "Kanban" },
   { id: "map", href: "#/map", label: "Map" },

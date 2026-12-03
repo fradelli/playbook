@@ -15,7 +15,8 @@ import { KanbanPage } from "./pages/Kanban";
 import { MapPage } from "./pages/Map";
 import { MatrixPage } from "./pages/Matrix";
 import { NotFound } from "./pages/NotFound";
-import { OverviewPage } from "./pages/Overview";
+import { HomePage } from "./pages/Home";
+import { ProjectsPage } from "./pages/Projects";
 import { TaskPage } from "./pages/Task";
 
 function stored(key: string, fallback: string): string {
@@ -35,6 +36,7 @@ function store(key: string, value: string) {
 }
 
 const PAGES: Record<string, () => ReactNode> = {
+  projects: ProjectsPage,
   epic: EpicPage,
   matrix: MatrixPage,
   kanban: KanbanPage,
@@ -132,7 +134,7 @@ export function App() {
       </div>
     );
   } else {
-    const Page = kind === undefined ? OverviewPage : PAGES[kind];
+    const Page = kind === undefined ? HomePage : PAGES[kind];
     page = (
       <RoadmapContext.Provider value={roadmap}>
         {Page ? <Page /> : <NotFound what={`The page ${route.raw}`} />}
