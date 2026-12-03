@@ -9,6 +9,7 @@ import { useRoadmap } from "./data/live";
 import { RoadmapContext, type Roadmap, type ViewState } from "./lib/context";
 import { createIndex } from "./lib/roadmap";
 import { parseRoute, tabOf, useHash } from "./lib/route";
+import { DocumentPage, DocumentsPage } from "./pages/Documents";
 import { EpicPage } from "./pages/Epic";
 import { KanbanPage } from "./pages/Kanban";
 import { MapPage } from "./pages/Map";
@@ -39,6 +40,8 @@ const PAGES: Record<string, () => ReactNode> = {
   kanban: KanbanPage,
   map: MapPage,
   task: TaskPage,
+  docs: DocumentsPage,
+  doc: DocumentPage,
 };
 
 export function App() {
