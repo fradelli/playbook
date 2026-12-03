@@ -12,7 +12,7 @@ export function NotFound({ what }: { what: string }) {
       </EmptyHeader>
       <EmptyContent>
         <Button asChild variant="outline">
-          <a href="#/">Back to the overview</a>
+          <a href="#/">Back to the home</a>
         </Button>
       </EmptyContent>
     </Empty>

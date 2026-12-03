@@ -87,7 +87,9 @@ The `Map` tab shows one project as a map: lanes are areas, columns are phases, a
 
 Every component of the page comes from one exact [`@fradelli/ui`](https://github.com/fradelli/design-system) release (now `0.9.0`), with its tokens and Lucide icons. Only the prose of documents and the SVG drawing of the map have styles of their own, in `viewer/src/styles.css`. `npm run design-system:check` compares the version in `viewer/package.json` with the latest release on public npm; the weekly [Design system check](.github/workflows/design-system-check.yml) workflow opens an issue when the viewer is behind. Update it in its own pull request with `npm install --save-exact @fradelli/ui@<version>` in `viewer/`, then check the types, the build, and the pages.
 
-The page shows an overview with the active tasks, a wave × status matrix, a kanban, every task and epic, and the documents. A project filter limits the overview, matrix, and kanban to one project. A task waiting on another project names that project. Pointing at or focusing a task ID or a map station shows its details.
+The home answers four questions across every project: what needs your attention, what is in progress, what to start next, and what is waiting. A task can appear in more than one section; each section shows its first five tasks in ranking order and a "Show all" action, and the page names how many different tasks appear. `scripts/roadmap-home.mjs` decides the sections and their reasons, following [the operational viewer contract](docs/decisions/roadmap-visual-map.md#2-questions-the-home-must-answer). The project, status, priority, and search filters of the home stay in the URL, so a link keeps them.
+
+The `Projects` tab shows the active tasks, overall progress, each project and epic, and the lists that help decide the next step. The page also has a wave × status matrix, a kanban, every task and epic, and the documents. A project filter limits the `Projects` tab, matrix, and kanban to one project. A task waiting on another project names that project. Pointing at or focusing a task ID or a map station shows its details.
 
 ## Fradelli agent
 

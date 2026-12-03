@@ -1,18 +1,32 @@
-// Hash routes: #/ · #/epic/KZ-E06 · #/matrix · #/kanban · #/map · #/task/KZ-E06-T26 · #/docs · #/doc/<path> · ?a=<anchor>
+// Hash routes: #/ · #/projects · #/epic/KZ-E06 · #/matrix · #/kanban · #/map · #/task/KZ-E06-T26 · #/docs · #/doc/<path>
+// Query: ?a=<anchor> on any page; the home also keeps its filters there (?project=…&status=…&priority=…&q=…).
 import { useSyncExternalStore } from "react";
 
-export type Route = { anchor: string | null; path: string[]; raw: string };
+export type Route = { anchor: string | null; path: string[]; query: URLSearchParams; raw: string };
 
 export function parseRoute(hash: string): Route {
   const [path, query] = (hash || "#/").replace(/^#/, "").split("?");
+  const params = new URLSearchParams(query ?? "");
   return {
-    anchor: new URLSearchParams(query ?? "").get("a"),
+    anchor: params.get("a"),
     path: path.split("/").filter(Boolean).map(decodeURIComponent),
+    query: params,
     raw: path || "/",
   };
 }
 
 export const anchorHref = (route: Route, anchor: string) => `#${route.raw}?a=${encodeURIComponent(anchor)}`;
+
+// Replaces query values of the current route without adding a history entry. An empty value removes the key.
+export function replaceQuery(route: Route, changes: Record<string, string>) {
+  const params = new URLSearchParams(route.query);
+  for (const [key, value] of Object.entries(changes)) {
+    if (value) params.set(key, value);
+    else params.delete(key);
+  }
+  const query = params.toString();
+  window.location.replace(`#${route.raw}${query ? `?${query}` : ""}`);
+}
 
 const subscribe = (onChange: () => void) => {
   window.addEventListener("hashchange", onChange);
@@ -25,7 +39,7 @@ export function useHash(): string {
 
 // The header tab of a route.
 export function tabOf(kind: string | undefined): string {
-  if (kind === "matrix" || kind === "kanban" || kind === "map") return kind;
+  if (kind === "projects" || kind === "matrix" || kind === "kanban" || kind === "map") return kind;
   if (kind === "docs" || kind === "doc") return "docs";
-  return "overview";
+  return "home";
 }

@@ -19,7 +19,7 @@ export function EpicPage() {
   return (
     <>
       <PageHeader
-        crumbs={[{ label: "Overview", href: "#/" }, { label: projectName(roadmap, epic.project) }]}
+        crumbs={[{ label: "Projects", href: "#/projects" }, { label: projectName(roadmap, epic.project) }]}
         heading={
           <>
             {epic.id} · <Title text={epic.title} />

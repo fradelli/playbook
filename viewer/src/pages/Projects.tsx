@@ -22,7 +22,7 @@ import { InlineMarkdown } from "../markdown/Markdown";
 
 const cardLink = "block rounded-lg outline-none transition-colors focus-visible:ring-2 focus-visible:ring-focus-ring [&>[data-slot=card]]:h-full hover:[&>[data-slot=card]]:border-primary/50";
 
-export function OverviewPage() {
+export function ProjectsPage() {
   const roadmap = useRoadmapContext();
   const { data, index, view } = roadmap;
   const tasks = data.tasks.filter((task) => inProject(roadmap, task));
@@ -78,7 +78,7 @@ export function OverviewPage() {
   return (
     <>
       <PageHeader
-        crumbs={[{ label: "Roadmap" }]}
+        crumbs={[{ label: "Projects" }]}
         heading={view.project === "all" ? "Where every project stands" : `Where ${projectName(roadmap, view.project)} stands`}
       />
       <Card size="sm" surface="solid">
@@ -165,7 +165,7 @@ export function OverviewPage() {
               return (
                 <a
                   key={project.id}
-                  href="#/"
+                  href="#/projects"
                   className={cardLink}
                   aria-label={`Show only ${project.name}`}
                   onClick={(event) => {
