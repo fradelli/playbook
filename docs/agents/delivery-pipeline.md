@@ -17,7 +17,7 @@ Paths written as code are relative to the playbook root, unless another reposito
 
 `Input` is the one artifact a stage receives from the owner or from an earlier stage. A skill also reads the task, the map, and the rules it links to. The stages before Start run when the task is missing or has gaps.
 
-`fradelli` is the agent that orchestrates tasks and stage skills. Its native definitions live in `.claude/agents/fradelli.md` and `.codex/agents/fradelli.toml`; the two `fradelli` skill entry points launch or adapt that agent. The shared workflow owns the sequence, and each stage skill owns its procedure.
+`fradelli` is the agent that orchestrates tasks and stage skills. Its native definitions live in `.claude/agents/fradelli.md` and `.codex/agents/fradelli.toml`; Codex calls it directly, and the Claude `/fradelli` skill is only a command adapter. The shared workflow owns the sequence, and each stage skill owns its procedure.
 
 `fradelli` runs the stages. Until the catalog marks the skill of a stage as available, it runs that stage from its row below: the input, the output, the done condition, and what to do when it fails.
 
@@ -64,10 +64,12 @@ A skill is `available` when its workflow and both entry points exist. The task t
 | Skill | Role | Owns | State | Task |
 | --- | --- | --- | --- | --- |
 | `update-roadmap` | Keep the roadmap files in agreement | Status, indexes, `ACTIVE.md`, and roadmap pull requests | available | PB-E00-T08 |
-| `fradelli` | Find the stage of a task, name its skill, and run the stages in order | The stage report | available | PB-E05-T09 |
-| `write-brief` | Turn an idea into a brief the owner approves | The brief | planned | PB-E05-T03 |
-| `plan-task` | Turn an idea into a task | The text of a new task | planned | PB-E05-T03 |
-| `refine-task` | Close the gaps of a task | The gap report and the definition of ready | planned | PB-E05-T03 |
+| `clarify-decisions` | Resolve material choices | The decision list | available | PB-E05-T03 |
+| `define-rules` | Define domain behavior | Rules with acceptance examples | available | PB-E05-T03 |
+| `review-delivery` | Review observed delivery friction | Skill improvement proposals | available | PB-E05-T03 |
+| `write-brief` | Turn an idea into a brief the owner approves | The brief | available | PB-E05-T03 |
+| `plan-task` | Turn an idea into a task | The text of a new task | available | PB-E05-T03 |
+| `refine-task` | Close the gaps of a task | The gap report and the definition of ready | available | PB-E05-T03 |
 | `map-repository` | Describe a repository to the pipeline | The repository map | planned | PB-E05-T04 |
 | `start-task` | Open a delivery | The baseline | planned | PB-E05-T04 |
 | `plan-change` | Link criteria to files and checks | The change plan | planned | PB-E05-T05 |
@@ -86,7 +88,24 @@ A skill is `available` when its workflow and both entry points exist. The task t
 | `add-logging` | Make operations observable | Log code in a C# API | planned | PB-E05-T13 |
 | `change-database` | Change stored data | Schema and migration in a C# API | planned | PB-E05-T13 |
 
-A skill that needs a roadmap edit uses the `update-roadmap` workflow for it.
+A skill that needs a roadmap edit uses the `update-roadmap` workflow for it. Fradelli is an agent, checked separately from this catalog; its Claude slash-command adapter is not a stage skill.
+
+## Skill families
+
+Families are navigation in this catalog, not extra discovery directories or mandatory prefixes. Keep host skill folders flat and names semantic: verb plus object in kebab-case. Existing names such as `write-tests` and `review-pull-request` already follow this pattern.
+
+| Family | Skills | Load when |
+| --- | --- | --- |
+| Discovery | `write-brief`, `clarify-decisions`, `define-rules` | Outcome, owner choice, or domain behavior is unresolved |
+| Task preparation | `plan-task`, `refine-task` | Approved scope needs tasks, or a task has readiness gaps |
+| Delivery setup | `map-repository`, `start-task`, `plan-change` | A ready task enters delivery |
+| Execution | `implement-change`, `write-tests`, `write-documentation`, `write-changelog` | The change class calls for its output |
+| Verification and closure | `verify-change`, `open-pull-request`, `review-pull-request`, `finish-task` | Evidence, PR, review, or merged work needs the next step |
+| Maintenance | `update-roadmap`, `review-delivery` | Roadmap edits or observed process friction need attention |
+| Stack work | `build-interface`, `change-component`, `create-endpoint`, `add-integration`, `add-logging`, `change-database` | The repository map matches the change type |
+
+Catalog availability remains authoritative. A family does not make its planned skills available. `clarify-decisions` and `define-rules` are conditional helpers inside briefing/refinement or a later stage with a newly discovered gap. They return evidence to that stage instead of adding mandatory interviews to every task.
+
 
 ## Skill template
 
@@ -107,7 +126,7 @@ The workflow has these sections, in this order:
 | `Standards` | Links to the rules it applies |
 
 - Write a skill in English and in the imperative, following the [writing standard](../../standards/general/writing.md). Talk to the user in the language of the conversation.
-- Name a skill with a verb and an object, in kebab-case. The orchestrator, `fradelli`, is the one exception: it carries the name of the agent.
+- Name every stage or helper skill with a verb and an object, in kebab-case. The agent is named `fradelli`; only its Claude command adapter shares that name, outside the skill catalog.
 - Move text that only some runs need to a separate file, and say when to read it.
 
 ## Repository map
@@ -168,13 +187,13 @@ Example:
 | --- | --- |
 | `npm run skill:check` | The catalog, the workflow and entry points of each available skill, and the map of the playbook when it has one |
 | `npm run skill:check -- <map file>` | One repository map |
-| `npm run skill:check -- <repository root>` | The map of a repository, the documents it names, and its `fradelli` entry points |
+| `npm run skill:check -- <repository root>` | The map, referenced documents, and native Fradelli definitions (or legacy adapters during migration) |
 
-It checks structure: sections, links, frontmatter, schema, and local absolute paths. It does not judge the text.
+It checks structure: sections, links, frontmatter, schema, local absolute paths, the native Fradelli profile and Claude command routing. It rejects the redundant Codex dispatch skill. It does not prove host discovery or judge workflow decisions.
 
 ## Reaching the skills from another repository
 
-- Each project repository has one entry point per agent, `fradelli`, that points to the playbook clone. It holds no procedure.
+- Each project repository has native Fradelli definitions that point to the playbook clone, plus an optional Claude command adapter. They hold no delivery procedure. Legacy two-skill adapters remain readable during migration, but new integrations use the native definitions.
 - Find the clone with the relative path of the `Playbook` section in the repository `CLAUDE.md`, starting at the main worktree. The main worktree is the parent of `git rev-parse --path-format=absolute --git-common-dir`, so that any worktree finds the same clone.
 - Stop and say so when the clone is missing or when the session cannot read it. A skill never grants access.
 - `fradelli` reads the other workflows from the clone, so the other skills need no entry point outside the playbook.
@@ -238,4 +257,4 @@ Starting a delivery authorizes the status edits, the task branch, its commits, i
 - Name the skill, the stage, the problem, and a proposal: change the skill, or add a skill.
 - Propose a new skill only when the same manual work repeated in two deliveries and no skill in the catalog owns its output.
 - At Finish, list the open findings and ask the owner which ones become tasks. Plan each accepted one with `plan-task`, or with `update-roadmap` while `plan-task` is planned.
-- Never edit a skill, a workflow, or this contract during a delivery.
+- During product deliveries, propose skill changes instead of making them as side effects. A delivery explicitly authorized to maintain skills or this contract may edit them within that scope. Use `review-delivery` for evidence-backed improvement proposals.

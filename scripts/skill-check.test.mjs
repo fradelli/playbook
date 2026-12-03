@@ -7,7 +7,7 @@ import { afterEach, beforeEach, describe, test } from "node:test";
 import { fileURLToPath } from "node:url";
 
 import { schemaErrors } from "./json-schema.mjs";
-import { TEMPLATE_SECTIONS, checkMap, checkRepository, checkSkills, readCatalog } from "./skill-check.mjs";
+import { TEMPLATE_SECTIONS, checkMap, checkRepository, checkSkills, checkFradelli, codexAgentErrors, readCatalog } from "./skill-check.mjs";
 
 const PLAYBOOK = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CONTRACT = "docs/agents/delivery-pipeline.md";
@@ -54,8 +54,18 @@ function catalog(...rows) {
 const START_ROW = "| `start-task` | Open a delivery | The baseline | available | PB-E05-T04 |";
 const FINISH_ROW = "| `finish-task` | Close a delivery | The result | planned | PB-E05-T04 |";
 
+function validFradelli() {
+  return {
+    ".claude/agents/fradelli.md": "---\nname: fradelli\ndescription: Orchestrate tasks.\nmodel: inherit\n---\n\nFollow the shared workflow.\n",
+    ".codex/agents/fradelli.toml": 'name = "fradelli"\ndescription = "Orchestrate tasks."\ndeveloper_instructions = """Follow the shared workflow."""\n',
+    ".claude/skills/fradelli/SKILL.md": "---\nname: fradelli\ndescription: Run the agent.\ncontext: fork\nagent: fradelli\nbackground: false\n---\nHandle $ARGUMENTS.\n",
+    "docs/agents/workflows/fradelli.md": ["# Fradelli", "", ...TEMPLATE_SECTIONS.flatMap((section) => [`## ${section}`, "", "Text.", ""])].join("\n"),
+  };
+}
+
 function validSkills() {
   return {
+    ...validFradelli(),
     [CONTRACT]: catalog(START_ROW, FINISH_ROW),
     "docs/agents/rules.md": "# Rules\n",
     [WORKFLOW]: ["# Start a task", "", ...TEMPLATE_SECTIONS.flatMap((section) => [`## ${section}`, "", "Text.", ""])].join("\n"),
@@ -242,9 +252,9 @@ describe("skills", () => {
     assert.deepEqual(checkSkills(root).errors, []);
   });
 
-  test("accepts the orchestrator name, the one exception to the verb and object rule", () => {
+  test("rejects the agent in the skill catalog", () => {
     write({ [CONTRACT]: catalog(START_ROW.replace("start-task", "fradelli")) });
-    assert.ok(!checkSkills(root).errors.some((error) => /not a verb and an object/.test(error)));
+    expectSkillError(/fradelli is not a verb and an object/);
   });
 
   test("rejects an invalid catalog", () => {
@@ -260,6 +270,81 @@ describe("skills", () => {
       write({ [CONTRACT]: text });
       expectSkillError(pattern);
     }
+  });
+});
+
+describe("native agent routing", () => {
+  beforeEach(() => write(validSkills()));
+
+  test("accepts native definitions and a Claude-only command adapter", () => {
+    assert.deepEqual(checkFradelli(root, { requireAdapter: true, requireWorkflow: true }), []);
+  });
+
+  test("rejects each missing native definition even when the command exists", () => {
+    for (const name of [".claude/agents/fradelli.md", ".codex/agents/fradelli.toml"]) {
+      rmSync(path(name));
+      expectSkillError(/missing native Fradelli agent/);
+      write(validSkills());
+    }
+  });
+
+  test("rejects a missing shared orchestrator workflow", () => {
+    rmSync(path("docs/agents/workflows/fradelli.md"));
+    expectSkillError(/fradelli.md: missing workflow/);
+  });
+
+  test("rejects a command that no longer delegates or drops its request", () => {
+    const adapter = ".claude/skills/fradelli/SKILL.md";
+    for (const [from, to, error] of [
+      ["context: fork", "context: inline", /context must be fork/],
+      ["agent: fradelli", "agent: Explore", /agent must be fradelli/],
+      ["background: false", "background: true", /background must be false/],
+      ["$ARGUMENTS", "nothing", /request arguments/],
+    ]) {
+      edit(adapter, from, to);
+      expectSkillError(error);
+      write(validSkills());
+    }
+    rmSync(path(adapter));
+    expectSkillError(/missing Claude command adapter/);
+  });
+
+  test("rejects reintroducing the redundant Codex adapter", () => {
+    write({ ".agents/skills/fradelli/SKILL.md": entryPoint("fradelli") });
+    expectSkillError(/redundant Codex routing skill/);
+  });
+
+  test("rejects malformed or expanded Codex profiles", () => {
+    const label = ".codex/agents/fradelli.toml";
+    const good = validFradelli()[label];
+    for (const [text, error] of [
+      [good.replace('name = "fradelli"', 'name = "other"'), /name must be fradelli/],
+      [good.replace('description = "Orchestrate tasks."', ''), /missing description/],
+      [good.replace('Follow the shared workflow.', ''), /nonempty triple-quoted/],
+      [good.replace('developer_instructions', 'instructions'), /developer_instructions/],
+      [good + 'model = "other"\n', /developer_instructions/],
+      [good + 'model = "other"\nignored = """Text"""\n', /developer_instructions/],
+      [good.replace('Follow the shared workflow.', String.raw`Follow \wrong.`), /instruction escapes/],
+      [good.replace('Orchestrate tasks.', String.raw`Orchestrate \/ tasks.`), /unsupported field/],
+      ['model = "other"\n' + good, /unsupported field/],
+      ['name = "fradelli"\n' + good, /repeated name/],
+      [good.replace('"Orchestrate tasks."', '"Unclosed'), /unsupported field/],
+    ]) expectError(codexAgentErrors(text, label), error);
+  });
+
+  test("checks Claude instructions, inherited model and relative links", () => {
+    const label = ".claude/agents/fradelli.md";
+    edit(label, "model: inherit", "model: other");
+    expectSkillError(/model must inherit/);
+    write(validSkills());
+    edit(label, "model: inherit", "model: inherit\npermissionMode: bypassPermissions");
+    expectSkillError(/unsupported permissionMode/);
+    write(validSkills());
+    edit(label, "Follow the shared workflow.", "");
+    expectSkillError(/missing agent instructions/);
+    write(validSkills());
+    edit(label, "Follow the shared workflow.", "Read [missing](missing.md).");
+    expectSkillError(/broken link/);
   });
 });
 
@@ -341,6 +426,20 @@ describe("repositories", () => {
       ".claude/skills/local-skill/SKILL.md": "Local.\n",
     }),
   );
+
+  test("accepts native adapters without requiring a local playbook workflow", () => {
+    for (const file of SHARED) rmSync(path(file));
+    const native = validFradelli();
+    delete native["docs/agents/workflows/fradelli.md"];
+    write(native);
+    assert.deepEqual(check(), []);
+    rmSync(path(".codex/agents/fradelli.toml"));
+    expectError(check(), /missing native Fradelli agent/);
+  });
+
+  test("reports legacy adapters without claiming native delegation", () => {
+    assert.match(checkRepository(PLAYBOOK, root).warnings[0], /Legacy Fradelli/);
+  });
 
   test("accepts a map with its documents and both entry points, next to local skills", () => {
     assert.deepEqual(check(), []);

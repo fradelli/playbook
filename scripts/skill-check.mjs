@@ -17,8 +17,7 @@ const WORKFLOWS = "docs/agents/workflows";
 const MAP = "docs/agents/repository-map.json";
 const MAP_SCHEMA = "docs/agents/repository-map.schema.json";
 const ENTRY_POINT_FOLDERS = [".claude/skills", ".agents/skills"];
-// The only skill that other repositories reach directly; it reads the rest from the playbook clone.
-// It carries the agent name, so it is the one skill exempt from the verb-and-object rule.
+// The native agent and its Claude command adapter are separate from stage skills.
 const SHARED_ENTRY_POINT = "fradelli";
 
 export const TEMPLATE_SECTIONS = [
@@ -72,7 +71,7 @@ export function readCatalog(text) {
 function catalogErrors(catalog) {
   const errors = catalog.length === 0 ? ["the skill catalog is missing or empty"] : [];
   for (const { skill, role, owns, state, task } of catalog) {
-    if (skill !== SHARED_ENTRY_POINT && !SKILL_NAME.test(skill)) errors.push(`${skill} is not a verb and an object in kebab-case`);
+    if (!SKILL_NAME.test(skill)) errors.push(`${skill} is not a verb and an object in kebab-case`);
     if (!role || !owns) errors.push(`${skill} needs a role and an owned output`);
     if (!STATES.includes(state)) errors.push(`${skill} has the unknown state ${state ?? "(missing)"}`);
     if (!TASK_ID.test(task ?? "")) errors.push(`${skill} needs the task that delivers it`);
@@ -137,6 +136,74 @@ function descriptionErrors(root, skill) {
   return new Set(descriptions).size > 1 ? [`${skill}: the entry points have different descriptions`] : [];
 }
 
+// Validate the intentionally small repository profile, not arbitrary TOML. These
+// agents inherit the session model and permissions; changing that profile is a
+// separate decision. A host still has to prove discovery and execution.
+export function codexAgentErrors(text, label) {
+  const errors = [];
+  const block = text.match(/^([\s\S]*?)(?:^|\n)developer_instructions\s*=\s*"""((?:(?!""")[\s\S])*)"""\s*$/);
+  if (!block || !block[2].trim()) return [`${label}: needs a nonempty triple-quoted developer_instructions block at the end`];
+  if (block[2].includes("\\")) errors.push(`${label}: instruction escapes are outside the literal-text agent profile`);
+  const fields = new Map();
+  for (const line of block[1].split("\n").filter((line) => line.trim() && !line.trim().startsWith("#"))) {
+    const match = line.match(/^([a-z_]+)\s*=\s*("[^"\\\x00-\x1f]*")\s*$/);
+    if (!match || !["name", "description"].includes(match[1])) {
+      errors.push(`${label}: unsupported field or syntax in the inherited agent profile`);
+      continue;
+    }
+    if (fields.has(match[1])) errors.push(`${label}: repeated ${match[1]}`);
+    try { fields.set(match[1], JSON.parse(match[2])); }
+    catch { errors.push(`${label}: invalid string for ${match[1]}`); }
+  }
+  if (fields.get("name") !== SHARED_ENTRY_POINT) errors.push(`${label}: name must be fradelli`);
+  if (!fields.get("description")?.trim()) errors.push(`${label}: missing description`);
+  return errors;
+}
+
+export function checkFradelli(root, { requireAdapter = false, requireWorkflow = false } = {}) {
+  const errors = [];
+  const claude = ".claude/agents/fradelli.md";
+  const codex = ".codex/agents/fradelli.toml";
+  const adapter = ".claude/skills/fradelli/SKILL.md";
+  for (const label of [claude, codex]) {
+    if (!existsSync(join(root, label))) {
+      errors.push(`${label}: missing native Fradelli agent`);
+      continue;
+    }
+    const text = read(join(root, label));
+    errors.push(...fileErrors(root, label));
+    if (label === codex) errors.push(...codexAgentErrors(text, label));
+    else {
+      const fields = parseFrontmatter(text);
+      const header = text.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? "";
+      const keys = header.split("\n").filter((line) => line.trim()).map((line) => line.split(":")[0]);
+      for (const field of keys.filter((key) => !["name", "description", "model"].includes(key))) {
+        errors.push(`${label}: unsupported ${field} in the inherited agent profile`);
+      }
+      for (const field of repeated(keys)) errors.push(`${label}: repeated ${field}`);
+      if (fields?.name !== SHARED_ENTRY_POINT) errors.push(`${label}: name must be fradelli`);
+      if (!fields?.description) errors.push(`${label}: missing description`);
+      if (fields?.model !== "inherit") errors.push(`${label}: model must inherit`);
+      if (!text.replace(/^---[\s\S]*?---/, "").trim()) errors.push(`${label}: missing agent instructions`);
+    }
+  }
+  if (requireAdapter || existsSync(join(root, adapter))) {
+    if (!existsSync(join(root, adapter))) errors.push(`${adapter}: missing Claude command adapter`);
+    else {
+      const text = read(join(root, adapter));
+      const fields = parseFrontmatter(text);
+      for (const [key, value] of Object.entries({ name: SHARED_ENTRY_POINT, context: "fork", agent: SHARED_ENTRY_POINT, background: "false" })) {
+        if (String(fields?.[key]) !== value) errors.push(`${adapter}: ${key} must be ${value}`);
+      }
+      if (!fields?.description || !text.includes("$ARGUMENTS")) errors.push(`${adapter}: needs a description and request arguments`);
+      errors.push(...fileErrors(root, adapter));
+    }
+  }
+  if (existsSync(join(root, ".agents/skills/fradelli/SKILL.md"))) errors.push(".agents/skills/fradelli/SKILL.md: redundant Codex routing skill; use the native agent");
+  if (requireWorkflow) errors.push(...workflowErrors(root, SHARED_ENTRY_POINT), ...fileErrors(root, `${WORKFLOWS}/fradelli.md`));
+  return errors;
+}
+
 export function checkSkills(root) {
   if (!existsSync(join(root, CONTRACT))) return { errors: [`${CONTRACT}: missing`], available: [] };
   const catalog = readCatalog(read(join(root, CONTRACT)));
@@ -144,7 +211,7 @@ export function checkSkills(root) {
   const outside = (skill) =>
     catalog.some((entry) => entry.skill === skill) ? "the catalog does not mark it as available" : "it is not in the catalog";
 
-  const errors = [...catalogErrors(catalog), ...fileErrors(root, CONTRACT)];
+  const errors = [...catalogErrors(catalog), ...fileErrors(root, CONTRACT), ...checkFradelli(root, { requireAdapter: true, requireWorkflow: true })];
   for (const skill of available) {
     const workflow = `${WORKFLOWS}/${skill}.md`;
     errors.push(...workflowErrors(root, skill), ...fileErrors(root, workflow), ...descriptionErrors(root, skill));
@@ -153,13 +220,13 @@ export function checkSkills(root) {
     }
   }
   for (const folder of ENTRY_POINT_FOLDERS) {
-    for (const skill of folders(join(root, folder)).filter((name) => !available.includes(name))) {
+    for (const skill of folders(join(root, folder)).filter((name) => !available.includes(name) && !(folder === ".claude/skills" && name === SHARED_ENTRY_POINT))) {
       errors.push(`${folder}/${skill}: ${outside(skill)}`);
     }
   }
   const workflows = isDirectory(join(root, WORKFLOWS)) ? readdirSync(join(root, WORKFLOWS)) : [];
   for (const skill of workflows.filter((name) => name.endsWith(".md")).map((name) => basename(name, ".md"))) {
-    if (!available.includes(skill)) errors.push(`${WORKFLOWS}/${skill}.md: ${outside(skill)}`);
+    if (!available.includes(skill) && skill !== SHARED_ENTRY_POINT) errors.push(`${WORKFLOWS}/${skill}.md: ${outside(skill)}`);
   }
   return { errors, available };
 }
@@ -199,10 +266,12 @@ function mapFactErrors(root, map) {
 export function checkRepository(playbook, root) {
   const { errors, map } = checkMap(playbook, join(root, MAP), MAP);
   if (map) errors.push(...mapFactErrors(root, map));
+  const native = [".claude/agents/fradelli.md", ".codex/agents/fradelli.toml"].some((file) => existsSync(join(root, file)));
+  if (native) return { errors: [...errors, ...checkFradelli(root)] };
   for (const folder of ENTRY_POINT_FOLDERS) {
     errors.push(...entryPointErrors(root, folder, SHARED_ENTRY_POINT, []), ...fileErrors(root, `${folder}/${SHARED_ENTRY_POINT}/SKILL.md`));
   }
-  return { errors: [...errors, ...descriptionErrors(root, SHARED_ENTRY_POINT)] };
+  return { errors: [...errors, ...descriptionErrors(root, SHARED_ENTRY_POINT)], warnings: ["Legacy Fradelli skill adapters: migrate to native agent definitions; this check does not prove delegation."] };
 }
 
 function checkPlaybook(root) {
@@ -223,7 +292,8 @@ function run(target) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const { errors, summary } = run(process.argv[2]);
+  const { errors, summary, warnings = [] } = run(process.argv[2]);
+  for (const warning of warnings) console.warn(warning);
   if (errors.length > 0) {
     console.error(errors.join("\n"));
     console.error(`\nskill:check failed with ${errors.length} error(s).`);

@@ -37,24 +37,26 @@ Do not read the project index, finished tasks, or other standards unless the tas
 
 ## Delivery pipeline
 
-Sessions in a project repository start, continue, and resume tasks with `fradelli`, which reads every workflow from the playbook clone. The [delivery pipeline contract](../../docs/agents/delivery-pipeline.md) defines the stages.
+Sessions use the Fradelli agent, which reads the current stage workflow from the playbook clone. The [contract](../../docs/agents/delivery-pipeline.md) defines the stages and [families](../../docs/agents/delivery-pipeline.md#skill-families).
 
-- Keep one entry point per agent, in `.claude/skills/fradelli/SKILL.md` and `.agents/skills/fradelli/SKILL.md`, with the `name` and `description` of the playbook entry points. Write the clone path as text, not as a link, because CI has no clone.
-- Keep native agent adapters in `.claude/agents/fradelli.md` and `.codex/agents/fradelli.toml`. Use the playbook definitions as the format reference, but resolve the playbook clone through the repository's `Playbook` section rather than copying its workflow. Do not assume a sibling repository's agent is discovered automatically.
-- In Claude, route `/fradelli` with `context: fork`, `agent: fradelli`, and `background: false`. In Codex, delegate to the custom agent when supported; report any fallback to a generic subagent or the current conversation. Pass existing decisions and authorization with the request. The agent reads the workflow directly instead of invoking its own adapter again.
-- Keep `docs/agents/repository-map.json`, following the contract section "Repository map".
-- Ignore `.delivery/` in `.gitignore`.
-- Check the map and both entry points from the playbook clone with `npm run skill:check -- <repository root>`.
+- Keep native adapters in `.claude/agents/fradelli.md` and `.codex/agents/fradelli.toml`. Use the playbook definitions as the format reference, but resolve the clone through the repository's Playbook section. Do not assume a sibling repository's agents are discovered automatically.
+- Codex delegates directly to the agent. Do not add a dispatch-only `.agents/skills/fradelli` skill. If the host cannot select a custom agent, pass its definition to one generic subagent and report that fallback. If no delegation tool exists, report current-context execution.
+- Claude may expose `/fradelli` through a minimal `.claude/skills/fradelli/SKILL.md` adapter with `context: fork`, `agent: fradelli`, and `background: false`. The adapter passes `$ARGUMENTS` without re-reading the delivery workflow. The native agent may also be invoked directly.
+- Send the request, repository path, stopping point, prior decisions and authorization. Let the executing agent read task state; the caller need not investigate before delegating. Reuse stable documents within one context and load only the active skill and applicable references.
+- Keep `docs/agents/repository-map.json` and ignore `.delivery/`.
+- Validate with `npm run skill:check -- <repository root>` from the playbook. Legacy paired skill adapters still pass with a migration warning; partial native migration fails. Remove the Codex routing adapter when adding native definitions.
 
-Body of the entry point, after the frontmatter:
+Native agent instructions for a consuming repository, placed in the Claude body or Codex `developer_instructions`:
 
-```markdown
-# Fradelli agent
-
-Find the playbook clone with the path in the `Playbook` section of this repository's `CLAUDE.md`, starting at the main worktree. Read `docs/agents/rules.md` there, then follow `docs/agents/workflows/fradelli.md`, and run `scripts/delivery-state.mjs` from the clone with `--repo` set to this repository.
-
-Stop and say so when the clone is missing or this session cannot read it. This file contains only the agent entry point.
+```text
+Find the playbook clone from the Playbook section in this repository's CLAUDE.md,
+relative to the main worktree. Read docs/agents/workflows/fradelli.md there.
+Run scripts/delivery-state.mjs from that clone with --repo set to this repository.
+Use the caller's scope and decisions; load only the current stage workflow.
+Report an inaccessible clone. Do not invoke the Fradelli adapter again.
 ```
+
+Native Codex files use the inherited profile: `name` and `description` as double-quoted single-line strings, followed by a nonempty triple-quoted `developer_instructions` block. Use literal text without backslash escapes in this profile; use forward slashes in paths. Claude uses only `name`, `description`, and `model: inherit` in its native frontmatter. `skill:check` validates this deliberately restricted repository profile and links, not every host setting. Run a new host session to verify discovery; structural validation alone does not establish delegation.
 
 ## Where a new rule goes
 
