@@ -1,19 +1,18 @@
 # Active task
 
-- **Task:** [KZ-E13-T01](epics/E13-installable-web-app/T01-remove-icon-background.md)
-- **Status:** IN_PROGRESS
-- **Branch:** `claude/KZ-E13-T01-remove-icon-background`
-- **Main input:** `src/app/icon.png`
-- **Next action:** `fradelli/nextjs-kaizen-app` PR #101 is merged. Check the tab in Chrome and Safari and the maskable preview, then finish the task, which makes KZ-E13-T02 `READY`.
-
-- **Task:** [KZ-E14-T02](epics/E14-progressive-web-app/T02-plan-offline-work.md)
-- **Status:** IN_PROGRESS
-- **Branch:** `claude/KZ-E14-T02-plan-offline-work`
-- **Main input:** `fradelli/nextjs-kaizen-app: docs/plans/pwa/OFFLINE-MAP.md`
-- **Next action:** the owner approved the priority and the dependencies of KZ-E14-T06 to KZ-E14-T11, and `fradelli/playbook` PR #69 is open. Merge it, then finish the task.
+- **Task:** No task selected
+- **Status:** —
+- **Main input:** —
+- **Next action:** the next candidate is [KZ-E13-T02](epics/E13-installable-web-app/T02-show-install-hint-on-mobile.md), the only `READY` P0 task. Before it starts, the owner decides its four open points (see the 2026-12-03 line below) and `refine-task` updates it.
 
 ## Resumption and parallel work
 
+- 2026-12-03: KZ-E12-T02 done (PR #105, `51043af`); KZ-E12-T12 is READY.
+- 2026-12-03: KZ-E06-T23 manual journey failed: a timed practice without a warm-up has no record action in the schedule grid (see its `Result`). The fix waits for a task; the unpublished plan for KZ-E11-T09 to KZ-E11-T11 is kept on the local branch `claude/KZ-E11-T09-plan-activity-editor`.
+- 2026-12-03: KZ-E12-T02 made READY and started by owner decision, in parallel with other work.
+- 2026-12-03: KZ-E13-T02 is the next P0 candidate. Before it starts, the owner decides the test surface (there is no deployed HTTPS site until KZ-E08-T01), the 30-day dismissal, the steps for other iOS browsers, and when the card appears; then `refine-task` updates the task.
+- 2026-12-03: KZ-E13-T01 done (PR #101, `63fb62b`; owner checked the tab in Chrome and Safari and the maskable.app preview); KZ-E13-T02 is READY.
+- 2026-12-03: KZ-E14-T02 done (playbook PR #69, `669d1bc`); KZ-E14-T06 to KZ-E14-T11 wait for KZ-E14-T03, which waits for KZ-E13-T02.
 - 2026-11-30: KZ-E14-T01 done (PR #104, `eeb0bbf`).
 - 2026-11-30: KZ-E11-T03 and KZ-E11-T05 done (PR #102, `95639a6`); KZ-E11-T04 is READY. Physical iOS and Android checks remain open.
 - 2026-11-29: PR #101 (`63fb62b`) merged for KZ-E13-T01, which stays open for the visual checks.
@@ -24,7 +23,7 @@
 
 - Reorganization baseline: `27536ef`, the schedule integration from PR #86; the local history also records the Mira integration in `b37c215` from PR #84. This does not automatically close KZ-E10-T09 or prove a design system release or production.
 - KZ-E00-T08 to KZ-E00-T11 were integrated into `developer` by PRs #87 to #90 (up to `e0834f3`): documentation organization and standardization, and the [local roadmap view](epics/E00-repository-governance/T11-apply-design-system-to-roadmap-view.md), opened with `pnpm roadmap:view`. The documentation reorganization does not start the drag and drop implementation.
-- `@fradelli/ui` comes from the local package `vendor/fradelli-ui-mira-table-progress.tgz`, built from design system commit `698b828`; its `dist/` is identical to the published `0.7.0`. Replace it with the corrective release planned in DS-E04-T03.
+- `@fradelli/ui` comes from the local package `vendor/fradelli-ui-mira-table-progress.tgz`, built from design system commit `698b828`; its `dist/` is identical to the published `0.7.0`. KZ-E10-T10, now `READY`, replaces it with `0.9.0` from public npm.
 - Own roadmap app and multi-project hub: a proposal with no registered task or plan. Do not start without an approved task.
 - KZ-E06-T26 keeps the original commits and results in the task itself. Do not repeat the implementation from the old checkpoints.
 - The [drag and drop](https://github.com/fradelli/nextjs-kaizen-app/blob/developer/docs/plans/agenda/AGENDA-DRAG-AND-DROP.md) plan is linked to [KZ-E11](epics/E11-schedule-evolution/README.md), without starting its execution. The [documentation reorganization](https://github.com/fradelli/nextjs-kaizen-app/blob/developer/docs/REORGANIZATION-2026-11.md) preserves existing statuses and dependencies.

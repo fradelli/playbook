@@ -35,7 +35,7 @@ Imported on 2026-11-23 by [PB-E01-T01](../playbook/epics/E01-project-migration/T
 | DS-E00-T09 | READY | P2 | [Raise the dependency audit gate to moderate](epics/E00-repository-governance/T09-raise-dependency-audit-gate.md) | — |
 | DS-E00-T10 | READY | P3 | [Type-check the repository scripts](epics/E00-repository-governance/T10-type-check-repository-scripts.md) | — |
 | DS-E00-T11 | DONE | — | [Run CI on the version pull request without manual approval](epics/E00-repository-governance/T11-run-ci-on-version-pull-request.md) | — |
-| DS-E00-T12 | PLANNED | P3 | [Add the breaking change checklist to the release review](epics/E00-repository-governance/T12-add-breaking-change-checklist.md) | PB-E02-T09 |
+| DS-E00-T12 | READY | P3 | [Add the breaking change checklist to the release review](epics/E00-repository-governance/T12-add-breaking-change-checklist.md) | PB-E02-T09 |
 | DS-E00-T13 | PLANNED | P2 | [Add the repository map and the delivery entry points](epics/E00-repository-governance/T13-add-repository-map-and-delivery-entry-points.md) | PB-E05-T10 |
 | DS-E01-T01 | DONE | — | [Require the Tailwind CSS peer dependency](epics/E01-package-contract/T01-require-tailwind-peer.md) | — |
 | DS-E01-T02 | READY | P2 | [Derive export lists from one source](epics/E01-package-contract/T02-derive-export-lists-from-one-source.md) | — |
@@ -71,6 +71,6 @@ Imported on 2026-11-23 by [PB-E01-T01](../playbook/epics/E01-project-migration/T
 | DS-E03-T12 | PLANNED | P3 | [Choose a single icon library](epics/E03-mira-adoption/T12-choose-single-icon-library.md) | DS-E03-T01 |
 | DS-E04-T01 | PLANNED | P2 | [Publish the consolidated release](epics/E04-consumer-release/T01-publish-consolidated-release.md) | DS-E01-T01, DS-E02-T02, DS-E02-T03, DS-E03-T03, DS-E03-T04, DS-E03-T05, DS-E03-T07, DS-E03-T08, DS-E03-T09, DS-E03-T10, Maintainer merges the version PR |
 | DS-E04-T02 | PLANNED | P2 | [Hand off the release to consumers](epics/E04-consumer-release/T02-hand-off-release-to-consumers.md) | DS-E04-T01 |
-| DS-E04-T03 | READY | P1 | [Publish a corrective release](epics/E04-consumer-release/T03-publish-corrective-release.md) | DS-E00-T11, DS-E01-T01, DS-E02-T01, DS-E02-T02, Maintainer merges the version PR |
+| DS-E04-T03 | DONE | — | [Publish a corrective release](epics/E04-consumer-release/T03-publish-corrective-release.md) | DS-E00-T11, DS-E01-T01, DS-E02-T01, DS-E02-T02, Maintainer merges the version PR |
 
 When a public package change lands, the design system repository also needs a Changeset.

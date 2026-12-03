@@ -46,14 +46,14 @@ An agent turns an idea into an approved brief, the brief into a task, and closes
 
 ## Subtasks
 
-- [ ] `write-brief`: write the problem, the outcome, the projects, the scope, what stays out, and the open decisions, and refine them with the owner until the owner approves the brief.
-- [ ] `plan-task`: search for a task that already covers the idea, split by repository and outcome, propose the priority, and write the task.
-- [ ] Write the definition of ready: one outcome, inputs that exist, verifiable criteria, no open decision, dependencies, files shared with tasks in progress, and offline behavior when the task adds a screen or a write.
-- [ ] `refine-task`: verify each item in the code, not only in the task text, and classify each gap as fact to find, decision for the owner, or missing dependency.
-- [ ] Ask the owner only the decisions, grouped and with a proposal.
-- [ ] Adapt the public interview, domain-modeling, specification, task-slicing, and retrospective references to the Fradelli rules, with attribution.
-- [ ] Validate agent routing and conditional helper selection without importing every stage into the starting context.
-- [ ] Deliver through the planning route of `update-roadmap`.
+- [x] `write-brief`: write the problem, the outcome, the projects, the scope, what stays out, and the open decisions, and refine them with the owner until the owner approves the brief.
+- [x] `plan-task`: search for a task that already covers the idea, split by repository and outcome, propose the priority, and write the task.
+- [x] Write the definition of ready: one outcome, inputs that exist, verifiable criteria, no open decision, dependencies, files shared with tasks in progress, and offline behavior when the task adds a screen or a write.
+- [x] `refine-task`: verify each item in the code, not only in the task text, and classify each gap as fact to find, decision for the owner, or missing dependency.
+- [x] Ask the owner only the decisions, grouped and with a proposal.
+- [x] Adapt the public interview, domain-modeling, specification, task-slicing, and retrospective references to the Fradelli rules, with attribution.
+- [x] Validate agent routing and conditional helper selection without importing every stage into the starting context.
+- [x] Deliver through the planning route of `update-roadmap`.
 
 ## Validation
 
@@ -66,11 +66,11 @@ An agent turns an idea into an approved brief, the brief into a task, and closes
 
 ## Acceptance criteria
 
-- [ ] `refine-task` reports each gap with its class and the file or decision that closes it.
-- [ ] `plan-task` creates no task when an open one covers the idea.
-- [ ] `plan-task` starts only from a brief that the owner approved.
-- [ ] No skill sets a priority or `READY` without the owner.
-- [ ] Native agent definitions and semantic stage/helper skills are checked separately; the Claude command delegates, Codex has no dispatch-only skill, and helper workflows load only when their trigger applies.
+- [x] `refine-task` reports each gap with its class and the file or decision that closes it.
+- [x] `plan-task` creates no task when an open one covers the idea.
+- [x] `plan-task` starts only from a brief that the owner approved.
+- [x] No skill sets a priority or `READY` without the owner.
+- [x] Native agent definitions and semantic stage/helper skills are checked separately; the Claude command delegates, Codex has no dispatch-only skill, and helper workflows load only when their trigger applies.
 
 ## Out of scope
 
@@ -78,4 +78,9 @@ An agent turns an idea into an approved brief, the brief into a task, and closes
 
 ## Result
 
-Not started.
+Done. PR #83 merged on 2026-12-03 (`4454332`); CI passed, and `npm test` (165 tests), `npm run roadmap:check` (279 tasks), `npm run skill:check` (7 skills plus native agent and adapter checks), and `git diff --check` passed.
+
+- `write-brief`, `plan-task`, `refine-task`, `clarify-decisions`, `define-rules`, and `review-delivery` each have one workflow in `docs/agents/workflows/` and Claude and Codex entry points; the definition of ready is `docs/agents/references/definition-of-ready.md`; routing decisions are in `docs/decisions/fradelli-skill-routing.md`.
+- `scripts/skill-check.test.mjs` has regression cases for malformed configuration, missing definitions, broken command routing, redundant dispatch, and legacy migration.
+- Behavioral probes: `refine-task` on PB-E05-T06 found the open PB-E05-T05 dependency, missing target standard files, an incomplete validation scenario, and shared contract coordination, each classed as fact, decision, or dependency, and kept PLANNED and P2; `plan-task` resolved an approved viewer brief to PB-E03-T08 without creating a task; `write-brief` kept an ambiguous one-line idea unapproved, and an already approved brief was not approved again or promoted.
+- Instruction word counts dropped; no token or cache saving is claimed. The Claude smoke test does not prove context isolation.

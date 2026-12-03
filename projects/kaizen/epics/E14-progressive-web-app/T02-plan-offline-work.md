@@ -25,10 +25,10 @@ Turn the approved offline map into roadmap work: every open task states its offl
 
 ## Subtasks
 
-- [ ] Add the offline line to each open task the map lists, creating its `Expected behavior` section when missing.
-- [ ] Create one task per built area that changes, with the map row as its main input and `depends_on` on KZ-E14-T03.
-- [ ] Add the new tasks to `projects/kaizen/README.md` and the KZ-E14 `Order` table.
-- [ ] Run `npm run roadmap:check`.
+- [x] Add the offline line to each open task the map lists, creating its `Expected behavior` section when missing.
+- [x] Create one task per built area that changes, with the map row as its main input and `depends_on` on KZ-E14-T03.
+- [x] Add the new tasks to `projects/kaizen/README.md` and the KZ-E14 `Order` table.
+- [x] Run `npm run roadmap:check`.
 
 ## Validation
 
@@ -37,10 +37,13 @@ Turn the approved offline map into roadmap work: every open task states its offl
 
 ## Acceptance criteria
 
-- [ ] Every open task listed in the map has an offline line in `Expected behavior`.
-- [ ] Every built area with class `read offline` or `write offline` has a task in KZ-E14.
-- [ ] `npm run roadmap:check` passes on the pull request.
+- [x] Every open task listed in the map has an offline line in `Expected behavior`.
+- [x] Every built area with class `read offline` or `write offline` has a task in KZ-E14.
+- [x] `npm run roadmap:check` passes on the pull request.
 
 ## Result
 
-Not started.
+Done. `fradelli/playbook` PR #69 merged on 2026-12-01 (`669d1bc`); its Roadmap check passed.
+
+- New tasks KZ-E14-T06 to KZ-E14-T11 cover every built route and action marked `read offline` or `write offline` in the map, with `depends_on` on KZ-E14-T03, in the project index and the KZ-E14 `Order` table.
+- KZ-E07-T02, KZ-E07-T03, KZ-E07-T04, KZ-E09-T02, KZ-E09-T03, KZ-E09-T06, and KZ-E11-T04 carry the offline line of their map row in `Expected behavior`.

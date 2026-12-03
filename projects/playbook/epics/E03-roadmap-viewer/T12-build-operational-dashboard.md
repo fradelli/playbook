@@ -44,11 +44,11 @@ The maintainer can identify active work, next work, and required actions and cop
 
 ## Subtasks
 
-- [ ] Derive section membership and reasons in `scripts/roadmap-home.mjs` and publish it with the acceptance criteria.
-- [ ] Build the home with overlapping counts, the five-item limit, filters, search, and URL state; move the current home to `#/projects`.
-- [ ] Add the task panel with direct task links, keeping the full task page.
-- [ ] Connect the formatter to clipboard feedback and a selectable-text fallback.
-- [ ] Verify keyboard use, narrow layouts, and preserved filters and selection after data updates.
+- [x] Derive section membership and reasons in `scripts/roadmap-home.mjs` and publish it with the acceptance criteria.
+- [x] Build the home with overlapping counts, the five-item limit, filters, search, and URL state; move the current home to `#/projects`.
+- [x] Add the task panel with direct task links, keeping the full task page.
+- [x] Connect the formatter to clipboard feedback and a selectable-text fallback.
+- [x] Verify keyboard use, narrow layouts, and preserved filters and selection after data updates.
 
 ## Validation
 
@@ -60,11 +60,11 @@ The maintainer can identify active work, next work, and required actions and cop
 
 ## Acceptance criteria
 
-- [ ] Home membership and counts follow the contract for active tasks awaiting attention.
-- [ ] The task panel shows reasons, actions, source links, and available checkpoints.
-- [ ] Selecting or copying a task changes no repository files.
-- [ ] Denied clipboard access exposes selectable prompt text.
-- [ ] Filters and selection survive data updates; keyboard focus works and the page has no horizontal scroll at 320 or 390 px.
+- [x] Home membership and counts follow the contract for active tasks awaiting attention.
+- [x] The task panel shows reasons, actions, source links, and available checkpoints.
+- [x] Selecting or copying a task changes no repository files.
+- [x] Denied clipboard access exposes selectable prompt text.
+- [x] Filters and selection survive data updates; keyboard focus works and the page has no horizontal scroll at 320 or 390 px.
 
 ## Out of scope
 
@@ -72,4 +72,32 @@ The maintainer can identify active work, next work, and required actions and cop
 
 ## Result
 
-Not started.
+Done on 2026-12-03 in three pull requests: [PR #85](https://github.com/fradelli/playbook/pull/85) refined the task and added `projects/playbook/operations.json` (`4d65ac0`), [PR #86](https://github.com/fradelli/playbook/pull/86) built the home (`d732e3a`), and [PR #87](https://github.com/fradelli/playbook/pull/87) added the task panel and prompt copy (`ac9a299`).
+
+- `scripts/roadmap-home.mjs` decides the four sections and their reasons, and reads the acceptance criteria; the generator publishes `home`, `acceptanceCriteria`, and `prompt` on each task. Node tests in "home sections" cover overlap, the unique total, a BLOCKED task without a cause, a PLANNED task with done dependencies, an unknown start condition, and a condition without an owner.
+- The home at `#/` shows the four sections with overlapping counts, five tasks each with "Show all (n)", the unique total, and project, status, priority, and search filters in the URL. The previous overview moved to the `Projects` tab at `#/projects`.
+- The task panel (`viewer/src/components/TaskPanel.tsx`) shows eligibility and its reasons, the ACTIVE checkpoint, conditions with who acts, dependencies, open dependents, acceptance criteria, and source links, with Copy prompt and Open full task. The selected task stays in the URL as `?task=<ID>`; a task removed by a data update shows a notice.
+- Gates at `1676fbe` (PR #87): `npm test` 165 passed, `npm run roadmap:check` 279 tasks, `skill:check` and `git diff --check` passed, `typecheck` and `build` passed in `viewer`; CI `Roadmap check` and `Viewer build` passed on both code pull requests.
+- Keyboard: Enter on a task opens the panel with focus on Copy prompt; Escape closes it, removes `task` from the URL, and returns focus to the opener.
+- Clipboard denied in the Browser pane (NotAllowedError) and over `--host 192.168.1.25` from the LAN address (no secure context, no `navigator.clipboard`): the panel shows the prompt selected in a read-only textarea and the toast "Copy is not available". `git status --porcelain` showed no roadmap change after selecting and copying.
+- Not proven with a real clipboard: the Browser pane blocks clipboard writes, so the success path was checked with `navigator.clipboard.writeText` stubbed to resolve (one write of the prompt, toast "Prompt copied", no fallback).
+- Data update with `#/?project=playbook&q=viewer&task=PB-E03-T06` and focus on Copy prompt: an edit of the task file redrew the open panel; the filters, search text, selection, and focus stayed.
+- `scrollWidth <= innerWidth` at 1280, 390, and 320 px on the home with the panel open and closed, `Projects`, an epic, matrix, kanban, map, a task page, and documents; the panel takes the full width at 390 and 320 px. No console error.
+
+| Piece | `@fradelli/ui` |
+| --- | --- |
+| Section cards and counts | `card`, `badge` |
+| Task rows | `item`, `status-badge`, `badge`, `tooltip` |
+| Project filter | `toggle-group` |
+| Status and priority filters | `select` in `field` |
+| Search | `field`, `input` |
+| Show all, Copy prompt, Open full task, Select text, Open in editor, Open ACTIVE | `button` |
+| Empty section | `empty` |
+| Task panel | `sheet` |
+| Removal notice | `alert` |
+| Acceptance criteria | `checkbox`, read-only |
+| Copy feedback | `toast` parts, portaled into the panel dialog |
+| Manual-copy fallback | `textarea` in `field` |
+| Icons | `lucide-icons` Copy and ExternalLink, by named import |
+
+No component was missing from `@fradelli/ui@0.9.0`, so no `DS-` task was proposed.

@@ -43,11 +43,11 @@ Show the Kaizen sun without the black square in the browser tab, while the home 
 
 ## Subtasks
 
-- [ ] Generate every `any` icon from the sun cut out of the 1254 px source.
-- [ ] Generate `apple-icon.png` (180 px) and `maskable-512.png` on a `#000000` background, with the sun inside the central 80 %.
+- [x] Generate every `any` icon from the sun cut out of the 1254 px source.
+- [x] Generate `apple-icon.png` (180 px) and `maskable-512.png` on a `#000000` background, with the sun inside the central 80 %.
 - [ ] Replace `public/brand/kaizen-solar.png` if the owner's source is sharper at 256 px.
-- [ ] Keep `purpose: "any"` for `icon-192.png` and `icon-512.png` and `purpose: "maskable"` for `maskable-512.png`.
-- [ ] Record the change in `CHANGELOG.md`.
+- [x] Keep `purpose: "any"` for `icon-192.png` and `icon-512.png` and `purpose: "maskable"` for `maskable-512.png`.
+- [x] Record the change in `CHANGELOG.md`.
 
 ## Validation
 
@@ -58,10 +58,10 @@ Show the Kaizen sun without the black square in the browser tab, while the home 
 
 ## Acceptance criteria
 
-- [ ] The browser tab shows the sun without a black square on a light tab bar.
-- [ ] Every icon with `purpose: "any"` and `src/app/icon.png` has transparent corners.
-- [ ] `src/app/apple-icon.png` and `public/icons/maskable-512.png` have no transparent pixels.
-- [ ] The sun in `maskable-512.png` fits in the central 80 % of the image.
+- [x] The browser tab shows the sun without a black square on a light tab bar.
+- [x] Every icon with `purpose: "any"` and `src/app/icon.png` has transparent corners.
+- [x] `src/app/apple-icon.png` and `public/icons/maskable-512.png` have no transparent pixels.
+- [x] The sun in `maskable-512.png` fits in the central 80 % of the image.
 
 ## Out of scope
 
@@ -70,8 +70,9 @@ Show the Kaizen sun without the black square in the browser tab, while the home 
 
 ## Result
 
-In progress. `fradelli/nextjs-kaizen-app` PR #101 is merged (`63fb62b`, 2026-11-29), with all 7 CI checks passed.
+Done on 2026-12-03. `fradelli/nextjs-kaizen-app` PR #101 is merged (`63fb62b`, 2026-11-29), with all 7 CI checks passed (lint, typecheck, and tests included).
 
-- PNG headers of the merged files: alpha in `icon.png`, `icon-192.png`, and `icon-512.png`; none in `apple-icon.png` and `maskable-512.png`. The PR records transparent corners in the tab and `any` icons and the sun disk inside the central 62 % of `maskable-512.png`.
-- `public/brand/kaizen-solar.png` was kept: the header animation depends on its glow and margin.
-- Open: the tab in Chrome and Safari, and the maskable.app preview.
+- PNG headers of the merged files: alpha in `icon.png`, `icon-192.png`, and `icon-512.png`; none in `apple-icon.png` and `maskable-512.png`. Every image in `favicon.ico` (16 to 64 px) is a PNG with alpha. The PR records transparent corners in the tab and `any` icons and the sun disk inside the central 62 % of `maskable-512.png`.
+- The manifest keeps `purpose: "any"` for `icon-192.png` and `icon-512.png` and `purpose: "maskable"` for `maskable-512.png`. `CHANGELOG.md` has the 2026-11-29 entry.
+- 2026-12-03, owner, visual check: in Chrome and Safari, with light and dark tab bars, the tab shows the sun without a square, and `maskable-512.png` passes the maskable.app preview with the circle mask without cutting the sun.
+- Not done on purpose: `public/brand/kaizen-solar.png` was kept, because the header animation depends on its glow and margin.

@@ -40,7 +40,7 @@ Publish a small release with low-risk corrections so Kaizen can replace its loca
 
 - [ ] Confirm that `main` has no Changeset outside the three dependency tasks.
 - [ ] Review the version pull request and its SemVer classification.
-- [ ] Record the published version in KZ-E10-T10 through a Kaizen planning change.
+- [x] Record the published version in KZ-E10-T10 through a Kaizen planning change.
 
 ## Validation
 
@@ -49,7 +49,7 @@ Publish a small release with low-risk corrections so Kaizen can replace its loca
 
 ## Acceptance criteria
 
-- [ ] A version newer than `0.7.0` is published by the `Release` workflow from `main`.
+- [x] A version newer than `0.7.0` is published by the `Release` workflow from `main`.
 - [ ] Its changelog lists the menu shortcut fix, the required Tailwind CSS peer, and the required close labels, and nothing else.
 - [ ] KZ-E10-T10 names that exact version as the one to install.
 
@@ -59,4 +59,7 @@ Publish a small release with low-risk corrections so Kaizen can replace its loca
 
 ## Result
 
-Not started.
+Done on 2026-12-03 by maintainer decision: `0.8.0`, published on 2026-12-01, is the corrective release.
+
+- The `0.8.0` changelog lists the menu shortcut fix, the required Tailwind CSS peer, and the required close labels. It also lists the MIT license and the public npm distribution of DS-E01-T06, so the criterion "nothing else" is not met; the maintainer accepted the difference.
+- Playbook PR #80 (`bd49aec`) records the decision and points KZ-E10-T10 at `0.9.0` on public npm instead of `0.8.0`, so Kaizen updates once and needs no token.

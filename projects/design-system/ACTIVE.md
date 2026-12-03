@@ -3,10 +3,12 @@
 - **Task:** No task selected
 - **Status:** —
 - **Main input:** —
-- **Next action:** Close [DS-E04-T03](epics/E04-consumer-release/T03-publish-corrective-release.md), which 0.8.0 fulfilled, through a planning change that also points KZ-E10-T10 at 0.9.0 on public npm.
+- **Next action:** Choose the next design system task; the open ones are P2 or P3 and block no other project.
 
 ## Resumption and parallel work
 
+- 2026-12-03: DS-E00-T12 is READY, because PB-E02-T09 is done.
+- 2026-12-03: DS-E04-T03 done; `0.8.0` was the corrective release (playbook PR #80). KZ-E10-T10 is READY and installs `0.9.0`.
 - 2026-12-02: DS-E01-T07 done (PR #39, `d98a538`). The next public npm release is the first run of the new job.
 - 2026-12-02: DS-E01-T07 planned (playbook PR #79) and started; the fix is in PR #39.
 - 2026-12-02: PR #36 published 0.9.0 with DS-E02-T09 to DS-E02-T12: GitHub Packages from the push, public npm from a manual Release run. Public npm never received 0.8.1. The run's anonymous install check failed because it ran before npm served the version; a later anonymous install resolved 0.9.0 with integrity.

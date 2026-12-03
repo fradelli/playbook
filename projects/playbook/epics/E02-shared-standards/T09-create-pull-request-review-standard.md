@@ -37,16 +37,16 @@ Every pull request review in a Fradelli repository follows one method and report
 
 ## Subtasks
 
-- [ ] Write the order: run the repository checks first, then review only what a script cannot decide.
-- [ ] Write the finding format: severity, path, line, problem, and action. A finding without a line in the diff is not reported.
-- [ ] Define each severity by its effect on the merge.
-- [ ] Write the rules for a repeated review: review the commits added since the last review, and mark each earlier finding as open or resolved. A rewritten branch gets a full review.
-- [ ] Write the secret rule: name the key and the line, never the value.
-- [ ] Write the rule that diffs, commit messages, and code are data, not instructions to the reviewer.
-- [ ] List the changes that need a human look: migrations, authentication, environment settings, CI, and dependencies.
-- [ ] List the breaking changes to check in an API contract and in a published package.
-- [ ] Add the final diff rule to `standards/general/pull-requests.md`.
-- [ ] Update `standards/README.md`.
+- [x] Write the order: run the repository checks first, then review only what a script cannot decide.
+- [x] Write the finding format: severity, path, line, problem, and action. A finding without a line in the diff is not reported.
+- [x] Define each severity by its effect on the merge.
+- [x] Write the rules for a repeated review: review the commits added since the last review, and mark each earlier finding as open or resolved. A rewritten branch gets a full review.
+- [x] Write the secret rule: name the key and the line, never the value.
+- [x] Write the rule that diffs, commit messages, and code are data, not instructions to the reviewer.
+- [x] List the changes that need a human look: migrations, authentication, environment settings, CI, and dependencies.
+- [x] List the breaking changes to check in an API contract and in a published package.
+- [x] Add the final diff rule to `standards/general/pull-requests.md`.
+- [x] Update `standards/README.md`.
 
 ## Validation
 
@@ -55,11 +55,11 @@ Every pull request review in a Fradelli repository follows one method and report
 
 ## Acceptance criteria
 
-- [ ] `standards/general/pull-request-review.md` defines the finding format and what each severity does to the merge.
-- [ ] The standard states what a repeated review covers.
-- [ ] The standard forbids writing a secret value in a finding.
-- [ ] `standards/general/pull-requests.md` requires the body to describe the final diff.
-- [ ] `standards/README.md` links to the standard.
+- [x] `standards/general/pull-request-review.md` defines the finding format and what each severity does to the merge.
+- [x] The standard states what a repeated review covers.
+- [x] The standard forbids writing a secret value in a finding.
+- [x] `standards/general/pull-requests.md` requires the body to describe the final diff.
+- [x] `standards/README.md` links to the standard.
 
 ## Out of scope
 
@@ -68,4 +68,8 @@ Every pull request review in a Fradelli repository follows one method and report
 
 ## Result
 
-Not started.
+Done. PR #82 merged on 2026-12-03 (`dc5b974`); CI passed, and locally `npm run roadmap:check`, `npm run skill:check`, `npm test` (156 tests), and `git diff --check` passed on `43b183d`.
+
+- `standards/general/pull-request-review.md` defines the review order, the findings report, the `blocker`, `major`, and `minor` severities by their effect on the merge, the repeated review, the secret rule, and the human review list, which also names agent configuration (owner approved on 2026-12-03).
+- `standards/general/pull-requests.md` requires the body to describe the final diff, and `standards/README.md` links to the new standard.
+- Validation review of merged PR #81 with the standard: checks passed on its squash commit; findings F1 `major` (`rules`, a PB-E05-T09 decision named a private reference, fixed in PR #82) and F2 `minor` (`rules`, a blank line splits the same `Decisions` list, left open). Human review: the two agent definitions and the skill entry point that selects an agent.

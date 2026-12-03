@@ -29,9 +29,9 @@ Each task produces a Portuguese harness prompt that matches its verified action 
 
 ## Subtasks
 
-- [ ] Implement a pure action selector and formatter over validated task snapshots.
-- [ ] Include canonical task paths, target repositories, relevant conditions, and real checkpoints.
-- [ ] Cover all six action contexts and missing metadata without mutating source files.
+- [x] Implement a pure action selector and formatter over validated task snapshots.
+- [x] Include canonical task paths, target repositories, relevant conditions, and real checkpoints.
+- [x] Cover all six action contexts and missing metadata without mutating source files.
 
 ## Validation
 
@@ -41,10 +41,10 @@ Each task produces a Portuguese harness prompt that matches its verified action 
 
 ## Acceptance criteria
 
-- [ ] READY, active, blocked, planned, completed, and cancelled tasks produce the documented action intent.
-- [ ] Prompts require current-source verification and evidence-based roadmap updates.
-- [ ] Cross-repository tasks distinguish the playbook document from the implementation repository.
-- [ ] Missing branches, owners, and runtime sessions are not invented.
+- [x] READY, active, blocked, planned, completed, and cancelled tasks produce the documented action intent.
+- [x] Prompts require current-source verification and evidence-based roadmap updates.
+- [x] Cross-repository tasks distinguish the playbook document from the implementation repository.
+- [x] Missing branches, owners, and runtime sessions are not invented.
 
 ## Out of scope
 
@@ -52,4 +52,10 @@ Each task produces a Portuguese harness prompt that matches its verified action 
 
 ## Result
 
-Not started.
+Done on 2026-12-03 with [PR #67](https://github.com/fradelli/playbook/pull/67), merged on 2026-12-01 (`4718293`).
+
+- `scripts/roadmap-task-prompt.mjs` selects the intent from canonical status, `canStart`, pending dependencies, and unresolved start conditions, and writes the Portuguese prompt. It reads a task snapshot and writes nothing.
+- `scripts/build-roadmap-view.mjs` publishes `prompt.intent` and `prompt.text` on each task with the ACTIVE checkpoint and the snapshot `generatedAt`; `docs/decisions/roadmap-visual-map.md` section 6 documents the fields.
+- `scripts/build-roadmap-view.test.mjs`: "selects prompt actions from eligibility and canonical status" covers the six intents on frozen snapshots, the verification and evidence sentences, and the absence of branch, owner, and `undefined` when they are missing; "publishes a cross-repository prompt" checks the playbook path, the implementation repository, the branch, and the snapshot time.
+- On 2026-12-03 on `main`: `node --test scripts/build-roadmap-view.test.mjs` passed 22 tests; at merge, `npm test` passed 94, `npm run roadmap:check` 238 tasks, and `git diff --check` passed.
+- No viewer source changed, so no browser check applied. Clipboard use belongs to PB-E03-T12.

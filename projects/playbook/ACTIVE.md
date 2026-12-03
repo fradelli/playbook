@@ -6,12 +6,6 @@
 - **Main input:** `viewer/server.mjs`
 - **Next action:** PRs #52 and #54 are merged. Open the viewer from a second computer with `--host` and confirm that an edit under `projects/` shows there; then finish the task.
 
-- **Task:** [PB-E03-T11](epics/E03-roadmap-viewer/T11-generate-contextual-task-prompts.md)
-- **Status:** IN_PROGRESS
-- **Branch:** `codex/PB-E03-T11-generate-task-prompts`
-- **Main input:** `docs/decisions/roadmap-visual-map.md`
-- **Next action:** Review [PR #67](https://github.com/fradelli/playbook/pull/67). The contextual prompt formatter passes 94 tests. Merge before closing PB-E03-T11. PB-E03-T12 also requires PB-E03-T08.
-
 - **Task:** [PB-E02-T02](epics/E02-shared-standards/T02-define-stack-profiles.md)
 - **Status:** IN_PROGRESS
 - **Branch:** `codex/PB-E02-T02-define-stack-profiles`
@@ -20,6 +14,15 @@
 
 ## Resumption and parallel work
 
+- 2026-12-03: PB-E05-T04 done (PR #92, `e6139d5`); PB-E05-T05 and PB-E05-T07 are READY.
+- 2026-12-03: PB-E03-T17 done (PR #91, `e2ceea4`); Documents groups reference materials and exposes skill workflows and copyable prompts.
+- 2026-12-03: PB-E03-T15 done (PRs #88 and #89, `36ed2e5`); DS-E02-T13 is READY and PB-E03-T16 waits for it.
+- 2026-12-03: PB-E02-T09 done (PR #82, `dc5b974`); PB-E05-T08 and DS-E00-T12 are READY.
+- 2026-12-03: PB-E05-T03 done (PR #83, `4454332`).
+- 2026-12-03: PB-E03-T15 starts on Claude by the maintainer's request; one pull request creates and delivers it.
+- 2026-12-03: PB-E03-T12 done (PRs #85, #86, and #87); the viewer home shows the four sections and a task panel copies the task prompt. PB-E03-T13 is READY.
+- 2026-12-03: PB-E03-T08 done (PR #84); the viewer is React with `@fradelli/ui@0.9.0`. PB-E03-T12 starts on Claude by the maintainer's request.
+- 2026-12-03: PB-E03-T11 done (PR #67); each task snapshot carries `prompt.intent` and `prompt.text`.
 - 2026-12-02: DS-E02-T09 to DS-E02-T12 are done; PB-E03-T08 is READY. Start it on `@fradelli/ui@0.9.0`, published on public npm on 2026-12-02.
 - 2026-12-02: PB-E05-T02 done (PR #73); `npm run skill:check` runs in CI. PB-E05-T03 and PB-E05-T04 are READY.
 - 2026-12-01: PB-E05-T01 done (PR #72); PB-E05-T02 is READY.

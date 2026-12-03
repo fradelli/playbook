@@ -53,26 +53,26 @@ The roadmap viewer uses color only for status, priority, focus, and project, the
 
 ## Subtasks
 
-- [ ] Remove the active-task outline from `TaskChip` and the Kanban cards, the "Yellow outline" line from the Matrix legend, and `activeTaskIds` if nothing else reads it.
-- [ ] Show the Kanban "waits for…" text in the muted text color, as in Epic and Projects.
-- [ ] Give the `ACTIVE` link of the `Projects` tab the normal text color of the other links.
-- [ ] Fade waiting tasks the same way on `TaskChip` and on Kanban cards.
-- [ ] Draw the focused map node with the design system `focus-ring` color, thinner than today and still clearly visible.
-- [ ] Show the P0 badge in the red `destructive` Badge variant; P1 to P3 labels stay as they are.
-- [ ] Show a `ColorSwatch` in the project color before the project name at the top of Home and `Projects` items, in the project filter buttons, in the Kanban group headings, and in the task panel; group the active tasks of the `Projects` tab under one heading per project.
-- [ ] Add `overflow-y-hidden` to the header nav and vertical room to its list, so no vertical scroll bar appears and the tab focus ring is not cut; keep horizontal scrolling at 390 and 320 px.
-- [ ] Show the task ID in one neutral badge variant everywhere, keeping the waiting fade, the CANCELLED strike-through, and the status in its tooltip; in Home items, the `Projects` active tasks, and `TaskRow`, put the status badge on the ID line, in the order ID, priority, status, title.
-- [ ] Link "Open ACTIVE.md", with a file icon, once in each project heading of the `Projects` active tasks, instead of an `ACTIVE` link on each card.
-- [ ] Show the status as a `StatusBadge` in the Kanban column titles and the Matrix column headings; the status bar legend, the map legend, and the Home status select keep their form.
-- [ ] Show the "Waiting for" notice of the task page in the neutral `Alert`.
-- [ ] Highlight the `Projects` header tab on epic and task pages.
-- [ ] Write "Branch: `<branch>`" in the task page header instead of "active on".
-- [ ] Show the status of a task result in the header search as a status badge; epics and documents keep their kind as text.
-- [ ] Move the descriptions of the Home sections and of the Home, Matrix, Map, and Kanban headers into a design system `Tooltip` opened by an `Info` button after the title, keeping the drawing legends visible.
-- [ ] Name a status in interface text with its status badge, never with the raw value; text that comes from roadmap files stays as it is.
-- [ ] Render the `PageHeader` breadcrumb only for a path of two or more levels.
-- [ ] Order the Kanban columns Planned, Ready, Blocked, In progress, Done, Cancelled, without changing the shared `statusOrder` of the generator.
-- [ ] Make Blocked lilac in `STATUS_COLOR`, the map dots, and the status badge, painting the badge with the design system lilac tokens in one place; move the Design system swatch to a hue that does not read as lilac; create DS-E02-T13 and PB-E03-T16.
+- [x] Remove the active-task outline from `TaskChip` and the Kanban cards, the "Yellow outline" line from the Matrix legend, and `activeTaskIds` if nothing else reads it.
+- [x] Show the Kanban "waits for…" text in the muted text color, as in Epic and Projects.
+- [x] Give the `ACTIVE` link of the `Projects` tab the normal text color of the other links.
+- [x] Fade waiting tasks the same way on `TaskChip` and on Kanban cards.
+- [x] Draw the focused map node with the design system `focus-ring` color, thinner than today and still clearly visible.
+- [x] Show the P0 badge in the red `destructive` Badge variant; P1 to P3 labels stay as they are.
+- [x] Show a `ColorSwatch` in the project color before the project name at the top of Home and `Projects` items, in the project filter buttons, in the Kanban group headings, and in the task panel; group the active tasks of the `Projects` tab under one heading per project.
+- [x] Add `overflow-y-hidden` to the header nav and vertical room to its list, so no vertical scroll bar appears and the tab focus ring is not cut; keep horizontal scrolling at 390 and 320 px.
+- [x] Show the task ID in one neutral badge variant everywhere, keeping the waiting fade, the CANCELLED strike-through, and the status in its tooltip; in Home items, the `Projects` active tasks, and `TaskRow`, put the status badge on the ID line, in the order ID, priority, status, title.
+- [x] Link "Open ACTIVE.md", with a file icon, once in each project heading of the `Projects` active tasks, instead of an `ACTIVE` link on each card.
+- [x] Show the status as a `StatusBadge` in the Kanban column titles and the Matrix column headings; the status bar legend, the map legend, and the Home status select keep their form.
+- [x] Show the "Waiting for" notice of the task page in the neutral `Alert`.
+- [x] Highlight the `Projects` header tab on epic and task pages.
+- [x] Write "Branch: `<branch>`" in the task page header instead of "active on".
+- [x] Show the status of a task result in the header search as a status badge; epics and documents keep their kind as text.
+- [x] Move the descriptions of the Home sections and of the Home, Matrix, Map, and Kanban headers into a design system `Tooltip` opened by an `Info` button after the title, keeping the drawing legends visible.
+- [x] Name a status in interface text with its status badge, never with the raw value; text that comes from roadmap files stays as it is.
+- [x] Render the `PageHeader` breadcrumb only for a path of two or more levels.
+- [x] Order the Kanban columns Planned, Ready, Blocked, In progress, Done, Cancelled, without changing the shared `statusOrder` of the generator.
+- [x] Make Blocked lilac in `STATUS_COLOR`, the map dots, and the status badge, painting the badge with the design system lilac tokens in one place; move the Design system swatch to a hue that does not read as lilac; create DS-E02-T13 and PB-E03-T16.
 
 ## Validation
 
@@ -86,21 +86,21 @@ The roadmap viewer uses color only for status, priority, focus, and project, the
 
 ## Acceptance criteria
 
-- [ ] No active-task outline remains in the viewer.
-- [ ] Red appears only for the P0 badge, and the primary color does not mark plain links or selection.
-- [ ] Waiting tasks fade the same way everywhere.
-- [ ] The focused map node uses the design system focus color.
-- [ ] Each project shows its color swatch before its name in the places listed in Subtasks, with neutral card backgrounds.
-- [ ] Clicking or tabbing through the header tabs shows no vertical scroll bar, and the tabs still scroll sideways at 390 and 320 px.
-- [ ] No page scrolls horizontally at 320 or 390 px.
-- [ ] The task ID is neutral everywhere, and the status shows as a badge on the ID line of Home, `Projects`, epic, and task lists, or in the ID tooltip elsewhere.
-- [ ] Each project heading of the `Projects` active tasks links to its `ACTIVE.md` once.
-- [ ] Every status named in the interface appears as a status badge, except the drawing legends and the status select.
-- [ ] Epic and task pages highlight the `Projects` tab, and the task page header says "Branch:".
-- [ ] Descriptions open from an Info button with the pointer and the keyboard, a screen reader reads them, and the drawing legends stay visible.
-- [ ] Pages of one level start with their `h1` and no breadcrumb; nested pages keep the breadcrumb.
-- [ ] The Kanban shows Blocked before In progress; Done and Cancelled still appear only with their switch.
-- [ ] Blocked is lilac in the status bar, its legend, the map dots, and the status badge, the badge reaches AA contrast, and the Design system swatch does not read as lilac.
+- [x] No active-task outline remains in the viewer.
+- [x] Red appears only for the P0 badge, and the primary color does not mark plain links or selection.
+- [x] Waiting tasks fade the same way everywhere.
+- [x] The focused map node uses the design system focus color.
+- [x] Each project shows its color swatch before its name in the places listed in Subtasks, with neutral card backgrounds.
+- [x] Clicking or tabbing through the header tabs shows no vertical scroll bar, and the tabs still scroll sideways at 390 and 320 px.
+- [x] No page scrolls horizontally at 320 or 390 px.
+- [x] The task ID is neutral everywhere, and the status shows as a badge on the ID line of Home, `Projects`, epic, and task lists, or in the ID tooltip elsewhere.
+- [x] Each project heading of the `Projects` active tasks links to its `ACTIVE.md` once.
+- [x] Every status named in the interface appears as a status badge, except the drawing legends and the status select.
+- [x] Epic and task pages highlight the `Projects` tab, and the task page header says "Branch:".
+- [x] Descriptions open from an Info button with the pointer and the keyboard, a screen reader reads them, and the drawing legends stay visible.
+- [x] Pages of one level start with their `h1` and no breadcrumb; nested pages keep the breadcrumb.
+- [x] The Kanban shows Blocked before In progress; Done and Cancelled still appear only with their switch.
+- [x] Blocked is lilac in the status bar, its legend, the map dots, and the status badge, the badge reaches AA contrast, and the Design system swatch does not read as lilac.
 
 ## Out of scope
 
@@ -109,4 +109,25 @@ The roadmap viewer uses color only for status, priority, focus, and project, the
 
 ## Result
 
-Not started.
+Done. PR #88 merged on 2026-12-03 (`c6efd62`, items 1 to 20) and PR #89 merged on 2026-12-03 (`36ed2e5`, Blocked in lilac, DS-E02-T13 and PB-E03-T16 created); CI passed on both. Final gates: `npm run roadmap:check` (282 tasks), `npm test` (174), `npm run skill:check`, `git diff --check`, and viewer `typecheck` and `build`; `rg -n "ring-primary|activeTaskIds|Yellow outline" viewer/src` finds nothing.
+
+- Browser at 1280, 390, and 320 px on Home, the task panel, `Projects`, Matrix, Kanban, Map, documents, an epic, and tasks: `scrollWidth` fits, and no console error.
+- Header: clicking and tabbing through the six tabs keeps the nav 34 px tall with no vertical scroll bar and a whole focus ring; it still scrolls sideways at 390 and 320 px.
+- Map: a focused station shows a 3 px `focus-ring` stroke. Info tooltips open with the pointer and Tab, are linked by `aria-describedby`, and stay inside the screen at 320 px.
+- Blocked: lilac in the status bar, legend, map dots, and badge, with 12.56:1 text contrast; the Design system swatch moved from purple to sky.
+
+| Piece | @fradelli/ui |
+| --- | --- |
+| Project swatch | `color-swatch` (sky, cyan, orange, pink; neutral for a project without a color) |
+| Project filters | `toggle-group` items with `color-swatch` |
+| Header tabs | `navigation-item`, nav with `overflow-y-hidden` |
+| Map station focus | `focus-ring` token and the `fd-focus-managed` opt-out |
+| Task ID | `badge`, outline variant |
+| Status beside the ID, column headers, search results, status in sentences | `status-badge` |
+| Blocked status | Exception: `status-badge` painted with the lilac tokens in `STATUS_BADGE_CLASS` (`pieces.tsx`), because 0.9.0 has no lilac tone; DS-E02-T13 and PB-E03-T16 correct it |
+| P0 | `badge`, destructive variant |
+| Open ACTIVE.md | `button` (link variant) with the Lucide `FileText` icon |
+| Description tooltips | `tooltip` with a ghost icon button and the Lucide `Info` icon |
+| Waiting for notice | `alert`, default variant |
+
+No component is missing from 0.9.0; the lilac badge tone is the one recorded exception.

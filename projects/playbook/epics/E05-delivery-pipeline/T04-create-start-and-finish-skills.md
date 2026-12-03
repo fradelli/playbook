@@ -34,10 +34,10 @@ Every delivery opens with a known baseline and closes with proven results in the
 
 ## Subtasks
 
-- [ ] `map-repository`: write the map from facts read in the repository, and never read a secret file.
-- [ ] `start-task`: confirm `READY`, dependencies, and shared files; create the worktree and branch; run the baseline gates before any edit; record the start.
-- [ ] `start-task`: hand a task with gaps to `refine-task` instead of starting it.
-- [ ] `finish-task`: after the merge, check only proven items, write `Result`, update status and `ACTIVE.md`, and remove the worktree.
+- [x] `map-repository`: write the map from facts read in the repository, and never read a secret file.
+- [x] `start-task`: confirm `READY`, dependencies, and shared files; create the worktree and branch; run the baseline gates before any edit; record the start.
+- [x] `start-task`: hand a task with gaps to `refine-task` instead of starting it.
+- [x] `finish-task`: after the merge, check only proven items, write `Result`, update status and `ACTIVE.md`, and remove the worktree.
 
 ## Validation
 
@@ -47,10 +47,10 @@ Every delivery opens with a known baseline and closes with proven results in the
 
 ## Acceptance criteria
 
-- [ ] `start-task` creates no branch for a task with an open dependency.
-- [ ] `start-task` records the baseline result before the first edit.
-- [ ] `finish-task` changes the status only after the pull request is merged.
-- [ ] `map-repository` produces a map that passes `skill:check`.
+- [x] `start-task` creates no branch for a task with an open dependency.
+- [x] `start-task` records the baseline result before the first edit.
+- [x] `finish-task` changes the status only after the pull request is merged.
+- [x] `map-repository` produces a map that passes `skill:check`.
 
 ## Out of scope
 
@@ -58,4 +58,10 @@ Every delivery opens with a known baseline and closes with proven results in the
 
 ## Result
 
-Not started.
+Done. PR #92 merged on 2026-12-03 (`e6139d5`); CI passed, and `npm run roadmap:check` (283 tasks), `npm run skill:check` (10 skills), `npm test` (177 tests), and the whitespace check passed.
+
+- `map-repository`, `start-task`, and `finish-task` each have one workflow in `docs/agents/workflows/` and Claude and Codex entry points; `.gitignore` holds `.delivery/`.
+- Map probe: a map produced in an isolated worktree passed the check of the map and its repository, with 13 cited sections verified.
+- Refusal probes: an open dependency blocked `start-task`, and a missing merged pull request blocked `finish-task`; roadmap file hashes and Git refs matched before and after.
+- Start probe: the worktree started clean at the verified remote base, all four baseline gates passed, and the baseline was recorded before the roadmap status changed.
+- Finish probe: a merged planning pull request and a merged implementation pull request with the same task ID were told apart by their changes.
