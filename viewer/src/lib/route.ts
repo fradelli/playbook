@@ -17,15 +17,20 @@ export function parseRoute(hash: string): Route {
 
 export const anchorHref = (route: Route, anchor: string) => `#${route.raw}?a=${encodeURIComponent(anchor)}`;
 
-// Replaces query values of the current route without adding a history entry. An empty value removes the key.
-export function replaceQuery(route: Route, changes: Record<string, string>) {
+// A link to the current route with some query values changed. An empty value removes the key.
+export function queryHref(route: Route, changes: Record<string, string>): string {
   const params = new URLSearchParams(route.query);
   for (const [key, value] of Object.entries(changes)) {
     if (value) params.set(key, value);
     else params.delete(key);
   }
   const query = params.toString();
-  window.location.replace(`#${route.raw}${query ? `?${query}` : ""}`);
+  return `#${route.raw}${query ? `?${query}` : ""}`;
+}
+
+// Replaces query values of the current route without adding a history entry. An empty value removes the key.
+export function replaceQuery(route: Route, changes: Record<string, string>) {
+  window.location.replace(queryHref(route, changes));
 }
 
 const subscribe = (onChange: () => void) => {
