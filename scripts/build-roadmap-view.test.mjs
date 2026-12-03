@@ -15,7 +15,8 @@ import {
   parseActive,
   parseStatusIndex,
 } from "./build-roadmap-view.mjs";
-import { escapeHtml, render } from "../viewer/markdown.js";
+// The viewer parser has no imports and only erasable types, so Node.js runs it without the viewer packages.
+import { parse, parseInline } from "../viewer/src/markdown/parse.ts";
 
 const playbookRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 let root;
@@ -447,26 +448,37 @@ describe("buildRoadmapData", () => {
   });
 });
 
-describe("viewer Markdown renderer", () => {
-  test("escapes document HTML and resolves links", () => {
-    const { html, headings } = render("## Title\n\n<script>x</script> [a](b.md) `c`", {
-      resolveLink: (href) => ({ href: `#/doc/${href}` }),
-    });
+describe("viewer Markdown parser", () => {
+  test("keeps document HTML as text and reads links, code, and headings", () => {
+    const { blocks, headings } = parse("## Title\n\n<script>x</script> [a](b.md) `c`");
 
-    assert.match(html, /&lt;script&gt;/);
-    assert.match(html, /<a href="#\/doc\/b\.md">a<\/a>/);
-    assert.match(html, /<code>c<\/code>/);
     assert.deepEqual(headings, [{ id: "title", level: 2, text: "Title" }]);
-    assert.equal(escapeHtml('"<&>'), "&quot;&lt;&amp;&gt;");
+    assert.deepEqual(blocks[1], {
+      type: "paragraph",
+      content: [
+        { type: "text", text: "<script>x</script> " },
+        { type: "link", href: "b.md", children: [{ type: "text", text: "a" }] },
+        { type: "text", text: " " },
+        { type: "code", text: "c" },
+      ],
+    });
   });
 
-  test("draws a check only on a done checklist item, and the mark of a link after its label", () => {
-    const { html } = render("- [x] Done\n- [ ] Open\n\n[a](b.md)", {
-      resolveLink: () => ({ after: "<svg></svg>", href: "#" }),
-    });
+  test("reads checklists, nested lists, and tables", () => {
+    const { blocks } = parse("- [x] Done\n- [ ] Open\n  - Inside\n\n| A | B |\n| --- | --- |\n| 1 | **2** |");
 
-    assert.equal(html.match(/<svg class="icon"/g).length, 1);
-    assert.match(html, /aria-hidden="true"/);
-    assert.match(html, /<a href="#">a<svg><\/svg><\/a>/);
+    assert.equal(blocks[0].type, "list");
+    assert.deepEqual(blocks[0].items.map((item) => item.check), [true, false]);
+    assert.deepEqual(blocks[0].items[1].children.items[0].content, [{ type: "text", text: "Inside" }]);
+    assert.deepEqual(blocks[1], {
+      type: "table",
+      head: [[{ type: "text", text: "A" }], [{ type: "text", text: "B" }]],
+      rows: [[[{ type: "text", text: "1" }], [{ type: "strong", children: [{ type: "text", text: "2" }] }]]],
+    });
+  });
+
+  test("keeps a link inside code as code, and code inside a link", () => {
+    assert.deepEqual(parseInline("`[a](b)`"), [{ type: "code", text: "[a](b)" }]);
+    assert.deepEqual(parseInline("[`a`](b)"), [{ type: "link", href: "b", children: [{ type: "code", text: "a" }] }]);
   });
 });
