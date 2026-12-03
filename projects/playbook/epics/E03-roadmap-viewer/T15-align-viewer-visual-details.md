@@ -29,6 +29,7 @@ The roadmap viewer uses color only for status, priority, focus, and project, the
 - 2026-12-03, maintainer: create this task and deliver it in one pull request.
 - 2026-12-03, maintainer: the P0 badge uses the red `destructive` Badge variant instead of the primary yellow, to show urgency without yellow; `@fradelli/ui@0.9.0` has no orange Badge variant. P1 to P3 labels stay as they are. This replaces the earlier decision to keep the P0 badge.
 - 2026-12-03, maintainer: pages of one level show no breadcrumb, which only repeated the title; nested pages keep it.
+- 2026-12-03, maintainer: the Kanban orders its columns Planned, Ready, Blocked, In progress, Done, Cancelled; only the Kanban changes, and Blocked stays red in this task.
 - 2026-12-03, maintainer: add items 9 to 17 to this task and pull request: a neutral task ID everywhere, status badges wherever a status is named, one `ACTIVE.md` link per project, and page descriptions in tooltips.
 - 2026-12-03, maintainer: project colors are purple for Design system, cyan for Kaizen, orange for Suna, and pink for Playbook. They are palette hues that do not compete with the status colors (neutral, blue, yellow, red, green, rose) or the primary yellow. Card backgrounds stay neutral.
 - Follow the PB-E03-T08 rules: every component comes from `@fradelli/ui@0.9.0`; a missing one goes to the component table in `Result` with the reason; never build a custom component that imitates a design system component; Lucide icons come only through named imports from `@fradelli/ui/lucide-icons`.
@@ -69,6 +70,7 @@ The roadmap viewer uses color only for status, priority, focus, and project, the
 - [ ] Move the descriptions of the Home sections and of the Home, Matrix, Map, and Kanban headers into a design system `Tooltip` opened by an `Info` button after the title, keeping the drawing legends visible.
 - [ ] Name a status in interface text with its status badge, never with the raw value; text that comes from roadmap files stays as it is.
 - [ ] Render the `PageHeader` breadcrumb only for a path of two or more levels.
+- [ ] Order the Kanban columns Planned, Ready, Blocked, In progress, Done, Cancelled, without changing the shared `statusOrder` of the generator.
 
 ## Validation
 
@@ -95,6 +97,7 @@ The roadmap viewer uses color only for status, priority, focus, and project, the
 - [ ] Epic and task pages highlight the `Projects` tab, and the task page header says "Branch:".
 - [ ] Descriptions open from an Info button with the pointer and the keyboard, a screen reader reads them, and the drawing legends stay visible.
 - [ ] Pages of one level start with their `h1` and no breadcrumb; nested pages keep the breadcrumb.
+- [ ] The Kanban shows Blocked before In progress; Done and Cancelled still appear only with their switch.
 
 ## Out of scope
 
