@@ -4,8 +4,8 @@
 // live in the URL. Selecting a task opens the task panel; it does not copy or start anything.
 import { Badge } from "@fradelli/ui/badge";
 import { Button } from "@fradelli/ui/button";
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@fradelli/ui/card";
-import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@fradelli/ui/item";
+import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@fradelli/ui/card";
+import { Item, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@fradelli/ui/item";
 import { ToggleGroup, ToggleGroupItem } from "@fradelli/ui/toggle-group";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { conditionLabel, ConditionText, Unknown } from "../components/conditions";
@@ -13,6 +13,7 @@ import { FilterCard, SearchField, SelectField } from "../components/FilterBar";
 import {
   ChipOrId,
   EmptyNote,
+  InfoTip,
   PageHeader,
   PriorityMark,
   ProjectMark,
@@ -31,7 +32,8 @@ import { TaskPanel } from "../components/TaskPanel";
 
 type SectionId = keyof HomeSections;
 
-const SECTIONS: { id: SectionId; title: string; description: string; empty: string }[] = [
+// Interface text names a status with its badge, never with the raw value.
+const SECTIONS: { id: SectionId; title: string; description: ReactNode; empty: string }[] = [
   {
     id: "attention",
     title: "Needs your attention",
@@ -41,19 +43,31 @@ const SECTIONS: { id: SectionId; title: string; description: string; empty: stri
   {
     id: "inProgress",
     title: "In progress",
-    description: "Tasks with IN_PROGRESS status, with the branch and next action from ACTIVE.",
+    description: (
+      <>
+        Tasks with <RoadmapStatus status="IN_PROGRESS" /> status, with the branch and next action from the project&apos;s ACTIVE.md.
+      </>
+    ),
     empty: "No task is in progress.",
   },
   {
     id: "next",
     title: "Next recommended",
-    description: "READY tasks with every dependency done and every start condition resolved, in priority order.",
+    description: (
+      <>
+        <RoadmapStatus status="READY" /> tasks with every dependency done and every start condition resolved, in priority order.
+      </>
+    ),
     empty: "No task is eligible to start.",
   },
   {
     id: "waiting",
     title: "Waiting",
-    description: "Open tasks with unmet dependencies, unresolved conditions, or a BLOCKED status.",
+    description: (
+      <>
+        Open tasks with unmet dependencies, unresolved conditions, or a <RoadmapStatus status="BLOCKED" /> status.
+      </>
+    ),
     empty: "No open task is waiting.",
   },
 ];
@@ -121,7 +135,7 @@ function Reasons({ task, section }: { task: Task; section: SectionId }) {
   if (section === "next" && next) {
     return (
       <Line label="Why">
-        READY, every dependency done, and every start condition resolved. {next.openDependentCount} open{" "}
+        <RoadmapStatus status="READY" />, every dependency done, and every start condition resolved. {next.openDependentCount} open{" "}
         {next.openDependentCount === 1 ? "dependent" : "dependents"}; {next.dependencyReleaseCount} would have no other unmet dependency.
       </Line>
     );
@@ -160,6 +174,7 @@ function HomeTask({ task, section, roadmap, showProject }: { task: Task; section
         <ItemTitle className="flex-wrap">
           <TaskChip task={task} href={select} />
           <PriorityMark task={task} show="label" />
+          <RoadmapStatus status={task.status} />
           <TextLink href={select}>
             <Title text={task.title} />
           </TextLink>
@@ -171,9 +186,6 @@ function HomeTask({ task, section, roadmap, showProject }: { task: Task; section
         ) : null}
         <Reasons task={task} section={section} />
       </ItemContent>
-      <ItemActions>
-        <RoadmapStatus status={task.status} />
-      </ItemActions>
     </Item>
   );
 }
@@ -189,10 +201,10 @@ function Section({ id, title, description, empty, tasks, roadmap, showProject }:
   return (
     <Card size="sm" surface="solid" className="min-w-0" aria-labelledby={headingId} role="region">
       <CardHeader>
-        <CardTitle>
+        <CardTitle className="flex items-center gap-1">
           <h2 id={headingId}>{title}</h2>
+          <InfoTip label={`About ${title}`} text={description} />
         </CardTitle>
-        <CardDescription>{description}</CardDescription>
         <CardAction>
           <Badge variant="secondary" className="tabular-nums">
             {tasks.length}
@@ -274,12 +286,11 @@ export function HomePage() {
 
   return (
     <>
-      <PageHeader crumbs={[{ label: "Home" }]} heading="What needs work now">
-        <p className="max-w-3xl text-xs text-muted-foreground">
-          {unique} {unique === 1 ? "task appears" : "different tasks appear"} below. A task can appear in more than one section, so the
-          section counts can add up to more.
-        </p>
-      </PageHeader>
+      <PageHeader
+        crumbs={[{ label: "Home" }]}
+        heading="What needs work now"
+        info={`${unique} ${unique === 1 ? "task appears" : "different tasks appear"} below. A task can appear in more than one section, so the section counts can add up to more.`}
+      />
 
       <FilterCard>
         <div className="flex w-full min-w-0 flex-col gap-1.5">

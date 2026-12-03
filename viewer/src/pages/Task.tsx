@@ -75,9 +75,9 @@ export function TaskPage() {
           <RoadmapStatus status={task.status} />
           <PriorityMark task={task} />
           <span>{waveLabel(task.wave)}</span>
-          {block ? (
+          {block?.branch ? (
             <span className="break-all">
-              · active{block.branch ? <> on <code>{block.branch}</code></> : null}
+              Branch: <code>{block.branch}</code>
             </span>
           ) : null}
         </div>
@@ -98,7 +98,7 @@ export function TaskPage() {
           </Alert>
         ) : null}
         {task.pending.length && !isFinal(task.status) ? (
-          <Alert variant="destructive">
+          <Alert>
             <AlertDescription className="flex flex-wrap items-center gap-1">
               Waiting for {task.pending.map((id) => <ChipOrId key={id} id={id} from={task.id} />)}
               {task.crossProjectPending.length ? (

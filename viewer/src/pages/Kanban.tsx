@@ -2,7 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@fradelli/ui/card";
 import { cn } from "@fradelli/ui/cn";
 import { Item, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@fradelli/ui/item";
 import { FilterBar } from "../components/FilterBar";
-import { EmptyNote, PageHeader, PriorityMark, ProjectMark, StatusMark, Title } from "../components/pieces";
+import { EmptyNote, PageHeader, PriorityMark, ProjectMark, RoadmapStatus, Title } from "../components/pieces";
 import { useRoadmapContext } from "../lib/context";
 import { isFinal, STATUS_LABEL, waveLabel, wavesOf } from "../lib/roadmap";
 import { applyFilters } from "./Matrix";
@@ -16,9 +16,7 @@ export function KanbanPage() {
 
   return (
     <>
-      <PageHeader crumbs={[{ label: "Tasks" }]} heading="Kanban">
-        <p className="text-xs text-muted-foreground">Columns by status, lanes by epic or by wave.</p>
-      </PageHeader>
+      <PageHeader crumbs={[{ label: "Tasks" }]} heading="Kanban" info="Columns by status, lanes by epic or by wave." />
       <FilterBar page="kanban" finalLabel="Show done and cancelled" showLane />
       <div
         className="relative grid auto-cols-[minmax(15rem,1fr)] grid-flow-col gap-3 overflow-x-auto pb-2"
@@ -33,9 +31,8 @@ export function KanbanPage() {
             <Card key={status} size="sm" surface="solid" className="min-h-40" aria-label={STATUS_LABEL[status]} role="region">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <h2 className="flex items-center gap-2">
-                    <StatusMark status={status} />
-                    {STATUS_LABEL[status]}
+                  <h2>
+                    <RoadmapStatus status={status} />
                   </h2>
                   <span className="ml-auto text-xs font-normal text-muted-foreground">{column.length}</span>
                 </CardTitle>

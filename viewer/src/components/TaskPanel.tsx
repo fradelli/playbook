@@ -82,7 +82,12 @@ function Part({ id, title, children }: { id: string; title: string; children: Re
 }
 
 function Eligibility({ task }: { task: Task }) {
-  if (task.canStart) return <p>Eligible to start: READY, every task dependency done, and every start condition resolved.</p>;
+  if (task.canStart)
+    return (
+      <p>
+        Eligible to start: <RoadmapStatus status="READY" />, every task dependency done, and every start condition resolved.
+      </p>
+    );
   const reasons: ReactNode[] = [];
   if (isFinal(task.status)) reasons.push(`Closed as ${STATUS_LABEL[task.status]}. It is not recommended again.`);
   else if (task.status === "IN_PROGRESS") reasons.push("Already in progress.");

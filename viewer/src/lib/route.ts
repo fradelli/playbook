@@ -46,5 +46,7 @@ export function useHash(): string {
 export function tabOf(kind: string | undefined): string {
   if (kind === "projects" || kind === "matrix" || kind === "kanban" || kind === "map") return kind;
   if (kind === "docs" || kind === "doc") return "docs";
+  // Epic and task pages sit under Projects, as their breadcrumb says.
+  if (kind === "epic" || kind === "task") return "projects";
   return "home";
 }

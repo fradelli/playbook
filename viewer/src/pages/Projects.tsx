@@ -1,10 +1,13 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@fradelli/ui/card";
-import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@fradelli/ui/item";
+import { Button } from "@fradelli/ui/button";
+import { Item, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@fradelli/ui/item";
+import { FileText } from "@fradelli/ui/lucide-icons";
 import type { ReactNode } from "react";
 import {
   ChipOrId,
   EmptyNote,
   PageHeader,
+  PriorityMark,
   ProgressBar,
   ProjectFilter,
   ProjectMark,
@@ -43,9 +46,13 @@ export function ProjectsPage() {
     { value: `${epics.filter((epic) => epic.status === "IN_PROGRESS").length} / ${epics.length}`, label: "epics in progress" },
   ];
 
-  const groups: { title: string; list: Task[]; empty: string; aside: (task: Task) => ReactNode }[] = [
+  const groups: { title: string; list: Task[]; empty: ReactNode; aside: (task: Task) => ReactNode }[] = [
     { title: "Ready to start", list: ready, empty: "No task is eligible to start.", aside: (task) => waveLabel(task.wave) },
-    { title: "Blocked", list: blocked, empty: "No BLOCKED task.", aside: () => null },
+    { title: "Blocked", list: blocked, empty: (
+        <>
+          No <RoadmapStatus status="BLOCKED" /> task.
+        </>
+      ), aside: () => null },
     {
       title: "Waiting on another project",
       list: crossProject,
@@ -98,9 +105,17 @@ export function ProjectsPage() {
         <div className="flex flex-col gap-4">
           {activeGroups.map((group) => (
             <section key={group.project} aria-labelledby={`active-${group.project}`} className="flex flex-col gap-2">
-              <h3 id={`active-${group.project}`} className="text-sm font-semibold">
-                <ProjectName project={group.project} />
-              </h3>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <h3 id={`active-${group.project}`} className="text-sm font-semibold">
+                  <ProjectName project={group.project} />
+                </h3>
+                <Button asChild variant="link" size="sm" className="h-auto p-0 text-foreground">
+                  <a href={`#/doc/projects/${group.project}/ACTIVE.md`}>
+                    <FileText aria-hidden="true" />
+                    Open ACTIVE.md
+                  </a>
+                </Button>
+              </div>
               <ItemGroup className="gap-2">
                 {group.blocks.map((block, position) => {
                   const task = block.task ? index.tasksById.get(block.task) : undefined;
@@ -116,6 +131,8 @@ export function ProjectsPage() {
                           {task ? (
                             <>
                               <TaskChip task={task} />
+                              <PriorityMark task={task} show="label" />
+                              <RoadmapStatus status={task.status} />
                               <TextLink href={`#/task/${task.id}`}>
                                 <Title text={task.title} />
                               </TextLink>
@@ -131,10 +148,6 @@ export function ProjectsPage() {
                           </ItemDescription>
                         ) : null}
                       </ItemContent>
-                      <ItemActions className="flex-wrap">
-                        {task ? <RoadmapStatus status={task.status} /> : null}
-                        <TextLink href={`#/doc/projects/${block.project}/ACTIVE.md`}>ACTIVE</TextLink>
-                      </ItemActions>
                     </Item>
                   );
                 })}
