@@ -23,6 +23,7 @@ Publish a small release with low-risk corrections so Kaizen can replace its loca
 ## Decisions
 
 - 2026-11-23, maintainer: publish a corrective release before the consolidated one, instead of moving Kaizen to `0.7.0` unchanged.
+- 2026-12-02, maintainer: `0.8.0` fulfills this task, although it also carries the MIT license and the public npm distribution of DS-E01-T06. KZ-E10-T10 installs `0.9.0` from public npm instead.
 
 ## Inputs
 
