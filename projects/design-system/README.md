@@ -56,6 +56,7 @@ Imported on 2026-11-23 by [PB-E01-T01](../playbook/epics/E01-project-migration/T
 | DS-E02-T10 | DONE | — | [Add the Mira navigation and display recipes](epics/E02-component-quality/T10-add-navigation-and-display-recipes.md) | DS-E02-T09 |
 | DS-E02-T11 | DONE | — | [Add a stacked distribution bar](epics/E02-component-quality/T11-add-distribution-bar.md) | DS-E02-T10 |
 | DS-E02-T12 | DONE | — | [Export the complete Lucide catalog](epics/E02-component-quality/T12-export-complete-lucide-catalog.md) | — |
+| DS-E02-T13 | READY | P3 | [Collect design system improvements found by the roadmap viewer](epics/E02-component-quality/T13-collect-roadmap-viewer-improvements.md) | — |
 | DS-E03-T01 | READY | P2 | [Record the Mira-only component decision](epics/E03-mira-adoption/T01-record-mira-only-adr.md) | — |
 | DS-E03-T02 | PLANNED | P2 | [Add shadcn token aliases and recipe configuration](epics/E03-mira-adoption/T02-add-shadcn-token-aliases.md) | DS-E03-T01 |
 | DS-E03-T03 | PLANNED | P2 | [Migrate overlays to Base UI Mira](epics/E03-mira-adoption/T03-migrate-overlays-to-mira.md) | DS-E03-T01, DS-E03-T02 |

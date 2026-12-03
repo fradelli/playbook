@@ -1,0 +1,72 @@
+---
+id: DS-E02-T13
+epic: DS-E02
+project: design-system
+repository: fradelli/design-system
+depends_on: []
+---
+
+# Collect design system improvements found by the roadmap viewer
+
+## Objective
+
+Gather in one place the design system improvements that the roadmap viewer reveals, decide each one, and publish the accepted ones in a new npm version of `@fradelli/ui`.
+
+## Context
+
+- The roadmap viewer uses only `@fradelli/ui` components since PB-E03-T08. Where a component lacks something, the viewer records an exception in the component table of its task.
+- PB-E03-T15 turned the Blocked status lilac across the viewer. `StatusBadge` in `@fradelli/ui@0.9.0` has no lilac tone, so the viewer paints the neutral tone with the lilac primitive tokens as an exception.
+- The maintainer adds items to this task as the viewer finds new gaps.
+- First item: a lilac tone in `StatusBadge`, and in `Badge` if it fits the variant set, built from the existing lilac tokens (`--fd-primitive-color-lilac-100` to `-600`) with the same structure as the other tones: subtle background, border, foreground text, and AA contrast.
+- Candidates found on 2026-12-03, not decided:
+  - a rose `StatusBadge` tone for the Cancelled status;
+  - an orange or "urgent" `Badge` variant for the P0 priority, which uses `destructive` today;
+  - a description or help slot in page and section headers, which the viewer builds today with its own `InfoTip` from `Tooltip` and `Button`.
+
+## Decisions
+
+- 2026-12-03, maintainer: create this task from PB-E03-T15, with the lilac `StatusBadge` tone as its first item.
+- 2026-12-03, maintainer: the candidates are not decided; each one needs a maintainer decision before it is built.
+
+## Inputs
+
+- `src/components/status-badge/index.tsx` and `src/components/badge/index.tsx` — current tones and variants.
+- `tokens/primitives.json`, `tokens/semantic.dark.json`, and `src/styles/tokens.generated.css` — the lilac primitives and the `status-*` semantic tokens.
+- `src/tokens/contrast.test.ts` — the contrast checks.
+- `src/stories/components/status-badge` and `src/stories/components/badge` — the stories.
+- `docs/governance/component-consistency-validation.md` and `docs/governance/versioning-and-releases.md` — the rules for a new tone and for the release.
+- `fradelli/playbook: projects/playbook/epics/E03-roadmap-viewer/T15-align-viewer-visual-details.md` — the component table with the lilac exception.
+- `fradelli/playbook: viewer/src/components/pieces.tsx` — `STATUS_BADGE_CLASS`, the classes the viewer paints today.
+
+## Deliverables
+
+- The lilac tone in `StatusBadge`, and in `Badge` when it fits, with a story and a test.
+- Each accepted candidate in `src/`, with a story and a test.
+- The decision on each candidate recorded in `Decisions`.
+- A minor Changeset and a published npm version.
+
+## Subtasks
+
+- [ ] Add the lilac tone to `StatusBadge`, and to `Badge` when it fits.
+- [ ] Ask the maintainer to decide each candidate, and build the accepted ones.
+- [ ] Publish the new version and record it in `Result`, so PB-E03-T16 can adopt it.
+
+## Validation
+
+- `npm run ci` passes, including `pack:check`.
+- The lilac tone reaches AA contrast in the dark theme, checked in `src/tokens/contrast.test.ts`.
+- The stories at 390 and 320 px have no horizontal page scroll.
+
+## Acceptance criteria
+
+- [ ] `StatusBadge` has a lilac tone built only from design system tokens, in the same structure as the other tones.
+- [ ] Every candidate has a recorded decision, and every accepted one is published.
+- [ ] A published `@fradelli/ui` version contains the lilac tone.
+
+## Out of scope
+
+- Changing the roadmap viewer, which belongs to PB-E03-T16.
+
+## Result
+
+Not started.
