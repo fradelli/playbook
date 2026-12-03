@@ -59,6 +59,7 @@ Read [CLAUDE.md](../../CLAUDE.md) first, then [ACTIVE.md](ACTIVE.md).
 | PB-E03-T13 | PLANNED | P1 | [Add the task dependency graph](epics/E03-roadmap-viewer/T13-add-task-dependency-graph.md) | PB-E03-T12 |
 | PB-E03-T14 | PLANNED | P1 | [Complete live snapshot recovery and verification](epics/E03-roadmap-viewer/T14-verify-live-operational-updates.md) | PB-E03-T13 |
 | PB-E03-T15 | PLANNED | P1 | [Align the viewer visual details with the design system](epics/E03-roadmap-viewer/T15-align-viewer-visual-details.md) | PB-E03-T12 |
+| PB-E03-T16 | PLANNED | P1 | [Organize the document library](epics/E03-roadmap-viewer/T16-organize-document-library.md) | — |
 | PB-E04-T01 | DONE | — | [Add priority levels to roadmap tasks](epics/E04-task-priority/T01-add-task-priority.md) | — |
 | PB-E04-T02 | DONE | — | [Show task priority in the roadmap viewer](epics/E04-task-priority/T02-show-priority-in-viewer.md) | PB-E04-T01 |
 | PB-E05-T01 | DONE | — | [Define the delivery pipeline contract](epics/E05-delivery-pipeline/T01-define-delivery-pipeline-contract.md) | — |
