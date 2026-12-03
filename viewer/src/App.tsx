@@ -11,6 +11,7 @@ import { createIndex } from "./lib/roadmap";
 import { parseRoute, tabOf, useHash } from "./lib/route";
 import { EpicPage } from "./pages/Epic";
 import { KanbanPage } from "./pages/Kanban";
+import { MapPage } from "./pages/Map";
 import { MatrixPage } from "./pages/Matrix";
 import { NotFound } from "./pages/NotFound";
 import { OverviewPage } from "./pages/Overview";
@@ -36,6 +37,7 @@ const PAGES: Record<string, () => ReactNode> = {
   epic: EpicPage,
   matrix: MatrixPage,
   kanban: KanbanPage,
+  map: MapPage,
   task: TaskPage,
 };
 
