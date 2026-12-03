@@ -36,8 +36,16 @@ export function Title({ text }: { text: string }) {
   );
 }
 
+// Exception: @fradelli/ui 0.9.0 has no lilac StatusBadge tone, so BLOCKED paints the neutral tone with the design
+// system lilac tokens, in the same pattern as the other tones: subtle background, border, and foreground text.
+// DS-E02-T13 adds the tone to the design system; PB-E03-T16 replaces this map with it.
+const STATUS_BADGE_CLASS: Partial<Record<Status, string>> = {
+  BLOCKED:
+    "border-[var(--fd-primitive-color-lilac-600)] bg-[color-mix(in_oklab,var(--fd-primitive-color-lilac-600)_22%,transparent)] text-foreground",
+};
+
 export function RoadmapStatus({ status }: { status: Status }) {
-  return <StatusBadge label={STATUS_LABEL[status] ?? status} tone={STATUS_TONE[status]} />;
+  return <StatusBadge label={STATUS_LABEL[status] ?? status} tone={STATUS_TONE[status]} className={STATUS_BADGE_CLASS[status]} />;
 }
 
 // P0 stands out as a red (destructive) badge; P1 to P3 show a quieter label. Finished tasks have no priority.

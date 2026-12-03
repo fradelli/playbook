@@ -223,8 +223,9 @@
 .dot-IN_PROGRESS {
   fill: var(--fd-color-category-yellow-solid);
 }
+/* BLOCKED is lilac, like its status badge; the palette has no semantic lilac token in 0.9.0. */
 .dot-BLOCKED {
-  fill: var(--fd-color-category-red-solid);
+  fill: var(--fd-primitive-color-lilac-400);
 }
 .dot-DONE {
   fill: var(--fd-color-category-green-solid);
