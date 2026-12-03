@@ -10,6 +10,8 @@ import { RoadmapContext, type Roadmap, type ViewState } from "./lib/context";
 import { createIndex } from "./lib/roadmap";
 import { parseRoute, tabOf, useHash } from "./lib/route";
 import { EpicPage } from "./pages/Epic";
+import { KanbanPage } from "./pages/Kanban";
+import { MatrixPage } from "./pages/Matrix";
 import { NotFound } from "./pages/NotFound";
 import { OverviewPage } from "./pages/Overview";
 import { TaskPage } from "./pages/Task";
@@ -32,6 +34,8 @@ function store(key: string, value: string) {
 
 const PAGES: Record<string, () => ReactNode> = {
   epic: EpicPage,
+  matrix: MatrixPage,
+  kanban: KanbanPage,
   task: TaskPage,
 };
 
