@@ -1,0 +1,257 @@
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@fradelli/ui/card";
+import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@fradelli/ui/item";
+import type { ReactNode } from "react";
+import {
+  ChipOrId,
+  EmptyNote,
+  PageHeader,
+  ProgressBar,
+  ProjectFilter,
+  RoadmapStatus,
+  SectionTitle,
+  StatusBar,
+  TaskChip,
+  TaskRow,
+  TextLink,
+  Title,
+} from "../components/pieces";
+import type { Task } from "../data/types";
+import { inProject, projectName, useRoadmapContext } from "../lib/context";
+import { countStatuses, isFinal, percent, waveLabel } from "../lib/roadmap";
+import { InlineMarkdown } from "../markdown/Markdown";
+
+const cardLink = "block rounded-lg outline-none transition-colors focus-visible:ring-2 focus-visible:ring-focus-ring [&>[data-slot=card]]:h-full hover:[&>[data-slot=card]]:border-primary/50";
+
+export function OverviewPage() {
+  const roadmap = useRoadmapContext();
+  const { data, index, view } = roadmap;
+  const tasks = data.tasks.filter((task) => inProject(roadmap, task));
+  const epics = data.epics.filter((epic) => inProject(roadmap, epic));
+  const projects = data.projects.filter((project) => view.project === "all" || project.id === view.project);
+  const counts = countStatuses(data.statusOrder, tasks);
+  const counted = tasks.length - counts.CANCELLED;
+  const ready = tasks.filter((task) => task.canStart);
+  const blocked = tasks.filter((task) => task.status === "BLOCKED");
+  const readyWaiting = tasks.filter((task) => task.status === "READY" && !task.canStart);
+  const crossProject = tasks.filter((task) => !isFinal(task.status) && task.crossProjectPending.length);
+  const stats = [
+    { value: counts.DONE, label: `of ${counted} tasks done (${percent(counts.DONE, counted)})` },
+    { value: counts.IN_PROGRESS, label: "in progress" },
+    { value: ready.length, label: "ready to start" },
+    { value: `${epics.filter((epic) => epic.status === "IN_PROGRESS").length} / ${epics.length}`, label: "epics in progress" },
+  ];
+
+  const groups: { title: string; list: Task[]; empty: string; aside: (task: Task) => ReactNode }[] = [
+    { title: "Ready to start", list: ready, empty: "No task is eligible to start.", aside: (task) => waveLabel(task.wave) },
+    { title: "Blocked", list: blocked, empty: "No BLOCKED task.", aside: () => null },
+    {
+      title: "Waiting on another project",
+      list: crossProject,
+      empty: "No open task waits on another project.",
+      aside: (task) => (
+        <>
+          waits for {task.crossProjectPending.map((id) => <ChipOrId key={id} id={id} from={task.id} />)}
+        </>
+      ),
+    },
+    {
+      title: "Ready status, with prerequisites to verify",
+      list: readyWaiting,
+      empty: "None.",
+      aside: (task) => (
+        <>
+          {task.pending.map((id) => (
+            <ChipOrId key={id} id={id} from={task.id} />
+          ))}
+          {task.startConditions
+            .filter((condition) => condition.state !== "resolved")
+            .map((condition) => (
+              <span key={condition.id}>{condition.reason}</span>
+            ))}
+        </>
+      ),
+    },
+  ];
+
+  const activeBlocks = data.active.filter((block) => inProject(roadmap, block));
+
+  return (
+    <>
+      <PageHeader
+        crumbs={[{ label: "Roadmap" }]}
+        heading={view.project === "all" ? "Where every project stands" : `Where ${projectName(roadmap, view.project)} stands`}
+      />
+      <Card size="sm" surface="solid">
+        <CardContent>
+          <ProjectFilter />
+        </CardContent>
+      </Card>
+
+      <SectionTitle>Active tasks</SectionTitle>
+      <ItemGroup className="gap-2">
+        {activeBlocks.length ? (
+          activeBlocks.map((block, position) => {
+            const task = block.task ? index.tasksById.get(block.task) : undefined;
+            return (
+              <Item key={`${block.project}-${position}`} variant="outline">
+                <ItemContent className="min-w-0">
+                  <ItemDescription className="break-words">
+                    {projectName(roadmap, block.project)}
+                    {block.branch ? (
+                      <>
+                        {" · "}
+                        <code className="break-all">{block.branch}</code>
+                      </>
+                    ) : null}
+                  </ItemDescription>
+                  <ItemTitle className="flex-wrap">
+                    {task ? (
+                      <>
+                        <TaskChip task={task} />
+                        <TextLink href={`#/task/${task.id}`}>
+                          <Title text={task.title} />
+                        </TextLink>
+                      </>
+                    ) : (
+                      <span className="text-muted-foreground">No task selected</span>
+                    )}
+                  </ItemTitle>
+                  {block.nextAction ? (
+                    <ItemDescription className="line-clamp-none">
+                      <strong className="text-foreground">Next action: </strong>
+                      <InlineMarkdown source={block.nextAction} fromPath={`projects/${block.project}/ACTIVE.md`} />
+                    </ItemDescription>
+                  ) : null}
+                </ItemContent>
+                <ItemActions className="flex-wrap">
+                  {task ? <RoadmapStatus status={task.status} /> : null}
+                  <TextLink href={`#/doc/projects/${block.project}/ACTIVE.md`} className="text-primary">
+                    ACTIVE
+                  </TextLink>
+                </ItemActions>
+              </Item>
+            );
+          })
+        ) : (
+          <EmptyNote>No ACTIVE.md block.</EmptyNote>
+        )}
+      </ItemGroup>
+
+      <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {stats.map((stat) => (
+          <Card key={stat.label} size="sm" surface="solid">
+            <CardContent>
+              <div className="font-heading text-2xl font-semibold">{stat.value}</div>
+              <div className="text-xs text-muted-foreground">{stat.label}</div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+
+      <SectionTitle>Overall progress</SectionTitle>
+      <Card size="sm" surface="solid">
+        <CardContent>
+          <StatusBar counts={counts} />
+        </CardContent>
+      </Card>
+
+      {view.project === "all" ? (
+        <>
+          <SectionTitle>Projects</SectionTitle>
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            {projects.map((project) => {
+              const done = project.counts.DONE;
+              const total = project.total - project.counts.CANCELLED;
+              return (
+                <a
+                  key={project.id}
+                  href="#/"
+                  className={cardLink}
+                  aria-label={`Show only ${project.name}`}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    roadmap.setProject(project.id);
+                  }}
+                >
+                  <Card size="sm" surface="solid">
+                    <CardHeader>
+                      <CardDescription className="flex justify-between font-mono">
+                        <span>{project.prefix}</span>
+                        <span className="font-sans">{project.epics} epics</span>
+                      </CardDescription>
+                      <CardTitle>{project.name}</CardTitle>
+                    </CardHeader>
+                    <CardContent className="flex flex-col gap-3">
+                      {total ? (
+                        <>
+                          <ProgressBar value={Math.round((done / total) * 100)} label={`${done} of ${total} done`} />
+                          <StatusBar counts={project.counts} legend={false} />
+                        </>
+                      ) : (
+                        <EmptyNote>No tasks yet.</EmptyNote>
+                      )}
+                    </CardContent>
+                  </Card>
+                </a>
+              );
+            })}
+          </div>
+        </>
+      ) : null}
+
+      <SectionTitle>Epics</SectionTitle>
+      {epics.length ? (
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          {epics.map((epic) => (
+            <a key={epic.id} href={`#/epic/${epic.id}`} className={cardLink}>
+              <Card size="sm" surface="solid">
+                <CardHeader>
+                  <CardDescription className="flex items-center justify-between gap-2 font-mono">
+                    {epic.id}
+                    <RoadmapStatus status={epic.status} />
+                  </CardDescription>
+                  <CardTitle>
+                    <Title text={epic.title} />
+                  </CardTitle>
+                  <CardDescription>{epic.result}</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <ProgressBar
+                    value={Math.round(epic.progress * 100)}
+                    label={`${epic.counts.DONE} of ${epic.total - epic.counts.CANCELLED} done${epic.counts.CANCELLED ? ` · ${epic.counts.CANCELLED} cancelled` : ""}`}
+                  />
+                </CardContent>
+              </Card>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <EmptyNote>No epics in this project yet.</EmptyNote>
+      )}
+
+      <SectionTitle>To decide the next step</SectionTitle>
+      <div className="grid gap-3 lg:grid-cols-2">
+        {groups.map((group) => (
+          <Card key={group.title} size="sm" surface="solid" className="min-w-0">
+            <CardHeader>
+              <CardTitle>
+                <h3>
+                  {group.title} <span className="text-xs font-normal text-muted-foreground">{group.list.length}</span>
+                </h3>
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <ItemGroup className="gap-2">
+                {group.list.length ? (
+                  group.list.map((task) => <TaskRow key={task.id} task={task} aside={group.aside(task)} />)
+                ) : (
+                  <EmptyNote>{group.empty}</EmptyNote>
+                )}
+              </ItemGroup>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    </>
+  );
+}
