@@ -93,6 +93,11 @@ Choosing a task on the home opens its panel at the side; it does not copy or sta
 
 The `Projects` tab shows the active tasks of each project, overall progress, each project and epic, and the lists that help decide the next step. The page also has a wave × status matrix, a kanban, every task and epic, and the documents. A project filter limits the `Projects` tab, matrix, and kanban to one project. A task waiting on another project names that project. Pointing at or focusing a task ID or a map station shows its details.
 
+The Documents tab groups reference material into guides, standards, skills, agents, and templates.
+Skills come from the available entries in the [delivery catalog](docs/agents/delivery-pipeline.md), and each opens
+its workflow and offers a copyable prompt. The Fradelli entry shows how to invoke it in Codex and Claude Code.
+Project roadmap and active-task documents still open at their existing URLs.
+
 Color marks only status, priority, keyboard focus, and project. A color swatch comes before a project name: sky for Design system, cyan for Kaizen, orange for Suna, and pink for Playbook, hues that differ from the status colors and the primary yellow. Blocked is lilac, and only a P0 badge is red. A new project adds its color to `PROJECT_COLOR` in `viewer/src/lib/roadmap.ts`; until then it shows a neutral swatch.
 
 ## Fradelli agent

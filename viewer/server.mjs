@@ -13,14 +13,14 @@ import { createServer } from "node:http";
 import { networkInterfaces } from "node:os";
 import { dirname, extname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildRoadmapData } from "../scripts/build-roadmap-view.mjs";
+import { buildRoadmapData, documentWatchRoots } from "../scripts/build-roadmap-view.mjs";
 import { watchChanges } from "./watch-changes.mjs";
 
 const viewerRoot = fileURLToPath(new URL(".", import.meta.url));
 const repositoryRoot = resolve(viewerRoot, "..");
 const pageRoot = join(viewerRoot, "dist");
 // What the page reads. A change under any of these redraws open pages.
-const watched = ["projects", "standards", "templates", "README.md", "CLAUDE.md"];
+const watched = ["projects", ...documentWatchRoots];
 // Files that the running viewer cannot pick up by itself: a change asks for an install or a restart.
 const bootstrap = {
   "package.json": "viewer/package.json changed. Run npm ci --prefix viewer, then stop the viewer and start it again.",

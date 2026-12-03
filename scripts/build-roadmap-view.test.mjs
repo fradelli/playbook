@@ -1,8 +1,9 @@
+import { readCatalog } from "./skill-check.mjs";
 import { buildTaskPrompt } from "./roadmap-task-prompt.mjs";
 import { acceptanceCriteria, homeSections } from "./roadmap-home.mjs";
 import { attachOperations, parseOperations } from "./roadmap-operations.mjs";
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -521,6 +522,33 @@ describe("buildRoadmapData", () => {
     assert.ok(map.links.some((link) => link.from === "DS-E04" && link.to === "KZ-E10"));
     assert.ok(map.prerequisites.some((item) => item.epic === "DS-E04"));
   });
+});
+
+test("indexes the available library without duplicating agents or removing project document routes", () => {
+  const { documents } = buildRoadmapData(playbookRoot);
+  const byPath = new Map(documents.map((document) => [document.path, document]));
+  const contract = readFileSync(join(playbookRoot, "docs/agents/delivery-pipeline.md"), "utf8").replaceAll("\r\n", "\n");
+  const available = readCatalog(contract).filter((entry) => entry.state === "available").map((entry) => entry.skill).sort();
+  const skills = documents.filter((document) => document.section === "Skills");
+  assert.deepEqual(skills.map(({ title }) => title).sort(), available);
+  for (const { path, title, description, group, prompt, markdown } of skills) {
+    assert.equal(path, "docs/agents/workflows/" + title + ".md");
+    assert.ok(description && markdown && group);
+    assert.match(prompt, /<[^>]+>/);
+    assert.ok(prompt.includes(title) && prompt.includes(path));
+  }
+
+  const agents = documents.filter((document) => document.section === "Agents");
+  assert.deepEqual(agents.map(({ title }) => title), ["Fradelli"]);
+  assert.deepEqual(agents[0].usage.map(({ client }) => client), ["Codex", "Claude Code"]);
+  for (const { path } of agents[0].usage) assert.ok(byPath.has(path));
+  assert.match(byPath.get(".codex/agents/fradelli.toml").markdown, /developer_instructions/);
+
+  assert.equal(byPath.get("templates/EPIC-TEMPLATE.md").title, "Epic template");
+  assert.equal(byPath.get("templates/TASK-TEMPLATE.md").title, "Task template");
+  for (const path of ["projects/playbook/README.md", "projects/playbook/ACTIVE.md", "projects/kaizen/OVERVIEW.md"]) {
+    assert.equal(byPath.get(path).section, null);
+  }
 });
 
 describe("viewer Markdown parser", () => {

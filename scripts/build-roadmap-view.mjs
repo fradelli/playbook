@@ -13,14 +13,20 @@ import { attachOperations } from "./roadmap-operations.mjs";
 import { buildTaskPrompt } from "./roadmap-task-prompt.mjs";
 import { acceptanceCriteria, homeSections } from "./roadmap-home.mjs";
 import { readOperations } from "./read-roadmap-operations.mjs";
+import { readCatalog } from "./skill-check.mjs";
 import { buildProjectMap, parseMapTables } from "./roadmap-map.mjs";
 
 export const statusOrder = ["PLANNED", "READY", "IN_PROGRESS", "BLOCKED", "DONE", "CANCELLED"];
 export { byPriority, computeTaskState, priorityOrder };
 const TASK_ID = /^[A-Z]{2}-E\d{2}-T\d{2}$/;
 const EPIC_ID = /^[A-Z]{2}-E\d{2}$/;
-// Documents shown in the documents tab, besides each project's README, ACTIVE, and OVERVIEW.
-const documentRoots = ["README.md", "CLAUDE.md", "standards", "templates"];
+const documentRoots = ["README.md", "AGENTS.md", "CLAUDE.md", "standards", "templates"];
+const catalogPath = "docs/agents/delivery-pipeline.md";
+const workflowRoot = "docs/agents/workflows";
+const rulesPath = "docs/agents/rules.md";
+const agentPaths = [".claude/agents/fradelli.md", ".codex/agents/fradelli.toml"];
+// Watch the parent directories so a newly added workflow can appear without restarting.
+export const documentWatchRoots = [...documentRoots, "docs/agents", ".claude/agents", ".codex/agents"];
 
 const toPosix = (path) => path.split(sep).join("/");
 
@@ -179,6 +185,81 @@ function documentKind(path) {
   return "Repository";
 }
 
+const documentTitles = {
+  "templates/EPIC-TEMPLATE.md": "Epic template",
+  "templates/TASK-TEMPLATE.md": "Task template",
+};
+
+const skillInput = {
+  "write-brief": "<idea>",
+  "clarify-decisions": "<decision or open question>",
+  "define-rules": "<product rule or scenario>",
+  "plan-task": "<approved brief>",
+  "refine-task": "<task ID>",
+  "update-roadmap": "<task ID and requested roadmap update>",
+  "review-delivery": "<task ID or pull request and observed friction>",
+};
+
+function readSkillFamilies(catalog) {
+  const section = catalog.split(/^## Skill families$/m)[1]?.split(/^## /m)[0] ?? "";
+  return new Map(section.split("\n").flatMap((line) => {
+    const [family, list] = tableCells(line);
+    return list?.match(/`[a-z][a-z0-9-]*`/g)?.map((name) => [name.slice(1, -1), family]) ?? [];
+  }));
+}
+
+function libraryEntries(root) {
+  const read = (path) => readFileSync(resolve(root, path), "utf8");
+  const exists = (path) => existsSync(resolve(root, path));
+  const entries = new Map();
+  const add = (path, details) => {
+    if (exists(path)) entries.set(path, details);
+  };
+
+  add(rulesPath, { kind: "Guide", section: "Guides" });
+  add(catalogPath, { kind: "Guide", section: "Guides" });
+  if (exists(catalogPath)) {
+    const catalog = read(catalogPath).replaceAll("\r\n", "\n");
+    const families = readSkillFamilies(catalog);
+    const order = [...new Set(families.values())];
+    const rank = (skill) => {
+      const index = order.indexOf(families.get(skill));
+      return index === -1 ? order.length : index;
+    };
+    const skills = readCatalog(catalog).sort((a, b) => rank(a.skill) - rank(b.skill) || a.skill.localeCompare(b.skill));
+    for (const { skill, role, state } of skills) {
+      if (state !== "available" || !/^[a-z][a-z0-9-]*$/.test(skill)) continue;
+      const path = `${workflowRoot}/${skill}.md`;
+      const input = skillInput[skill] ?? "<request>";
+      add(path, {
+        title: skill,
+        kind: "Skill",
+        section: "Skills",
+        group: families.get(skill) ?? "Other skills",
+        description: role,
+        prompt: `Use the repository skill \`${skill}\` for ${input}. Follow \`${path}\`.`,
+      });
+    }
+  }
+
+  const related = agentPaths.filter(exists);
+  if (related.length) {
+    const [primary] = related;
+    add(primary, {
+      title: "Fradelli",
+      kind: "Agent",
+      section: "Agents",
+      description: "Find the current stage of a task and run its delivery workflow.",
+      usage: [
+        ...(exists(agentPaths[1]) ? [{ client: "Codex", instruction: "Delegate <task ID or idea> to the Fradelli agent.", path: agentPaths[1] }] : []),
+        ...(exists(agentPaths[0]) ? [{ client: "Claude Code", instruction: "/fradelli <task ID or idea>", path: agentPaths[0] }] : []),
+      ],
+    });
+    for (const path of related.slice(1)) add(path, { title: "Fradelli Codex definition", kind: "Agent", section: null });
+  }
+  return entries;
+}
+
 export function buildRoadmapData(repositoryRoot = process.cwd()) {
   const projects = [];
   const epics = [];
@@ -234,16 +315,20 @@ export function buildRoadmapData(repositoryRoot = process.cwd()) {
         .filter(existsSync),
     ),
   ];
-  const documents = documentPaths.map((file) => {
+  const entries = libraryEntries(repositoryRoot);
+  const documents = [...new Set([...documentPaths, ...[...entries.keys()].map((path) => resolve(repositoryRoot, path))])].map((file) => {
     const path = toPosix(relative(repositoryRoot, file));
-    const markdown = readFileSync(file, "utf8");
+    const source = readFileSync(file, "utf8");
+    const kind = documentKind(path);
     return {
       folder: path.split("/").slice(0, -1).join("/") || ".",
-      kind: documentKind(path),
-      markdown,
+      kind,
+      markdown: path.endsWith(".toml") ? ["```toml", source.trimEnd(), "```"].join("\n") : source,
       path,
       project: path.match(/^projects\/([^/]+)\//)?.[1] ?? null,
-      title: firstHeading(markdown) || path,
+      title: documentTitles[path] ?? (firstHeading(source) || path),
+      section: { Project: null, Standard: "Standards", Template: "Templates", Repository: "Guides" }[kind],
+      ...entries.get(path),
     };
   });
 
