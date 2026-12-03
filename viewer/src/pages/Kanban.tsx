@@ -3,16 +3,21 @@ import { cn } from "@fradelli/ui/cn";
 import { Item, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@fradelli/ui/item";
 import { FilterBar } from "../components/FilterBar";
 import { EmptyNote, PageHeader, PriorityMark, ProjectMark, RoadmapStatus, Title } from "../components/pieces";
+import type { Status } from "../data/types";
 import { useRoadmapContext } from "../lib/context";
 import { isFinal, STATUS_LABEL, waveLabel, wavesOf } from "../lib/roadmap";
 import { applyFilters } from "./Matrix";
+
+// Kanban columns put Blocked before In progress. The shared statusOrder (Matrix, status bar, legends) stays as the
+// generator sends it.
+const KANBAN_ORDER: Status[] = ["PLANNED", "READY", "BLOCKED", "IN_PROGRESS", "DONE", "CANCELLED"];
 
 export function KanbanPage() {
   const roadmap = useRoadmapContext();
   const { data, index } = roadmap;
   const filters = roadmap.view.kanban;
   const tasks = applyFilters(roadmap, data.tasks, filters);
-  const statuses = data.statusOrder.filter((status) => filters.showFinal || !isFinal(status));
+  const statuses = KANBAN_ORDER.filter((status) => data.statusOrder.includes(status) && (filters.showFinal || !isFinal(status)));
 
   return (
     <>
