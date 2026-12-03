@@ -192,7 +192,7 @@ export function ProjectMap({
                   render={
                     <a
                       id={`map-${id}`}
-                      className={cn("map-node", point.lane === null ? "prerequisite" : `lane-${point.lane % LANE_COLORS}`, on.nodes.has(id) && "on")}
+                      className={cn("map-node fd-focus-managed", point.lane === null ? "prerequisite" : `lane-${point.lane % LANE_COLORS}`, on.nodes.has(id) && "on")}
                       href={`#/epic/${id}`}
                       aria-label={label.join(". ")}
                       onPointerEnter={() => setPointed(id)}

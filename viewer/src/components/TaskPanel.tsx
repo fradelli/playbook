@@ -22,12 +22,12 @@ import {
 } from "@fradelli/ui/toast";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { PromptIntent, Task } from "../data/types";
-import { projectName, useRoadmapContext } from "../lib/context";
+import { useRoadmapContext } from "../lib/context";
 import { editorHref, isFinal, STATUS_LABEL } from "../lib/roadmap";
 import { queryHref } from "../lib/route";
 import { InlineMarkdown } from "../markdown/Markdown";
 import { conditionLabel, ConditionText, Unknown } from "./conditions";
-import { PriorityMark, RoadmapStatus, TaskChip, Title } from "./pieces";
+import { PriorityMark, ProjectName, RoadmapStatus, TaskChip, Title } from "./pieces";
 
 const INTENT_LABEL: Record<PromptIntent, string> = {
   start: "Start this task",
@@ -174,7 +174,7 @@ function TaskDetails({ task }: { task: Task }) {
           {task.id} · <Title text={task.title} />
         </SheetTitle>
         <SheetDescription className="flex flex-wrap items-center gap-2">
-          <span>{projectName(roadmap, task.project)}</span>
+          <ProjectName project={task.project} />
           <RoadmapStatus status={task.status} />
           {task.priority ? <PriorityMark task={task} /> : <span>No priority</span>}
         </SheetDescription>

@@ -129,8 +129,8 @@ export function Header({ tab, data, live }: { tab: string; data: RoadmapData | n
             {live.text}
           </span>
         </div>
-        <nav aria-label="Roadmap sections" className="relative col-span-2 -mx-1 overflow-x-auto lg:order-2 lg:col-span-1">
-          <ul className="flex gap-1 px-1">
+        <nav aria-label="Roadmap sections" className="relative col-span-2 -mx-1 overflow-x-auto overflow-y-hidden lg:order-2 lg:col-span-1">
+          <ul className="flex gap-1 px-1 py-1">
             {TABS.map((item) => (
               <li key={item.id}>
                 <NavigationItem

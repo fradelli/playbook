@@ -2,7 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@fradelli/ui/card";
 import { cn } from "@fradelli/ui/cn";
 import { Item, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@fradelli/ui/item";
 import { FilterBar } from "../components/FilterBar";
-import { EmptyNote, PageHeader, PriorityMark, StatusMark, Title } from "../components/pieces";
+import { EmptyNote, PageHeader, PriorityMark, ProjectMark, StatusMark, Title } from "../components/pieces";
 import { useRoadmapContext } from "../lib/context";
 import { isFinal, STATUS_LABEL, waveLabel, wavesOf } from "../lib/roadmap";
 import { applyFilters } from "./Matrix";
@@ -44,8 +44,15 @@ export function KanbanPage() {
                 {column.length ? null : <EmptyNote>—</EmptyNote>}
                 {lanes.map((lane) => (
                   <div key={lane} className="flex flex-col gap-2">
-                    <h3 className="text-xs font-semibold text-muted-foreground">
-                      {filters.lane === "epic" ? `${lane} · ${index.epicsById.get(lane)?.title.replaceAll("`", "") ?? ""}` : waveLabel(lane)}
+                    <h3 className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
+                      {filters.lane === "epic" ? (
+                        <>
+                          <ProjectMark project={index.epicsById.get(lane)?.project ?? ""} />
+                          {`${lane} · ${index.epicsById.get(lane)?.title.replaceAll("`", "") ?? ""}`}
+                        </>
+                      ) : (
+                        waveLabel(lane)
+                      )}
                     </h3>
                     <ItemGroup className="gap-2">
                       {column
@@ -55,7 +62,7 @@ export function KanbanPage() {
                             key={task.id}
                             variant="outline"
                             size="sm"
-                            className={cn(task.waiting && "opacity-60", index.activeTaskIds.has(task.id) && "ring-2 ring-primary")}
+                            className={cn(task.waiting && "opacity-50")}
                             render={<a href={`#/task/${task.id}`} />}
                           >
                             <ItemContent className="min-w-0">
@@ -67,7 +74,7 @@ export function KanbanPage() {
                                 <Title text={task.title} />
                               </ItemTitle>
                               {task.pending.length ? (
-                                <ItemDescription className="text-status-destructive">
+                                <ItemDescription>
                                   waits for {task.pending.join(", ")}
                                   {task.crossProjectPending.length ? " (another project)" : ""}
                                 </ItemDescription>

@@ -7,6 +7,8 @@ import {
   PageHeader,
   ProgressBar,
   ProjectFilter,
+  ProjectMark,
+  ProjectName,
   RoadmapStatus,
   SectionTitle,
   StatusBar,
@@ -74,6 +76,10 @@ export function ProjectsPage() {
   ];
 
   const activeBlocks = data.active.filter((block) => inProject(roadmap, block));
+  // One heading per project, in the order of the projects.
+  const activeGroups = data.projects
+    .map((project) => ({ project: project.id, blocks: activeBlocks.filter((block) => block.project === project.id) }))
+    .filter((group) => group.blocks.length);
 
   return (
     <>
@@ -88,54 +94,57 @@ export function ProjectsPage() {
       </Card>
 
       <SectionTitle>Active tasks</SectionTitle>
-      <ItemGroup className="gap-2">
-        {activeBlocks.length ? (
-          activeBlocks.map((block, position) => {
-            const task = block.task ? index.tasksById.get(block.task) : undefined;
-            return (
-              <Item key={`${block.project}-${position}`} variant="outline">
-                <ItemContent className="min-w-0">
-                  <ItemDescription className="break-words">
-                    {projectName(roadmap, block.project)}
-                    {block.branch ? (
-                      <>
-                        {" · "}
-                        <code className="break-all">{block.branch}</code>
-                      </>
-                    ) : null}
-                  </ItemDescription>
-                  <ItemTitle className="flex-wrap">
-                    {task ? (
-                      <>
-                        <TaskChip task={task} />
-                        <TextLink href={`#/task/${task.id}`}>
-                          <Title text={task.title} />
-                        </TextLink>
-                      </>
-                    ) : (
-                      <span className="text-muted-foreground">No task selected</span>
-                    )}
-                  </ItemTitle>
-                  {block.nextAction ? (
-                    <ItemDescription className="line-clamp-none">
-                      <strong className="text-foreground">Next action: </strong>
-                      <InlineMarkdown source={block.nextAction} fromPath={`projects/${block.project}/ACTIVE.md`} />
-                    </ItemDescription>
-                  ) : null}
-                </ItemContent>
-                <ItemActions className="flex-wrap">
-                  {task ? <RoadmapStatus status={task.status} /> : null}
-                  <TextLink href={`#/doc/projects/${block.project}/ACTIVE.md`} className="text-primary">
-                    ACTIVE
-                  </TextLink>
-                </ItemActions>
-              </Item>
-            );
-          })
-        ) : (
-          <EmptyNote>No ACTIVE.md block.</EmptyNote>
-        )}
-      </ItemGroup>
+      {activeGroups.length ? (
+        <div className="flex flex-col gap-4">
+          {activeGroups.map((group) => (
+            <section key={group.project} aria-labelledby={`active-${group.project}`} className="flex flex-col gap-2">
+              <h3 id={`active-${group.project}`} className="text-sm font-semibold">
+                <ProjectName project={group.project} />
+              </h3>
+              <ItemGroup className="gap-2">
+                {group.blocks.map((block, position) => {
+                  const task = block.task ? index.tasksById.get(block.task) : undefined;
+                  return (
+                    <Item key={`${block.project}-${position}`} variant="outline">
+                      <ItemContent className="min-w-0">
+                        {block.branch ? (
+                          <ItemDescription className="break-words">
+                            <code className="break-all">{block.branch}</code>
+                          </ItemDescription>
+                        ) : null}
+                        <ItemTitle className="flex-wrap">
+                          {task ? (
+                            <>
+                              <TaskChip task={task} />
+                              <TextLink href={`#/task/${task.id}`}>
+                                <Title text={task.title} />
+                              </TextLink>
+                            </>
+                          ) : (
+                            <span className="text-muted-foreground">No task selected</span>
+                          )}
+                        </ItemTitle>
+                        {block.nextAction ? (
+                          <ItemDescription className="line-clamp-none">
+                            <strong className="text-foreground">Next action: </strong>
+                            <InlineMarkdown source={block.nextAction} fromPath={`projects/${block.project}/ACTIVE.md`} />
+                          </ItemDescription>
+                        ) : null}
+                      </ItemContent>
+                      <ItemActions className="flex-wrap">
+                        {task ? <RoadmapStatus status={task.status} /> : null}
+                        <TextLink href={`#/doc/projects/${block.project}/ACTIVE.md`}>ACTIVE</TextLink>
+                      </ItemActions>
+                    </Item>
+                  );
+                })}
+              </ItemGroup>
+            </section>
+          ))}
+        </div>
+      ) : (
+        <EmptyNote>No ACTIVE.md block.</EmptyNote>
+      )}
 
       <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {stats.map((stat) => (
@@ -179,7 +188,10 @@ export function ProjectsPage() {
                         <span>{project.prefix}</span>
                         <span className="font-sans">{project.epics} epics</span>
                       </CardDescription>
-                      <CardTitle>{project.name}</CardTitle>
+                      <CardTitle className="flex items-center gap-2">
+                        <ProjectMark project={project.id} />
+                        {project.name}
+                      </CardTitle>
                     </CardHeader>
                     <CardContent className="flex flex-col gap-3">
                       {total ? (

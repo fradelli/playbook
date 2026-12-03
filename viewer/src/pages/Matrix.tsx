@@ -38,7 +38,7 @@ export function MatrixPage() {
       <PageHeader crumbs={[{ label: "Tasks" }]} heading="Wave × status matrix">
         <p className="max-w-3xl text-xs text-muted-foreground">
           The wave is the dependency level: a task sits one wave after the highest wave of its open dependencies, across
-          projects. A wave groups dependencies by level. Faded: waiting for a dependency. Yellow outline: an active task.
+          projects. A wave groups dependencies by level. Faded: waiting for a dependency.
         </p>
       </PageHeader>
       <FilterBar page="matrix" finalLabel="Show finished" />

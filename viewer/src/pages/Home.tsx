@@ -10,9 +10,20 @@ import { ToggleGroup, ToggleGroupItem } from "@fradelli/ui/toggle-group";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { conditionLabel, ConditionText, Unknown } from "../components/conditions";
 import { FilterCard, SearchField, SelectField } from "../components/FilterBar";
-import { ChipOrId, EmptyNote, PageHeader, PriorityMark, RoadmapStatus, TaskChip, TextLink, Title } from "../components/pieces";
+import {
+  ChipOrId,
+  EmptyNote,
+  PageHeader,
+  PriorityMark,
+  ProjectMark,
+  ProjectName,
+  RoadmapStatus,
+  TaskChip,
+  TextLink,
+  Title,
+} from "../components/pieces";
 import type { Condition, HomeSections, Status, Task } from "../data/types";
-import { projectName, useRoadmapContext, type Roadmap } from "../lib/context";
+import { useRoadmapContext, type Roadmap } from "../lib/context";
 import { matchesTask, STATUS_LABEL } from "../lib/roadmap";
 import { queryHref, replaceQuery } from "../lib/route";
 import { InlineMarkdown } from "../markdown/Markdown";
@@ -153,7 +164,11 @@ function HomeTask({ task, section, roadmap, showProject }: { task: Task; section
             <Title text={task.title} />
           </TextLink>
         </ItemTitle>
-        {showProject ? <ItemDescription>{projectName(roadmap, task.project)}</ItemDescription> : null}
+        {showProject ? (
+          <ItemDescription>
+            <ProjectName project={task.project} />
+          </ItemDescription>
+        ) : null}
         <Reasons task={task} section={section} />
       </ItemContent>
       <ItemActions>
@@ -252,7 +267,10 @@ export function HomePage() {
   const tasks = data.tasks.filter((task) => matchesFilters(task, filters));
   const members = Object.fromEntries(SECTIONS.map(({ id }) => [id, tasks.filter((task) => task.home[id])])) as Record<SectionId, Task[]>;
   const unique = new Set(SECTIONS.flatMap(({ id }) => members[id].map((task) => task.id))).size;
-  const projectOptions = [{ id: "all", label: "All" }, ...data.projects.map((project) => ({ id: project.id, label: project.name }))];
+  const projectOptions: { id: string; label: string; project?: string }[] = [
+    { id: "all", label: "All" },
+    ...data.projects.map((project) => ({ id: project.id, label: project.name, project: project.id })),
+  ];
 
   return (
     <>
@@ -282,6 +300,7 @@ export function HomePage() {
           >
             {projectOptions.map((option) => (
               <ToggleGroupItem key={option.id} value={option.id}>
+                {option.project ? <ProjectMark project={option.project} /> : null}
                 {option.label}
               </ToggleGroupItem>
             ))}

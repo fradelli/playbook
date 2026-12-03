@@ -22,7 +22,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@fradelli/ui/tooltip";
 import { Fragment, type ReactNode } from "react";
 import type { Counts, Status, Task } from "../data/types";
 import { projectName, useRoadmapContext } from "../lib/context";
-import { PRIORITY_DETAIL, STATUS_COLOR, STATUS_LABEL, STATUS_TONE } from "../lib/roadmap";
+import { PRIORITY_DETAIL, PROJECT_COLOR, STATUS_COLOR, STATUS_LABEL, STATUS_TONE } from "../lib/roadmap";
 
 // Titles may carry inline code (`@fradelli/ui`); the rest is text.
 export function Title({ text }: { text: string }) {
@@ -70,7 +70,6 @@ const CHIP_VARIANT: Record<Status, BadgeProps["variant"]> = {
 // A task ID that links to its page, or to `href`; pointing at or focusing it shows the details in a Tooltip.
 export function TaskChip({ task, from, href }: { task: Task; from?: string; href?: string }) {
   const roadmap = useRoadmapContext();
-  const active = roadmap.index.activeTaskIds.has(task.id);
   const other = from && from.slice(0, 3) !== task.id.slice(0, 3);
   const details = [
     `${task.id} · ${STATUS_LABEL[task.status]}${task.priority ? ` · ${task.priority}` : ""}`,
@@ -83,7 +82,6 @@ export function TaskChip({ task, from, href }: { task: Task; from?: string; href
     "font-mono whitespace-nowrap",
     task.waiting && "opacity-50",
     task.status === "CANCELLED" && "line-through",
-    active && "ring-2 ring-primary",
   );
   return (
     <span className="inline-flex items-center gap-1">
@@ -150,6 +148,21 @@ export function StatusLegend() {
   );
 }
 
+// The project color before a project name. The name stays as text, so the swatch is decorative.
+export function ProjectMark({ project }: { project: string }) {
+  return <ColorSwatch color={PROJECT_COLOR[project] ?? "neutral"} aria-hidden="true" />;
+}
+
+export function ProjectName({ project }: { project: string }) {
+  const roadmap = useRoadmapContext();
+  return (
+    <span className="inline-flex items-center gap-1.5">
+      <ProjectMark project={project} />
+      {projectName(roadmap, project)}
+    </span>
+  );
+}
+
 export function StatusMark({ status }: { status: Status }) {
   return <ColorSwatch color={STATUS_COLOR[status]} aria-hidden="true" />;
 }
@@ -208,8 +221,8 @@ export function ProjectFilter({ selected, withAll = true }: { selected?: string;
   const roadmap = useRoadmapContext();
   const value = selected ?? roadmap.view.project;
   const options = (withAll ? [{ id: "all", label: `All (${roadmap.data.tasks.length})` }] : []).concat(
-    roadmap.data.projects.map((project) => ({ id: project.id, label: `${project.name} (${project.total})` })),
-  );
+    roadmap.data.projects.map((project) => ({ id: project.id, label: `${project.name} (${project.total})`, project: project.id })),
+  ) as { id: string; label: string; project?: string }[];
   return (
     <div className="flex min-w-0 flex-col gap-1.5">
       <span className="text-xs font-medium text-muted-foreground" id="project-filter-label">
@@ -229,6 +242,7 @@ export function ProjectFilter({ selected, withAll = true }: { selected?: string;
       >
         {options.map((option) => (
           <ToggleGroupItem key={option.id} value={option.id}>
+            {option.project ? <ProjectMark project={option.project} /> : null}
             {option.label}
           </ToggleGroupItem>
         ))}
