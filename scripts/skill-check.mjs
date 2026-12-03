@@ -1,7 +1,7 @@
 // Checks skills and repository maps against docs/agents/delivery-pipeline.md.
 // Usage: node scripts/skill-check.mjs                    the skills of this playbook, and its map when it has one
 //        node scripts/skill-check.mjs <map.json>         one repository map
-//        node scripts/skill-check.mjs <repository root>  the map and the deliver-task entry points of a repository
+//        node scripts/skill-check.mjs <repository root>  the map and the fradelli entry points of a repository
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -18,7 +18,8 @@ const MAP = "docs/agents/repository-map.json";
 const MAP_SCHEMA = "docs/agents/repository-map.schema.json";
 const ENTRY_POINT_FOLDERS = [".claude/skills", ".agents/skills"];
 // The only skill that other repositories reach directly; it reads the rest from the playbook clone.
-const SHARED_ENTRY_POINT = "deliver-task";
+// It carries the agent name, so it is the one skill exempt from the verb-and-object rule.
+const SHARED_ENTRY_POINT = "fradelli";
 
 export const TEMPLATE_SECTIONS = [
   "Role",
@@ -71,7 +72,7 @@ export function readCatalog(text) {
 function catalogErrors(catalog) {
   const errors = catalog.length === 0 ? ["the skill catalog is missing or empty"] : [];
   for (const { skill, role, owns, state, task } of catalog) {
-    if (!SKILL_NAME.test(skill)) errors.push(`${skill} is not a verb and an object in kebab-case`);
+    if (skill !== SHARED_ENTRY_POINT && !SKILL_NAME.test(skill)) errors.push(`${skill} is not a verb and an object in kebab-case`);
     if (!role || !owns) errors.push(`${skill} needs a role and an owned output`);
     if (!STATES.includes(state)) errors.push(`${skill} has the unknown state ${state ?? "(missing)"}`);
     if (!TASK_ID.test(task ?? "")) errors.push(`${skill} needs the task that delivers it`);

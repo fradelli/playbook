@@ -242,6 +242,11 @@ describe("skills", () => {
     assert.deepEqual(checkSkills(root).errors, []);
   });
 
+  test("accepts the orchestrator name, the one exception to the verb and object rule", () => {
+    write({ [CONTRACT]: catalog(START_ROW.replace("start-task", "fradelli")) });
+    assert.ok(!checkSkills(root).errors.some((error) => /not a verb and an object/.test(error)));
+  });
+
   test("rejects an invalid catalog", () => {
     const cases = [
       [catalog(START_ROW, START_ROW), /start-task is listed twice/],
@@ -323,7 +328,7 @@ describe("repository maps", () => {
 });
 
 describe("repositories", () => {
-  const SHARED = [".claude/skills/deliver-task/SKILL.md", ".agents/skills/deliver-task/SKILL.md"];
+  const SHARED = [".claude/skills/fradelli/SKILL.md", ".agents/skills/fradelli/SKILL.md"];
   const check = () => checkRepository(PLAYBOOK, root).errors;
 
   beforeEach(() =>
@@ -331,8 +336,8 @@ describe("repositories", () => {
       [MAP]: JSON.stringify(appMap()),
       "docs/ui.md": "# UI\n",
       "CHANGELOG.md": "# Changelog\n",
-      [SHARED[0]]: entryPoint("deliver-task", []),
-      [SHARED[1]]: entryPoint("deliver-task", []),
+      [SHARED[0]]: entryPoint("fradelli", []),
+      [SHARED[1]]: entryPoint("fradelli", []),
       ".claude/skills/local-skill/SKILL.md": "Local.\n",
     }),
   );
@@ -362,7 +367,7 @@ describe("repositories", () => {
       ["[Missing](missing.md)", /broken link missing\.md/],
       ["Read C:/playbook/x.md", /local absolute path/],
     ]) {
-      write({ [SHARED[0]]: `${entryPoint("deliver-task", [])}${line}\n` });
+      write({ [SHARED[0]]: `${entryPoint("fradelli", [])}${line}\n` });
       expectError(check(), pattern);
     }
   });

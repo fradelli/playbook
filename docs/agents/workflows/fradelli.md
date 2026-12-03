@@ -1,4 +1,4 @@
-# Deliver a task
+# Fradelli agent
 
 Read [the shared rules](../rules.md) and [the delivery pipeline contract](../delivery-pipeline.md) first. Paths written as code below are relative to the playbook root, unless another repository is named.
 

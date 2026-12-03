@@ -45,7 +45,7 @@ Claude and Codex plan, refine, and deliver any task through the same ordered ski
 | [PB-E05-T06](T06-create-test-and-documentation-skills.md) | PB-E05-T05 | `write-tests` and `write-documentation` cover behavior and contracts |
 | [PB-E05-T07](T07-create-changelog-and-pull-request-skills.md) | PB-E05-T04, PB-E02-T09 | `write-changelog` and `open-pull-request` describe the final diff |
 | [PB-E05-T08](T08-create-review-skill.md) | PB-E05-T02, PB-E02-T09 | `review-pull-request` applies the review standard in a clean context |
-| [PB-E05-T09](T09-create-delivery-orchestrator.md) | PB-E05-T02 | `deliver-task` finds the stage, names its skill, runs the stages in order, and resumes a delivery |
+| [PB-E05-T09](T09-create-delivery-orchestrator.md) | PB-E05-T02 | `fradelli` finds the stage, names its skill, runs the stages in order, and resumes a delivery |
 | [PB-E05-T10](T10-apply-pilot-findings.md) | KZ-E12-T22 | The skills carry the corrections from one real delivery |
 | [PB-E05-T11](T11-create-frontend-skills.md) | PB-E05-T10, PB-E02-T03 | `build-interface` and `change-component` follow the frontend standards |
 | [PB-E05-T12](T12-create-csharp-api-standard.md) | KZ-E15-T02, PB-E02-T03 | `standards/backend/csharp-api.md` holds the rules shared by every C# API |

@@ -24,7 +24,7 @@ A session in the design system repository delivers a task through the shared pip
 ## Deliverables
 
 - `docs/agents/repository-map.json`.
-- `.claude/skills/deliver-task/SKILL.md` and `.agents/skills/deliver-task/SKILL.md`, pointing to the playbook clone.
+- `.claude/skills/fradelli/SKILL.md` and `.agents/skills/fradelli/SKILL.md`, pointing to the playbook clone.
 - `CLAUDE.md` and `AGENTS.md` with the pipeline entry.
 - `.gitignore` and `.prettierignore` with `.delivery/`.
 
@@ -32,7 +32,7 @@ A session in the design system repository delivers a task through the shared pip
 
 - [ ] Run `map-repository` and review each fact of the map.
 - [ ] Add the entry points without copying the procedure.
-- [ ] Start a Claude session and a Codex session, and confirm that each one finds `deliver-task`.
+- [ ] Start a Claude session and a Codex session, and confirm that each one finds `fradelli`.
 
 ## Validation
 
@@ -43,7 +43,7 @@ A session in the design system repository delivers a task through the shared pip
 
 - [ ] The map passes the check of the playbook.
 - [ ] `git ls-files` lists the map and both entry points.
-- [ ] Claude and Codex find `deliver-task` in a new session.
+- [ ] Claude and Codex find `fradelli` in a new session.
 - [ ] The entry points hold no procedure and no local absolute path.
 
 ## Out of scope
