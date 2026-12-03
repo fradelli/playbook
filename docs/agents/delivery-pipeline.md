@@ -17,6 +17,8 @@ Paths written as code are relative to the playbook root, unless another reposito
 
 `Input` is the one artifact a stage receives from the owner or from an earlier stage. A skill also reads the task, the map, and the rules it links to. The stages before Start run when the task is missing or has gaps.
 
+`fradelli` is the agent that orchestrates tasks and stage skills. Its native definitions live in `.claude/agents/fradelli.md` and `.codex/agents/fradelli.toml`; the two `fradelli` skill entry points launch or adapt that agent. The shared workflow owns the sequence, and each stage skill owns its procedure.
+
 `fradelli` runs the stages. Until the catalog marks the skill of a stage as available, it runs that stage from its row below: the input, the output, the done condition, and what to do when it fails.
 
 | Stage | Skill | Input | Output | Done when | When it fails |

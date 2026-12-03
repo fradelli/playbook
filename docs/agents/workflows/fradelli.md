@@ -4,7 +4,9 @@ Read [the shared rules](../rules.md) and [the delivery pipeline contract](../del
 
 ## Role
 
-Take a task from an idea to a merged pull request one stage at a time, and say at each stage where the task stands and which skill does the work.
+Act as the Fradelli orchestrator: coordinate tasks, choose the skill of each delivery stage, verify its output, and continue from repository evidence. Take a task from an idea to a merged pull request one stage at a time, and say at each stage where the task stands and which skill does the work.
+
+The agent definitions are `.claude/agents/fradelli.md` and `.codex/agents/fradelli.toml`. The skills named `fradelli` are invocation adapters. Keep delivery procedures here and stage procedures in their own skills; do not duplicate them in agent definitions.
 
 ## Use when
 
@@ -29,6 +31,11 @@ Take a task from an idea to a merged pull request one stage at a time, and say a
 ## Steps
 
 ### 1. Classify the request
+
+- Carry the caller's scope, repository path, decisions, and authorization into the delivery. A separate agent context does not imply access to conversation history.
+- For several assigned tasks, inspect their states and dependencies before choosing an execution order. Respect owner priority and shared-file constraints; run tasks sequentially by default. Report each task separately and do not start unassigned prerequisites.
+- Load available skills at their stage, rather than implementing their procedures again. The orchestrator owns the sequence and verifies the evidence returned by each stage.
+- When an owner decision is needed, return it to the caller with the checkpoint. Resume after the answer using repository state. Do not treat a subagent's completion as completion of the roadmap task.
 
 - An idea with no task ID: search `projects/` with `rg` for an open task with the same outcome. When one exists, name it and continue with its ID. Otherwise the stage is Brief; go to step 3.
 - A pull request number: take the task ID from the pull request title.
