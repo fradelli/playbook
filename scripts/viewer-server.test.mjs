@@ -1,4 +1,6 @@
 // Runs the real viewer on a copy of viewer/ and scripts/, in a temporary Git repository and its worktree.
+// The copy leaves out viewer/node_modules and viewer/dist: the server and start.mjs must run without the
+// viewer packages, and the tests write a small stand-in for the built page in viewer/dist/.
 import assert from "node:assert/strict";
 import { execFileSync, spawn } from "node:child_process";
 import {
@@ -26,8 +28,9 @@ const WHOLE_SECOND = new Date("2026-01-01T00:00:00Z");
 const READ = [
   "viewer/server.mjs",
   "viewer/start.mjs",
-  "viewer/app.js",
-  "viewer/styles.css",
+  "viewer/src/App.tsx",
+  "viewer/dist/index.html",
+  "viewer/dist/assets/index.js",
   "scripts/roadmap-map.mjs",
   "projects/playbook/README.md",
 ];
@@ -120,7 +123,14 @@ before(() => {
   base = mkdtempSync(join(tmpdir(), "roadmap-viewer-"));
   main = join(base, "main");
   worktree = join(base, "worktree");
-  for (const folder of ["viewer", "scripts"]) cpSync(join(playbookRoot, folder), join(main, folder), { recursive: true });
+  const installed = [join(playbookRoot, "viewer", "node_modules"), join(playbookRoot, "viewer", "dist")];
+  for (const folder of ["viewer", "scripts"]) {
+    cpSync(join(playbookRoot, folder), join(main, folder), { recursive: true, filter: (source) => !installed.includes(source) });
+  }
+  mkdirSync(join(main, "viewer", "dist", "assets"), { recursive: true });
+  writeFileSync(join(main, "viewer", "dist", "index.html"), '<!doctype html><script type="module" src="assets/index.js"></script>\n');
+  writeFileSync(join(main, "viewer", "dist", "assets", "index.js"), "// Built page.\n");
+  writeFileSync(join(main, "viewer", "dist", "assets", "index.css"), "/* Built page. */\n");
   mkdirSync(join(main, "projects", "playbook"), { recursive: true });
   writeFileSync(join(main, "projects", "playbook", "README.md"), "# Playbook roadmap\n");
   writeFileSync(join(main, "package.json"), '{ "type": "module" }\n');
@@ -200,13 +210,36 @@ for (const place of ["main checkout", "worktree"]) {
       assert.deepEqual([...new Set(live.names().slice(start))], ["change"]);
     });
 
-    test("reloads when a page file changes", async () => {
-      for (const file of ["styles.css", "app.js", "index.html"]) {
+    test("reloads when the built page changes", async () => {
+      for (const file of ["dist/assets/index.css", "dist/assets/index.js", "dist/index.html"]) {
         const start = live.seen.length;
         appendFileSync(join(cwd, "viewer", file), "\n");
         await until(() => live.names().slice(start).includes("reload"), `a reload after ${file}`);
         await quiet();
         assert.deepEqual([...new Set(live.names().slice(start))], ["reload"], file);
+      }
+    });
+
+    // The Vite build turns a source change into a change of dist/; the server only follows dist/.
+    test("ignores a page source file until it is built", async () => {
+      const start = live.seen.length;
+      appendFileSync(join(cwd, "viewer", "src", "App.tsx"), "\n");
+      await new Promise((done) => setTimeout(done, 1500));
+      assert.deepEqual(live.seen.slice(start), []);
+    });
+
+    test("serves the built page and says how to build it when it is missing", async () => {
+      assert.match(await (await fetch(url)).text(), /assets\/index\.js/);
+      assert.match(viewer.output, /npm ci --prefix viewer/);
+      const page = join(cwd, "viewer", "dist", "index.html");
+      const saved = readFileSync(page);
+      rmSync(page);
+      try {
+        assert.match(await (await fetch(url)).text(), /not built yet/);
+        assert.equal((await fetch(`${url}server.mjs`)).status, 404);
+      } finally {
+        writeFileSync(page, saved);
+        await quiet();
       }
     });
 
@@ -249,6 +282,21 @@ for (const place of ["main checkout", "worktree"]) {
       git(cwd, "pull", "-q", "--ff-only", other, branch);
       await until(() => live.names().slice(start).includes("change"), "a change event");
       assert.equal((await json(url)).commit, git(other, "rev-parse", "--short", "HEAD"));
+    });
+
+    // Runs last: the request for an install stays until the viewer starts again.
+    test("asks for an install when the viewer manifest changes, also on a new connection", async () => {
+      const start = live.seen.length;
+      appendFileSync(join(cwd, "viewer", "package-lock.json"), "\n");
+      await until(() => live.names().slice(start).includes("action"), "an action event");
+      const event = live.seen.slice(start).find((item) => item.name === "action");
+      assert.match(JSON.parse(event.data).message, /npm ci --prefix viewer/);
+      const late = listenTo(url);
+      try {
+        await until(() => late.names().includes("action"), "the action on a new connection");
+      } finally {
+        late.close();
+      }
     });
   });
 }
