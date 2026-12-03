@@ -53,14 +53,27 @@ Project repositories point agents to this clone for the active task and shared s
 
 ## Roadmap viewer
 
-`npm run roadmap:view` serves an interactive roadmap of every project at `http://127.0.0.1:4173/`. It reads `projects/`, `standards/`, and `templates/` from disk and redraws open pages as soon as a file or the checked-out commit changes. It needs Node.js 24 and no installed packages. Pass `-- --port <number>` to change the port. The IBM Plex Sans and Figtree fonts of the design system load from Google Fonts; offline, the page falls back to system fonts.
+`npm run roadmap:view` serves an interactive roadmap of every project at `http://127.0.0.1:4173/`. It reads `projects/`, `standards/`, and `templates/` from disk and redraws open pages as soon as a file or the checked-out commit changes. Pass `-- --port <number>` to change the port. The IBM Plex Sans and Figtree fonts of the design system load from Google Fonts; offline, the page falls back to system fonts.
+
+The page is a React app in `viewer/src/`, built with Vite and Tailwind CSS from `@fradelli/ui` components. Its packages live in `viewer/package.json` and `viewer/package-lock.json`, with exact versions, and install from the public npm registry with no token. Install them once with Node.js 24, then start the viewer:
+
+```bash
+npm ci --prefix viewer
+npm run roadmap:view
+```
+
+`npm run roadmap:view` runs `vite build --watch`, which writes the page to `viewer/dist/` (ignored by Git), and the server serves it. Without the viewer packages the server still starts and the page says how to install them. `npm run roadmap:check`, `npm run skill:check`, and `npm test` never need the viewer packages.
 
 | What changes | What happens |
 | --- | --- |
 | A roadmap file, or the checked-out commit | Open pages redraw |
-| A page file in `viewer/` | Open pages reload |
+| A page file in `viewer/src/` or `viewer/public/` | Vite rebuilds the page, and open pages reload |
 | `viewer/server.mjs` or `scripts/` | The server restarts on the same port, and open pages reload |
-| `viewer/start.mjs`, `viewer/watch-changes.mjs`, or `package.json` | Stop the viewer with Ctrl+C and start it again |
+| `viewer/package.json` or `viewer/package-lock.json` | Open pages ask for `npm ci --prefix viewer` and a restart |
+| `viewer/start.mjs`, `viewer/vite.config.ts`, or `viewer/tsconfig.json` | Open pages ask you to stop the viewer with Ctrl+C and start it again |
+| `viewer/watch-changes.mjs` or the root `package.json` | Stop the viewer with Ctrl+C and start it again |
+
+To check the page code without starting the viewer, run `npm run typecheck` and `npm run build` in `viewer/`. CI runs both in the `Viewer build` job.
 
 To open the viewer from another computer in the local network, start it with the address of this computer, for example `npm run roadmap:view -- --host 192.168.0.10`, and open the address it prints. Every device in the network can then read the page, including uncommitted text; without `--host` only this computer can. On Windows, allow the port once, in PowerShell as administrator, for private networks and the local subnet only. The rule has no effect while Windows treats the network as public:
 
@@ -72,9 +85,9 @@ Remove it with `Remove-NetFirewallRule -DisplayName "Fradelli roadmap viewer"`.
 
 The `Map` tab shows one project as a map: lanes are areas, columns are phases, and stations are epics. It reads the `Phases` table (`Phase | Name | Milestone`) and the `Map` table (`Epic | Area | Phase | Kind`) under the headings of the same name in `projects/<project>/OVERVIEW.md`. A `Map` table places every epic of its project exactly once, and `npm run roadmap:check` enforces it. Links come from task `depends_on`.
 
-The viewer takes its colors, radii, spacing, font sizes, and durations from the `@fradelli/ui` tokens of one pinned [`fradelli/design-system`](https://github.com/fradelli/design-system) release, linked in `viewer/index.html` (now `v0.7.0`). Every `var(--fd-*, fallback)` in `viewer/styles.css` keeps a local value, so the page works offline. `npm run design-system:check` compares the pinned tag with the latest release and the fallbacks with the pinned tokens; the weekly [Design system check](.github/workflows/design-system-check.yml) workflow opens an issue when either is out of date. To update, change the tag in `viewer/index.html`, align the fallbacks it reports, and run the check again.
+Every component of the page comes from one exact [`@fradelli/ui`](https://github.com/fradelli/design-system) release (now `0.9.0`), with its tokens and Lucide icons. Only the prose of documents and the SVG drawing of the map have styles of their own, in `viewer/src/styles.css`. `npm run design-system:check` compares the version in `viewer/package.json` with the latest release on public npm; the weekly [Design system check](.github/workflows/design-system-check.yml) workflow opens an issue when the viewer is behind. Update it in its own pull request with `npm install --save-exact @fradelli/ui@<version>` in `viewer/`, then check the types, the build, and the pages.
 
-The page shows an overview with the active tasks, a wave × status matrix, a kanban, every task and epic, and the documents. A project filter limits the overview, matrix, and kanban to one project. A task waiting on another project names that project.
+The page shows an overview with the active tasks, a wave × status matrix, a kanban, every task and epic, and the documents. A project filter limits the overview, matrix, and kanban to one project. A task waiting on another project names that project. Pointing at or focusing a task ID or a map station shows its details.
 
 ## Fradelli agent
 

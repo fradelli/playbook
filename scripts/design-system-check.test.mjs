@@ -4,116 +4,64 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, test } from "node:test";
 
-import {
-  compareFallbacks,
-  isOlder,
-  parseFallbacks,
-  parsePinnedTag,
-  parseTokens,
-  report,
-  resolveToken,
-  tokensUrl,
-} from "./design-system-check.mjs";
+import { installedVersion, isOlder, LATEST_URL, PACKAGE, report } from "./design-system-check.mjs";
 
 const playbookRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
-const tokenFile = `:root {
-  --fd-primitive-color-neutral-950: #0b0b0c;
-  --fd-primitive-color-yellow-solid: #f2cf63;
-  --fd-primitive-color-neutral-700: #2b2b30;
-  --fd-primitive-space-2: 8px;
-  --fd-primitive-font-family-sans: var(--font-ibm-plex-sans, Inter), system-ui;
-  --fd-color-background: var(--fd-primitive-color-neutral-950);
-  --fd-color-primary: var(--fd-primitive-color-yellow-solid);
-  --fd-color-border: var(--fd-primitive-color-neutral-700);
-  --fd-space-2: var(--fd-primitive-space-2);
-  --fd-font-family-sans: var(--fd-primitive-font-family-sans);
-  --fd-surface-hover-border: color-mix(in srgb, var(--fd-color-primary) 45%, var(--fd-color-border));
-}`;
-
-describe("parsePinnedTag", () => {
-  test("reads the one pinned tag", () => {
-    const html = `<link rel="stylesheet" href="${tokensUrl("v0.7.0")}" />`;
-    assert.equal(parsePinnedTag(html), "v0.7.0");
+describe("installedVersion", () => {
+  test("reads the exact version", () => {
+    assert.equal(installedVersion({ dependencies: { [PACKAGE]: "0.9.0" } }), "0.9.0");
+    assert.equal(installedVersion({ dependencies: { [PACKAGE]: "1.0.0-next.2" } }), "1.0.0-next.2");
   });
 
-  test("rejects zero or several token links", () => {
-    assert.throws(() => parsePinnedTag("<html></html>"), /exactly once; found 0/);
-    assert.throws(() => parsePinnedTag(`${tokensUrl("v0.6.0")} ${tokensUrl("v0.7.0")}`), /found 2/);
-  });
-});
-
-describe("tokens", () => {
-  test("resolves references to their final value", () => {
-    const tokens = parseTokens(tokenFile);
-    assert.equal(resolveToken("--fd-color-background", tokens), "#0b0b0c");
-    assert.equal(resolveToken("--fd-surface-hover-border", tokens), "color-mix(in srgb, #f2cf63 45%, #2b2b30)");
-    assert.equal(resolveToken("--fd-font-family-sans", tokens), "var(--font-ibm-plex-sans, Inter), system-ui");
-    assert.equal(resolveToken("--fd-missing", tokens), undefined);
-  });
-});
-
-describe("compareFallbacks", () => {
-  const tokens = parseTokens(tokenFile);
-
-  test("reads fallbacks with nested parentheses", () => {
-    const css = ":root { --a: var(--fd-color-background, #0b0b0c); --b: var(--fd-surface-hover-border, color-mix(in srgb, #f2cf63 45%, #2b2b30)); }";
-    assert.deepEqual(parseFallbacks(css), [
-      { name: "--fd-color-background", fallback: "#0b0b0c" },
-      { name: "--fd-surface-hover-border", fallback: "color-mix(in srgb, #f2cf63 45%, #2b2b30)" },
-    ]);
-  });
-
-  test("passes when every fallback matches, ignoring case and spaces", () => {
-    const css = "--a: var(--fd-color-background, #0B0B0C); --b: var(--fd-space-2, 8px); --c: var(--fd-surface-hover-border, color-mix(in srgb,#f2cf63 45%,#2b2b30));";
-    assert.deepEqual(compareFallbacks(parseFallbacks(css), tokens), { differ: [], missing: [], skipped: [] });
-  });
-
-  test("lists a fallback that differs, a token that is gone, and one it can't compare", () => {
-    const css = "--a: var(--fd-color-primary, #ffcc00); --b: var(--fd-color-gone, red); --c: var(--fd-font-family-sans, system-ui);";
-    const result = compareFallbacks(parseFallbacks(css), tokens);
-    assert.deepEqual(result.differ, [{ name: "--fd-color-primary", fallback: "#ffcc00", expected: "#f2cf63" }]);
-    assert.deepEqual(result.missing, [{ name: "--fd-color-gone", fallback: "red" }]);
-    assert.deepEqual(result.skipped, [{ name: "--fd-font-family-sans", fallback: "system-ui" }]);
+  test("rejects a missing package or a range", () => {
+    assert.throws(() => installedVersion({ dependencies: {} }), /does not depend on @fradelli\/ui/);
+    assert.throws(() => installedVersion({ dependencies: { [PACKAGE]: "^0.9.0" } }), /exact @fradelli\/ui version; found "\^0.9.0"/);
+    assert.throws(() => installedVersion({ dependencies: { [PACKAGE]: "latest" } }), /exact/);
   });
 });
 
 describe("report", () => {
-  const empty = { differ: [], missing: [], skipped: [] };
-
-  test("compares release tags by their numbers", () => {
-    assert.equal(isOlder("v0.7.0", "v0.10.0"), true);
-    assert.equal(isOlder("v0.7.0", "v0.7.0"), false);
-    assert.equal(isOlder("v1.0.0", "v0.9.9"), false);
+  test("compares versions by their numbers", () => {
+    assert.equal(isOlder("0.9.0", "0.10.0"), true);
+    assert.equal(isOlder("0.9.0", "0.9.0"), false);
+    assert.equal(isOlder("1.0.0", "0.9.9"), false);
   });
 
-  test("is in sync on the latest tag with matching fallbacks", () => {
-    const result = report({ pinned: "v0.7.0", latest: "v0.7.0", comparison: empty });
+  test("is in sync on the latest release", () => {
+    const result = report({ installed: "0.9.0", latest: "0.9.0" });
     assert.equal(result.inSync, true);
+    assert.match(result.text, /installs `@fradelli\/ui@0.9.0`, the latest release/);
   });
 
-  test("names both versions when the pinned tag is behind", () => {
-    const result = report({ pinned: "v0.7.0", latest: "v0.8.0", comparison: empty });
+  test("names both versions and the update command when the viewer is behind", () => {
+    const result = report({ installed: "0.9.0", latest: "0.10.0" });
     assert.equal(result.inSync, false);
-    assert.match(result.text, /pins `v0.7.0`.*latest design system release is `v0.8.0`/);
+    assert.match(result.text, /installs `@fradelli\/ui@0.9.0`, but the latest release on npm is `0.10.0`/);
+    assert.match(result.text, /npm install --save-exact @fradelli\/ui@0.10.0/);
   });
 
-  test("lists each fallback that differs", () => {
-    const comparison = { ...empty, differ: [{ name: "--fd-color-primary", fallback: "#ffcc00", expected: "#f2cf63" }] };
-    const result = report({ pinned: "v0.7.0", latest: "v0.7.0", comparison });
-    assert.equal(result.inSync, false);
-    assert.match(result.text, /`--fd-color-primary`: fallback `#ffcc00`, token `#f2cf63`/);
+  test("asks the public registry, which needs no token", () => {
+    assert.equal(LATEST_URL, "https://registry.npmjs.org/@fradelli%2fui/latest");
   });
 });
 
 describe("this repository", () => {
-  test("pins one tag and keeps every hex color inside a token fallback", () => {
-    const html = readFileSync(resolve(playbookRoot, "viewer/index.html"), "utf8");
-    const css = readFileSync(resolve(playbookRoot, "viewer/styles.css"), "utf8");
-    assert.match(parsePinnedTag(html), /^v\d+\.\d+\.\d+$/);
-    const outside = css
-      .split("\n")
-      .filter((line) => /#[0-9a-fA-F]{3,8}\b/.test(line) && !/var\(--fd-[a-z0-9-]+,/.test(line));
-    assert.deepEqual(outside, []);
+  test("the viewer pins exact versions, and its lockfile installs @fradelli/ui from public npm", () => {
+    const manifest = JSON.parse(readFileSync(resolve(playbookRoot, "viewer/package.json"), "utf8"));
+    const version = installedVersion(manifest);
+    for (const [name, range] of Object.entries({ ...manifest.dependencies, ...manifest.devDependencies })) {
+      assert.match(range, /^\d+\.\d+\.\d+$/, `${name} must be exact`);
+    }
+    const lock = JSON.parse(readFileSync(resolve(playbookRoot, "viewer/package-lock.json"), "utf8"));
+    const entry = lock.packages[`node_modules/${PACKAGE}`];
+    assert.equal(entry.version, version);
+    assert.match(entry.resolved, /^https:\/\/registry\.npmjs\.org\//);
+  });
+
+  test("the root package needs no installed package", () => {
+    const manifest = JSON.parse(readFileSync(resolve(playbookRoot, "package.json"), "utf8"));
+    assert.equal(manifest.dependencies, undefined);
+    assert.equal(manifest.devDependencies, undefined);
   });
 });

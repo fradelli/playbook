@@ -1,10 +1,13 @@
-// Local server of the roadmap viewer. Serves viewer/, builds /data.json from the files on disk,
-// and tells open pages over /events what to do: "change" redraws (a roadmap file or the commit changed),
-// "reload" reloads (a page file changed), and "hello" names this server, so a page notices a restart.
+// Local server of the roadmap viewer. Serves the page that Vite builds into viewer/dist/, builds /data.json
+// from the files on disk, and tells open pages over /events what to do: "change" redraws (a roadmap file or
+// the commit changed), "reload" reloads (the built page changed), "action" names an install or restart that
+// the viewer needs, and "hello" names this server, so a page notices a restart.
 // Usage: npm run roadmap:view [-- --port 4173] [--host 192.168.0.10]   (or PORT=4173).
-// Listens on 127.0.0.1 unless --host says otherwise. viewer/start.mjs restarts it when its code changes.
+// Listens on 127.0.0.1 unless --host says otherwise. viewer/start.mjs restarts it when its code changes and
+// runs the Vite build. This file imports no package, so it runs before `npm ci --prefix viewer`.
 import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
+import { mkdirSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { networkInterfaces } from "node:os";
@@ -15,8 +18,17 @@ import { watchChanges } from "./watch-changes.mjs";
 
 const viewerRoot = fileURLToPath(new URL(".", import.meta.url));
 const repositoryRoot = resolve(viewerRoot, "..");
+const pageRoot = join(viewerRoot, "dist");
 // What the page reads. A change under any of these redraws open pages.
 const watched = ["projects", "standards", "templates", "README.md", "CLAUDE.md"];
+// Files that the running viewer cannot pick up by itself: a change asks for an install or a restart.
+const bootstrap = {
+  "package.json": "viewer/package.json changed. Run npm ci --prefix viewer, then stop the viewer and start it again.",
+  "package-lock.json": "viewer/package-lock.json changed. Run npm ci --prefix viewer, then stop the viewer and start it again.",
+  "vite.config.ts": "viewer/vite.config.ts changed. Stop the viewer and start it again to build with it.",
+  "tsconfig.json": "viewer/tsconfig.json changed. Stop the viewer and start it again.",
+  "start.mjs": "viewer/start.mjs changed. Stop the viewer and start it again.",
+};
 const types = {
   ".css": "text/css; charset=utf-8",
   ".html": "text/html; charset=utf-8",
@@ -24,6 +36,18 @@ const types = {
   ".png": "image/png",
   ".svg": "image/svg+xml",
 };
+
+// Shown until the first build exists. It reloads when the build appears, through the same /events.
+const NOT_BUILT = `<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark" /><title>Roadmap · Fradelli</title></head>
+<body style="font-family: system-ui, sans-serif; background: #0b0b0c; color: #f4f4f5; padding: 24px">
+<h1 style="font-size: 20px">The roadmap page is not built yet</h1>
+<p>When viewer packages are installed, <code>npm run roadmap:view</code> builds it and this page reloads.</p>
+<p>Otherwise install them once with <code>npm ci --prefix viewer</code>, then stop the viewer and start it again.</p>
+<script>new EventSource("events").addEventListener("reload", () => location.reload());</script>
+</body></html>
+`;
 
 // The last value wins, so start.mjs can repeat --port for a restart.
 function option(name, fallback) {
@@ -53,8 +77,10 @@ function data() {
   return cached;
 }
 
-const send = (event) => {
-  for (const client of clients) client.write(`event: ${event}\ndata: {}\n\n`);
+let action = null; // The message of the last bootstrap change, kept for pages that connect later.
+
+const send = (event, payload = {}) => {
+  for (const client of clients) client.write(`event: ${event}\ndata: ${JSON.stringify(payload)}\n\n`);
 };
 
 // Editors and Git write in bursts; wait for the burst to end before telling the pages.
@@ -80,9 +106,17 @@ for (const target of watched) {
   }
 }
 
-// Page files. start.mjs handles the server's own modules.
-watchChanges(viewerRoot, { recursive: true }, (name) => {
+// The built page. Vite writes it; start.mjs handles the server's own modules.
+mkdirSync(pageRoot, { recursive: true });
+watchChanges(pageRoot, { recursive: true }, (name) => {
   if (types[extname(name)]) pageChanged();
+});
+
+// Manifest and bootstrap files, in viewer/ itself (not below it).
+watchChanges(viewerRoot, {}, (name) => {
+  if (!bootstrap[name]) return;
+  action = bootstrap[name];
+  send("action", { message: action });
 });
 
 // The checked-out commit: Git appends to this log on a commit, pull, checkout, or reset. In a worktree
@@ -121,16 +155,17 @@ async function handle(request, response) {
       "content-type": "text/event-stream",
     });
     response.write(`retry: 1000\nevent: hello\ndata: ${serverName}\n\n`);
+    if (action) response.write(`event: action\ndata: ${JSON.stringify({ message: action })}\n\n`);
     clients.add(response);
     request.on("close", () => clients.delete(response));
     return;
   }
 
   const name = url.pathname === "/" ? "index.html" : decodeURIComponent(url.pathname.slice(1));
-  const file = resolve(viewerRoot, name);
+  const file = resolve(pageRoot, name);
   const type = types[extname(file)];
 
-  if (!file.startsWith(viewerRoot.endsWith(sep) ? viewerRoot : viewerRoot + sep) || !type || file.endsWith(".mjs")) {
+  if (!file.startsWith(pageRoot + sep) || !type) {
     response.writeHead(404).end();
     return;
   }
@@ -140,7 +175,10 @@ async function handle(request, response) {
     response.writeHead(200, { "cache-control": "no-store", "content-type": type });
     response.end(body);
   } catch {
-    response.writeHead(404).end();
+    if (name === "index.html") {
+      response.writeHead(200, { "cache-control": "no-store", "content-type": types[".html"] });
+      response.end(NOT_BUILT);
+    } else response.writeHead(404).end();
   }
 }
 

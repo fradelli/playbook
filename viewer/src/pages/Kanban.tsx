@@ -1,0 +1,88 @@
+import { Card, CardContent, CardHeader, CardTitle } from "@fradelli/ui/card";
+import { cn } from "@fradelli/ui/cn";
+import { Item, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@fradelli/ui/item";
+import { FilterBar } from "../components/FilterBar";
+import { EmptyNote, PageHeader, PriorityMark, StatusMark, Title } from "../components/pieces";
+import { useRoadmapContext } from "../lib/context";
+import { isFinal, STATUS_LABEL, waveLabel, wavesOf } from "../lib/roadmap";
+import { applyFilters } from "./Matrix";
+
+export function KanbanPage() {
+  const roadmap = useRoadmapContext();
+  const { data, index } = roadmap;
+  const filters = roadmap.view.kanban;
+  const tasks = applyFilters(roadmap, data.tasks, filters);
+  const statuses = data.statusOrder.filter((status) => filters.showFinal || !isFinal(status));
+
+  return (
+    <>
+      <PageHeader crumbs={[{ label: "Tasks" }]} heading="Kanban">
+        <p className="text-xs text-muted-foreground">Columns by status, lanes by epic or by wave.</p>
+      </PageHeader>
+      <FilterBar page="kanban" finalLabel="Show done and cancelled" showLane />
+      <div
+        className="relative grid auto-cols-[minmax(15rem,1fr)] grid-flow-col gap-3 overflow-x-auto pb-2"
+        tabIndex={0}
+        role="region"
+        aria-label="Kanban columns, scrolls sideways"
+      >
+        {statuses.map((status) => {
+          const column = tasks.filter((task) => task.status === status);
+          const lanes = filters.lane === "epic" ? [...new Set(column.map((task) => task.epic))].sort() : wavesOf(column);
+          return (
+            <Card key={status} size="sm" surface="solid" className="min-h-40" aria-label={STATUS_LABEL[status]} role="region">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <h2 className="flex items-center gap-2">
+                    <StatusMark status={status} />
+                    {STATUS_LABEL[status]}
+                  </h2>
+                  <span className="ml-auto text-xs font-normal text-muted-foreground">{column.length}</span>
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="flex flex-col gap-3">
+                {column.length ? null : <EmptyNote>—</EmptyNote>}
+                {lanes.map((lane) => (
+                  <div key={lane} className="flex flex-col gap-2">
+                    <h3 className="text-xs font-semibold text-muted-foreground">
+                      {filters.lane === "epic" ? `${lane} · ${index.epicsById.get(lane)?.title.replaceAll("`", "") ?? ""}` : waveLabel(lane)}
+                    </h3>
+                    <ItemGroup className="gap-2">
+                      {column
+                        .filter((task) => (filters.lane === "epic" ? task.epic === lane : task.wave === lane))
+                        .map((task) => (
+                          <Item
+                            key={task.id}
+                            variant="outline"
+                            size="sm"
+                            className={cn(task.waiting && "opacity-60", index.activeTaskIds.has(task.id) && "ring-2 ring-primary")}
+                            render={<a href={`#/task/${task.id}`} />}
+                          >
+                            <ItemContent className="min-w-0">
+                              <ItemDescription className="flex flex-wrap items-center gap-1 font-mono">
+                                {task.id} · {waveLabel(task.wave)}
+                                <PriorityMark task={task} />
+                              </ItemDescription>
+                              <ItemTitle>
+                                <Title text={task.title} />
+                              </ItemTitle>
+                              {task.pending.length ? (
+                                <ItemDescription className="text-status-destructive">
+                                  waits for {task.pending.join(", ")}
+                                  {task.crossProjectPending.length ? " (another project)" : ""}
+                                </ItemDescription>
+                              ) : null}
+                            </ItemContent>
+                          </Item>
+                        ))}
+                    </ItemGroup>
+                  </div>
+                ))}
+              </CardContent>
+            </Card>
+          );
+        })}
+      </div>
+    </>
+  );
+}

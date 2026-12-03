@@ -43,3 +43,29 @@ jobs:
         run: |
           git fetch --no-tags --depth=1 origin "${{ github.base_ref }}"
           git diff --check "origin/${{ github.base_ref }}" HEAD
+
+  # The viewer page has packages of its own. This job installs them; the job above installs nothing.
+  viewer:
+    name: Viewer build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: viewer
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Install without a token
+        run: npm ci --no-audit --no-fund
+
+      - name: Check the types
+        run: npm run typecheck
+
+      - name: Build the page
+        run: npm run build

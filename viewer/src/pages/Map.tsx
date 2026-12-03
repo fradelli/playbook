@@ -1,0 +1,36 @@
+import { Card, CardContent } from "@fradelli/ui/card";
+import { EmptyNote, PageHeader, ProjectFilter, StatusLegend } from "../components/pieces";
+import { projectName, useRoadmapContext } from "../lib/context";
+import { ProjectMap } from "../map/ProjectMap";
+
+// One project at a time. With the filter on "all", the first project that has a map.
+export function MapPage() {
+  const roadmap = useRoadmapContext();
+  const { data, index, view } = roadmap;
+  const project = index.projectsById.get(view.project) ?? data.projects.find((item) => item.map) ?? data.projects[0];
+  const overview = `projects/${project.id}/OVERVIEW.md`;
+  return (
+    <>
+      <PageHeader crumbs={[{ label: "Epics" }]} heading={`${project.name} map`} />
+      <Card size="sm" surface="solid" className="mb-3">
+        <CardContent>
+          <ProjectFilter selected={project.id} withAll={false} />
+        </CardContent>
+      </Card>
+      {project.map ? (
+        <>
+          <p className="mb-3 max-w-3xl text-xs text-muted-foreground">
+            Lines are areas and columns are phases. An arrow goes from an epic to one that depends on it. Point at or focus an epic to
+            see its links; click to open it.
+          </p>
+          <ProjectMap map={project.map} epicsById={index.epicsById} projectName={(id) => projectName(roadmap, id)} />
+          <StatusLegend />
+        </>
+      ) : (
+        <EmptyNote>
+          {project.name} has no map. Add the <code>Phases</code> and <code>Map</code> tables to <code>{overview}</code>.
+        </EmptyNote>
+      )}
+    </>
+  );
+}
