@@ -22,6 +22,7 @@ Each project declares the profile it follows. General rules apply to every proje
 
 - [Writing standard](general/writing.md): how to write rules, documents, tasks, and acceptance criteria.
 - [Pull request standard](general/pull-requests.md): titles, branches, commits, body, validation, and merge.
+- [Pull request review standard](general/pull-request-review.md): review order, findings report, severities, repeated reviews, secrets, and breaking changes.
 - [Dependency security remediation](general/dependency-security-remediation.md): audit failures and their remediation.
 - [Branches and releases](general/branches-and-releases.md): long-lived branches, environments, promotion, hotfixes, the optional `release` stage, and the changelog of deployed apps.
 - [Delivery pipeline contract](../docs/agents/delivery-pipeline.md): stages, skill catalog, skill template, and repository map. The skills are being built by [PB-E05](../projects/playbook/epics/E05-delivery-pipeline/README.md).

@@ -25,7 +25,7 @@ One command says where a task stands and which skill each stage uses, runs the s
 - 2026-12-02, owner: the orchestrator names the skill of each stage and proposes changes to skills or new skills. The owner decides, and no skill changes during a delivery.
 - 2026-12-02, owner: the orchestrator is the Fradelli agent, `fradelli`, instead of `deliver-task`. The name `playbook` is taken by a user skill.
 
-- 2026-12-03, owner: Fradelli must be a configured agent that orchestrates skills and tasks, following the structural separation of the Azul agent example. Skill entry points alone do not meet this requirement.
+- 2026-12-03, owner: Fradelli must be a configured agent that orchestrates skills and tasks, kept separate from the skills it runs. Skill entry points alone do not meet this requirement.
 
 ## Inputs
 
