@@ -28,7 +28,7 @@ The shared procedure reuses decisions already authorized, preserves owner-set pr
 
 ## Coordination between Codex and Claude
 
-- Keep the viewer sequence assigned to Codex in the approved delivery contract. Do not reinterpret P1 as an agent selector or change unrelated Claude tasks.
+- Follow the agent assignment of the approved delivery contract: Codex delivered the viewer sequence through PB-E03-T11, and since 2026-12-03 Claude delivers PB-E03-T12 to PB-E03-T14. Do not reinterpret P1 as an agent selector or change unrelated tasks.
 - Record the actual executing branch in ACTIVE when each task starts. Do not invent an active session for planned work.
 - Use isolated worktrees for implementation and planning. Main remains the shared status checkout.
 - Serialize edits to project indexes and ACTIVE, even when code tasks use different files. Read the latest diff before each edit and preserve other tasks' blocks.

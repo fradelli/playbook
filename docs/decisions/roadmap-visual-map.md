@@ -177,7 +177,7 @@ Use exact viewer dependency versions and its own lockfile. The roadmap checker r
 
 ## 9. Implementation sequence
 
-On 2026-11-30, the maintainer assigned P1 to this sequence and its open design-system prerequisite. Codex owns this delivery sequence; Claude continues other work. Priority expresses scheduling, not agent identity. New tasks remain PLANNED while dependencies are open. The existing T06 second-computer verification remains outstanding and must not be marked complete by this specification.
+On 2026-11-30, the maintainer assigned P1 to this sequence and its open design-system prerequisite. Codex owned this delivery sequence through PB-E03-T11. On 2026-12-03, the maintainer assigned PB-E03-T12, PB-E03-T13, and PB-E03-T14 to Claude. Priority expresses scheduling, not agent identity. New tasks remain PLANNED while dependencies are open. The existing T06 second-computer verification remains outstanding and must not be marked complete by this specification.
 
 | Task | Outcome | Dependencies |
 | --- | --- | --- |
