@@ -56,12 +56,12 @@ Publish the official Mira recipes `tabs`, `breadcrumb`, `pagination`, `avatar`, 
 
 ## Subtasks
 
-- [ ] Answer the admission checklist for each component.
-- [ ] Add `breadcrumb`, `pagination`, and `tabs`.
-- [ ] Add `avatar`, `spinner`, and `empty`.
-- [ ] Test the behavior above by keyboard and pointer.
-- [ ] Register the six subpaths in `package.json`, `scripts/validate-package.mjs`, and the two lists under `src/testing/`.
-- [ ] Record the recipes in the catalog.
+- [x] Answer the admission checklist for each component.
+- [x] Add `breadcrumb`, `pagination`, and `tabs`.
+- [x] Add `avatar`, `spinner`, and `empty`.
+- [x] Test the behavior above by keyboard and pointer.
+- [x] Register the six subpaths in `package.json`, `scripts/validate-package.mjs`, and the two lists under `src/testing/`.
+- [x] Record the recipes in the catalog.
 
 ## Validation
 
@@ -71,11 +71,11 @@ Publish the official Mira recipes `tabs`, `breadcrumb`, `pagination`, `avatar`, 
 
 ## Acceptance criteria
 
-- [ ] `npm pack --dry-run` lists the declarations and the module of the six components.
-- [ ] Each component has the parts exported by its recipe, and the catalog lists every difference.
-- [ ] A test covers each line of "Expected behavior".
-- [ ] No component has fixed copy that the consumer cannot replace.
-- [ ] `package.json` has no new dependency.
+- [x] `npm pack --dry-run` lists the declarations and the module of the six components.
+- [x] Each component has the parts exported by its recipe, and the catalog lists every difference.
+- [x] A test covers each line of "Expected behavior".
+- [x] No component has fixed copy that the consumer cannot replace.
+- [x] `package.json` has no new dependency.
 
 ## Out of scope
 
@@ -88,4 +88,10 @@ Publish the official Mira recipes `tabs`, `breadcrumb`, `pagination`, `avatar`, 
 
 ## Result
 
-Not started.
+Done on 2026-12-02 in `fradelli/design-system` PR #37 (`2daa348`).
+
+- Six subpaths with source, unit test, and story: `tabs`, `breadcrumb`, `pagination`, `avatar`, `spinner`, `empty`. Minor Changeset; release pending in PR #36.
+- CI `Validate package` passed on the pull request, and `npm run ci` passed locally with 0 vulnerabilities. The 11 story tests pass at 390 and 320 px.
+- Every label and accessible name of Breadcrumb, Pagination, and Spinner can be replaced; a test renders Portuguese labels with no English copy.
+- Catalog differences: `muted` mapped to `surface-interactive` and `ring` to `focus-ring`; PaginationLink uses `Button asChild` because Button has no `render` prop; Tabs orientation keyed on `data-orientation`; Spinner adds `motion-reduce:animate-none`.
+- Decision, 2026-12-02, maintainer: keep the Base UI Tabs behavior, where a disabled tab stays focusable with the arrow keys but never activates, instead of the task wording.

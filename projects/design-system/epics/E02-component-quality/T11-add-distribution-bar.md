@@ -49,10 +49,10 @@ Publish a bar that shows how a total is divided between named parts.
 
 ## Subtasks
 
-- [ ] Answer the admission checklist, and record why the bar is a fundamental primitive.
-- [ ] Add the component with the palette names of ColorSwatch.
-- [ ] Test the segments, the legend, the accessible name, and the zero total.
-- [ ] Register the subpath in `package.json`, `scripts/validate-package.mjs`, and the two lists under `src/testing/`.
+- [x] Answer the admission checklist, and record why the bar is a fundamental primitive.
+- [x] Add the component with the palette names of ColorSwatch.
+- [x] Test the segments, the legend, the accessible name, and the zero total.
+- [x] Register the subpath in `package.json`, `scripts/validate-package.mjs`, and the two lists under `src/testing/`.
 
 ## Validation
 
@@ -62,10 +62,10 @@ Publish a bar that shows how a total is divided between named parts.
 
 ## Acceptance criteria
 
-- [ ] `npm pack --dry-run` lists the declarations and the module of the component.
-- [ ] A test covers each line of "Expected behavior", and no width is `NaN` or infinite with a total of zero.
-- [ ] Every count is readable without color, in text or in the accessible name.
-- [ ] The source has no task status, project name, or other product term.
+- [x] `npm pack --dry-run` lists the declarations and the module of the component.
+- [x] A test covers each line of "Expected behavior", and no width is `NaN` or infinite with a total of zero.
+- [x] Every count is readable without color, in text or in the accessible name.
+- [x] The source has no task status, project name, or other product term.
 
 ## Out of scope
 
@@ -74,4 +74,9 @@ Publish a bar that shows how a total is divided between named parts.
 
 ## Result
 
-Not started.
+Done on 2026-12-02 in `fradelli/design-system` PR #38 (`08c2394`).
+
+- `@fradelli/ui/distribution-bar` with source, unit tests, and four stories, built with the ColorSwatch palette and no new dependency. Minor Changeset; release pending in PR #36.
+- CI `Validate package` passed on the pull request. Unit tests cover the segment widths, no segment for a zero part, the legend text, the consumer colors, the accessible name, and the empty text for a zero total.
+- The four stories measured no horizontal scroll at 390 and 320 px in the built Storybook.
+- The catalog records the bar as a custom fundamental primitive and an exception to the Mira recipes.

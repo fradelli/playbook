@@ -20,6 +20,7 @@
 
 ## Resumption and parallel work
 
+- 2026-12-02: DS-E02-T09 to DS-E02-T12 are done; PB-E03-T08 is READY. Start it on `@fradelli/ui@0.9.0`, published on public npm on 2026-12-02.
 - 2026-12-02: PB-E05-T02 done (PR #73); `npm run skill:check` runs in CI. PB-E05-T03 and PB-E05-T04 are READY.
 - 2026-12-01: PB-E05-T01 done (PR #72); PB-E05-T02 is READY.
 - 2026-11-30: PB-E03-T10 done (PR #66); PB-E03-T11 is READY.

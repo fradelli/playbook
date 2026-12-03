@@ -1,12 +1,18 @@
 # Active task
 
-- **Task:** [DS-E02-T10](epics/E02-component-quality/T10-add-navigation-and-display-recipes.md)
-- **Status:** IN_PROGRESS
-- **Branch:** `claude/DS-E02-T10-add-navigation-and-display-recipes`
-- **Main input:** `https://ui.shadcn.com/r/styles/base-mira/tabs.json`
-- **Next action:** Implement the six recipes in their own worktree and open the pull request. DS-E02-T11 starts after the merge. PR #36 (0.9.0) is still open.
+- **Task:** No task selected
+- **Status:** —
+- **Main input:** —
+- **Next action:** Close [DS-E04-T03](epics/E04-consumer-release/T03-publish-corrective-release.md), which 0.8.0 fulfilled, through a planning change that also points KZ-E10-T10 at 0.9.0 on public npm.
 
 ## Resumption and parallel work
+
+- 2026-12-02: DS-E01-T07 done (PR #39, `d98a538`). The next public npm release is the first run of the new job.
+- 2026-12-02: DS-E01-T07 planned (playbook PR #79) and started; the fix is in PR #39.
+- 2026-12-02: PR #36 published 0.9.0 with DS-E02-T09 to DS-E02-T12: GitHub Packages from the push, public npm from a manual Release run. Public npm never received 0.8.1. The run's anonymous install check failed because it ran before npm served the version; a later anonymous install resolved 0.9.0 with integrity.
+- 2026-12-02: DS-E02-T11 done (PR #38, `08c2394`). The four PB-E03-T08 prerequisites are merged; PR #36 publishes them.
+
+- 2026-12-02: DS-E02-T10 done (PR #37, `2daa348`); DS-E02-T11 starts.
 
 - 2026-12-02: DS-E02-T10 starts.
 

@@ -32,10 +32,10 @@ The public npm release passes when the publication succeeds, and a rerun after a
 
 ## Subtasks
 
-- [ ] Retry the anonymous install, bypassing the npm cache, with a fixed number of attempts and a clear error after the last one.
-- [ ] Skip the publish step when public npm already serves the version.
-- [ ] Run both steps locally against a published version and a missing one.
-- [ ] Document the publication and the rerun in the release runbook.
+- [x] Retry the anonymous install, bypassing the npm cache, with a fixed number of attempts and a clear error after the last one.
+- [x] Skip the publish step when public npm already serves the version.
+- [x] Run both steps locally against a published version and a missing one.
+- [x] Document the publication and the rerun in the release runbook.
 
 ## Validation
 
@@ -48,7 +48,7 @@ The public npm release passes when the publication succeeds, and a rerun after a
 
 - [ ] A public npm release passes when npm takes a few minutes to serve the version.
 - [ ] A rerun after a failed check skips the publication and repeats only the check.
-- [ ] The runbook tells the maintainer when a rerun is safe.
+- [x] The runbook tells the maintainer when a rerun is safe.
 
 ## Out of scope
 
@@ -57,4 +57,10 @@ The public npm release passes when the publication succeeds, and a rerun after a
 
 ## Result
 
-Not started.
+Done on 2026-12-02 in `fradelli/design-system` PR #39 (`d98a538`).
+
+- The install check retries `npm install --prefer-online` up to 10 times, 30 seconds apart, and ends with an error annotation. The publish step exits with a notice when `npm view` finds the version on public npm.
+- Both steps ran locally against public npm: the skip check stopped for `0.9.0` and continued for `9.9.9`; the install check passed for `0.9.0` and, with 2 attempts, failed with the error for `9.9.9`.
+- CI `Validate package` passed on the pull request. No Changeset: only CI and documentation change.
+- `docs/governance/releasing.md` has the section "Public npm publication".
+- Open: the two release criteria are proven only at the next public npm release, which is the first run of the new job.

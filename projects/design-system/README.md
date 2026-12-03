@@ -16,7 +16,7 @@ Imported on 2026-11-23 by [PB-E01-T01](../playbook/epics/E01-project-migration/T
 | --- | --- | --- | --- |
 | DS-E00 | READY | [Repository governance](epics/E00-repository-governance/README.md) | Roadmap, Claude contract, current documentation, and reliable gates |
 | DS-E01 | READY | [Package contract](epics/E01-package-contract/README.md) | Real peers, derived checks, generated theme, and coverage |
-| DS-E02 | IN_PROGRESS | [Component quality](epics/E02-component-quality/README.md) | Accessible, consistent, and cataloged components |
+| DS-E02 | READY | [Component quality](epics/E02-component-quality/README.md) | Accessible, consistent, and cataloged components |
 | DS-E03 | READY | [Mira adoption](epics/E03-mira-adoption/README.md) | Every component follows a Mira recipe or a recorded exception |
 | DS-E04 | READY | [Consumer release](epics/E04-consumer-release/README.md) | One published version adopted by every consumer |
 
@@ -43,7 +43,7 @@ Imported on 2026-11-23 by [PB-E01-T01](../playbook/epics/E01-project-migration/T
 | DS-E01-T04 | READY | P2 | [Enable coverage with thresholds](epics/E01-package-contract/T04-enable-coverage-thresholds.md) | — |
 | DS-E01-T05 | PLANNED | P3 | [Plan the development dependency major upgrades](epics/E01-package-contract/T05-plan-development-dependency-upgrades.md) | DS-E00-T09 |
 | DS-E01-T06 | DONE | — | [Publish the package for installation without a token](epics/E01-package-contract/T06-install-without-token.md) | — |
-| DS-E01-T07 | READY | P2 | [Make the public npm release rerunnable](epics/E01-package-contract/T07-make-public-npm-release-rerunnable.md) | — |
+| DS-E01-T07 | DONE | — | [Make the public npm release rerunnable](epics/E01-package-contract/T07-make-public-npm-release-rerunnable.md) | — |
 | DS-E02-T01 | DONE | — | [Fix the menu shortcut highlight](epics/E02-component-quality/T01-fix-menu-shortcut-highlight.md) | — |
 | DS-E02-T02 | DONE | — | [Require accessible close labels](epics/E02-component-quality/T02-require-accessible-close-labels.md) | — |
 | DS-E02-T03 | READY | P2 | [Resolve the dark variant and CSS layers](epics/E02-component-quality/T03-resolve-dark-variant-and-css-layers.md) | — |
@@ -53,8 +53,8 @@ Imported on 2026-11-23 by [PB-E01-T01](../playbook/epics/E01-project-migration/T
 | DS-E02-T07 | READY | P2 | [Lint React hooks and JSX accessibility](epics/E02-component-quality/T07-lint-react-hooks-and-accessibility.md) | — |
 | DS-E02-T08 | READY | P3 | [Record the Button cursor change](epics/E02-component-quality/T08-record-button-cursor-change.md) | — |
 | DS-E02-T09 | DONE | — | [Add the Mira form and selection recipes](epics/E02-component-quality/T09-add-form-and-selection-recipes.md) | — |
-| DS-E02-T10 | IN_PROGRESS | P1 | [Add the Mira navigation and display recipes](epics/E02-component-quality/T10-add-navigation-and-display-recipes.md) | DS-E02-T09 |
-| DS-E02-T11 | PLANNED | P1 | [Add a stacked distribution bar](epics/E02-component-quality/T11-add-distribution-bar.md) | DS-E02-T10 |
+| DS-E02-T10 | DONE | — | [Add the Mira navigation and display recipes](epics/E02-component-quality/T10-add-navigation-and-display-recipes.md) | DS-E02-T09 |
+| DS-E02-T11 | DONE | — | [Add a stacked distribution bar](epics/E02-component-quality/T11-add-distribution-bar.md) | DS-E02-T10 |
 | DS-E02-T12 | DONE | — | [Export the complete Lucide catalog](epics/E02-component-quality/T12-export-complete-lucide-catalog.md) | — |
 | DS-E03-T01 | READY | P2 | [Record the Mira-only component decision](epics/E03-mira-adoption/T01-record-mira-only-adr.md) | — |
 | DS-E03-T02 | PLANNED | P2 | [Add shadcn token aliases and recipe configuration](epics/E03-mira-adoption/T02-add-shadcn-token-aliases.md) | DS-E03-T01 |
