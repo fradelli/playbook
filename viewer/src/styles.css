@@ -260,8 +260,8 @@
 }
 
 /* SVG graph drawing shares the map exception; controls use design-system components. */
-.dependency-graph { color: var(--muted-foreground); font-size: 12px; }
-.dependency-graph rect { fill: var(--card); stroke: var(--border); stroke-width: 1.5; }
-.dependency-graph text { fill: var(--foreground); }
-.dependency-graph .graph-focus { stroke: var(--primary); stroke-width: 3; }
-.dependency-graph a:focus rect, .dependency-graph a:hover rect { stroke: var(--ring); stroke-width: 3; }
+.dependency-graph { color: var(--fd-color-muted-foreground); font-size: 12px; }
+.dependency-graph rect { fill: var(--fd-color-surface-elevated); stroke: var(--fd-color-border); stroke-width: 1.5; }
+.dependency-graph text { fill: var(--fd-color-foreground); }
+.dependency-graph .graph-focus { stroke: var(--fd-color-primary); stroke-width: 3; }
+.dependency-graph a:focus rect, .dependency-graph a:hover rect { stroke: var(--fd-color-focus-ring); stroke-width: 3; }
