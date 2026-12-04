@@ -3,7 +3,7 @@ id: KZ-E07-T02
 epic: KZ-E07
 project: kaizen
 repository: fradelli/nextjs-kaizen-app
-depends_on: [KZ-E04-T04, KZ-E07-T01, KZ-E14-T08]
+depends_on: [KZ-E04-T04, KZ-E07-T01]
 ---
 
 # Create the diet page for the day
@@ -22,7 +22,7 @@ Show the structure of the date, allow choosing the day type, and navigate with g
 
 ## Expected behavior
 
-- Offline, the plan of the day opens from the device with the date and time of the data, and the chosen day type goes to the queue as "waiting to sync". When another day type is already saved, both are shown and the user chooses (`write offline`).
+- The page works online first. Offline use waits for KZ-E14-T08 (P3): read the plan of the day and write the chosen day type through one data access, with an `operationId` and one assignment per workspace and date, so the offline queue can be added later without changing the page. Target behavior from the offline map: the plan of the day opens from the device with the date and time of the data, and the chosen day type goes to the queue as "waiting to sync"; when another day type is already saved, both are shown and the user chooses (`write offline`).
 
 ## Deliverables
 
