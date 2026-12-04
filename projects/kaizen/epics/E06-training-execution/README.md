@@ -28,10 +28,11 @@ The day's workout, preparation, mobility, or rest can be viewed and recorded in 
 | KZ-E06-T20 | KZ-E06-T12    | Canceled; Specific workout remains available             |
 | KZ-E06-T21 | KZ-E06-T16    | External import contract designed                        |
 | KZ-E06-T22 | KZ-E06-T12    | Editable future schedule without early execution         |
-| KZ-E06-T23 | KZ-E06-T12    | Retrospective recording of external activities under review |
+| KZ-E06-T23 | KZ-E06-T12, KZ-E06-T27 | Retrospective recording of external activities under review |
 
 | KZ-E06-T24 | KZ-E06-T12, KZ-E06-T19 | Selectable warm-up and safe rescheduling |
 | KZ-E06-T25 | KZ-E06-T24 | Add and edit modals with local drafts |
+| KZ-E06-T27 | — | Completion checkbox for external activities on any past date |
 
 Tasks KZ-E06-T06 to KZ-E06-T22 are a complementary round. None starts
 automatically or expands the KZ-E06-T05 gate without new prioritization. When
@@ -47,8 +48,8 @@ The short list prioritized on 26/10/2026 is closed: KZ-E06-T19 is done and
 KZ-E06-T20 was canceled by the user. There is no third small fix explicitly
 prioritized in that list.
 
-The next immediate pending item already recorded is the retrospective manual
-validation of KZ-E06-T23. KZ-E06-T14 still depends on a real device. KZ-E06-T04 and KZ-E06-T05
+The next immediate pending item is KZ-E06-T27, the completion checkbox that
+unblocks the retrospective manual validation of KZ-E06-T23. KZ-E06-T14 still depends on a real device. KZ-E06-T04 and KZ-E06-T05
 remain necessary to close the epic; combined blocks and progression
 were not automatically promoted to priority.
 

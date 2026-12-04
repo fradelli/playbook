@@ -3,14 +3,14 @@ id: KZ-E06-T23
 epic: KZ-E06
 project: kaizen
 repository: fradelli/nextjs-kaizen-app
-depends_on: [KZ-E06-T12]
+depends_on: [KZ-E06-T12, KZ-E06-T27]
 ---
 
 # Record footvolley and external activities retrospectively
 
 ## Objective
 
-Record sports practices and specific workouts for today and yesterday directly, without a timer, real times, or a mandatory warm-up.
+Record sports practices and specific workouts that already happened directly, without a timer, real times, or a mandatory warm-up.
 
 ## Inputs
 
@@ -47,7 +47,7 @@ Record sports practices and specific workouts for today and yesterday directly, 
 ## Validation
 
 - `pnpm run ci` passes, including PostgreSQL integrations, backup/restore, and build.
-- The manual journey records a practice for yesterday and confirms the record is refused for a future date.
+- After [KZ-E06-T27](T27-mark-external-activities-done-with-checkbox.md), the manual journey marks yesterday's practice done from the grid checkbox and confirms the checkbox is disabled on a future date.
 
 ## Acceptance criteria
 
