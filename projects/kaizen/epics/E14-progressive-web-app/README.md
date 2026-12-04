@@ -7,6 +7,7 @@ Installed Kaizen opens without a connection, keeps every area working offline as
 ## Context
 
 - 2026-11-28, owner: this epic is a priority. Until [PB-E04-T01](../../../playbook/epics/E04-task-priority/T01-add-task-priority.md) adds priority levels, `ACTIVE.md` names it as the next candidate.
+- 2026-12-04, owner: this epic and KZ-E13-T02 move to P3. The focus is finishing the features so the app works as soon as possible; feature work may prepare for offline use when it costs little, but does not wait for this epic. KZ-E07-T02 no longer depends on KZ-E14-T08.
 - Kaizen has `src/app/manifest.webmanifest` and no service worker. [KZ-E13](../E13-installable-web-app/README.md) makes it installable; this epic adds offline use and push.
 - 2026-11-30, owner: `fradelli/nextjs-kaizen-app: docs/plans/pwa/OFFLINE-MAP.md` is approved and says what works offline. KZ-E14-T03 and KZ-E14-T06 to KZ-E14-T11 implement it for the built areas; planned areas are designed offline from the start, in their own tasks.
 - 2026-12-01: the map assumes access without login. [KZ-E15](../E15-accounts-and-csharp-api/README.md) adds accounts, [KZ-E15-T09](../E15-accounts-and-csharp-api/T09-add-accounts-to-offline-map.md) adds their rules to the map, and [KZ-E16](../E16-backend-migration/README.md) moves the backend to the C# API. Open decision, recorded in [KZ-E15](../E15-accounts-and-csharp-api/README.md): whether the write queue waits for KZ-E15-T09.

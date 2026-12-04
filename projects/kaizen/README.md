@@ -127,7 +127,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E06-T28 | PLANNED | P1 | [Show the active training plan on a Plans page](epics/E06-training-execution/T28-show-active-training-plan-on-plans-page.md) | — |
 | KZ-E06-T29 | PLANNED | P1 | [Create and edit training plans](epics/E06-training-execution/T29-create-and-edit-training-plans.md) | KZ-E06-T28 |
 | KZ-E07-T01 | PLANNED | P2 | [Project the diet and the day's execution](epics/E07-nutrition-execution/T01-project-active-nutrition-plan.md) | KZ-E05-T05, KZ-E16-T01 |
-| KZ-E07-T02 | PLANNED | P2 | [Create the diet page for the day](epics/E07-nutrition-execution/T02-create-nutrition-page.md) | KZ-E04-T04, KZ-E07-T01, KZ-E14-T08 |
+| KZ-E07-T02 | PLANNED | P2 | [Create the diet page for the day](epics/E07-nutrition-execution/T02-create-nutrition-page.md) | KZ-E04-T04, KZ-E07-T01 |
 | KZ-E07-T03 | PLANNED | P2 | [Record choices, adherence, and comments](epics/E07-nutrition-execution/T03-record-meal-execution.md) | KZ-E07-T02 |
 | KZ-E07-T04 | PLANNED | P2 | [Show safety and provenance](epics/E07-nutrition-execution/T04-show-nutrition-safety.md) | KZ-E07-T03 |
 | KZ-E07-T05 | PLANNED | P2 | [Validate the nutrition flow](epics/E07-nutrition-execution/T05-validate-nutrition-flow.md) | KZ-E07-T04 |
@@ -188,18 +188,18 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E12-T21 | PLANNED | P2 | [Triage the open dependency updates and plan the major upgrades](epics/E12-code-health/T21-triage-dependency-updates.md) | KZ-E12-T01 |
 | KZ-E12-T22 | PLANNED | P2 | [Close the gaps in the layer boundary validator](epics/E12-code-health/T22-close-layer-validator-gaps.md) | KZ-E00-T27, PB-E05-T03, PB-E05-T05, PB-E05-T06, PB-E05-T07, PB-E05-T08 |
 | KZ-E13-T01 | DONE | — | [Remove the background from the Kaizen browser icon](epics/E13-installable-web-app/T01-remove-icon-background.md) | Owner sends the Kaizen icon files with a transparent background |
-| KZ-E13-T02 | READY | P0 | [Show an install hint on mobile](epics/E13-installable-web-app/T02-show-install-hint-on-mobile.md) | KZ-E13-T01 |
+| KZ-E13-T02 | READY | P3 | [Show an install hint on mobile](epics/E13-installable-web-app/T02-show-install-hint-on-mobile.md) | KZ-E13-T01 |
 | KZ-E14-T01 | DONE | — | [Map every Kaizen area for offline use](epics/E14-progressive-web-app/T01-map-offline-areas.md) | — |
 | KZ-E14-T02 | DONE | — | [Plan the Kaizen offline work from the map](epics/E14-progressive-web-app/T02-plan-offline-work.md) | KZ-E14-T01 |
-| KZ-E14-T03 | PLANNED | P0 | [Add the service worker and the offline app shell](epics/E14-progressive-web-app/T03-add-service-worker.md) | KZ-E14-T01, KZ-E13-T02 |
-| KZ-E14-T04 | PLANNED | P0 | [Subscribe to push notifications](epics/E14-progressive-web-app/T04-subscribe-to-push.md) | KZ-E14-T03 |
-| KZ-E14-T05 | PLANNED | P0 | [Send workout reminders](epics/E14-progressive-web-app/T05-send-workout-reminders.md) | KZ-E14-T04 |
-| KZ-E14-T06 | PLANNED | P0 | [Show the schedule offline with the last data seen](epics/E14-progressive-web-app/T06-show-schedule-offline.md) | KZ-E14-T03 |
-| KZ-E14-T07 | PLANNED | P0 | [Open the workouts of today and tomorrow offline](epics/E14-progressive-web-app/T07-open-workouts-offline.md) | KZ-E14-T03, KZ-E14-T06 |
-| KZ-E14-T08 | PLANNED | P0 | [Queue offline writes and sync them](epics/E14-progressive-web-app/T08-queue-offline-writes.md) | KZ-E14-T03, KZ-E14-T06 |
-| KZ-E14-T09 | PLANNED | P0 | [Finish workouts offline](epics/E14-progressive-web-app/T09-finish-workouts-offline.md) | KZ-E14-T03, KZ-E14-T07, KZ-E14-T08 |
-| KZ-E14-T10 | PLANNED | P0 | [Create and check tasks offline](epics/E14-progressive-web-app/T10-create-and-check-tasks-offline.md) | KZ-E14-T03, KZ-E14-T06, KZ-E14-T08 |
-| KZ-E14-T11 | PLANNED | P0 | [Disable online-only writes without a connection](epics/E14-progressive-web-app/T11-disable-online-only-writes.md) | KZ-E14-T03, KZ-E14-T06, KZ-E14-T07 |
+| KZ-E14-T03 | PLANNED | P3 | [Add the service worker and the offline app shell](epics/E14-progressive-web-app/T03-add-service-worker.md) | KZ-E14-T01, KZ-E13-T02 |
+| KZ-E14-T04 | PLANNED | P3 | [Subscribe to push notifications](epics/E14-progressive-web-app/T04-subscribe-to-push.md) | KZ-E14-T03 |
+| KZ-E14-T05 | PLANNED | P3 | [Send workout reminders](epics/E14-progressive-web-app/T05-send-workout-reminders.md) | KZ-E14-T04 |
+| KZ-E14-T06 | PLANNED | P3 | [Show the schedule offline with the last data seen](epics/E14-progressive-web-app/T06-show-schedule-offline.md) | KZ-E14-T03 |
+| KZ-E14-T07 | PLANNED | P3 | [Open the workouts of today and tomorrow offline](epics/E14-progressive-web-app/T07-open-workouts-offline.md) | KZ-E14-T03, KZ-E14-T06 |
+| KZ-E14-T08 | PLANNED | P3 | [Queue offline writes and sync them](epics/E14-progressive-web-app/T08-queue-offline-writes.md) | KZ-E14-T03, KZ-E14-T06 |
+| KZ-E14-T09 | PLANNED | P3 | [Finish workouts offline](epics/E14-progressive-web-app/T09-finish-workouts-offline.md) | KZ-E14-T03, KZ-E14-T07, KZ-E14-T08 |
+| KZ-E14-T10 | PLANNED | P3 | [Create and check tasks offline](epics/E14-progressive-web-app/T10-create-and-check-tasks-offline.md) | KZ-E14-T03, KZ-E14-T06, KZ-E14-T08 |
+| KZ-E14-T11 | PLANNED | P3 | [Disable online-only writes without a connection](epics/E14-progressive-web-app/T11-disable-online-only-writes.md) | KZ-E14-T03, KZ-E14-T06, KZ-E14-T07 |
 | KZ-E15-T01 | READY | P1 | [Define the C# API architecture](epics/E15-accounts-and-csharp-api/T01-define-csharp-api-architecture.md) | — |
 | KZ-E15-T02 | PLANNED | P1 | [Create the C# API repository](epics/E15-accounts-and-csharp-api/T02-create-csharp-api-repository.md) | KZ-E15-T01, Owner creates the API repository |
 | KZ-E15-T03 | PLANNED | P1 | [Implement accounts and sessions](epics/E15-accounts-and-csharp-api/T03-implement-accounts-and-sessions.md) | KZ-E15-T02 |
