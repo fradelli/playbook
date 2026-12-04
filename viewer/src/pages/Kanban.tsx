@@ -60,29 +60,31 @@ export function KanbanPage() {
                       {column
                         .filter((task) => (filters.lane === "epic" ? task.epic === lane : task.wave === lane))
                         .map((task) => (
-                          <Item
-                            key={task.id}
-                            variant="outline"
-                            size="sm"
-                            className={cn(task.waiting && "opacity-50")}
-                            render={<a href={`#/task/${task.id}`} />}
-                          >
-                            <ItemContent className="min-w-0">
-                              <ItemDescription className="flex flex-wrap items-center gap-1 font-mono">
-                                {task.id} · {waveLabel(task.wave)}
-                                <PriorityMark task={task} />
-                              </ItemDescription>
-                              <ItemTitle>
-                                <Title text={task.title} />
-                              </ItemTitle>
-                              {task.pending.length ? (
-                                <ItemDescription>
-                                  waits for {task.pending.join(", ")}
-                                  {task.crossProjectPending.length ? " (another project)" : ""}
+                          // The card is a link, which cannot also be the list item of the ItemGroup list.
+                          <div key={task.id} role="listitem">
+                            <Item
+                              variant="outline"
+                              size="sm"
+                              className={cn(task.waiting && "opacity-50")}
+                              render={<a href={`#/task/${task.id}`} />}
+                            >
+                              <ItemContent className="min-w-0">
+                                <ItemDescription className="flex flex-wrap items-center gap-1 font-mono">
+                                  {task.id} · {waveLabel(task.wave)}
+                                  <PriorityMark task={task} />
                                 </ItemDescription>
-                              ) : null}
-                            </ItemContent>
-                          </Item>
+                                <ItemTitle>
+                                  <Title text={task.title} />
+                                </ItemTitle>
+                                {task.pending.length ? (
+                                  <ItemDescription>
+                                    waits for {task.pending.join(", ")}
+                                    {task.crossProjectPending.length ? " (another project)" : ""}
+                                  </ItemDescription>
+                                ) : null}
+                              </ItemContent>
+                            </Item>
+                          </div>
                         ))}
                     </ItemGroup>
                   </div>

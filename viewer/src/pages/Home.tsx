@@ -169,7 +169,7 @@ function Reasons({ task, section }: { task: Task; section: SectionId }) {
 function HomeTask({ task, section, roadmap, showProject }: { task: Task; section: SectionId; roadmap: Roadmap; showProject: boolean }) {
   const select = queryHref(roadmap.route, { task: task.id });
   return (
-    <Item variant="outline" size="sm">
+    <Item role="listitem" variant="outline" size="sm">
       <ItemContent className="min-w-0">
         <ItemTitle className="flex-wrap">
           <TaskChip task={task} href={select} />

@@ -291,7 +291,7 @@ export function ProjectFilter({ selected, withAll = true }: { selected?: string;
 
 export function TaskRow({ task, aside, from }: { task: Task; aside?: ReactNode; from?: string }) {
   return (
-    <Item variant="outline" size="sm">
+    <Item role="listitem" variant="outline" size="sm">
       <ItemContent className="min-w-0">
         <ItemTitle className="flex-wrap">
           <TaskChip task={task} from={from} />

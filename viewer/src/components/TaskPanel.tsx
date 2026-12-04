@@ -22,6 +22,7 @@ import {
 } from "@fradelli/ui/toast";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { PromptIntent, Task } from "../data/types";
+import { copyText } from "../lib/clipboard";
 import { useRoadmapContext } from "../lib/context";
 import { editorHref, isFinal, STATUS_LABEL } from "../lib/roadmap";
 import { queryHref } from "../lib/route";
@@ -114,9 +115,7 @@ function PromptCopy({ task }: { task: Task }) {
 
   const copy = async () => {
     try {
-      // Over --host from another computer the page is not a secure context and has no clipboard API.
-      if (!window.isSecureContext || !navigator.clipboard?.writeText) throw new Error("The clipboard is not available.");
-      await navigator.clipboard.writeText(task.prompt.text);
+      await copyText(task.prompt.text);
       setFallback(false);
       panelToasts.add({ title: "Prompt copied", description: `Paste it into the agent to work on ${task.id}.`, type: "success" });
     } catch {

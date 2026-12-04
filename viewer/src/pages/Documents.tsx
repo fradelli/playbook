@@ -8,6 +8,7 @@ import { MarkdownArticle } from "../components/Article";
 import { FilterCard, SearchField } from "../components/FilterBar";
 import { EmptyNote, PageHeader, TextLink, Title } from "../components/pieces";
 import type { RoadmapDocument } from "../data/types";
+import { copyText } from "../lib/clipboard";
 import { useRoadmapContext } from "../lib/context";
 import { editorHref } from "../lib/roadmap";
 import { NotFound } from "./NotFound";
@@ -27,8 +28,7 @@ function SkillPrompt({ title, prompt }: { title: string; prompt: string }) {
 
   async function copyPrompt() {
     try {
-      if (!window.isSecureContext || !navigator.clipboard?.writeText) throw new Error("Clipboard is unavailable");
-      await navigator.clipboard.writeText(prompt);
+      await copyText(prompt);
       setStatus("copied");
     } catch {
       setStatus("manual");

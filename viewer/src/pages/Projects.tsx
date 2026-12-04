@@ -120,7 +120,7 @@ export function ProjectsPage() {
                 {group.blocks.map((block, position) => {
                   const task = block.task ? index.tasksById.get(block.task) : undefined;
                   return (
-                    <Item key={`${block.project}-${position}`} variant="outline">
+                    <Item key={`${block.project}-${position}`} role="listitem" variant="outline">
                       <ItemContent className="min-w-0">
                         {block.branch ? (
                           <ItemDescription className="break-words">
@@ -266,13 +266,15 @@ export function ProjectsPage() {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <ItemGroup className="gap-2">
-                {group.list.length ? (
-                  group.list.map((task) => <TaskRow key={task.id} task={task} aside={group.aside(task)} />)
-                ) : (
-                  <EmptyNote>{group.empty}</EmptyNote>
-                )}
-              </ItemGroup>
+              {group.list.length ? (
+                <ItemGroup className="gap-2">
+                  {group.list.map((task) => (
+                    <TaskRow key={task.id} task={task} aside={group.aside(task)} />
+                  ))}
+                </ItemGroup>
+              ) : (
+                <EmptyNote>{group.empty}</EmptyNote>
+              )}
             </CardContent>
           </Card>
         ))}
