@@ -124,7 +124,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E06-T25 | DONE | — | [Add and edit activity modals with a local draft](epics/E06-training-execution/T25-activity-editor-modals-and-drafts.md) | KZ-E06-T24 |
 | KZ-E06-T26 | DONE | — | [Independent set execution and history](epics/E06-training-execution/T26-set-execution.md) | KZ-E06-T03, KZ-E09-T09 |
 | KZ-E06-T27 | PLANNED | P1 | [Mark external activities as done with a checkbox](epics/E06-training-execution/T27-mark-external-activities-done-with-checkbox.md) | — |
-| KZ-E06-T28 | PLANNED | P1 | [Show the active training plan on a Plans page](epics/E06-training-execution/T28-show-active-training-plan-on-plans-page.md) | — |
+| KZ-E06-T28 | PLANNED | P1 | [List training plans, open one, and start a workout from it](epics/E06-training-execution/T28-show-active-training-plan-on-plans-page.md) | — |
 | KZ-E06-T29 | PLANNED | P1 | [Create and edit training plans](epics/E06-training-execution/T29-create-and-edit-training-plans.md) | KZ-E06-T28 |
 | KZ-E07-T01 | PLANNED | P2 | [Project the diet and the day's execution](epics/E07-nutrition-execution/T01-project-active-nutrition-plan.md) | KZ-E05-T05, KZ-E16-T01 |
 | KZ-E07-T02 | PLANNED | P2 | [Create the diet page for the day](epics/E07-nutrition-execution/T02-create-nutrition-page.md) | KZ-E04-T04, KZ-E07-T01 |
