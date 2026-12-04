@@ -1,7 +1,7 @@
 import { Card, CardContent } from "@fradelli/ui/card";
-import { EmptyNote, PageHeader, ProjectFilter, StatusLegend } from "../components/pieces";
+import { EmptyNote, PageHeader, ProjectFilter } from "../components/pieces";
 import { projectName, useRoadmapContext } from "../lib/context";
-import { ProjectMap } from "../map/ProjectMap";
+import { MapLegend, ProjectMap } from "../map/ProjectMap";
 
 // One project at a time. With the filter on "all", the first project that has a map.
 export function MapPage() {
@@ -27,7 +27,7 @@ export function MapPage() {
             Lines are areas and columns are phases. An arrow goes from an epic to one that depends on it.
           </p>
           <ProjectMap map={project.map} epicsById={index.epicsById} projectName={(id) => projectName(roadmap, id)} />
-          <StatusLegend />
+          <MapLegend />
         </>
       ) : (
         <EmptyNote>

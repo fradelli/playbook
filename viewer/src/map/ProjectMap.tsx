@@ -1,12 +1,14 @@
 // Draws the project map as SVG and handles its highlight. The generator decides lanes, columns, and links.
 // The SVG drawing is an approved exception: the design system has no map component. Each station shows
-// its details in the design system Tooltip.
+// its details in the design system Tooltip. A station is filled when its epic is done, shows an arc as long as
+// its progress while under way or blocked, and stays gray before it starts (PB-E03-T18).
 import { Card, CardContent } from "@fradelli/ui/card";
+import type { ColorSwatchColor } from "@fradelli/ui/color-swatch";
 import { cn } from "@fradelli/ui/cn";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@fradelli/ui/tooltip";
-import { useState } from "react";
-import type { Epic, ProjectMap as MapData } from "../data/types";
-import { STATUS_LABEL } from "../lib/roadmap";
+import { memo, useCallback, useMemo, useState, type CSSProperties } from "react";
+import type { Epic, ProjectMap as MapData, Status } from "../data/types";
+import { PROJECT_COLOR, STATUS_LABEL } from "../lib/roadmap";
 
 const GUTTER = 148;
 const SLOT = 152;
@@ -18,6 +20,57 @@ const RADIUS = 11;
 const LANE_COLORS = 8;
 
 type Point = { lane: number | null; x: number; y: number };
+
+// The tokens behind the design system palette names, the same ones ColorSwatch paints. Prerequisites have no
+// area, so their station takes the color of their project.
+const PALETTE_TOKEN: Record<ColorSwatchColor, string> = {
+  neutral: "var(--fd-color-muted-foreground)",
+  purple: "var(--fd-color-category-purple-solid)",
+  blue: "var(--fd-color-category-blue-solid)",
+  cyan: "var(--fd-color-category-cyan-solid)",
+  green: "var(--fd-color-category-green-solid)",
+  yellow: "var(--fd-color-category-yellow-solid)",
+  orange: "var(--fd-color-category-orange-solid)",
+  red: "var(--fd-color-category-red-solid)",
+  pink: "var(--fd-color-category-pink-solid)",
+  lilac: "var(--fd-primitive-color-lilac-400)",
+  sage: "var(--fd-primitive-color-sage-400)",
+  peach: "var(--fd-primitive-color-peach-400)",
+  sky: "var(--fd-primitive-color-sky-400)",
+  rose: "var(--fd-primitive-color-rose-400)",
+};
+
+// How a station draws its epic's status.
+type Stage = "done" | "under-way" | "blocked" | "not-started" | "cancelled";
+const STAGE: Record<Status, Stage> = {
+  DONE: "done",
+  IN_PROGRESS: "under-way",
+  BLOCKED: "blocked",
+  PLANNED: "not-started",
+  READY: "not-started",
+  CANCELLED: "cancelled",
+};
+
+// The ring, the fill, and the progress arc of one station.
+function StationMark({ stage, progress, x, y }: { stage: Stage; progress: number; x: number; y: number }) {
+  const arc = stage === "under-way" || stage === "blocked";
+  return (
+    <>
+      <circle className={`map-ring stage-${stage}`} cx={x} cy={y} r={RADIUS} />
+      {arc && progress > 0 ? (
+        <circle
+          className={`map-arc stage-${stage}`}
+          cx={x}
+          cy={y}
+          r={RADIUS}
+          pathLength={100}
+          strokeDasharray={`${Math.round(progress * 100)} 100`}
+          transform={`rotate(-90 ${x} ${y})`}
+        />
+      ) : null}
+    </>
+  );
+}
 
 // Breaks a title into at most `limit` lines of about `width` characters.
 function wrap(text: string, width: number, limit: number): string[] {
@@ -101,6 +154,54 @@ function related(map: MapData, id: string | null, prerequisites: Set<string>) {
   return { links, nodes };
 }
 
+type StationProps = {
+  id: string;
+  point: Point;
+  title: string;
+  status: Epic["status"];
+  progress: number;
+  color?: string;
+  label: string[];
+  on: boolean;
+  onPoint: (id: string) => void;
+  onFocusChange: (id: string, focused: boolean) => void;
+};
+
+// One station with its tooltip. Memoized, so a hover renders again only the stations whose highlight changes.
+const Station = memo(function Station({ id, point, title, status, progress, color, label, on, onPoint, onFocusChange }: StationProps) {
+  return (
+    <Tooltip>
+      <TooltipTrigger
+        render={
+          <a
+            id={`map-${id}`}
+            className={cn("map-node fd-focus-managed", point.lane === null ? "prerequisite" : `lane-${point.lane % LANE_COLORS}`, on && "on")}
+            href={`#/epic/${id}`}
+            style={color ? ({ "--lane": color } as CSSProperties) : undefined}
+            aria-label={label.join(". ")}
+            onPointerEnter={() => onPoint(id)}
+            onFocus={() => onFocusChange(id, true)}
+            onBlur={() => onFocusChange(id, false)}
+          />
+        }
+      >
+        <StationMark stage={STAGE[status]} progress={progress} x={point.x} y={point.y} />
+        <text className="map-id" x={point.x} y={point.y + 28}>
+          {id}
+        </text>
+        <TextLines lines={wrap(title.replaceAll("`", ""), 23, 2)} x={point.x} y={point.y + 43} className="map-title" />
+      </TooltipTrigger>
+      <TooltipContent>
+        <span className="flex flex-col gap-0.5">
+          {label.map((line) => (
+            <span key={line}>{line}</span>
+          ))}
+        </span>
+      </TooltipContent>
+    </Tooltip>
+  );
+});
+
 export function ProjectMap({
   map,
   epicsById,
@@ -112,13 +213,43 @@ export function ProjectMap({
 }) {
   const [pointed, setPointed] = useState<string | null>(null);
   const [focused, setFocused] = useState<string | null>(null);
-  const { bandTop, columns, height, nodes, width } = layout(map);
-  const prerequisites = new Set(map.prerequisites.map((item) => item.epic));
-  const phaseName = new Map(
-    [...map.stations, ...map.prerequisites].map((item) => [item.epic, map.phases.find((phase) => phase.id === item.phase)?.name ?? ""]),
+  const { bandTop, columns, height, nodes, width } = useMemo(() => layout(map), [map]);
+  const prerequisites = useMemo(() => new Set(map.prerequisites.map((item) => item.epic)), [map]);
+  // Everything a station shows except its highlight; it changes only with the data, never on hover.
+  const stations = useMemo(() => {
+    const phaseName = new Map(
+      [...map.stations, ...map.prerequisites].map((item) => [item.epic, map.phases.find((phase) => phase.id === item.phase)?.name ?? ""]),
+    );
+    return [...map.stations, ...map.prerequisites].flatMap(({ epic: id }) => {
+      const point = nodes.get(id);
+      const epic = epicsById.get(id);
+      if (!point || !epic) return [];
+      const needs = map.links.filter((link) => link.to === id).map((link) => link.from);
+      const needed = map.links.filter((link) => link.from === id).map((link) => link.to);
+      const label = [
+        `${id} · ${epic.title}`,
+        STATUS_LABEL[epic.status],
+        epic.total ? `${Math.round(epic.progress * 100)}% of tasks done` : "no tasks yet",
+        phaseName.get(id) ?? "",
+        point.lane === null ? `prerequisite of ${projectName(epic.project)}` : map.lanes[point.lane],
+        needs.length ? `depends on ${needs.join(", ")}` : null,
+        needed.length ? `needed by ${needed.join(", ")}` : null,
+      ].filter((line): line is string => Boolean(line));
+      const color = point.lane === null ? PALETTE_TOKEN[PROJECT_COLOR[epic.project] ?? "neutral"] : undefined;
+      return [{ id, point, title: epic.title, status: epic.status, progress: epic.progress, color, label }];
+    });
+  }, [map, nodes, epicsById, projectName]);
+  const paths = useMemo(
+    () => map.links.map(({ from, to }) => {
+      const start = nodes.get(from);
+      const end = nodes.get(to);
+      return start && end ? linkPath(start, end) : null;
+    }),
+    [map, nodes],
   );
   const current = pointed ?? focused;
-  const on = related(map, current, prerequisites);
+  const on = useMemo(() => related(map, current, prerequisites), [map, current, prerequisites]);
+  const onFocusChange = useCallback((id: string, focus: boolean) => setFocused((value) => (focus ? id : value === id ? null : value)), []);
 
   return (
     <Card size="sm" surface="solid" className="mb-3 min-w-0">
@@ -159,67 +290,41 @@ export function ProjectMap({
               </g>
             );
           })}
-          {map.links.map(({ from, to }, position) => {
-            const start = nodes.get(from);
-            const end = nodes.get(to);
-            if (!start || !end) return null;
-            return (
-              <path
-                key={`${from}-${to}`}
-                className={cn("map-link", on.links.has(position) && "on")}
-                d={linkPath(start, end)}
-                markerEnd="url(#map-arrow)"
-              />
-            );
-          })}
-          {[...map.stations, ...map.prerequisites].map(({ epic: id }) => {
-            const point = nodes.get(id);
-            const epic = epicsById.get(id);
-            if (!point || !epic) return null;
-            const needs = map.links.filter((link) => link.to === id).map((link) => link.from);
-            const needed = map.links.filter((link) => link.from === id).map((link) => link.to);
-            const label = [
-              `${id} · ${epic.title}`,
-              STATUS_LABEL[epic.status],
-              phaseName.get(id) ?? "",
-              point.lane === null ? `prerequisite of ${projectName(epic.project)}` : map.lanes[point.lane],
-              needs.length ? `depends on ${needs.join(", ")}` : null,
-              needed.length ? `needed by ${needed.join(", ")}` : null,
-            ].filter((line): line is string => Boolean(line));
-            return (
-              <Tooltip key={id}>
-                <TooltipTrigger
-                  render={
-                    <a
-                      id={`map-${id}`}
-                      className={cn("map-node fd-focus-managed", point.lane === null ? "prerequisite" : `lane-${point.lane % LANE_COLORS}`, on.nodes.has(id) && "on")}
-                      href={`#/epic/${id}`}
-                      aria-label={label.join(". ")}
-                      onPointerEnter={() => setPointed(id)}
-                      onFocus={() => setFocused(id)}
-                      onBlur={() => setFocused((value) => (value === id ? null : value))}
-                    />
-                  }
-                >
-                  <circle className="map-ring" cx={point.x} cy={point.y} r={RADIUS} />
-                  <circle className={`map-dot dot-${epic.status}`} cx={point.x} cy={point.y} r={5} />
-                  <text className="map-id" x={point.x} y={point.y + 28}>
-                    {id}
-                  </text>
-                  <TextLines lines={wrap(epic.title.replaceAll("`", ""), 23, 2)} x={point.x} y={point.y + 43} className="map-title" />
-                </TooltipTrigger>
-                <TooltipContent>
-                  <span className="flex flex-col gap-0.5">
-                    {label.map((line) => (
-                      <span key={line}>{line}</span>
-                    ))}
-                  </span>
-                </TooltipContent>
-              </Tooltip>
-            );
-          })}
+          {map.links.map(({ from, to }, position) =>
+            paths[position] ? (
+              <path key={`${from}-${to}`} className={cn("map-link", on.links.has(position) && "on")} d={paths[position]} markerEnd="url(#map-arrow)" />
+            ) : null,
+          )}
+          {stations.map((station) => (
+            <Station key={station.id} {...station} on={on.nodes.has(station.id)} onPoint={setPointed} onFocusChange={onFocusChange} />
+          ))}
         </svg>
       </CardContent>
     </Card>
+  );
+}
+
+const LEGEND: { stage: Stage; progress: number; label: string }[] = [
+  { stage: "done", progress: 1, label: "Done" },
+  { stage: "under-way", progress: 0.6, label: "In progress, arc = share of tasks done" },
+  { stage: "blocked", progress: 0.3, label: "Blocked" },
+  { stage: "not-started", progress: 0, label: "Planned or ready" },
+  { stage: "cancelled", progress: 0, label: "Cancelled" },
+];
+
+// The shapes the map draws, in the color of the first area. Prerequisites take the color of their project.
+export function MapLegend() {
+  return (
+    <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground" aria-label="Map legend">
+      {LEGEND.map(({ stage, progress, label }) => (
+        <li key={stage} className="inline-flex items-center gap-1.5">
+          <svg className="map-legend lane-0" width={28} height={28} viewBox="0 0 28 28" aria-hidden="true">
+            <StationMark stage={stage} progress={progress} x={14} y={14} />
+          </svg>
+          {label}
+        </li>
+      ))}
+      <li className="inline-flex items-center">Color: the area, or the project of a prerequisite</li>
+    </ul>
   );
 }
