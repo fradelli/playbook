@@ -6,7 +6,7 @@ Application validated locally, in preview, and in production, with access by inv
 ## Order
 | Task    | Depends on       | Outcome                                                          |
 | ------- | ---------------- | ------------------------------------------------------------------ |
-| KZ-E08-T01 | KZ-E06-T05, KZ-E07-T05, KZ-E15-T07, KZ-E15-T08, KZ-E13-T02 | Preview published                                                  |
+| KZ-E08-T01 | KZ-E06-T05, KZ-E07-T05, KZ-E15-T07, KZ-E15-T08             | Preview published                                                  |
 | KZ-E08-T02 | KZ-E08-T01          | Access control and integrity boundaries validated in preview |
 | KZ-E08-T03 | KZ-E08-T02, KZ-E05-T05 | Production prepared                                                 |
 | KZ-E08-T04 | KZ-E08-T03, KZ-E08-T06 | Operations and rollback validated                                      |
