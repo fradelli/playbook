@@ -180,7 +180,7 @@
 .map-hit {
   fill: transparent;
 }
-/* Station by status (PB-E03-T18): filled when done, an arc of progress while under way or blocked, gray before it
+/* Station by status (PB-E03-T18): a full ring and a center dot when done, an arc of progress while under way or blocked, gray before it
    starts. --lane is the area color, or the project color of a prerequisite. */
 .map-ring {
   fill: var(--fd-color-surface);
@@ -188,9 +188,11 @@
   stroke-width: 1.5;
 }
 .map-ring.stage-done {
-  fill: var(--lane, var(--fd-color-muted-foreground));
   stroke: var(--lane, var(--fd-color-muted-foreground));
   stroke-width: 3;
+}
+.map-dot {
+  fill: var(--lane, var(--fd-color-muted-foreground));
 }
 .map-ring.stage-under-way,
 .map-ring.stage-blocked {

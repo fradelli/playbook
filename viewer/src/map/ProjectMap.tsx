@@ -1,6 +1,6 @@
 // Draws the project map as SVG and handles its highlight. The generator decides lanes, columns, and links.
 // The SVG drawing is an approved exception: the design system has no map component. Each station shows
-// its details in the design system Tooltip. A station is filled when its epic is done, shows an arc as long as
+// its details in the design system Tooltip. A station has a full ring and a center dot when its epic is done, shows an arc as long as
 // its progress while under way or blocked, and stays gray before it starts (PB-E03-T18).
 import { Card, CardContent } from "@fradelli/ui/card";
 import type { ColorSwatchColor } from "@fradelli/ui/color-swatch";
@@ -59,6 +59,7 @@ function StationMark({ stage, progress, x, y }: { stage: Stage; progress: number
   return (
     <>
       <circle className={`map-ring stage-${stage}`} cx={x} cy={y} r={RADIUS} />
+      {stage === "done" ? <circle className="map-dot" cx={x} cy={y} r={5} /> : null}
       {arc && progress > 0 ? (
         <circle
           className={`map-arc stage-${stage}`}
