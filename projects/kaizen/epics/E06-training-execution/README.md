@@ -32,7 +32,7 @@ The day's workout, preparation, mobility, or rest can be viewed and recorded in 
 | KZ-E06-T24 | KZ-E06-T12, KZ-E06-T19 | Selectable warm-up and safe rescheduling |
 | KZ-E06-T25 | KZ-E06-T24 | Add and edit modals with local drafts |
 | KZ-E06-T27 | — | Completion checkbox for external activities on any past date |
-| KZ-E06-T28 | — | Plans list, plan page, and workout start from a plan |
+| KZ-E06-T28 | — | Plans list, plan and workout pages, and workout start |
 | KZ-E06-T29 | KZ-E06-T28 | Create and edit training plans |
 
 Tasks KZ-E06-T06 to KZ-E06-T22 are a complementary round. None starts

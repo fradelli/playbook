@@ -10,7 +10,7 @@ depends_on: []
 
 ## Objective
 
-Add a "Planos" entry to the main navigation. It opens a list of the workspace's training plans. Each plan opens on its own read-only page, and a workout of the active plan can be started from it, entering today's schedule at the nearest quarter hour.
+Add a "Planos" entry to the main navigation. It opens a list of the workspace's training plans. Each plan opens on its own read-only page, each workout of a plan opens on its own page, and a workout of the active plan can be started from there, entering today's schedule at the nearest quarter hour.
 
 ## Context
 
@@ -28,6 +28,8 @@ Made by the owner on 2026-12-04:
 
 - The Plans page comes before Diet, so the app is usable sooner. Priority `P1`.
 - The page lists plans, each plan opens on its own page, and a workout can be started from it, all in this task.
+- Clicking a workout card on the plan page opens that workout's page, with its exercises and "Iniciar treino".
+- Warm-ups open on their own page too, but start only with a workout, chosen in the warm-up dialog.
 - A started workout that was not on today's schedule is added to today with its start at the nearest quarter hour: 10:07 becomes 10:00 and 10:08 becomes 10:15.
 - Starting opens a short dialog with the suggested warm-up, which can be changed or removed, and the "Iniciar" button.
 - When the same workout is already on today's schedule and not completed, starting opens that workout instead of creating another.
@@ -57,8 +59,9 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer` (`f2ef474`).
 
 - The main navigation shows a third icon, "Planos", with a tooltip and `aria-current` on `/plans` and its subpaths. The mobile bar has three columns.
 - `/plans` lists the imported plans, the active one first, each with its name or ID, version, workout count, state ("Ativo" or "Disponível"), and "Abrir". Without any plan, it shows an empty state and no create button until KZ-E06-T29.
-- `/plans/[planId]` shows the plan read-only: each workout with duration, intensity, and notes, then its exercises in order with block, sets, prescribed text, rest, and notes. An unknown ID shows the not-found page.
-- Each main workout of the active plan has "Iniciar treino". Warm-ups and workouts of plans that are not active have no start action.
+- `/plans/[planId]` shows the plan read-only as workout cards, main workouts first and then warm-ups. Each card shows name, duration, intensity, exercise count, and a warm-up tag when it applies, and the whole card opens the workout page.
+- `/plans/[planId]/[sessionId]` shows the workout read-only: duration, intensity, and notes, then its exercises in order with block, sets, prescribed text, rest, and notes, and a link back to the plan. An unknown plan or workout ID shows the not-found page.
+- The workout page of a main workout of the active plan has "Iniciar treino". Warm-up pages and workouts of plans that are not active have no start action.
 - When that workout is on today's schedule and not completed, "Iniciar treino" opens it in the executor, without a dialog.
 - Otherwise the dialog shows the suggested warm-up, a list to change it, and "Sem aquecimento". "Iniciar" adds the workout to today with start at the nearest quarter hour and end at start plus the workout duration rounded up to the quarter hour, then opens the executor already started.
 - Closing the dialog adds nothing. Repeating "Iniciar" after a lost response does not add a second workout.
@@ -67,20 +70,20 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer` (`f2ef474`).
 
 ## Deliverables
 
-- `src/app/plans/page.tsx` and `src/app/plans/[planId]/page.tsx`, Server Components.
+- `src/app/plans/page.tsx`, `src/app/plans/[planId]/page.tsx`, and `src/app/plans/[planId]/[sessionId]/page.tsx`, Server Components.
 - A list query and a read-by-ID query for plans, following the feature layers.
-- A read-only plan view and a start dialog under `src/features/training/ui/`.
+- A plan view with workout cards, a read-only workout view, and a start dialog under `src/features/training/ui/`.
 - A start use case and server action that reuse the add-activity path, with nearest-quarter-hour rounding, the already-scheduled check, and an idempotency key.
 - A "Planos" navigation item, with a label key and an icon per item and a three-column mobile bar.
 - `pt-BR` and `en` messages.
-- Unit tests for rounding, the list, the plan view, the start dialog, and the navigation, and PostgreSQL integration tests for starting a workout.
+- Unit tests for rounding, the list, the plan view, the workout view, the start dialog, and the navigation, and PostgreSQL integration tests for starting a workout.
 - A Kaizen `CHANGELOG.md` entry.
 
 ## Subtasks
 
 - [ ] Give each navigation item its own label key and icon, add "Planos", and use three columns on mobile.
 - [ ] Add the plan list and the read-by-ID queries.
-- [ ] Add `/plans` and `/plans/[planId]` with the read-only view and the empty state.
+- [ ] Add `/plans` with the empty state, `/plans/[planId]` with clickable workout cards, and `/plans/[planId]/[sessionId]` with the read-only workout.
 - [ ] Add nearest-quarter-hour rounding with tests.
 - [ ] Add the start use case and server action: open an already-scheduled workout, or add one to today with the chosen warm-up, idempotently.
 - [ ] Add the start dialog and open the executor already started.
@@ -91,10 +94,11 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer` (`f2ef474`).
 
 - `pnpm run ci` passes, including PostgreSQL integrations and build.
 - Unit tests prove that 10:07 rounds to 10:00, 10:08 to 10:15, and 23:53 stays on the same date.
-- Unit tests render the list with the active plan first, the plan view with main workouts before warm-ups, and the empty state.
+- Unit tests render the list with the active plan first, the plan view with main workouts before warm-ups and each card linking to its workout page, the workout view with "Iniciar treino" only for a main workout of the active plan, and the empty state.
 - Integration tests: starting a workout not on today's schedule adds one activity with the rounded start and the chosen warm-up. Starting a workout already scheduled today adds nothing and returns that activity. Repeating the same request adds nothing.
 - Manual journey on a throwaway local database with the imported plans, on desktop and mobile:
   - Open "Planos", see four plans with the active one first, and open each.
+  - Click a workout card and a warm-up card, and see each one's exercises on its own page.
   - Start a workout that is not scheduled today, change the warm-up, and see the executor started and the workout in today's schedule at the nearest quarter hour.
   - Start the workout that is scheduled today and land on it, with no duplicate in the schedule.
   - Close the dialog without starting and see nothing added.
@@ -102,7 +106,7 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer` (`f2ef474`).
 ## Acceptance criteria
 
 - [ ] The main navigation has a "Planos" entry that opens the list of plans, with the active plan first.
-- [ ] Opening a plan shows every workout and exercise, main workouts before warm-ups, read-only.
+- [ ] Opening a plan shows every workout, main workouts before warm-ups, and clicking a workout card opens its page with every exercise, read-only.
 - [ ] Starting a workout not on today's schedule adds it to today at the nearest quarter hour, with the chosen warm-up, and opens the executor already started.
 - [ ] Starting a workout already scheduled today and not completed opens that workout and adds nothing.
 - [ ] Plans that are not active and warm-ups offer no start action, and no page offers to edit a plan.
