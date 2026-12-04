@@ -22,6 +22,7 @@ Connect the project to Vercel and publish a verifiable preview without promoting
 - `prisma/migrations/`: migrations applied before the deploy.
 - `src/app/`: application under test.
 - `tests/e2e/`: smoke tests.
+- `src/components/shared/app-shell/components/`: the install hint of KZ-E13-T02, checked on the preview.
 
 ## Deliverables
 
@@ -39,11 +40,13 @@ Connect the project to Vercel and publish a verifiable preview without promoting
 - [ ] Connect the preview to the API preview.
 - [ ] Run a sign-in, read, and mutation smoke test with an invited test account.
 - [ ] Document promotion and failure diagnosis.
+- [ ] Run the install checks deferred by KZ-E13-T02 on the preview.
 
 ## Validation
 
 - The smoke test (sign-in, read, and mutation with an invited test account) passes at the preview address.
 - `git grep` finds no secret value in the repository.
+- Deferred by KZ-E13-T02, only when KZ-E13-T02 (P3) is done: Chrome DevTools Application > Manifest shows no installability error; on an Android phone, Chrome fires `beforeinstallprompt` and the card's "Install" button opens the native dialog; on an iPhone, Safari shows the Share steps; the installed icon opens Kaizen without the browser bar and without the card; at 390 and 320 px the card covers neither the bottom navigation nor dialog actions. If Chrome does not fire the event, record it for KZ-E14-T03.
 
 ## Acceptance criteria
 
