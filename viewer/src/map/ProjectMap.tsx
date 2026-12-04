@@ -177,7 +177,7 @@ const Station = memo(function Station({ id, point, title, status, progress, colo
         render={
           <a
             id={`map-${id}`}
-            className={cn("map-node fd-focus-managed", point.lane === null ? "prerequisite" : `lane-${point.lane % LANE_COLORS}`, on && "on")}
+            className={cn("map-node fd-focus-managed", point.lane !== null && `lane-${point.lane % LANE_COLORS}`, on && "on")}
             href={`#/epic/${id}`}
             style={color ? ({ "--lane": color } as CSSProperties) : undefined}
             aria-label={label.join(". ")}

@@ -133,7 +133,6 @@
 
 .map {
   display: block;
-  --status-planned: var(--fd-color-muted-foreground);
 }
 /* The outline keeps a label readable where an arrow crosses it. */
 .map text {
