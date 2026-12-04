@@ -12,6 +12,7 @@ import { parseRoute, tabOf, useHash } from "./lib/route";
 import { DocumentPage, DocumentsPage } from "./pages/Documents";
 import { EpicPage } from "./pages/Epic";
 import { KanbanPage } from "./pages/Kanban";
+import { GraphPage } from "./pages/Graph";
 import { MapPage } from "./pages/Map";
 import { MatrixPage } from "./pages/Matrix";
 import { NotFound } from "./pages/NotFound";
@@ -41,6 +42,7 @@ const PAGES: Record<string, () => ReactNode> = {
   matrix: MatrixPage,
   kanban: KanbanPage,
   map: MapPage,
+  graph: GraphPage,
   task: TaskPage,
   docs: DocumentsPage,
   doc: DocumentPage,

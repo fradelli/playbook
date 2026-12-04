@@ -234,6 +234,7 @@ function TaskDetails({ task }: { task: Task }) {
       </Part>
 
       <Part id="panel-dependencies" title="Task dependencies">
+        <Button asChild variant="outline" className="self-start"><a href={`#/graph?focus=${encodeURIComponent(task.id)}`}>Inspect dependency graph</a></Button>
         {task.dependsOn.length ? (
           <div className="flex flex-wrap items-center gap-1">{task.dependsOn.map(chip)}</div>
         ) : (
@@ -327,7 +328,7 @@ export function TaskPanel({ taskId, onClose }: { taskId: string | null; onClose:
               <Alert variant="warning">
                 <AlertTitle>Task not found</AlertTitle>
                 <AlertDescription>
-                  The task was removed or renamed in the roadmap files after it was selected. Close the panel to go back to the home.
+                  The task was removed or renamed in the roadmap files after it was selected. Close the panel to return to the current view.
                 </AlertDescription>
               </Alert>
               <SheetClose asChild>

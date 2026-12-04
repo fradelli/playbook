@@ -16,11 +16,12 @@ The maintainer can inspect task prerequisites and dependents without losing the 
 
 - 2026-11-30, maintainer: Codex implements this delivery sequence; other work remains assigned to Claude.
 - 2026-12-03, maintainer: Claude delivers PB-E03-T12, PB-E03-T13, and PB-E03-T14 instead of Codex.
+- 2026-12-04, maintainer: Fradelli on Codex executes this task in the current session.
 
 ## Inputs
 
 - `docs/decisions/roadmap-visual-map.md` — 5. Task panel and graph.
-- `viewer/map.js` — current integration boundary.
+- `viewer/src/App.tsx`, `viewer/src/components/TaskPanel.tsx`, and `viewer/src/lib/route.ts` — React navigation and task selection boundaries.
 
 ## Deliverables
 
