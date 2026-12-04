@@ -28,6 +28,7 @@ The maintainer reads from the project map which epics are done, which are under 
   - `CANCELLED`: a dashed gray ring.
   - Prerequisites, which have no area, use the color of their project. The center status dot is removed. The tooltip and the accessible name keep the status and add the share of done tasks. The map shows its own legend of these shapes.
 - 2026-12-04, maintainer: keyboard focus marks the station ID instead of painting the ring, so the ring keeps the progress arc.
+- 2026-12-04, maintainer: the arc follows the done tasks, not only the epic status. A planned, ready, or in-progress epic with at least one done task shows the arc of its progress, and only an epic with no done task, and not in progress, stays gray. Several epics keep `READY` or `PLANNED` while their tasks advance, for example KZ-E10 at 80%.
 
 ## Inputs
 
@@ -54,11 +55,11 @@ The maintainer reads from the project map which epics are done, which are under 
 ## Validation
 
 - `npm run roadmap:check`, `npm test`, and `git diff --check` pass, and `npm run typecheck` and `npm run build` pass in `viewer`.
-- Browser on the Kaizen map, the only project with a map: a done, an in-progress, a ready, and a planned epic each show the encoding of Decisions, and the legend shows the blocked arc in lilac. Pointer and keyboard highlight still work. At 390 px the map scrolls inside its card and the page does not scroll sideways.
+- Browser on the Kaizen map, the only project with a map: a done epic, an in-progress epic, a ready epic with done tasks, and a planned epic without them each show the encoding of Decisions, and the legend shows the blocked arc in lilac. Pointer and keyboard highlight still work. At 390 px the map scrolls inside its card and the page does not scroll sideways.
 
 ## Acceptance criteria
 
-- [ ] Done epics are filled, epics under way or blocked show an arc as long as their progress, and epics not started have no color.
+- [ ] Done epics are filled, epics in progress, blocked, or with a done task show an arc as long as their progress, and epics with no done task have no color.
 - [ ] Prerequisites take the color of their project, and no station keeps the center status dot.
 - [ ] The tooltip and the accessible name of each station give its status and share of done tasks.
 - [ ] The map legend names every shape the map draws.

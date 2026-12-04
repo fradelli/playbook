@@ -40,16 +40,15 @@ const PALETTE_TOKEN: Record<ColorSwatchColor, string> = {
   rose: "var(--fd-primitive-color-rose-400)",
 };
 
-// How a station draws its epic's status.
+// How a station draws its epic. Done, blocked, and cancelled follow the epic status. Any other epic counts as under way
+// once it is in progress or has a done task, because an epic status can lag behind its tasks.
 type Stage = "done" | "under-way" | "blocked" | "not-started" | "cancelled";
-const STAGE: Record<Status, Stage> = {
-  DONE: "done",
-  IN_PROGRESS: "under-way",
-  BLOCKED: "blocked",
-  PLANNED: "not-started",
-  READY: "not-started",
-  CANCELLED: "cancelled",
-};
+function stageOf(status: Status, progress: number): Stage {
+  if (status === "DONE") return "done";
+  if (status === "CANCELLED") return "cancelled";
+  if (status === "BLOCKED") return "blocked";
+  return status === "IN_PROGRESS" || progress > 0 ? "under-way" : "not-started";
+}
 
 // The ring, the fill, and the progress arc of one station.
 function StationMark({ stage, progress, x, y }: { stage: Stage; progress: number; x: number; y: number }) {
@@ -185,7 +184,7 @@ const Station = memo(function Station({ id, point, title, status, progress, colo
           />
         }
       >
-        <StationMark stage={STAGE[status]} progress={progress} x={point.x} y={point.y} />
+        <StationMark stage={stageOf(status, progress)} progress={progress} x={point.x} y={point.y} />
         <text className="map-id" x={point.x} y={point.y + 28}>
           {id}
         </text>
@@ -306,9 +305,9 @@ export function ProjectMap({
 
 const LEGEND: { stage: Stage; progress: number; label: string }[] = [
   { stage: "done", progress: 1, label: "Done" },
-  { stage: "under-way", progress: 0.6, label: "In progress, arc = share of tasks done" },
+  { stage: "under-way", progress: 0.6, label: "Under way, arc = share of tasks done" },
   { stage: "blocked", progress: 0.3, label: "Blocked" },
-  { stage: "not-started", progress: 0, label: "Planned or ready" },
+  { stage: "not-started", progress: 0, label: "No task done yet" },
   { stage: "cancelled", progress: 0, label: "Cancelled" },
 ];
 
