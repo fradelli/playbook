@@ -17,12 +17,14 @@ const FILE_CODE = /^(?:projects|standards|templates)\/\S+$/;
 
 function useResolver(fromPath: string): { resolve: Resolve; codeLink: (text: string) => string | null } {
   const { data, index, route } = useRoadmapContext();
+  // Only the page path, not the whole route: following an anchor of the same page must not parse the document again.
+  const page = route.raw;
   return useMemo(() => {
     const base = fromPath.split("/").slice(0, -1).join("/");
     const resolve: Resolve = (href) => {
       if (/^[a-z][a-z0-9+.-]*:/i.test(href)) return { href, external: true };
       const [rawPath, anchor] = href.split("#");
-      if (!rawPath) return { href: anchorHref(route, anchor ?? "") };
+      if (!rawPath) return { href: anchorHref(page, anchor ?? "") };
       let decoded = rawPath;
       try {
         decoded = decodeURI(rawPath);
@@ -36,7 +38,7 @@ function useResolver(fromPath: string): { resolve: Resolve; codeLink: (text: str
     // Inline code naming a playbook file links to its page; paths of other repositories stay text.
     const codeLink = (text: string) => (FILE_CODE.test(text) ? routeFor(index, text.replace(/[.,;:]$/, "")) : null);
     return { resolve, codeLink };
-  }, [data, index, route, fromPath]);
+  }, [data, index, page, fromPath]);
 }
 
 type Tools = { resolve: Resolve; codeLink: (text: string) => string | null };

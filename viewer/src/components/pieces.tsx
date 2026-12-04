@@ -67,8 +67,29 @@ export function PriorityMark({ task, show = "all" }: { task: Task; show?: "all" 
   );
 }
 
-// A task ID that links to its page, or to `href`; pointing at or focusing it shows the details in a Tooltip.
-// The ID is neutral: the status shows as a StatusBadge where there is room, and in the Tooltip everywhere.
+// One Tooltip for every TaskChip inside it. Each chip is a trigger that passes its lines as the payload, so a page
+// with hundreds of chips, such as the matrix, mounts one tooltip instead of one per chip. App wraps every page in it.
+export function TaskTooltips({ children }: { children: ReactNode }) {
+  return (
+    <Tooltip>
+      {({ payload }) => (
+        <>
+          {children}
+          <TooltipContent>
+            <span className="flex flex-col gap-0.5">
+              {((payload as string[] | undefined) ?? []).map((line) => (
+                <span key={line}>{line}</span>
+              ))}
+            </span>
+          </TooltipContent>
+        </>
+      )}
+    </Tooltip>
+  );
+}
+
+// A task ID that links to its page, or to `href`; pointing at or focusing it shows the details in the TaskTooltips
+// tooltip. The ID is neutral: the status shows as a StatusBadge where there is room, and in the tooltip everywhere.
 export function TaskChip({ task, from, href }: { task: Task; from?: string; href?: string }) {
   const roadmap = useRoadmapContext();
   const other = from && from.slice(0, 3) !== task.id.slice(0, 3);
@@ -86,24 +107,16 @@ export function TaskChip({ task, from, href }: { task: Task; from?: string; href
   );
   return (
     <span className="inline-flex items-center gap-1">
-      <Tooltip>
-        <TooltipTrigger
-          render={(props) => (
-            <Badge asChild variant="outline" className={className}>
-              <a {...props} href={href ?? `#/task/${task.id}`} aria-label={details.join(". ")} />
-            </Badge>
-          )}
-        >
-          {task.id}
-        </TooltipTrigger>
-        <TooltipContent>
-          <span className="flex flex-col gap-0.5">
-            {details.map((line) => (
-              <span key={line}>{line}</span>
-            ))}
-          </span>
-        </TooltipContent>
-      </Tooltip>
+      <TooltipTrigger
+        payload={details}
+        render={(props) => (
+          <Badge asChild variant="outline" className={className}>
+            <a {...props} href={href ?? `#/task/${task.id}`} aria-label={details.join(". ")} />
+          </Badge>
+        )}
+      >
+        {task.id}
+      </TooltipTrigger>
       <PriorityMark task={task} show="badge" />
     </span>
   );
