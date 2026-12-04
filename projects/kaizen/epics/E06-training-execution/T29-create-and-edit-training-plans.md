@@ -37,12 +37,12 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer` (`94302c7`).
 - `docs/architecture/TARGET-ARCHITECTURE.md`: layer boundaries.
 - `prisma/models/workout-plans.prisma` and `prisma/migrations/20261117010000_workout_plan_prescriptions/migration.sql`: the started persistence.
 - `src/features/training/domain/workout-prescription.ts` and `workout-prescription.test.ts`: measure and set rules.
-- `src/app/plans/page.tsx` and the plan view from KZ-E06-T28.
+- `src/app/plans/page.tsx`, `src/app/plans/[planId]/page.tsx`, and the plan view from KZ-E06-T28.
 - `messages/pt-BR.json` and `messages/en.json`.
 
 ## Expected behavior
 
-- `/plans` lists the active plan first, then the other available plans, each with name, workout count, state, and "Abrir". An empty list shows "Criar plano".
+- The `/plans` list from KZ-E06-T28 includes the created plans and shows "Criar plano", also when it is empty.
 - "Criar plano" opens the editor focused on the plan name. The first save creates an available, inactive plan and returns its permanent address.
 - The editor adds workouts, blocks, exercises from the catalog, and sets with type, dose, load, and rest. Items move up and down by keyboard.
 - "Salvar plano" publishes the whole composition in one transaction. Repeating a lost save returns the same plan. A concurrent edit keeps the inputs and offers the new version.
@@ -54,7 +54,7 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer` (`94302c7`).
 
 - Migration and seed checked on an empty PostgreSQL database, with the imported plan readable as a plan.
 - Use cases and Server Actions for create, edit, and read by ID, with an idempotency key, an expected revision, and the workspace resolved on the server.
-- `/plans` list, `/plans/new`, and `/plans/[planId]` in reading and editing modes.
+- `/plans/new`, and an editing mode on `/plans/[planId]`.
 - `pt-BR` and `en` messages.
 - Unit tests for the rules and the editor, and PostgreSQL integration tests for atomic save, idempotency, and concurrency.
 - A Kaizen `CHANGELOG.md` entry.

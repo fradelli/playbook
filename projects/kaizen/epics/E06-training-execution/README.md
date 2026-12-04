@@ -32,7 +32,7 @@ The day's workout, preparation, mobility, or rest can be viewed and recorded in 
 | KZ-E06-T24 | KZ-E06-T12, KZ-E06-T19 | Selectable warm-up and safe rescheduling |
 | KZ-E06-T25 | KZ-E06-T24 | Add and edit modals with local drafts |
 | KZ-E06-T27 | — | Completion checkbox for external activities on any past date |
-| KZ-E06-T28 | — | Read-only Plans page for the active plan |
+| KZ-E06-T28 | — | Plans list, plan page, and workout start from a plan |
 | KZ-E06-T29 | KZ-E06-T28 | Create and edit training plans |
 
 Tasks KZ-E06-T06 to KZ-E06-T22 are a complementary round. None starts
@@ -54,9 +54,9 @@ unblocks the retrospective manual validation of KZ-E06-T23. KZ-E06-T14 still dep
 remain necessary to close the epic; combined blocks and progression
 were not automatically promoted to priority.
 
-On 2026-12-04, the owner put the Plans page before Diet: KZ-E06-T28 adds a
-read-only "Planos" page to the navigation, then KZ-E06-T29 adds creating and
-editing plans. Both are `P1`.
+On 2026-12-04, the owner put the Plans page before Diet: KZ-E06-T28 adds "Planos"
+to the navigation, with a plan list, a read-only page per plan, and starting a
+workout from it. KZ-E06-T29 then adds creating and editing plans. Both are `P1`.
 
 1. KZ-E06-T11 decides the day's rules before expanding the schedule.
 2. After the user reviews the roadmap changes, KZ-E06-T17 only resets
