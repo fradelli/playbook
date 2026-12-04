@@ -325,7 +325,7 @@ export function MapLegend() {
     <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground" aria-label="Map legend">
       {LEGEND.map(({ stage, progress, label }) => (
         <li key={stage} className="inline-flex items-center gap-1.5">
-          <svg className="map-legend lane-0" width={28} height={28} viewBox="0 0 28 28" aria-hidden="true">
+          <svg className="lane-0" width={28} height={28} viewBox="0 0 28 28" aria-hidden="true">
             <StationMark stage={stage} progress={progress} x={14} y={14} />
           </svg>
           {label}

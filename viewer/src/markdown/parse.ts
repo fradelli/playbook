@@ -25,7 +25,7 @@ export type Block =
 export type Heading = { id: string; level: number; text: string };
 export type Document = { blocks: Block[]; headings: Heading[] };
 
-export function slug(text: string): string {
+function slug(text: string): string {
   return text
     .toLowerCase()
     .replace(/<[^>]+>/g, "")
@@ -78,7 +78,7 @@ export function parseInline(text: string): Inline[] {
 }
 
 // The plain text of inline content, for headings in the table of contents.
-export function plainText(content: Inline[]): string {
+function plainText(content: Inline[]): string {
   return content.map((node) => ("text" in node ? node.text : plainText(node.children))).join("");
 }
 

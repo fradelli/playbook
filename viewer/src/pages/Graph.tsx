@@ -6,7 +6,7 @@ import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle }
 import { ZoomIn, ZoomOut } from "@fradelli/ui/lucide-icons";
 import { Fragment, useMemo, useRef, useState } from "react";
 import { FilterCard, SelectField } from "../components/FilterBar";
-import { EmptyNote, PageHeader, RoadmapStatus, StatusLegend, TextLink, Title } from "../components/pieces";
+import { EmptyNote, PageHeader, RoadmapStatus, TextLink, Title } from "../components/pieces";
 import { TaskPanel } from "../components/TaskPanel";
 import { dependencyGraph } from "../graph/dependencies";
 import { useRoadmapContext } from "../lib/context";
@@ -275,7 +275,6 @@ export function GraphPage() {
               ))}
             </ItemGroup>
           </section>
-          <StatusLegend />
         </>
       )}
       <TaskPanel taskId={selected} onClose={() => replaceQuery(route, { task: "" })} fallbackFocus={() => document.getElementById("graph-focus")?.focus()} />

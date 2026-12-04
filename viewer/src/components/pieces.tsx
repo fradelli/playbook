@@ -148,20 +148,6 @@ export function StatusBar({ counts, legend = true }: { counts: Counts; legend?: 
   );
 }
 
-export function StatusLegend() {
-  const { data } = useRoadmapContext();
-  return (
-    <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
-      {data.statusOrder.map((status) => (
-        <li key={status} className="inline-flex items-center gap-1.5">
-          <ColorSwatch color={STATUS_COLOR[status]} aria-hidden="true" />
-          {STATUS_LABEL[status]}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 // The project color before a project name. The name stays as text, so the swatch is decorative.
 export function ProjectMark({ project }: { project: string }) {
   return <ColorSwatch color={PROJECT_COLOR[project] ?? "neutral"} aria-hidden="true" />;
@@ -256,9 +242,9 @@ export function SectionTitle({ children }: { children: ReactNode }) {
 }
 
 // A standalone text link, such as a task title in a row.
-export function TextLink({ href, children, className }: { href: string; children: ReactNode; className?: string }) {
+export function TextLink({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <Button asChild variant="link" className={cn("inline h-auto min-w-0 shrink p-0 text-left break-words whitespace-normal text-foreground", className)}>
+    <Button asChild variant="link" className="inline h-auto min-w-0 shrink p-0 text-left break-words whitespace-normal text-foreground">
       <a href={href}>{children}</a>
     </Button>
   );
@@ -335,9 +321,9 @@ export function TaskRow({ task, aside, from }: { task: Task; aside?: ReactNode; 
   );
 }
 
-export function EmptyNote({ children, className }: { children: ReactNode; className?: string }) {
+export function EmptyNote({ children }: { children: ReactNode }) {
   return (
-    <Empty className={cn("gap-1 p-3", className)}>
+    <Empty className="gap-1 p-3">
       <EmptyDescription>{children}</EmptyDescription>
     </Empty>
   );

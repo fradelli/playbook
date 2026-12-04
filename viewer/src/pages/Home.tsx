@@ -74,9 +74,9 @@ const SECTIONS: { id: SectionId; title: string; description: ReactNode; empty: s
 const LIMIT = 5;
 const PRIORITIES = ["P0", "P1", "P2", "P3"];
 
-export type HomeFilters = { project: string; status: string; priority: string; query: string };
+type HomeFilters = { project: string; status: string; priority: string; query: string };
 
-export function homeFilters(query: URLSearchParams): HomeFilters {
+function homeFilters(query: URLSearchParams): HomeFilters {
   return {
     project: query.get("project") || "all",
     status: query.get("status") || "all",
