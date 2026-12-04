@@ -29,6 +29,7 @@ The maintainer reads from the project map which epics are done, which are under 
   - Prerequisites, which have no area, use the color of their project. The center status dot is removed. The tooltip and the accessible name keep the status and add the share of done tasks. The map shows its own legend of these shapes.
 - 2026-12-04, maintainer: keyboard focus marks the station ID instead of painting the ring, so the ring keeps the progress arc.
 - 2026-12-04, maintainer: the arc follows the done tasks, not only the epic status. A planned, ready, or in-progress epic with at least one done task shows the arc of its progress, and only an epic with no done task, and not in progress, stays gray. Several epics keep `READY` or `PLANNED` while their tasks advance, for example KZ-E10 at 80%.
+- 2026-12-04, maintainer: leaving a station with the pointer clears its highlight, instead of waiting until the pointer leaves the whole map. The whole station, ring, ID, and title, is one pointer target.
 
 ## Inputs
 
@@ -66,7 +67,7 @@ The maintainer reads from the project map which epics are done, which are under 
 
 ## Out of scope
 
-- The layout of lanes, phases, and links, and the highlight behavior.
+- The layout of lanes, phases, and links, and which epics a highlight includes.
 - Status colors and legends of the other pages.
 
 ## Result

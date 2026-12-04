@@ -18,6 +18,9 @@ const PREREQUISITE_ROW = 92;
 const MAX_PREREQUISITE_ROWS = 3;
 const RADIUS = 11;
 const LANE_COLORS = 8;
+// The pointer target of a station: its ring, ID, and two title lines, narrower than a slot so targets never overlap.
+const HIT_WIDTH = 136;
+const HIT_HEIGHT = 78;
 
 type Point = { lane: number | null; x: number; y: number };
 
@@ -162,12 +165,12 @@ type StationProps = {
   color?: string;
   label: string[];
   on: boolean;
-  onPoint: (id: string) => void;
+  onPointChange: (id: string, pointed: boolean) => void;
   onFocusChange: (id: string, focused: boolean) => void;
 };
 
 // One station with its tooltip. Memoized, so a hover renders again only the stations whose highlight changes.
-const Station = memo(function Station({ id, point, title, status, progress, color, label, on, onPoint, onFocusChange }: StationProps) {
+const Station = memo(function Station({ id, point, title, status, progress, color, label, on, onPointChange, onFocusChange }: StationProps) {
   return (
     <Tooltip>
       <TooltipTrigger
@@ -178,12 +181,15 @@ const Station = memo(function Station({ id, point, title, status, progress, colo
             href={`#/epic/${id}`}
             style={color ? ({ "--lane": color } as CSSProperties) : undefined}
             aria-label={label.join(". ")}
-            onPointerEnter={() => onPoint(id)}
+            onPointerEnter={() => onPointChange(id, true)}
+            onPointerLeave={() => onPointChange(id, false)}
             onFocus={() => onFocusChange(id, true)}
             onBlur={() => onFocusChange(id, false)}
           />
         }
       >
+        {/* The pointer target: the whole station, so moving from the ring to its title does not leave the epic. */}
+        <rect className="map-hit" x={point.x - HIT_WIDTH / 2} y={point.y - RADIUS - 4} width={HIT_WIDTH} height={HIT_HEIGHT} />
         <StationMark stage={stageOf(status, progress)} progress={progress} x={point.x} y={point.y} />
         <text className="map-id" x={point.x} y={point.y + 28}>
           {id}
@@ -248,6 +254,8 @@ export function ProjectMap({
   );
   const current = pointed ?? focused;
   const on = useMemo(() => related(map, current, prerequisites), [map, current, prerequisites]);
+  // Leaving or blurring a station clears the highlight only if no other station took it in between.
+  const onPointChange = useCallback((id: string, point: boolean) => setPointed((value) => (point ? id : value === id ? null : value)), []);
   const onFocusChange = useCallback((id: string, focus: boolean) => setFocused((value) => (focus ? id : value === id ? null : value)), []);
 
   return (
@@ -260,7 +268,6 @@ export function ProjectMap({
           viewBox={`0 0 ${width} ${height}`}
           role="group"
           aria-label="Epics by area and phase"
-          onPointerLeave={() => setPointed(null)}
         >
           <defs>
             <marker id="map-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
@@ -295,7 +302,7 @@ export function ProjectMap({
             ) : null,
           )}
           {stations.map((station) => (
-            <Station key={station.id} {...station} on={on.nodes.has(station.id)} onPoint={setPointed} onFocusChange={onFocusChange} />
+            <Station key={station.id} {...station} on={on.nodes.has(station.id)} onPointChange={onPointChange} onFocusChange={onFocusChange} />
           ))}
         </svg>
       </CardContent>
