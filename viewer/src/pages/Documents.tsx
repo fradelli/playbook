@@ -143,20 +143,21 @@ export function DocumentPage() {
             <CardTitle asChild><h2>How to invoke Fradelli</h2></CardTitle>
           </CardHeader>
           <CardContent>
-          <dl className="space-y-2 text-sm">
-            {document.usage.map(({ client, instruction, path: definition }) => (
-              <div key={client}>
-                <dt className="font-medium">{client}</dt>
-                <dd className="break-words">
-                  <code>{instruction}</code>
-                  {" "}
-                  <a href={definition === path ? editorHref(data, definition) : "#/doc/" + definition} className="underline underline-offset-4">
-                    Read {client} definition
-                  </a>
-                </dd>
-              </div>
-            ))}
-          </dl>
+            <ItemGroup className="gap-2">
+              {document.usage.map(({ client, instruction, path: definition }) => (
+                <Item key={client} role="listitem" variant="outline" size="sm">
+                  <ItemContent className="min-w-0">
+                    <ItemTitle className="text-sm">{client}</ItemTitle>
+                    <ItemDescription className="line-clamp-none break-words text-sm">
+                      <code>{instruction}</code>{" "}
+                      <TextLink href={definition === path ? editorHref(data, definition) : "#/doc/" + definition}>
+                        Read {client} definition
+                      </TextLink>
+                    </ItemDescription>
+                  </ItemContent>
+                </Item>
+              ))}
+            </ItemGroup>
           </CardContent>
         </Card>
       ) : null}

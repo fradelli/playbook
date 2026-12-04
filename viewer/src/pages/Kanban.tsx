@@ -1,8 +1,8 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@fradelli/ui/card";
+import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@fradelli/ui/card";
 import { cn } from "@fradelli/ui/cn";
 import { Item, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@fradelli/ui/item";
 import { FilterBar } from "../components/FilterBar";
-import { EmptyNote, PageHeader, PriorityMark, ProjectMark, RoadmapStatus, Title } from "../components/pieces";
+import { CountBadge, EmptyNote, PageHeader, PriorityMark, ProjectMark, RoadmapStatus, Title } from "../components/pieces";
 import type { Status } from "../data/types";
 import { applyFilters, useRoadmapContext } from "../lib/context";
 import { isFinal, STATUS_LABEL, waveLabel, wavesOf } from "../lib/roadmap";
@@ -34,12 +34,14 @@ export function KanbanPage() {
           return (
             <Card key={status} size="sm" surface="solid" className="min-h-40" aria-label={STATUS_LABEL[status]} role="region">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
+                <CardTitle>
                   <h2>
                     <RoadmapStatus status={status} />
                   </h2>
-                  <span className="ml-auto text-xs font-normal text-muted-foreground">{column.length}</span>
                 </CardTitle>
+                <CardAction>
+                  <CountBadge count={column.length} />
+                </CardAction>
               </CardHeader>
               <CardContent className="flex flex-col gap-3">
                 {column.length ? null : <EmptyNote>—</EmptyNote>}

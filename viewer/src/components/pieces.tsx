@@ -241,6 +241,16 @@ export function PageHeader({ crumbs, heading, info, children }: { crumbs: Crumb[
   );
 }
 
+// The number of tasks in a card, in the CardAction of its header.
+export function CountBadge({ count }: { count: number }) {
+  return (
+    <Badge variant="secondary" className="tabular-nums">
+      {count}
+      <span className="sr-only"> {count === 1 ? "task" : "tasks"}</span>
+    </Badge>
+  );
+}
+
 export function SectionTitle({ children }: { children: ReactNode }) {
   return <h2 className="mt-8 mb-3 font-heading text-lg font-semibold">{children}</h2>;
 }

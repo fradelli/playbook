@@ -2,7 +2,6 @@
 // start next, and what is waiting (docs/decisions/roadmap-visual-map.md, section 2). Membership and reasons
 // come from scripts/roadmap-home.mjs; this page only filters and draws them. Filters and the selected task
 // live in the URL. Selecting a task opens the task panel; it does not copy or start anything.
-import { Badge } from "@fradelli/ui/badge";
 import { Button } from "@fradelli/ui/button";
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@fradelli/ui/card";
 import { Item, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@fradelli/ui/item";
@@ -11,6 +10,7 @@ import { conditionLabel, ConditionText, Unknown } from "../components/conditions
 import { FilterCard, SearchField, SelectField } from "../components/FilterBar";
 import {
   ChipOrId,
+  CountBadge,
   EmptyNote,
   InfoTip,
   PageHeader,
@@ -205,10 +205,7 @@ function Section({ id, title, description, empty, tasks, roadmap, showProject }:
           <InfoTip label={`About ${title}`} text={description} />
         </CardTitle>
         <CardAction>
-          <Badge variant="secondary" className="tabular-nums">
-            {tasks.length}
-            <span className="sr-only"> {tasks.length === 1 ? "task" : "tasks"}</span>
-          </Badge>
+          <CountBadge count={tasks.length} />
         </CardAction>
       </CardHeader>
       <CardContent className="flex flex-col gap-2">
