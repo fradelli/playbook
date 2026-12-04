@@ -21,6 +21,7 @@ const TABS = [
   { id: "projects", href: "#/projects", label: "Projects" },
   { id: "matrix", href: "#/matrix", label: "Matrix" },
   { id: "kanban", href: "#/kanban", label: "Kanban" },
+  { id: "graph", href: "#/graph", label: "Dependencies" },
   { id: "map", href: "#/map", label: "Map" },
   { id: "docs", href: "#/docs", label: "Documents" },
 ];

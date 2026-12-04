@@ -258,3 +258,10 @@
   --lane: var(--fd-color-category-red-solid);
 }
 }
+
+/* SVG graph drawing shares the map exception; controls use design-system components. */
+.dependency-graph { color: var(--muted-foreground); font-size: 12px; }
+.dependency-graph rect { fill: var(--card); stroke: var(--border); stroke-width: 1.5; }
+.dependency-graph text { fill: var(--foreground); }
+.dependency-graph .graph-focus { stroke: var(--primary); stroke-width: 3; }
+.dependency-graph a:focus rect, .dependency-graph a:hover rect { stroke: var(--ring); stroke-width: 3; }
