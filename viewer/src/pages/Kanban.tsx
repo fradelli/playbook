@@ -4,9 +4,8 @@ import { Item, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@frade
 import { FilterBar } from "../components/FilterBar";
 import { EmptyNote, PageHeader, PriorityMark, ProjectMark, RoadmapStatus, Title } from "../components/pieces";
 import type { Status } from "../data/types";
-import { useRoadmapContext } from "../lib/context";
+import { applyFilters, useRoadmapContext } from "../lib/context";
 import { isFinal, STATUS_LABEL, waveLabel, wavesOf } from "../lib/roadmap";
-import { applyFilters } from "./Matrix";
 
 // Kanban columns put Blocked before In progress. The shared statusOrder (Matrix, status bar, legends) stays as the
 // generator sends it.

@@ -11,21 +11,8 @@ import {
 } from "@fradelli/ui/table";
 import { FilterBar } from "../components/FilterBar";
 import { PageHeader, RoadmapStatus, TaskChip } from "../components/pieces";
-import type { Task } from "../data/types";
-import type { Filters, Roadmap } from "../lib/context";
-import { inProject, useRoadmapContext } from "../lib/context";
-import { countStatuses, isFinal, matchesTask, percent, waveLabel, wavesOf } from "../lib/roadmap";
-
-export function applyFilters(roadmap: Roadmap, tasks: Task[], filters: Filters): Task[] {
-  return tasks.filter(
-    (task) =>
-      inProject(roadmap, task) &&
-      (filters.epic === "all" || task.epic === filters.epic) &&
-      matchesTask(task, filters.query) &&
-      (!filters.onlyReady || task.canStart) &&
-      (filters.showFinal || !isFinal(task.status)),
-  );
-}
+import { applyFilters, useRoadmapContext } from "../lib/context";
+import { countStatuses, percent, waveLabel, wavesOf } from "../lib/roadmap";
 
 export function MatrixPage() {
   const roadmap = useRoadmapContext();

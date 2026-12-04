@@ -120,7 +120,7 @@ export function ProjectsPage() {
                 {group.blocks.map((block, position) => {
                   const task = block.task ? index.tasksById.get(block.task) : undefined;
                   return (
-                    <Item key={`${block.project}-${position}`} role="listitem" variant="outline">
+                    <Item key={block.task ?? `${block.project}-${position}`} role="listitem" variant="outline">
                       <ItemContent className="min-w-0">
                         {block.branch ? (
                           <ItemDescription className="break-words">

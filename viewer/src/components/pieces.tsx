@@ -254,20 +254,38 @@ export function TextLink({ href, children, className }: { href: string; children
   );
 }
 
-// `selected` without "all" is for a page that shows one project at a time.
-export function ProjectFilter({ selected, withAll = true }: { selected?: string; withAll?: boolean }) {
+// The project toggle. Without `onSelect` it shows and sets the project the pages share; Home passes its URL filter.
+// `selected` without "all" is for a page that shows one project at a time. `counts` adds the number of tasks.
+export function ProjectFilter({
+  selected,
+  onSelect,
+  withAll = true,
+  counts = true,
+}: {
+  selected?: string;
+  onSelect?: (project: string) => void;
+  withAll?: boolean;
+  counts?: boolean;
+}) {
   const roadmap = useRoadmapContext();
+  const labelId = useId();
   const value = selected ?? roadmap.view.project;
-  const options = (withAll ? [{ id: "all", label: `All (${roadmap.data.tasks.length})` }] : []).concat(
-    roadmap.data.projects.map((project) => ({ id: project.id, label: `${project.name} (${project.total})`, project: project.id })),
-  ) as { id: string; label: string; project?: string }[];
+  const select = onSelect ?? roadmap.setProject;
+  const options: { id: string; label: string; project?: string }[] = [
+    ...(withAll ? [{ id: "all", label: counts ? `All (${roadmap.data.tasks.length})` : "All" }] : []),
+    ...roadmap.data.projects.map((project) => ({
+      id: project.id,
+      label: counts ? `${project.name} (${project.total})` : project.name,
+      project: project.id,
+    })),
+  ];
   return (
     <div className="flex min-w-0 flex-col gap-1.5">
-      <span className="text-xs font-medium text-muted-foreground" id="project-filter-label">
+      <span className="text-xs font-medium text-muted-foreground" id={labelId}>
         Project
       </span>
       <ToggleGroup
-        aria-labelledby="project-filter-label"
+        aria-labelledby={labelId}
         variant="outline"
         size="sm"
         className="flex-wrap"
@@ -275,7 +293,7 @@ export function ProjectFilter({ selected, withAll = true }: { selected?: string;
         onValueChange={(next: unknown[]) => {
           // Exactly one project stays selected: pressing the selected one again changes nothing.
           const [chosen] = next;
-          if (typeof chosen === "string") roadmap.setProject(chosen);
+          if (typeof chosen === "string") select(chosen);
         }}
       >
         {options.map((option) => (

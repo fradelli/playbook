@@ -20,7 +20,7 @@ import {
   ToastViewport,
   useToastManager,
 } from "@fradelli/ui/toast";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import type { PromptIntent, Task } from "../data/types";
 import { copyText } from "../lib/clipboard";
 import { useRoadmapContext } from "../lib/context";
@@ -311,7 +311,9 @@ export function TaskPanel({ taskId, onClose, fallbackFocus }: { taskId: string |
   const restoreMissingFocus = useRef(false);
   const dialogAnchor = useRef<HTMLSpanElement>(null);
   const fallback = useRef(fallbackFocus);
-  fallback.current = fallbackFocus;
+  useLayoutEffect(() => {
+    fallback.current = fallbackFocus;
+  });
   useEffect(() => {
     const dialog = dialogAnchor.current?.closest("dialog");
     const afterClose = () => {

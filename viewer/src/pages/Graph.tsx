@@ -22,9 +22,13 @@ export function GraphPage() {
   const viewport = useRef<HTMLDivElement>(null);
   // Keep enough drawing surface when a refresh removes nodes, so the browser cannot clamp scroll.
   const extentKey = `${focus}/${project}/${epic}/${depth}`;
-  const extent = useRef({ key: extentKey, width: graph.width, height: graph.height });
-  if (extent.current.key !== extentKey) extent.current = { key: extentKey, width: graph.width, height: graph.height };
-  else extent.current = { key: extentKey, width: Math.max(extent.current.width, graph.width), height: Math.max(extent.current.height, graph.height) };
+  // Adjusted during render with state, not by writing a ref, so the render stays pure.
+  const [kept, setKept] = useState({ key: extentKey, width: graph.width, height: graph.height });
+  const extent =
+    kept.key !== extentKey
+      ? { key: extentKey, width: graph.width, height: graph.height }
+      : { key: extentKey, width: Math.max(kept.width, graph.width), height: Math.max(kept.height, graph.height) };
+  if (extent.key !== kept.key || extent.width !== kept.width || extent.height !== kept.height) setKept(extent);
   const listOnly = route.query.get("view") === "list";
   const candidates = data.tasks.filter((task) => (project === "all" || task.project === project) && (epic === "all" || task.epic === epic));
   const selectHref = (id: string) => queryHref(route, { task: id });
@@ -56,7 +60,7 @@ export function GraphPage() {
             <Button variant="outline" onClick={() => { setZoom(1); viewport.current?.scrollTo(0, 0); }}>Reset viewport</Button>
           </div>
           <div ref={viewport} role="region" aria-label="Scrollable dependency graph" tabIndex={0} className="max-h-[60vh] overflow-auto rounded-md border border-border">
-            <svg width={extent.current.width * zoom} height={extent.current.height * zoom} viewBox={`0 0 ${extent.current.width} ${extent.current.height}`} className="dependency-graph" aria-label={`Dependencies around ${focus}`}>
+            <svg width={extent.width * zoom} height={extent.height * zoom} viewBox={`0 0 ${extent.width} ${extent.height}`} className="dependency-graph" aria-label={`Dependencies around ${focus}`}>
               <defs><marker id="dependency-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor" /></marker></defs>
               {graph.edges.map((edge) => {
                 const from = graph.positions.get(edge.from)!;
@@ -88,7 +92,7 @@ export function GraphPage() {
           <Button asChild variant="link" className="h-auto whitespace-normal p-0 text-left"><a href={selectHref(task.id)}>{task.id} · <Title text={task.title} /></a></Button>
           <div className="my-2 flex flex-wrap items-center gap-2"><RoadmapStatus status={task.status} /><span>{task.canStart ? "Eligible to start" : "Not eligible to start"}</span></div>
           <p><strong>Prerequisites: </strong>{relation(task.dependsOn)}</p>
-          <p><strong>Dependents: </strong>{relation(data.tasks.filter((other) => other.dependsOn.includes(task.id)).map((other) => other.id))}</p>
+          <p><strong>Dependents: </strong>{relation(task.unblocks)}</p>
           {task.id !== focus ? <Button asChild variant="outline" size="sm" className="mt-2"><a href={queryHref(route, { focus: task.id, depth: "1" })}>Focus on {task.id}</a></Button> : null}
         </li>)}</ul>
       </section>
