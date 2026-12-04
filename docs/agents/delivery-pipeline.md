@@ -72,12 +72,12 @@ A skill is `available` when its workflow and both entry points exist. The task t
 | `refine-task` | Close the gaps of a task | The gap report and the definition of ready | available | PB-E05-T03 |
 | `map-repository` | Describe a repository to the pipeline | The repository map | available | PB-E05-T04 |
 | `start-task` | Open a delivery | The baseline | available | PB-E05-T04 |
-| `plan-change` | Link criteria to files and checks | The change plan | planned | PB-E05-T05 |
-| `implement-change` | Carry out the plan, or hand it to the stack skill | Code with no stack skill | planned | PB-E05-T05 |
+| `plan-change` | Link criteria to files and checks | The change plan | available | PB-E05-T05 |
+| `implement-change` | Carry out the plan, or hand it to the stack skill | Code with no stack skill | available | PB-E05-T05 |
 | `write-tests` | Prove behavior | Tests | planned | PB-E05-T06 |
 | `write-documentation` | Keep documents true | Documents | planned | PB-E05-T06 |
 | `write-changelog` | Record the change for consumers | Changelog entry or Changeset | planned | PB-E05-T07 |
-| `verify-change` | Collect proof | The evidence table | planned | PB-E05-T05 |
+| `verify-change` | Collect proof | The evidence table | available | PB-E05-T05 |
 | `open-pull-request` | Propose the change | The pull request | planned | PB-E05-T07 |
 | `review-pull-request` | Judge the change in a clean context | The findings report | planned | PB-E05-T08 |
 | `finish-task` | Close a delivery | The task `Result` | available | PB-E05-T04 |
