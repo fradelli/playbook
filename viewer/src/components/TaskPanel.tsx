@@ -305,17 +305,43 @@ function TaskDetails({ task }: { task: Task }) {
 }
 
 // taskId comes from the URL. A task that leaves the roadmap while selected keeps the panel open and says so.
-export function TaskPanel({ taskId, onClose }: { taskId: string | null; onClose: () => void }) {
+export function TaskPanel({ taskId, onClose, fallbackFocus }: { taskId: string | null; onClose: () => void; fallbackFocus?: () => void }) {
   const { index } = useRoadmapContext();
   const task = taskId ? index.tasksById.get(taskId) : undefined;
+  const missingClose = useRef<HTMLButtonElement>(null);
+  const restoreMissingFocus = useRef(false);
+  const dialogAnchor = useRef<HTMLSpanElement>(null);
+  const fallback = useRef(fallbackFocus);
+  fallback.current = fallbackFocus;
+  useEffect(() => {
+    const dialog = dialogAnchor.current?.closest("dialog");
+    const afterClose = () => {
+      // Native close fires after outside controls become focusable again.
+      if (!restoreMissingFocus.current) return;
+      restoreMissingFocus.current = false;
+      if (!document.activeElement || document.activeElement === document.body) {
+        if (fallback.current) fallback.current();
+        else document.querySelector<HTMLElement>("main")?.focus();
+      }
+    };
+    dialog?.addEventListener("close", afterClose);
+    return () => dialog?.removeEventListener("close", afterClose);
+  }, []);
+  useEffect(() => {
+    if (taskId && !task) missingClose.current?.focus();
+  }, [taskId, task]);
   return (
     <Sheet
       open={Boolean(taskId)}
       onOpenChange={(open) => {
-        if (!open) onClose();
+        if (!open) {
+          restoreMissingFocus.current = !task;
+          onClose();
+        }
       }}
     >
       <SheetContent side="right" closeLabel="Close the task panel" className="w-full max-w-none sm:max-w-xl">
+        <span ref={dialogAnchor} hidden />
         <ToastProvider toastManager={panelToasts}>
           {task ? (
             <TaskDetails task={task} />
@@ -332,7 +358,7 @@ export function TaskPanel({ taskId, onClose }: { taskId: string | null; onClose:
                 </AlertDescription>
               </Alert>
               <SheetClose asChild>
-                <Button type="button" variant="outline" className="self-start">
+                <Button ref={missingClose} type="button" variant="outline" className="self-start">
                   Close the panel
                 </Button>
               </SheetClose>

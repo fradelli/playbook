@@ -94,6 +94,6 @@ export function GraphPage() {
       </section>
       <StatusLegend />
     </>}
-    <TaskPanel taskId={selected} onClose={() => replaceQuery(route, { task: "" })} />
+    <TaskPanel taskId={selected} onClose={() => replaceQuery(route, { task: "" })} fallbackFocus={() => document.getElementById("graph-focus")?.focus()} />
   </>;
 }
