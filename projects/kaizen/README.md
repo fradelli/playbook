@@ -129,7 +129,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E07-T03 | PLANNED | P2 | [Record choices, adherence, and comments](epics/E07-nutrition-execution/T03-record-meal-execution.md) | KZ-E07-T02 |
 | KZ-E07-T04 | PLANNED | P2 | [Show safety and provenance](epics/E07-nutrition-execution/T04-show-nutrition-safety.md) | KZ-E07-T03 |
 | KZ-E07-T05 | PLANNED | P2 | [Validate the nutrition flow](epics/E07-nutrition-execution/T05-validate-nutrition-flow.md) | KZ-E07-T04 |
-| KZ-E08-T01 | PLANNED | P2 | [Publish preview](epics/E08-personal-release/T01-deploy-preview.md) | KZ-E06-T05, KZ-E07-T05, KZ-E15-T07, KZ-E15-T08 |
+| KZ-E08-T01 | PLANNED | P2 | [Publish preview](epics/E08-personal-release/T01-deploy-preview.md) | KZ-E06-T05, KZ-E07-T05, KZ-E15-T07, KZ-E15-T08, KZ-E13-T02 |
 | KZ-E08-T02 | PLANNED | P2 | [Validate access control](epics/E08-personal-release/T02-protect-access.md) | KZ-E08-T01 |
 | KZ-E08-T03 | PLANNED | P2 | [Prepare production](epics/E08-personal-release/T03-prepare-production.md) | KZ-E08-T02, KZ-E05-T05 |
 | KZ-E08-T04 | PLANNED | P2 | [Validate operations and rollback](epics/E08-personal-release/T04-validate-operations-and-rollback.md) | KZ-E08-T03, KZ-E08-T06 |
