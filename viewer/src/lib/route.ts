@@ -15,7 +15,8 @@ export function parseRoute(hash: string): Route {
   };
 }
 
-export const anchorHref = (route: Route, anchor: string) => `#${route.raw}?a=${encodeURIComponent(anchor)}`;
+// A link to an anchor of the page at `page`, the path part of a route (Route.raw).
+export const anchorHref = (page: string, anchor: string) => `#${page}?a=${encodeURIComponent(anchor)}`;
 
 // A link to the current route with some query values changed. An empty value removes the key.
 export function queryHref(route: Route, changes: Record<string, string>): string {

@@ -67,8 +67,29 @@ export function PriorityMark({ task, show = "all" }: { task: Task; show?: "all" 
   );
 }
 
-// A task ID that links to its page, or to `href`; pointing at or focusing it shows the details in a Tooltip.
-// The ID is neutral: the status shows as a StatusBadge where there is room, and in the Tooltip everywhere.
+// One Tooltip for every TaskChip inside it. Each chip is a trigger that passes its lines as the payload, so a page
+// with hundreds of chips, such as the matrix, mounts one tooltip instead of one per chip. App wraps every page in it.
+export function TaskTooltips({ children }: { children: ReactNode }) {
+  return (
+    <Tooltip>
+      {({ payload }) => (
+        <>
+          {children}
+          <TooltipContent>
+            <span className="flex flex-col gap-0.5">
+              {((payload as string[] | undefined) ?? []).map((line) => (
+                <span key={line}>{line}</span>
+              ))}
+            </span>
+          </TooltipContent>
+        </>
+      )}
+    </Tooltip>
+  );
+}
+
+// A task ID that links to its page, or to `href`; pointing at or focusing it shows the details in the TaskTooltips
+// tooltip. The ID is neutral: the status shows as a StatusBadge where there is room, and in the tooltip everywhere.
 export function TaskChip({ task, from, href }: { task: Task; from?: string; href?: string }) {
   const roadmap = useRoadmapContext();
   const other = from && from.slice(0, 3) !== task.id.slice(0, 3);
@@ -86,24 +107,16 @@ export function TaskChip({ task, from, href }: { task: Task; from?: string; href
   );
   return (
     <span className="inline-flex items-center gap-1">
-      <Tooltip>
-        <TooltipTrigger
-          render={(props) => (
-            <Badge asChild variant="outline" className={className}>
-              <a {...props} href={href ?? `#/task/${task.id}`} aria-label={details.join(". ")} />
-            </Badge>
-          )}
-        >
-          {task.id}
-        </TooltipTrigger>
-        <TooltipContent>
-          <span className="flex flex-col gap-0.5">
-            {details.map((line) => (
-              <span key={line}>{line}</span>
-            ))}
-          </span>
-        </TooltipContent>
-      </Tooltip>
+      <TooltipTrigger
+        payload={details}
+        render={(props) => (
+          <Badge asChild variant="outline" className={className}>
+            <a {...props} href={href ?? `#/task/${task.id}`} aria-label={details.join(". ")} />
+          </Badge>
+        )}
+      >
+        {task.id}
+      </TooltipTrigger>
       <PriorityMark task={task} show="badge" />
     </span>
   );
@@ -132,20 +145,6 @@ export function StatusBar({ counts, legend = true }: { counts: Counts; legend?: 
         color: STATUS_COLOR[status],
       }))}
     />
-  );
-}
-
-export function StatusLegend() {
-  const { data } = useRoadmapContext();
-  return (
-    <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
-      {data.statusOrder.map((status) => (
-        <li key={status} className="inline-flex items-center gap-1.5">
-          <ColorSwatch color={STATUS_COLOR[status]} aria-hidden="true" />
-          {STATUS_LABEL[status]}
-        </li>
-      ))}
-    </ul>
   );
 }
 
@@ -228,33 +227,61 @@ export function PageHeader({ crumbs, heading, info, children }: { crumbs: Crumb[
   );
 }
 
+// The number of tasks in a card, in the CardAction of its header.
+export function CountBadge({ count }: { count: number }) {
+  return (
+    <Badge variant="secondary" className="tabular-nums">
+      {count}
+      <span className="sr-only"> {count === 1 ? "task" : "tasks"}</span>
+    </Badge>
+  );
+}
+
 export function SectionTitle({ children }: { children: ReactNode }) {
   return <h2 className="mt-8 mb-3 font-heading text-lg font-semibold">{children}</h2>;
 }
 
 // A standalone text link, such as a task title in a row.
-export function TextLink({ href, children, className }: { href: string; children: ReactNode; className?: string }) {
+export function TextLink({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <Button asChild variant="link" className={cn("inline h-auto min-w-0 shrink p-0 text-left break-words whitespace-normal text-foreground", className)}>
+    <Button asChild variant="link" className="inline h-auto min-w-0 shrink p-0 text-left break-words whitespace-normal text-foreground">
       <a href={href}>{children}</a>
     </Button>
   );
 }
 
-// `selected` without "all" is for a page that shows one project at a time.
-export function ProjectFilter({ selected, withAll = true }: { selected?: string; withAll?: boolean }) {
+// The project toggle. Without `onSelect` it shows and sets the project the pages share; Home passes its URL filter.
+// `selected` without "all" is for a page that shows one project at a time. `counts` adds the number of tasks.
+export function ProjectFilter({
+  selected,
+  onSelect,
+  withAll = true,
+  counts = true,
+}: {
+  selected?: string;
+  onSelect?: (project: string) => void;
+  withAll?: boolean;
+  counts?: boolean;
+}) {
   const roadmap = useRoadmapContext();
+  const labelId = useId();
   const value = selected ?? roadmap.view.project;
-  const options = (withAll ? [{ id: "all", label: `All (${roadmap.data.tasks.length})` }] : []).concat(
-    roadmap.data.projects.map((project) => ({ id: project.id, label: `${project.name} (${project.total})`, project: project.id })),
-  ) as { id: string; label: string; project?: string }[];
+  const select = onSelect ?? roadmap.setProject;
+  const options: { id: string; label: string; project?: string }[] = [
+    ...(withAll ? [{ id: "all", label: counts ? `All (${roadmap.data.tasks.length})` : "All" }] : []),
+    ...roadmap.data.projects.map((project) => ({
+      id: project.id,
+      label: counts ? `${project.name} (${project.total})` : project.name,
+      project: project.id,
+    })),
+  ];
   return (
     <div className="flex min-w-0 flex-col gap-1.5">
-      <span className="text-xs font-medium text-muted-foreground" id="project-filter-label">
+      <span className="text-xs font-medium text-muted-foreground" id={labelId}>
         Project
       </span>
       <ToggleGroup
-        aria-labelledby="project-filter-label"
+        aria-labelledby={labelId}
         variant="outline"
         size="sm"
         className="flex-wrap"
@@ -262,7 +289,7 @@ export function ProjectFilter({ selected, withAll = true }: { selected?: string;
         onValueChange={(next: unknown[]) => {
           // Exactly one project stays selected: pressing the selected one again changes nothing.
           const [chosen] = next;
-          if (typeof chosen === "string") roadmap.setProject(chosen);
+          if (typeof chosen === "string") select(chosen);
         }}
       >
         {options.map((option) => (
@@ -278,7 +305,7 @@ export function ProjectFilter({ selected, withAll = true }: { selected?: string;
 
 export function TaskRow({ task, aside, from }: { task: Task; aside?: ReactNode; from?: string }) {
   return (
-    <Item variant="outline" size="sm">
+    <Item role="listitem" variant="outline" size="sm">
       <ItemContent className="min-w-0">
         <ItemTitle className="flex-wrap">
           <TaskChip task={task} from={from} />
@@ -294,9 +321,9 @@ export function TaskRow({ task, aside, from }: { task: Task; aside?: ReactNode; 
   );
 }
 
-export function EmptyNote({ children, className }: { children: ReactNode; className?: string }) {
+export function EmptyNote({ children }: { children: ReactNode }) {
   return (
-    <Empty className={cn("gap-1 p-3", className)}>
+    <Empty className="gap-1 p-3">
       <EmptyDescription>{children}</EmptyDescription>
     </Empty>
   );

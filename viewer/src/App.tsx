@@ -5,6 +5,7 @@ import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@fradelli/ui/e
 import { Spinner } from "@fradelli/ui/spinner";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Header, type Live } from "./components/Header";
+import { TaskTooltips } from "./components/pieces";
 import { useRoadmap } from "./data/live";
 import { RoadmapContext, type Roadmap, type ViewState } from "./lib/context";
 import { createIndex } from "./lib/roadmap";
@@ -139,7 +140,7 @@ export function App() {
     const Page = kind === undefined ? HomePage : PAGES[kind];
     page = (
       <RoadmapContext.Provider value={roadmap}>
-        {Page ? <Page /> : <NotFound what={`The page ${route.raw}`} />}
+        <TaskTooltips>{Page ? <Page /> : <NotFound what={`The page ${route.raw}`} />}</TaskTooltips>
       </RoadmapContext.Provider>
     );
   }

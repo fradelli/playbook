@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import type { Condition, Task } from "../data/types";
 import { InlineMarkdown } from "../markdown/Markdown";
 
-export const KIND_LABEL: Record<Condition["kind"], string> = {
+const KIND_LABEL: Record<Condition["kind"], string> = {
   decision: "Decision",
   review: "Review",
   manual_validation: "Manual check",

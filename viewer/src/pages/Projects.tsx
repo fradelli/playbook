@@ -1,10 +1,11 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@fradelli/ui/card";
+import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@fradelli/ui/card";
 import { Button } from "@fradelli/ui/button";
 import { Item, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@fradelli/ui/item";
 import { FileText } from "@fradelli/ui/lucide-icons";
 import type { ReactNode } from "react";
 import {
   ChipOrId,
+  CountBadge,
   EmptyNote,
   PageHeader,
   PriorityMark,
@@ -120,7 +121,7 @@ export function ProjectsPage() {
                 {group.blocks.map((block, position) => {
                   const task = block.task ? index.tasksById.get(block.task) : undefined;
                   return (
-                    <Item key={`${block.project}-${position}`} variant="outline">
+                    <Item key={block.task ?? `${block.project}-${position}`} role="listitem" variant="outline">
                       <ItemContent className="min-w-0">
                         {block.branch ? (
                           <ItemDescription className="break-words">
@@ -260,19 +261,22 @@ export function ProjectsPage() {
           <Card key={group.title} size="sm" surface="solid" className="min-w-0">
             <CardHeader>
               <CardTitle>
-                <h3>
-                  {group.title} <span className="text-xs font-normal text-muted-foreground">{group.list.length}</span>
-                </h3>
+                <h3>{group.title}</h3>
               </CardTitle>
+              <CardAction>
+                <CountBadge count={group.list.length} />
+              </CardAction>
             </CardHeader>
             <CardContent>
-              <ItemGroup className="gap-2">
-                {group.list.length ? (
-                  group.list.map((task) => <TaskRow key={task.id} task={task} aside={group.aside(task)} />)
-                ) : (
-                  <EmptyNote>{group.empty}</EmptyNote>
-                )}
-              </ItemGroup>
+              {group.list.length ? (
+                <ItemGroup className="gap-2">
+                  {group.list.map((task) => (
+                    <TaskRow key={task.id} task={task} aside={group.aside(task)} />
+                  ))}
+                </ItemGroup>
+              ) : (
+                <EmptyNote>{group.empty}</EmptyNote>
+              )}
             </CardContent>
           </Card>
         ))}

@@ -1,7 +1,8 @@
 import { Card, CardContent } from "@fradelli/ui/card";
-import { EmptyNote, PageHeader, ProjectFilter, StatusLegend } from "../components/pieces";
-import { projectName, useRoadmapContext } from "../lib/context";
-import { ProjectMap } from "../map/ProjectMap";
+import { useCallback } from "react";
+import { EmptyNote, PageHeader, ProjectFilter } from "../components/pieces";
+import { useRoadmapContext } from "../lib/context";
+import { MapLegend, ProjectMap } from "../map/ProjectMap";
 
 // One project at a time. With the filter on "all", the first project that has a map.
 export function MapPage() {
@@ -9,6 +10,8 @@ export function MapPage() {
   const { data, index, view } = roadmap;
   const project = index.projectsById.get(view.project) ?? data.projects.find((item) => item.map) ?? data.projects[0];
   const overview = `projects/${project.id}/OVERVIEW.md`;
+  // Stable while the data stays the same, so the memoized stations do not render again when the page does.
+  const nameOf = useCallback((id: string) => index.projectsById.get(id)?.name ?? id, [index]);
   return (
     <>
       <PageHeader
@@ -26,8 +29,8 @@ export function MapPage() {
           <p className="mb-3 max-w-3xl text-xs text-muted-foreground">
             Lines are areas and columns are phases. An arrow goes from an epic to one that depends on it.
           </p>
-          <ProjectMap map={project.map} epicsById={index.epicsById} projectName={(id) => projectName(roadmap, id)} />
-          <StatusLegend />
+          <ProjectMap map={project.map} epicsById={index.epicsById} projectName={nameOf} />
+          <MapLegend />
         </>
       ) : (
         <EmptyNote>

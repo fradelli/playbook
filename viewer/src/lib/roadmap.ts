@@ -12,7 +12,7 @@ export const STATUS_LABEL: Record<Status, string> = {
   CANCELLED: "Cancelled",
 };
 
-// Palette colors of the status bar, legend, and column marks.
+// Palette colors of the status bar and its legend.
 export const STATUS_COLOR: Record<Status, ColorSwatchColor> = {
   PLANNED: "neutral",
   READY: "blue",

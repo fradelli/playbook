@@ -31,7 +31,7 @@ export function MarkdownArticle({ source, path }: { source: string; path: string
                   size="sm"
                   className={cn("h-auto py-1 text-left whitespace-normal text-muted-foreground hover:text-foreground", heading.level === 3 && "pl-5")}
                 >
-                  <a href={anchorHref(route, heading.id)}>{heading.text}</a>
+                  <a href={anchorHref(route.raw, heading.id)}>{heading.text}</a>
                 </Button>
               ))}
             </nav>

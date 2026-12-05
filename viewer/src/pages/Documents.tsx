@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@fradelli/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@fradelli/ui/card";
+import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@fradelli/ui/item";
 import { Copy, ExternalLink } from "@fradelli/ui/lucide-icons";
 import { Textarea } from "@fradelli/ui/textarea";
 import { MarkdownArticle } from "../components/Article";
 import { FilterCard, SearchField } from "../components/FilterBar";
-import { EmptyNote, PageHeader, Title } from "../components/pieces";
+import { EmptyNote, PageHeader, TextLink, Title } from "../components/pieces";
 import type { RoadmapDocument } from "../data/types";
+import { copyText } from "../lib/clipboard";
 import { useRoadmapContext } from "../lib/context";
 import { editorHref } from "../lib/roadmap";
 import { NotFound } from "./NotFound";
@@ -25,8 +28,7 @@ function SkillPrompt({ title, prompt }: { title: string; prompt: string }) {
 
   async function copyPrompt() {
     try {
-      if (!window.isSecureContext || !navigator.clipboard?.writeText) throw new Error("Clipboard is unavailable");
-      await navigator.clipboard.writeText(prompt);
+      await copyText(prompt);
       setStatus("copied");
     } catch {
       setStatus("manual");
@@ -54,19 +56,25 @@ function SkillPrompt({ title, prompt }: { title: string; prompt: string }) {
 
 function DocumentRows({ documents }: { documents: RoadmapDocument[] }) {
   return (
-    <ul className="divide-y rounded-lg border">
+    <ItemGroup className="gap-2">
       {documents.map((document) => (
-        <li key={document.path} className="flex min-w-0 flex-col gap-2 px-3 py-2.5 sm:flex-row sm:items-start sm:justify-between">
-          <div className="min-w-0">
-            <a href={"#/doc/" + document.path} className="break-words font-medium underline-offset-4 hover:underline">
-              <Title text={document.title} />
-            </a>
-            {document.description && <p className="mt-0.5 text-sm text-muted-foreground">{document.description}</p>}
-          </div>
-          {document.prompt && <SkillPrompt title={document.title} prompt={document.prompt} />}
-        </li>
+        <Item key={document.path} role="listitem" variant="outline" size="sm" className="items-start">
+          <ItemContent className="min-w-0">
+            <ItemTitle className="w-auto text-sm">
+              <TextLink href={"#/doc/" + document.path}>
+                <Title text={document.title} />
+              </TextLink>
+            </ItemTitle>
+            {document.description && <ItemDescription className="line-clamp-none text-sm">{document.description}</ItemDescription>}
+          </ItemContent>
+          {document.prompt && (
+            <ItemActions className="basis-full sm:basis-auto">
+              <SkillPrompt title={document.title} prompt={document.prompt} />
+            </ItemActions>
+          )}
+        </Item>
       ))}
-    </ul>
+    </ItemGroup>
   );
 }
 
@@ -95,7 +103,7 @@ export function DocumentsPage() {
         const groups = [...new Set(matches.map((document) => document.group))];
         return (
           <section key={section} className="mb-6 space-y-2">
-            <h2 className="text-lg font-semibold">{section}</h2>
+            <h2 className="font-heading text-lg font-semibold">{section}</h2>
             {groups.map((group) => (
               <div key={group ?? section} className="space-y-1.5">
                 {group && <h3 className="text-sm font-medium text-muted-foreground">{group}</h3>}
@@ -130,23 +138,28 @@ export function DocumentPage() {
         </div>
       </PageHeader>
       {document.usage?.length ? (
-        <section className="mb-4 space-y-2 rounded-lg border p-3">
-          <h2 className="text-sm font-semibold">How to invoke Fradelli</h2>
-          <dl className="space-y-2 text-sm">
-            {document.usage.map(({ client, instruction, path: definition }) => (
-              <div key={client}>
-                <dt className="font-medium">{client}</dt>
-                <dd className="break-words">
-                  <code>{instruction}</code>
-                  {" "}
-                  <a href={definition === path ? editorHref(data, definition) : "#/doc/" + definition} className="underline underline-offset-4">
-                    Read {client} definition
-                  </a>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </section>
+        <Card size="sm" surface="solid" className="mb-4">
+          <CardHeader>
+            <CardTitle asChild><h2>How to invoke Fradelli</h2></CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ItemGroup className="gap-2">
+              {document.usage.map(({ client, instruction, path: definition }) => (
+                <Item key={client} role="listitem" variant="outline" size="sm">
+                  <ItemContent className="min-w-0">
+                    <ItemTitle className="text-sm">{client}</ItemTitle>
+                    <ItemDescription className="line-clamp-none break-words text-sm">
+                      <code>{instruction}</code>{" "}
+                      <TextLink href={definition === path ? editorHref(data, definition) : "#/doc/" + definition}>
+                        Read {client} definition
+                      </TextLink>
+                    </ItemDescription>
+                  </ItemContent>
+                </Item>
+              ))}
+            </ItemGroup>
+          </CardContent>
+        </Card>
       ) : null}
       <MarkdownArticle source={document.markdown} path={document.path} />
     </>

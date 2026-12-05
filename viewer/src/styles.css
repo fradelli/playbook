@@ -133,7 +133,6 @@
 
 .map {
   display: block;
-  --status-planned: var(--fd-color-muted-foreground);
 }
 /* The outline keeps a label readable where an arrow crosses it. */
 .map text {
@@ -177,13 +176,44 @@
   stroke-width: 3;
   opacity: 0.35;
 }
+/* Paints nothing but takes the pointer for the whole station, ring, ID, and title. */
+.map-hit {
+  fill: transparent;
+}
+/* Station by status (PB-E03-T18): a full ring and a center dot when done, an arc of progress while under way or blocked, gray before it
+   starts. --lane is the area color, or the project color of a prerequisite. */
 .map-ring {
   fill: var(--fd-color-surface);
+  stroke: var(--fd-color-muted-foreground);
+  stroke-width: 1.5;
+}
+.map-ring.stage-done {
   stroke: var(--lane, var(--fd-color-muted-foreground));
   stroke-width: 3;
 }
-.map-node.prerequisite .map-ring {
-  stroke-width: 1.5;
+.map-dot {
+  fill: var(--lane, var(--fd-color-muted-foreground));
+}
+.map-ring.stage-under-way,
+.map-ring.stage-blocked {
+  stroke: var(--lane, var(--fd-color-muted-foreground));
+  stroke-opacity: 0.3;
+  stroke-width: 3;
+}
+.map-ring.stage-blocked {
+  stroke: var(--fd-primitive-color-lilac-400);
+}
+.map-ring.stage-cancelled {
+  stroke-dasharray: 3 3;
+}
+.map-arc {
+  fill: none;
+  stroke: var(--lane, var(--fd-color-muted-foreground));
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.map-arc.stage-blocked {
+  stroke: var(--fd-primitive-color-lilac-400);
 }
 .map-link {
   fill: none;
@@ -200,38 +230,20 @@
 #map-arrow path {
   fill: context-stroke;
 }
-.map.focusing .map-node:not(.on),
+/* Dims the shapes themselves, not their group: a translucent group costs the browser an offscreen layer each. */
+.map.focusing .map-node:not(.on) > *,
 .map.focusing .map-link:not(.on) {
   opacity: 0.12;
 }
-/* The node draws its own focus: fd-focus-managed turns off the design system outline, and the ring takes the focus color. */
+/* The node draws its own focus: fd-focus-managed turns off the design system outline, and the station ID takes the
+   focus color, so the ring keeps showing the status and progress of the epic. */
 .map-node:focus-visible {
   outline: none;
 }
-.map-node:focus-visible .map-ring {
-  stroke: var(--fd-color-focus-ring);
-  stroke-width: 3;
-  filter: drop-shadow(0 0 2px var(--fd-color-focus-ring));
-}
-/* The same palette colors as the status bar (STATUS_COLOR in src/lib/roadmap.ts). */
-.dot-PLANNED {
-  fill: var(--fd-color-muted-foreground);
-}
-.dot-READY {
-  fill: var(--fd-color-category-blue-solid);
-}
-.dot-IN_PROGRESS {
-  fill: var(--fd-color-category-yellow-solid);
-}
-/* BLOCKED is lilac, like its status badge; the palette has no semantic lilac token in 0.9.0. */
-.dot-BLOCKED {
-  fill: var(--fd-primitive-color-lilac-400);
-}
-.dot-DONE {
-  fill: var(--fd-color-category-green-solid);
-}
-.dot-CANCELLED {
-  fill: var(--fd-primitive-color-rose-400);
+.map .map-node:focus-visible .map-id {
+  fill: var(--fd-color-focus-ring);
+  font-weight: 700;
+  text-decoration: underline;
 }
 .lane-0 {
   --lane: var(--fd-color-category-blue-solid);
@@ -260,8 +272,8 @@
 }
 
 /* SVG graph drawing shares the map exception; controls use design-system components. */
-.dependency-graph { color: var(--muted-foreground); font-size: 12px; }
-.dependency-graph rect { fill: var(--card); stroke: var(--border); stroke-width: 1.5; }
-.dependency-graph text { fill: var(--foreground); }
-.dependency-graph .graph-focus { stroke: var(--primary); stroke-width: 3; }
-.dependency-graph a:focus rect, .dependency-graph a:hover rect { stroke: var(--ring); stroke-width: 3; }
+.dependency-graph { color: var(--fd-color-muted-foreground); font-size: 12px; }
+.dependency-graph rect { fill: var(--fd-color-surface-elevated); stroke: var(--fd-color-border); stroke-width: 1.5; }
+.dependency-graph text { fill: var(--fd-color-foreground); }
+.dependency-graph .graph-focus { stroke: var(--fd-color-primary); stroke-width: 3; }
+.dependency-graph a:focus rect, .dependency-graph a:hover rect { stroke: var(--fd-color-focus-ring); stroke-width: 3; }

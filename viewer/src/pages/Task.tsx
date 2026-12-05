@@ -2,32 +2,35 @@ import { Alert, AlertDescription } from "@fradelli/ui/alert";
 import { Badge } from "@fradelli/ui/badge";
 import { Button } from "@fradelli/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@fradelli/ui/card";
-import { ItemGroup } from "@fradelli/ui/item";
+import { Item, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@fradelli/ui/item";
 import { ExternalLink } from "@fradelli/ui/lucide-icons";
 import { Pagination, PaginationContent, PaginationItem, PaginationNext, PaginationPrevious } from "@fradelli/ui/pagination";
 import { useEffect, useState } from "react";
 import { MarkdownArticle } from "../components/Article";
+import { conditionLabel, ConditionText } from "../components/conditions";
 import { ChipOrId, EmptyNote, PageHeader, PriorityMark, RoadmapStatus, TaskRow, Title } from "../components/pieces";
 import type { Task } from "../data/types";
+import { copyText } from "../lib/clipboard";
 import { projectName, useRoadmapContext } from "../lib/context";
 import { editorHref, isFinal, waveLabel } from "../lib/roadmap";
 import { InlineMarkdown } from "../markdown/Markdown";
 import { NotFound } from "./NotFound";
 
+// Without a clipboard the button says so instead of doing nothing; the ID stays readable in the page heading.
 function CopyButton({ text }: { text: string }) {
-  const [copied, setCopied] = useState(false);
+  const [result, setResult] = useState<"copied" | "failed" | null>(null);
   useEffect(() => {
-    if (!copied) return;
-    const timer = window.setTimeout(() => setCopied(false), 1500);
+    if (!result) return;
+    const timer = window.setTimeout(() => setResult(null), 1500);
     return () => window.clearTimeout(timer);
-  }, [copied]);
+  }, [result]);
   return (
     <Button
       type="button"
       variant="outline"
-      onClick={() => void navigator.clipboard?.writeText(text).then(() => setCopied(true))}
+      onClick={() => copyText(text).then(() => setResult("copied"), () => setResult("failed"))}
     >
-      {copied ? "Copied" : "Copy ID"}
+      {result === "copied" ? "Copied" : result === "failed" ? "Copy not available" : "Copy ID"}
     </Button>
   );
 }
@@ -122,25 +125,35 @@ export function TaskPage() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <ItemGroup className="gap-2">
-              {dependencies.map((item) => (
-                <TaskRow key={item.id} task={item} aside={crossTag(item)} from={task.id} />
-              ))}
-              {!dependencies.length && !missing.length && !conditions.length ? <EmptyNote>No task</EmptyNote> : null}
-              {missing.map((id) => (
-                <span key={id} className="text-xs">
-                  {id} <span className="text-muted-foreground">(not found)</span>
-                </span>
-              ))}
-              {conditions.map((condition) => (
-                <div key={condition.id} className="text-xs">
-                  <strong>{condition.stage === "start" ? "Start condition" : "Completion condition"}</strong>{" "}
-                  <span className="text-muted-foreground">· {condition.state}</span>
-                  <div>{condition.reason}</div>
-                  <div>{condition.action}</div>
-                </div>
-              ))}
-            </ItemGroup>
+            {dependencies.length || missing.length || conditions.length ? (
+              <ItemGroup className="gap-2">
+                {dependencies.map((item) => (
+                  <TaskRow key={item.id} task={item} aside={crossTag(item)} from={task.id} />
+                ))}
+                {missing.map((id) => (
+                  <Item key={id} role="listitem" variant="outline" size="sm">
+                    <ItemContent>
+                      <ItemTitle className="font-mono">{id}</ItemTitle>
+                      <ItemDescription>Not found in the roadmap files.</ItemDescription>
+                    </ItemContent>
+                  </Item>
+                ))}
+                {conditions.map((condition) => (
+                  <Item key={condition.id} role="listitem" variant="outline" size="sm">
+                    <ItemContent className="min-w-0">
+                      <ItemTitle>
+                        {conditionLabel(condition)} ({condition.state})
+                      </ItemTitle>
+                      <ItemDescription className="line-clamp-none break-words">
+                        <ConditionText condition={condition} task={task} />
+                      </ItemDescription>
+                    </ItemContent>
+                  </Item>
+                ))}
+              </ItemGroup>
+            ) : (
+              <EmptyNote>No task</EmptyNote>
+            )}
           </CardContent>
         </Card>
         <Card size="sm" surface="solid" className="min-w-0">
@@ -153,13 +166,15 @@ export function TaskPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <ItemGroup className="gap-2">
-              {unblocks.length ? (
-                unblocks.map((item) => <TaskRow key={item.id} task={item} aside={crossTag(item)} from={task.id} />)
-              ) : (
-                <EmptyNote>No task depends on this one</EmptyNote>
-              )}
-            </ItemGroup>
+            {unblocks.length ? (
+              <ItemGroup className="gap-2">
+                {unblocks.map((item) => (
+                  <TaskRow key={item.id} task={item} aside={crossTag(item)} from={task.id} />
+                ))}
+              </ItemGroup>
+            ) : (
+              <EmptyNote>No task depends on this one</EmptyNote>
+            )}
           </CardContent>
         </Card>
         <Card size="sm" surface="solid" className="min-w-0">

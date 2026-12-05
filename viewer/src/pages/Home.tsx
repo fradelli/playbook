@@ -2,21 +2,20 @@
 // start next, and what is waiting (docs/decisions/roadmap-visual-map.md, section 2). Membership and reasons
 // come from scripts/roadmap-home.mjs; this page only filters and draws them. Filters and the selected task
 // live in the URL. Selecting a task opens the task panel; it does not copy or start anything.
-import { Badge } from "@fradelli/ui/badge";
 import { Button } from "@fradelli/ui/button";
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@fradelli/ui/card";
 import { Item, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@fradelli/ui/item";
-import { ToggleGroup, ToggleGroupItem } from "@fradelli/ui/toggle-group";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { conditionLabel, ConditionText, Unknown } from "../components/conditions";
 import { FilterCard, SearchField, SelectField } from "../components/FilterBar";
 import {
   ChipOrId,
+  CountBadge,
   EmptyNote,
   InfoTip,
   PageHeader,
   PriorityMark,
-  ProjectMark,
+  ProjectFilter,
   ProjectName,
   RoadmapStatus,
   TaskChip,
@@ -75,9 +74,9 @@ const SECTIONS: { id: SectionId; title: string; description: ReactNode; empty: s
 const LIMIT = 5;
 const PRIORITIES = ["P0", "P1", "P2", "P3"];
 
-export type HomeFilters = { project: string; status: string; priority: string; query: string };
+type HomeFilters = { project: string; status: string; priority: string; query: string };
 
-export function homeFilters(query: URLSearchParams): HomeFilters {
+function homeFilters(query: URLSearchParams): HomeFilters {
   return {
     project: query.get("project") || "all",
     status: query.get("status") || "all",
@@ -169,7 +168,7 @@ function Reasons({ task, section }: { task: Task; section: SectionId }) {
 function HomeTask({ task, section, roadmap, showProject }: { task: Task; section: SectionId; roadmap: Roadmap; showProject: boolean }) {
   const select = queryHref(roadmap.route, { task: task.id });
   return (
-    <Item variant="outline" size="sm">
+    <Item role="listitem" variant="outline" size="sm">
       <ItemContent className="min-w-0">
         <ItemTitle className="flex-wrap">
           <TaskChip task={task} href={select} />
@@ -206,10 +205,7 @@ function Section({ id, title, description, empty, tasks, roadmap, showProject }:
           <InfoTip label={`About ${title}`} text={description} />
         </CardTitle>
         <CardAction>
-          <Badge variant="secondary" className="tabular-nums">
-            {tasks.length}
-            <span className="sr-only"> {tasks.length === 1 ? "task" : "tasks"}</span>
-          </Badge>
+          <CountBadge count={tasks.length} />
         </CardAction>
       </CardHeader>
       <CardContent className="flex flex-col gap-2">
@@ -273,16 +269,17 @@ export function HomePage() {
   const selected = route.query.get("task");
   const opener = useSelectionOpener(selected);
   // The search field keeps its own text while typing; the URL follows it and wins when it changes elsewhere.
+  // Adjusted during render, not in an effect, so a URL change does not paint the old text first.
   const [draft, setDraft] = useState(filters.query);
-  useEffect(() => setDraft(filters.query), [filters.query]);
+  const [urlQuery, setUrlQuery] = useState(filters.query);
+  if (urlQuery !== filters.query) {
+    setUrlQuery(filters.query);
+    setDraft(filters.query);
+  }
   // data.tasks is already in ranking order: priority, eligibility, open dependents, then ID.
   const tasks = data.tasks.filter((task) => matchesFilters(task, filters));
   const members = Object.fromEntries(SECTIONS.map(({ id }) => [id, tasks.filter((task) => task.home[id])])) as Record<SectionId, Task[]>;
   const unique = new Set(SECTIONS.flatMap(({ id }) => members[id].map((task) => task.id))).size;
-  const projectOptions: { id: string; label: string; project?: string }[] = [
-    { id: "all", label: "All" },
-    ...data.projects.map((project) => ({ id: project.id, label: project.name, project: project.id })),
-  ];
 
   return (
     <>
@@ -293,29 +290,8 @@ export function HomePage() {
       />
 
       <FilterCard>
-        <div className="flex w-full min-w-0 flex-col gap-1.5">
-          <span className="text-xs font-medium text-muted-foreground" id="home-project-label">
-            Project
-          </span>
-          <ToggleGroup
-            aria-labelledby="home-project-label"
-            variant="outline"
-            size="sm"
-            className="flex-wrap"
-            value={[filters.project]}
-            onValueChange={(next: unknown[]) => {
-              // Exactly one value stays selected: pressing the selected one again changes nothing.
-              const [chosen] = next;
-              if (typeof chosen === "string") set({ project: chosen });
-            }}
-          >
-            {projectOptions.map((option) => (
-              <ToggleGroupItem key={option.id} value={option.id}>
-                {option.project ? <ProjectMark project={option.project} /> : null}
-                {option.label}
-              </ToggleGroupItem>
-            ))}
-          </ToggleGroup>
+        <div className="w-full">
+          <ProjectFilter selected={filters.project} onSelect={(project) => set({ project })} counts={false} />
         </div>
         <SelectField
           id="home-status"
