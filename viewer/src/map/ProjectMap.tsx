@@ -9,6 +9,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@fradelli/ui/tooltip";
 import { memo, useCallback, useMemo, useState, type CSSProperties } from "react";
 import type { Epic, ProjectMap as MapData, Status } from "../data/types";
 import { PROJECT_COLOR, STATUS_LABEL } from "../lib/roadmap";
+import { GLASS_TOOLTIP } from "../components/pieces";
 
 const GUTTER = 148;
 const SLOT = 152;
@@ -197,7 +198,7 @@ const Station = memo(function Station({ id, point, title, status, progress, colo
         </text>
         <TextLines lines={wrap(title.replaceAll("`", ""), 23, 2)} x={point.x} y={point.y + 43} className="map-title" />
       </TooltipTrigger>
-      <TooltipContent>
+      <TooltipContent className={GLASS_TOOLTIP}>
         <span className="flex flex-col gap-0.5">
           {label.map((line) => (
             <span key={line}>{line}</span>

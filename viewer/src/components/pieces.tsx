@@ -67,6 +67,18 @@ export function PriorityMark({ task, show = "all" }: { task: Task; show?: "all" 
   );
 }
 
+// Tooltips use a lighter glass than the design system's, so the map and the page behind them show through: the surface
+// token at 50% instead of the 80% of --fd-surface-glass-background, and a 4 px blur instead of the 12 px of
+// --fd-surface-glass-blur. The glass border and shadow tokens apply as they are. Both the popup and its arrow go back to
+// solid when the system or the page asks for less transparency, as fd-surface-glass does. Tooltip has no surface option
+// in @fradelli/ui 0.9.0, so this stays an exception until DS-E02-T13 adds one (PB-E03-T19).
+export const GLASS_TOOLTIP = cn(
+  "bg-[color-mix(in_srgb,var(--fd-color-surface)_50%,transparent)] ring-(--fd-surface-glass-border) shadow-(--fd-surface-glass-shadow) backdrop-blur-xs",
+  "*:data-side:bg-[color-mix(in_srgb,var(--fd-color-surface)_50%,transparent)] *:data-side:fill-[color-mix(in_srgb,var(--fd-color-surface)_50%,transparent)]",
+  "[@media(prefers-reduced-transparency:reduce)]:bg-surface-elevated [@media(prefers-reduced-transparency:reduce)]:backdrop-blur-none",
+  "[:root[data-fd-transparency=reduce]_&]:bg-surface-elevated [:root[data-fd-transparency=reduce]_&]:backdrop-blur-none",
+);
+
 // One Tooltip for every TaskChip inside it. Each chip is a trigger that passes its lines as the payload, so a page
 // with hundreds of chips, such as the matrix, mounts one tooltip instead of one per chip. App wraps every page in it.
 export function TaskTooltips({ children }: { children: ReactNode }) {
@@ -75,7 +87,7 @@ export function TaskTooltips({ children }: { children: ReactNode }) {
       {({ payload }) => (
         <>
           {children}
-          <TooltipContent>
+          <TooltipContent className={GLASS_TOOLTIP}>
             <span className="flex flex-col gap-0.5">
               {((payload as string[] | undefined) ?? []).map((line) => (
                 <span key={line}>{line}</span>
@@ -184,7 +196,7 @@ export function InfoTip({ label, text }: { label: string; text: ReactNode }) {
         <TooltipTrigger render={<Button variant="ghost" size="icon-xs" aria-label={label} aria-describedby={id} />}>
           <Info aria-hidden="true" />
         </TooltipTrigger>
-        <TooltipContent className="max-w-[min(20rem,calc(100vw-1rem))]">
+        <TooltipContent className={cn("max-w-[min(20rem,calc(100vw-1rem))]", GLASS_TOOLTIP)}>
           {/* One inline run, so a StatusBadge sits inside the sentence. */}
           <span>{text}</span>
         </TooltipContent>
