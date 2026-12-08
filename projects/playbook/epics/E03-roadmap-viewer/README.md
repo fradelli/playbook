@@ -47,6 +47,7 @@ The interactive roadmap viewer built in Kaizen (`KZ-E00-T10` and `KZ-E00-T11`) r
 | PB-E03-T16 | DS-E02-T13 | The Blocked badge uses the lilac tone of the design system, with no classes painted by the viewer. |
 | PB-E03-T17 | — | Readers browse guidance by purpose, read skills and agents, and copy skill prompts. |
 | PB-E03-T18 | — | The map shows which epics are done, under way and how far, or not started. |
+| PB-E03-T19 | — | Tooltips let the map and page behind them show through a glass background. |
 
 Status lives only in the project `README.md`.
 
