@@ -4,6 +4,14 @@
 
 Evaluate the current pull request and return findings the author can act on. Review in a fresh context independent of the author's reasoning.
 
+## Use when
+
+A task delivery needs independent review or a changed pull request needs re-review.
+
+## Do not use when
+
+The caller asks for implementation, test fixes, or a merge decision.
+
 ## Inputs
 
 The pull request or branch, its task and acceptance criteria, base and head, pull request body when available, applicable repository rules and map, and any earlier findings for this pull request. Read the [review standard](../../../standards/general/pull-request-review.md) for the exact format, severity, review scope, and state transitions.
@@ -20,3 +28,17 @@ The pull request or branch, its task and acceptance criteria, base and head, pul
 ## Done when
 
 The report identifies the reviewed commit, checks, scope, and merge-blocking findings. Each finding belongs to one lens and gives one actionable fix. Re-review preserves the history. The reviewer takes no merge action.
+
+## Output
+
+The findings report, with evidence for its head and scope, and an actionable handoff if work remains.
+
+## Stop and ask
+
+Stop if a missing base, contract or task decision prevents a defensible finding. Report inaccessible evidence. Ask before posting a GitHub review if the owner has not authorized it.
+
+## Standards
+
+- [Shared rules](../rules.md).
+- [Pull request review standard](../../../standards/general/pull-request-review.md).
+- [Delivery contract](../delivery-pipeline.md).

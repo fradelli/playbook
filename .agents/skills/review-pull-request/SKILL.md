@@ -5,4 +5,4 @@ description: Review a pull request independently against repository rules, task 
 
 # Review a pull request
 
-Follow [the review workflow](../../../docs/agents/workflows/review-pull-request.md) and the repository rules. Use the caller's scope and prior decisions.
+Follow [the review workflow](../../../docs/agents/workflows/review-pull-request.md) and [the shared rules](../../../docs/agents/rules.md). Use the caller's scope and prior decisions.
