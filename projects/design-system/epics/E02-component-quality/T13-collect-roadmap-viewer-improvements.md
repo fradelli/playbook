@@ -22,6 +22,7 @@ Gather in one place the design system improvements that the roadmap viewer revea
   - a rose `StatusBadge` tone for the Cancelled status;
   - an orange or "urgent" `Badge` variant for the P0 priority, which uses `destructive` today;
   - a description or help slot in page and section headers, which the viewer builds today with its own `InfoTip` from `Tooltip` and `Button`.
+- Candidate found on 2026-12-08 by PB-E03-T19, not decided: a glass surface option on `Tooltip`, popup and arrow. The viewer approved `--fd-color-surface` at 50% with a 4 px blur and the glass border and shadow, solid for reduced transparency. The current glass token, 80% with 12 px, looks solid over a card of the same surface color.
 
 ## Decisions
 
