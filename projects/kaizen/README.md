@@ -214,8 +214,9 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E17-T01 | READY | P1 | [Decide the sign-in library and the hosting constraints](epics/E17-google-sign-in-and-hosting/T01-decide-sign-in-and-hosting.md) | — |
 | KZ-E17-T02 | PLANNED | P1 | [Connect the Kaizen domain to Vercel](epics/E17-google-sign-in-and-hosting/T02-connect-kaizen-domain.md) | KZ-E17-T01, Owner buys the Kaizen domain |
 | KZ-E17-T03 | PLANNED | P1 | [Add Google sign-in to the web app](epics/E17-google-sign-in-and-hosting/T03-add-google-sign-in.md) | KZ-E17-T01, Owner creates the local Google OAuth client |
-| KZ-E17-T04 | PLANNED | P1 | [Link workspaces to accounts](epics/E17-google-sign-in-and-hosting/T04-link-workspaces-to-accounts.md) | KZ-E17-T03 |
+| KZ-E17-T04 | PLANNED | P1 | [Link workspaces to accounts](epics/E17-google-sign-in-and-hosting/T04-link-workspaces-to-accounts.md) | KZ-E17-T03, KZ-E17-T07 |
 | KZ-E17-T05 | PLANNED | P1 | [Require a session for workspace data](epics/E17-google-sign-in-and-hosting/T05-require-session-for-workspace-data.md) | KZ-E17-T03, KZ-E17-T04 |
 | KZ-E17-T06 | PLANNED | P1 | [Add accounts and sessions to the offline map](epics/E17-google-sign-in-and-hosting/T06-add-accounts-to-offline-map.md) | KZ-E17-T01 |
+| KZ-E17-T07 | READY | P1 | [Map which data belongs to each account](epics/E17-google-sign-in-and-hosting/T07-map-account-data.md) | — |
 
 When a task finishes, the Kaizen repository also records it in its `CHANGELOG.md`.

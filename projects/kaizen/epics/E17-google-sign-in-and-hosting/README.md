@@ -21,6 +21,7 @@ Anyone with a Google account signs in to Kaizen at its own domain, hosted on Ver
 
 - The decision on the sign-in library, the sessions, and the hosting constraints.
 - The Kaizen domain, its DNS, and its Vercel project.
+- A map of which tables and data sources belong to each account, and the tasks to fix the ones that do not.
 - Google sign-in, sign-out, and sessions in the web app.
 - Workspaces owned by accounts, with the existing records kept by the owner's account.
 - A session required for every read and write of workspace data.
@@ -41,9 +42,10 @@ Anyone with a Google account signs in to Kaizen at its own domain, hosted on Ver
 | [KZ-E17-T01](T01-decide-sign-in-and-hosting.md) | — | The sign-in library, the sessions, and the hosting constraints are approved |
 | [KZ-E17-T02](T02-connect-kaizen-domain.md) | KZ-E17-T01, Owner buys the Kaizen domain | The Kaizen domain points to its Vercel project with TLS |
 | [KZ-E17-T03](T03-add-google-sign-in.md) | KZ-E17-T01, Owner creates the local Google OAuth client | People sign in with Google and sign out of the web app |
-| [KZ-E17-T04](T04-link-workspaces-to-accounts.md) | KZ-E17-T03 | Each account resolves its own workspace |
+| [KZ-E17-T04](T04-link-workspaces-to-accounts.md) | KZ-E17-T03, KZ-E17-T07 | Each account resolves its own workspace |
 | [KZ-E17-T05](T05-require-session-for-workspace-data.md) | KZ-E17-T03, KZ-E17-T04 | No workspace data is reachable without a session |
 | [KZ-E17-T06](T06-add-accounts-to-offline-map.md) | KZ-E17-T01 | The offline map states what happens to device data per account and session |
+| [KZ-E17-T07](T07-map-account-data.md) | — | Every table and data source has an owner, and the changes for per-account data are planned |
 
 Status lives only in the project `README.md`.
 
@@ -53,3 +55,4 @@ Status lives only in the project `README.md`.
 - [ ] A request without a session reads and changes no workspace data.
 - [ ] Two accounts cannot read or change each other's data.
 - [ ] The records that existed before this epic belong to the owner's account.
+- [ ] A new account has its own schedule, workouts, plans, and nutrition, with none of the owner's data.

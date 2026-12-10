@@ -3,7 +3,7 @@ id: KZ-E17-T04
 epic: KZ-E17
 project: kaizen
 repository: fradelli/nextjs-kaizen-app
-depends_on: [KZ-E17-T03]
+depends_on: [KZ-E17-T03, KZ-E17-T07]
 ---
 
 # Link workspaces to accounts
@@ -15,6 +15,7 @@ Resolve the workspace of an account on the server, give each new account an empt
 ## Inputs
 
 - `docs/decisions/GOOGLE-SIGN-IN-AND-HOSTING.md` — how the owner's account is recognized, from KZ-E17-T01.
+- `docs/plans/accounts/ACCOUNT-DATA-MAP.md` — what a new account starts with, from KZ-E17-T07.
 - `docs/decisions/PUBLIC-SINGLE-WORKSPACE-MODE.md` — the fixed workspace that exists today.
 - `prisma/schema.prisma` and `prisma/migrations/` — workspace and account tables.
 - `src/lib/security/workspace.ts` and `src/lib/env/server.ts` — fixed workspace resolution.
