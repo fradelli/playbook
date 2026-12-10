@@ -56,4 +56,4 @@ Remove the memberships. The fixed workspace keeps working until KZ-E15-T07.
 
 ## Result
 
-Not started.
+Cancelled on 2026-12-10 by the owner: Kaizen gets sign-in in the Next.js app first. Replaced by KZ-E17-T04.

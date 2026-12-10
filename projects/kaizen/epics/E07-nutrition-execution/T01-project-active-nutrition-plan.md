@@ -3,7 +3,7 @@ id: KZ-E07-T01
 epic: KZ-E07
 project: kaizen
 repository: fradelli/nextjs-kaizen-app
-depends_on: [KZ-E05-T05, KZ-E16-T01]
+depends_on: [KZ-E05-T05]
 ---
 
 # Project the diet and the day's execution
@@ -14,7 +14,8 @@ Create server-side projections, separate for the public plan and for the operati
 
 ## Decisions
 
-- 2026-11-30, owner: nutrition starts in the C# API. KZ-E16-T01 rewrites this task before it starts.
+- 2026-11-30, owner: nutrition starts in the C# API. Replaced on 2026-12-10.
+- 2026-12-10, owner: Kaizen keeps its current Next.js stack for now, so nutrition is built in the Next.js app and does not wait for KZ-E16-T01.
 
 ## Inputs
 

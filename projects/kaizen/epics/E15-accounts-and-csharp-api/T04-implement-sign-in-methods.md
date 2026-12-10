@@ -54,7 +54,7 @@ Let only invited people create a session with a magic link or a Google account.
 ## Out of scope
 
 - Passwords and other providers.
-- Screens: KZ-E15-T06.
+- Screens: KZ-E17-T03.
 
 ## Result
 

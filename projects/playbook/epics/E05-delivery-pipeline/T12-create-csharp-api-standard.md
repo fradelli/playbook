@@ -14,7 +14,7 @@ Every Fradelli C# API follows one set of rules for layers, errors, logs, configu
 
 ## Context
 
-- Kaizen is the first C# API (KZ-E15). Suna moves later and has no task yet.
+- 2026-12-10, owner: Suna is the first product to migrate to C#, and the Kaizen C# API (KZ-E15) moves to `P3`. This task moves to `P3` with it. Its dependency on KZ-E15-T02 changes when the Suna C# tasks exist.
 
 ## Decisions
 

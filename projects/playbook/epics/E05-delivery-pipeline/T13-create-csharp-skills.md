@@ -15,6 +15,7 @@ Each recurring change in a C# API has one skill that follows the C# standard.
 ## Context
 
 - KZ-E15-T03 delivers the first real module, which the skills use as their example.
+- 2026-12-10, owner: Suna is the first product to migrate to C#, and KZ-E15 moves to `P3`. This task moves to `P3` with it. Its dependency on KZ-E15-T03 changes when the Suna C# tasks exist.
 
 ## Decisions
 

@@ -58,4 +58,4 @@ Deploy the previous build, which works with the migration of KZ-E15-T05. That bu
 
 ## Result
 
-Not started.
+Cancelled on 2026-12-10 by the owner: Kaizen gets sign-in in the Next.js app first. Replaced by KZ-E17-T05.

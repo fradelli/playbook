@@ -55,4 +55,4 @@ Define what happens to the data kept on a device when the session ends or the ac
 
 ## Result
 
-Not started.
+Cancelled on 2026-12-10 by the owner: Kaizen gets sign-in in the Next.js app first. Replaced by KZ-E17-T06.

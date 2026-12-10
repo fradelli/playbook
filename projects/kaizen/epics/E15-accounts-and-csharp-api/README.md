@@ -2,32 +2,32 @@
 
 ## Expected outcome
 
-An invited person signs in to Kaizen through a new C# API and reads and changes only their own workspace.
+Kaizen accounts and sign-in move to a new C# API, after the Google sign-in of [KZ-E17](../E17-google-sign-in-and-hosting/README.md) runs in the Next.js app.
 
 ## Context
 
 - Kaizen has no authentication. Every read and write uses the fixed workspace that `src/lib/security/workspace.ts` resolves.
 - Suna already has passwordless authentication in NestJS. It is the behavior reference, not a dependency.
-- Open decision: the offline work that [KZ-E14-T02](../E14-progressive-web-app/T02-plan-offline-work.md) plans needs the account rules of KZ-E15-T09. Making a `P0` task depend on it raises KZ-E15-T09 and KZ-E15-T01 to `P0`.
 
 ## Decisions
 
 - 2026-11-30, owner: Kaizen comes first. Suna stays in NestJS for now.
 - 2026-11-30, owner: the C# API is the definitive Kaizen API, and authentication is its first module. No service exists only for authentication.
 - 2026-12-01, owner: one deployable API, with no separate backend for frontend and no microservices.
-- 2026-11-30, owner: every task of this epic is `P1`.
+- 2026-11-30, owner: every task of this epic is `P1`. Replaced on 2026-12-10.
+- 2026-12-10, owner: Kaizen keeps its current Next.js stack for now, and Suna is the first product to migrate to C#. Every open task of this epic moves to `P3`.
+- 2026-12-10, owner: Kaizen gets Google sign-in in the Next.js app through [KZ-E17](../E17-google-sign-in-and-hosting/README.md). KZ-E15-T05, KZ-E15-T06, KZ-E15-T07, and KZ-E15-T09 are cancelled and replaced by KZ-E17-T04, KZ-E17-T03, KZ-E17-T05, and KZ-E17-T06.
 
 ## Scope
 
 - The architecture decision for the C# API, based on the owner's prior architecture.
 - The API repository, its CI, and its preview deployment.
 - Sessions, magic link, Google sign-in, and invitations, with the Suna behavior.
-- Workspaces owned by accounts, and sign-in in the Kaizen web app.
-- Account and session rules for offline data.
 
 ## Out of scope
 
 - Moving workouts, the schedule, or nutrition to C#: [KZ-E16](../E16-backend-migration/README.md).
+- Google sign-in, workspaces owned by accounts, and offline account rules in the Next.js app: [KZ-E17](../E17-google-sign-in-and-hosting/README.md).
 - Passwords, Apple sign-in, passkeys, and multi-factor authentication.
 - One account shared by Kaizen and Suna.
 - Public sign-up and workspaces shared by several accounts.
@@ -50,7 +50,6 @@ Status lives only in the project `README.md`.
 
 ## Closing criteria
 
-- [ ] Every task is `DONE`.
-- [ ] A request without a session reads and changes no workspace data.
-- [ ] Two invited accounts cannot read or change each other's data.
-- [ ] The records that existed before this epic belong to the owner's account.
+- [ ] Every task that is not `CANCELLED` is `DONE`.
+- [ ] The C# API creates, renews, and revokes Kaizen sessions.
+- [ ] Accounts created through KZ-E17 sign in through the C# API without losing their workspace.

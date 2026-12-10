@@ -17,6 +17,7 @@ Migration pending: [PB-E01-T03](../playbook/epics/E01-project-migration/T03-crea
 | SU-E00 | READY | [Repository governance](epics/E00-repository-governance/README.md) | Both Suna repositories take tasks from the playbook and accept Claude and Codex branches in CI |
 | SU-E01 | READY | [Progressive web app](epics/E01-progressive-web-app/README.md) | Suna installs, works offline as its offline map allows, and notifies players through push |
 | SU-E02 | READY | [Design system alignment](epics/E02-design-system-alignment/README.md) | The Suna frontend follows the icon rule of the design system |
+| SU-E03 | READY | [Domain and hosting](epics/E03-domain-and-hosting/README.md) | Suna answers at its own domain, with TLS, on Vercel |
 
 ## Tasks
 
@@ -33,3 +34,4 @@ Migration pending: [PB-E01-T03](../playbook/epics/E01-project-migration/T03-crea
 | SU-E01-T05 | PLANNED | P0 | [Store push subscriptions and send notifications](epics/E01-progressive-web-app/T05-store-push-subscriptions.md) | SU-E01-T01 |
 | SU-E01-T06 | PLANNED | P0 | [Subscribe to push notifications](epics/E01-progressive-web-app/T06-subscribe-to-push.md) | SU-E01-T04, SU-E01-T05 |
 | SU-E02-T01 | READY | P3 | [Replace the Phosphor icons with Lucide](epics/E02-design-system-alignment/T01-replace-phosphor-with-lucide.md) | — |
+| SU-E03-T01 | READY | P1 | [Connect the Suna domain to Vercel](epics/E03-domain-and-hosting/T01-connect-suna-domain.md) | Owner buys the Suna domain |

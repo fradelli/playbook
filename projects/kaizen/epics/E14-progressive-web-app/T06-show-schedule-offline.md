@@ -14,7 +14,7 @@ Open the schedule without a connection with the last calendar range and task lis
 
 ## Context
 
-- Kaizen has no accounts yet. [KZ-E15-T09](../E15-accounts-and-csharp-api/T09-add-accounts-to-offline-map.md) defines how each stored item belongs to an account and what sign-out does to it.
+- Kaizen has no accounts yet. [KZ-E17-T06](../E17-google-sign-in-and-hosting/T06-add-accounts-to-offline-map.md) defines how each stored item belongs to an account and what sign-out does to it.
 
 ## Decisions
 

@@ -3,7 +3,7 @@ id: KZ-E08-T04
 epic: KZ-E08
 project: kaizen
 repository: fradelli/nextjs-kaizen-app
-depends_on: [KZ-E08-T03, KZ-E08-T06]
+depends_on: [KZ-E08-T03]
 ---
 
 # Validate operations and rollback
