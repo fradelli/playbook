@@ -24,10 +24,10 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E07 | PLANNED | [Nutrition execution](epics/E07-nutrition-execution/README.md) | Usable nutrition lookup and recording |
 | KZ-E08 | PLANNED | [Personal release](epics/E08-personal-release/README.md) | Local, preview, and production verified |
 | KZ-E09 | PLANNED | [Future evolution](epics/E09-future-evolution/README.md) | Backlog after the personal MVP |
-| KZ-E10 | READY | [Visual alignment with the portfolio](epics/E10-portfolio-visual-alignment/README.md) | Historical base delivered; Mira adoption being completed |
+| KZ-E10 | IN_PROGRESS | [Visual alignment with the portfolio](epics/E10-portfolio-visual-alignment/README.md) | Historical base delivered; Mira adoption being completed |
 | KZ-E11 | READY | [Schedule evolution](epics/E11-schedule-evolution/README.md) | Validate the integrated base and evolve interactions while preserving history |
 | KZ-E12 | READY | [Technical code health](epics/E12-code-health/README.md) | Code aligned with the architecture after the technical audit |
-| KZ-E13 | IN_PROGRESS | [Installable web app](epics/E13-installable-web-app/README.md) | Transparent browser icon and a mobile hint to add Kaizen to the home screen |
+| KZ-E13 | DONE | [Installable web app](epics/E13-installable-web-app/README.md) | Transparent browser icon and a mobile hint to add Kaizen to the home screen |
 | KZ-E14 | IN_PROGRESS | [Progressive web app](epics/E14-progressive-web-app/README.md) | Installed Kaizen works offline as its offline map allows and sends workout reminders |
 | KZ-E15 | READY | [Accounts and C# API](epics/E15-accounts-and-csharp-api/README.md) | Invited people sign in through a C# API and reach only their own workspace |
 | KZ-E16 | PLANNED | [Backend migration to C#](epics/E16-backend-migration/README.md) | Every area reads and writes through the C# API |
@@ -61,7 +61,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E00-T23 | PLANNED | P2 | [Adopt the develop and main release flow](epics/E00-repository-governance/T23-adopt-develop-and-main-release-flow.md) | PB-E02-T07, Maintainer points the preview and production deployments to the new branches |
 | KZ-E00-T24 | READY | P1 | [Accept Codex branches in the governance check](epics/E00-repository-governance/T24-accept-codex-branches.md) | PB-E02-T08 |
 | KZ-E00-T25 | READY | P1 | [Add the pre-commit code gate](epics/E00-repository-governance/T25-add-pre-commit-gate.md) | — |
-| KZ-E00-T26 | READY | P2 | [Remove the manual input templates](epics/E00-repository-governance/T26-remove-manual-input-templates.md) | — |
+| KZ-E00-T26 | DONE | — | [Remove the manual input templates](epics/E00-repository-governance/T26-remove-manual-input-templates.md) | — |
 | KZ-E00-T27 | PLANNED | P2 | [Add the repository map and the delivery entry points](epics/E00-repository-governance/T27-add-repository-map-and-delivery-entry-points.md) | PB-E05-T09 |
 | KZ-E01-T01 | DONE | — | [Freeze source snapshot](epics/E01-training-data-migration/T01-freeze-source-snapshot.md) | KZ-E00-T05 |
 | KZ-E01-T02 | DONE | — | [Migrate canonical training data](epics/E01-training-data-migration/T02-migrate-canonical-training-data.md) | KZ-E01-T01 |
@@ -119,12 +119,12 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E06-T20 | CANCELLED | — | [Remove specific workout from the add options](epics/E06-training-execution/T20-simplify-activity-type-options.md) | KZ-E06-T12 |
 | KZ-E06-T21 | PLANNED | P2 | [Design the external import of training plans](epics/E06-training-execution/T21-design-external-training-plan-import.md) | KZ-E06-T16 |
 | KZ-E06-T22 | DONE | — | [Allow organizing the future schedule without starting workouts](epics/E06-training-execution/T22-allow-future-agenda-editing.md) | KZ-E06-T12 |
-| KZ-E06-T23 | PLANNED | P1 | [Record footvolley and external activities retrospectively](epics/E06-training-execution/T23-record-external-activities-retrospectively.md) | KZ-E06-T12, KZ-E06-T27 |
+| KZ-E06-T23 | DONE | — | [Record footvolley and external activities retrospectively](epics/E06-training-execution/T23-record-external-activities-retrospectively.md) | KZ-E06-T12, KZ-E06-T27 |
 | KZ-E06-T24 | DONE | — | [Choose a warm-up and reschedule activities that have not started](epics/E06-training-execution/T24-select-preparation-and-reschedule-activities.md) | KZ-E06-T12, KZ-E06-T19 |
 | KZ-E06-T25 | DONE | — | [Add and edit activity modals with a local draft](epics/E06-training-execution/T25-activity-editor-modals-and-drafts.md) | KZ-E06-T24 |
 | KZ-E06-T26 | DONE | — | [Independent set execution and history](epics/E06-training-execution/T26-set-execution.md) | KZ-E06-T03, KZ-E09-T09 |
-| KZ-E06-T27 | PLANNED | P1 | [Mark external activities as done with a checkbox](epics/E06-training-execution/T27-mark-external-activities-done-with-checkbox.md) | — |
-| KZ-E06-T28 | PLANNED | P1 | [List training plans, open one, and start a workout from it](epics/E06-training-execution/T28-show-active-training-plan-on-plans-page.md) | — |
+| KZ-E06-T27 | DONE | — | [Mark external activities as done with a checkbox](epics/E06-training-execution/T27-mark-external-activities-done-with-checkbox.md) | — |
+| KZ-E06-T28 | DONE | — | [List training plans, open one, and start a workout from it](epics/E06-training-execution/T28-show-active-training-plan-on-plans-page.md) | — |
 | KZ-E06-T29 | PLANNED | P1 | [Create and edit training plans](epics/E06-training-execution/T29-create-and-edit-training-plans.md) | KZ-E06-T28 |
 | KZ-E07-T01 | PLANNED | P2 | [Project the diet and the day's execution](epics/E07-nutrition-execution/T01-project-active-nutrition-plan.md) | KZ-E05-T05, KZ-E16-T01 |
 | KZ-E07-T02 | PLANNED | P2 | [Create the diet page for the day](epics/E07-nutrition-execution/T02-create-nutrition-page.md) | KZ-E04-T04, KZ-E07-T01 |
@@ -157,11 +157,11 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E10-T07 | DONE | — | [Fix the findings of the draft review](epics/E10-portfolio-visual-alignment/T07-fix-draft-review.md) | KZ-E10-T06 |
 | KZ-E10-T08 | DONE | — | [Adjust Today and the app entry](epics/E10-portfolio-visual-alignment/T08-today-navigation.md) | KZ-E10-T07 |
 | KZ-E10-T09 | READY | P1 | [Complete the adoption of the Mira design system](epics/E10-portfolio-visual-alignment/T09-complete-mira-adoption.md) | KZ-E10-T08 |
-| KZ-E10-T10 | READY | P1 | [Install `@fradelli/ui` 0.9.0 from public npm](epics/E10-portfolio-visual-alignment/T10-install-published-ui-release.md) | DS-E04-T03 |
+| KZ-E10-T10 | IN_PROGRESS | P1 | [Install `@fradelli/ui` 0.9.0 from public npm](epics/E10-portfolio-visual-alignment/T10-install-published-ui-release.md) | DS-E04-T03 |
 | KZ-E11-T01 | DONE | — | [Validate the integrated schedule base](epics/E11-schedule-evolution/T01-validate-integrated-schedule.md) | — |
 | KZ-E11-T02 | DONE | — | [Validate the selection and drag-and-drop POC](epics/E11-schedule-evolution/T02-prototype-calendar-interactions.md) | KZ-E11-T01 |
 | KZ-E11-T03 | DONE | — | [Integrate the approved gestures with persistence](epics/E11-schedule-evolution/T03-persist-calendar-interactions.md) | KZ-E11-T02 |
-| KZ-E11-T04 | READY | P3 | [Move and resize an individual reservation](epics/E11-schedule-evolution/T04-edit-individual-reservations.md) | KZ-E11-T03 |
+| KZ-E11-T04 | READY | P1 | [Move and resize an individual reservation](epics/E11-schedule-evolution/T04-edit-individual-reservations.md) | KZ-E11-T03 |
 | KZ-E11-T05 | DONE | — | [Link and unlink common activities](epics/E11-schedule-evolution/T05-link-common-activities.md) | KZ-E11-T03 |
 | KZ-E11-T06 | PLANNED | P3 | [Define the schedule interaction extensions](epics/E11-schedule-evolution/T06-define-calendar-extension-rules.md) | — |
 | KZ-E11-T07 | PLANNED | P3 | [Detail recurrence and time records](epics/E11-schedule-evolution/T07-plan-recurrence-and-time-records.md) | — |
@@ -189,7 +189,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E12-T21 | PLANNED | P2 | [Triage the open dependency updates and plan the major upgrades](epics/E12-code-health/T21-triage-dependency-updates.md) | KZ-E12-T01 |
 | KZ-E12-T22 | PLANNED | P2 | [Close the gaps in the layer boundary validator](epics/E12-code-health/T22-close-layer-validator-gaps.md) | KZ-E00-T27, PB-E05-T03, PB-E05-T05, PB-E05-T06, PB-E05-T07, PB-E05-T08 |
 | KZ-E13-T01 | DONE | — | [Remove the background from the Kaizen browser icon](epics/E13-installable-web-app/T01-remove-icon-background.md) | Owner sends the Kaizen icon files with a transparent background |
-| KZ-E13-T02 | READY | P3 | [Show an install hint on mobile](epics/E13-installable-web-app/T02-show-install-hint-on-mobile.md) | KZ-E13-T01 |
+| KZ-E13-T02 | DONE | — | [Show an install hint on mobile](epics/E13-installable-web-app/T02-show-install-hint-on-mobile.md) | KZ-E13-T01 |
 | KZ-E14-T01 | DONE | — | [Map every Kaizen area for offline use](epics/E14-progressive-web-app/T01-map-offline-areas.md) | — |
 | KZ-E14-T02 | DONE | — | [Plan the Kaizen offline work from the map](epics/E14-progressive-web-app/T02-plan-offline-work.md) | KZ-E14-T01 |
 | KZ-E14-T03 | PLANNED | P3 | [Add the service worker and the offline app shell](epics/E14-progressive-web-app/T03-add-service-worker.md) | KZ-E14-T01, KZ-E13-T02 |

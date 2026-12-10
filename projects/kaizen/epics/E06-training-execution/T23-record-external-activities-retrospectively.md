@@ -42,7 +42,7 @@ Record sports practices and specific workouts that already happened directly, wi
 - [x] Show the optional warm-up without blocking the record.
 - [x] Apply the additive migration to the local PostgreSQL (04/10/2026).
 - [x] Pass the PostgreSQL integrations and the CI of PRs #61 and #62.
-- [ ] Walk through the full manual journey.
+- [x] Walk through the full manual journey.
 
 ## Validation
 
@@ -55,12 +55,12 @@ Record sports practices and specific workouts that already happened directly, wi
 - [x] The optional warm-up is visible and does not block the record.
 - [x] The record is hidden on the collapsed card and is the last item when expanded.
 - [x] Fixed workspace, ownership, revision, and the block on future completion are preserved.
-- [ ] The full manual journey passed.
+- [x] The full manual journey passed.
 
 ## Result
 
 Implemented, authorized, and reviewed by the user; `developer` was updated with KZ-E06-T22 without widening the retrospective window. The first CI of PR #61 failed the audit (17 findings); dependency fixes left one high finding in `braces` 3.0.3 without a published patch ([GHSA-vfj7-8cjw-p6xm](https://github.com/advisories/GHSA-vfj7-8cjw-p6xm)), so PR #62 added an internal fork from commit `28d440b5dd449dbf1fe6f3506cf94ecca4d02660` with depth limits, documented in `vendor/braces/README.kaizen.md`. The full CI of PRs #61 and #62 passed on 12/10/2026 (291 app tests, 904 package tests, audit clean).
 
-Open: the full manual journey.
-
 2026-12-03, manual journey on `developer` (`eeb0bbf`), local app on a throwaway database with the imported plan: it fails before the record. The planned Footvolley Training of the day before (12:00 to 13:30, no warm-up) opens only the schedule editor in the grid, which requires a start and end time and has no record action. The record control (`TrainingActivityControls`, `record_completed`) is reached only on the activity page, which exists only for an activity with a structured session or a warm-up, or in the day list, which opens only for activities without a time or shorter than one minute. Since the schedule grid replaced the daily page (PRs #86 and #102), a timed practice without a warm-up cannot be recorded. The future-date refusal was not reached. The retrospective rule and the server action are unchanged.
+
+2026-12-04, after [KZ-E06-T27](T27-mark-external-activities-done-with-checkbox.md) (Kaizen PR #107, `94302c7`): the manual journey passed. Yesterday's Footvolley Training was marked done from the grid checkbox with empty times, and the checkbox was disabled on a future date and on a later-today practice.

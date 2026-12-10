@@ -38,8 +38,8 @@ The Kaizen repository has no root `templates/` folder.
 
 ## Subtasks
 
-- [ ] Remove the three files with `git rm`.
-- [ ] Update the guide, the README table, and the changelog.
+- [x] Remove the three files with `git rm`.
+- [x] Update the guide, the README table, and the changelog.
 
 ## Validation
 
@@ -50,8 +50,8 @@ The Kaizen repository has no root `templates/` folder.
 
 ## Acceptance criteria
 
-- [ ] The repository tracks no file under the root `templates/` folder.
-- [ ] `docs/guides/UPDATING-TRAINING-DATA.md` and `README.md` do not mention the removed folder.
+- [x] The repository tracks no file under the root `templates/` folder.
+- [x] `docs/guides/UPDATING-TRAINING-DATA.md` and `README.md` do not mention the removed folder.
 
 ## Out of scope
 
@@ -60,4 +60,8 @@ The Kaizen repository has no root `templates/` folder.
 
 ## Result
 
-Not started.
+Delivered in [Kaizen PR #113](https://github.com/fradelli/nextjs-kaizen-app/pull/113), squash-merged into `developer` at `be4fc44` on 2026-12-10. Every CI check passed on head `b8ba687`.
+
+- The three forms under the root `templates/` folder are removed, and `git ls-files templates` prints nothing.
+- `docs/guides/UPDATING-TRAINING-DATA.md` asks to keep the coach workout, schedule change, and weekly check-in in private storage, and `README.md` no longer lists the folder. `CHANGELOG.md` has the entry.
+- `git grep -nE "templates/(CHECK-IN|MUDANCA|NOVO-TREINO)"` matches only `docs/migration/MIGRATION-MANIFEST.md` and `docs/documentation-review.md`, kept as history. `pnpm docs:check` passed.

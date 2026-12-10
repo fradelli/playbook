@@ -78,14 +78,14 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer` (`f2ef474`).
 
 ## Subtasks
 
-- [ ] Give each navigation item its own label key and icon, add "Planos", and use three columns on mobile.
-- [ ] Add the plan list and the read-by-ID queries.
-- [ ] Add `/plans` and `/plans/[planId]` with the read-only view and the empty state.
-- [ ] Add nearest-quarter-hour rounding with tests.
-- [ ] Add the start use case and server action: open an already-scheduled workout, or add one to today with the chosen warm-up, idempotently.
-- [ ] Add the start dialog and open the executor already started.
-- [ ] Add messages, tests, and the CHANGELOG entry.
-- [ ] Run the manual journey on a throwaway local database with the imported plans.
+- [x] Give each navigation item its own label key and icon, add "Planos", and use three columns on mobile.
+- [x] Add the plan list and the read-by-ID queries.
+- [x] Add `/plans` and `/plans/[planId]` with the read-only view and the empty state.
+- [x] Add nearest-quarter-hour rounding with tests.
+- [x] Add the start use case and server action: open an already-scheduled workout, or add one to today with the chosen warm-up, idempotently.
+- [x] Add the start dialog and open the executor already started.
+- [x] Add messages, tests, and the CHANGELOG entry.
+- [x] Run the manual journey on a throwaway local database with the imported plans.
 
 ## Validation
 
@@ -101,11 +101,11 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer` (`f2ef474`).
 
 ## Acceptance criteria
 
-- [ ] The main navigation has a "Planos" entry that opens the list of plans, with the active plan first.
-- [ ] Opening a plan shows every workout and exercise, main workouts before warm-ups, read-only.
-- [ ] Starting a workout not on today's schedule adds it to today at the nearest quarter hour, with the chosen warm-up, and opens the executor already started.
-- [ ] Starting a workout already scheduled today and not completed opens that workout and adds nothing.
-- [ ] Plans that are not active and warm-ups offer no start action, and no page offers to edit a plan.
+- [x] The main navigation has a "Planos" entry that opens the list of plans, with the active plan first.
+- [x] Opening a plan shows every workout and exercise, main workouts before warm-ups, read-only.
+- [x] Starting a workout not on today's schedule adds it to today at the nearest quarter hour, with the chosen warm-up, and opens the executor already started.
+- [x] Starting a workout already scheduled today and not completed opens that workout and adds nothing.
+- [x] Plans that are not active and warm-ups offer no start action, and no page offers to edit a plan.
 
 ## Out of scope
 
@@ -116,4 +116,9 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer` (`f2ef474`).
 
 ## Result
 
-Not started.
+Delivered in [Kaizen PR #112](https://github.com/fradelli/nextjs-kaizen-app/pull/112), squash-merged into `developer` at `a4439f0` on 2026-12-10. Every CI check passed on head `efe6437`: Governance, Quality, Test, Data integrity, Backup restore, Build, and Dependency audit.
+
+- "Planos" is the third navigation item, and the mobile bar shows the three items on one row. `/plans` lists the four imported versions with `training_2026_09_v1` 1.1.0 active first. A plan page lists main workouts before warm-ups, and each workout opens its own page with the full prescription.
+- Manual journey on a throwaway database at 11:13 on 2026-12-10: Pull, on today's schedule, linked straight to its occurrence; cancelling the Lower Body dialog added nothing; Push with "Footvolley Warmup" became one activity at 11:15–12:00 with that warm-up, and the executor opened with the clock running. Starting Push again opened the same activity.
+- `pnpm run ci` passed in parts: 736 unit and 93 integration tests, build, and audit. Two unit runs each had one timeout under load in tests this branch does not change; each passed alone and the third run passed whole.
+- The workout order follows the planning default, main workouts then warm-ups, because the plan order is not stored. KZ-E06-T29 has no open dependency now and stays PLANNED until the owner promotes it.

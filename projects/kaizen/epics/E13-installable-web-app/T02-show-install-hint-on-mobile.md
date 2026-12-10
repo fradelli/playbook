@@ -57,11 +57,11 @@ Show phone users a small hint in a corner of the screen that adds Kaizen to the 
 
 ## Subtasks
 
-- [ ] Add `id`, `scope`, and `description` to the manifest, and `themeColor` and `appleWebApp` to the layout.
-- [ ] Build the card: capture and defer `beforeinstallprompt`, detect iOS Safari, and hide it on desktop, in standalone mode, while a workout is active, and after a dismissal or an installation.
-- [ ] Add the Portuguese and English copy.
-- [ ] Cover each platform branch, the dismissal, the refusal, the installation, and the active workout with unit tests.
-- [ ] Record the change in `CHANGELOG.md`.
+- [x] Add `id`, `scope`, and `description` to the manifest, and `themeColor` and `appleWebApp` to the layout.
+- [x] Build the card: capture and defer `beforeinstallprompt`, detect iOS Safari, and hide it on desktop, in standalone mode, while a workout is active, and after a dismissal or an installation.
+- [x] Add the Portuguese and English copy.
+- [x] Cover each platform branch, the dismissal, the refusal, the installation, and the active workout with unit tests.
+- [x] Record the change in `CHANGELOG.md`.
 
 ## Validation
 
@@ -70,10 +70,10 @@ Show phone users a small hint in a corner of the screen that adds Kaizen to the 
 
 ## Acceptance criteria
 
-- [ ] On a phone where Chrome fires `beforeinstallprompt`, the card shows an "Install" button that opens the native dialog, and the card disappears after the user answers.
-- [ ] iOS Safari shows the card with the Share and "Add to Home Screen" steps; other iOS browsers show no card.
-- [ ] Desktop browsers, the installed app, and an active workout show no card.
-- [ ] After the user closes the card, it does not show again for 30 days.
+- [x] On a phone where Chrome fires `beforeinstallprompt`, the card shows an "Install" button that opens the native dialog, and the card disappears after the user answers.
+- [x] iOS Safari shows the card with the Share and "Add to Home Screen" steps; other iOS browsers show no card.
+- [x] Desktop browsers, the installed app, and an active workout show no card.
+- [x] After the user closes the card, it does not show again for 30 days.
 
 ## Out of scope
 
@@ -89,4 +89,9 @@ Show phone users a small hint in a corner of the screen that adds Kaizen to the 
 
 ## Result
 
-Not started.
+Done on 2026-12-04. Kaizen PR #108 merged into `developer` by the owner as `f2ef474` (head `0c75da7`).
+
+- Delivered: the install hint component with its CSS module and tests under `src/components/shared/app-shell/components/install-hint/`, mounted in `app-shell.tsx`; `id`, `scope`, and `description` in the manifest; `themeColor` and `appleWebApp` in `src/app/layout.tsx`; Portuguese and English copy; a `CHANGELOG.md` entry.
+- Gates on `0c75da7`: format, Prisma validate and format, lint, structure, i18n, typecheck, `pnpm test:coverage` (104 files, 707 tests), CI scripts, data, docs, build, and `git diff --check` passed locally. PR CI passed every job, including integration tests and the dependency audit.
+- Criteria: each one is proven by `install-hint.test.tsx` with simulated browser signals (the `beforeinstallprompt` accept and refusal, `appinstalled`, iOS Safari, Chrome, Firefox, and Edge on iOS, desktop, both standalone signals, an active draft, the execution route, and the 30-day dismissal). Each test fails when its branch is removed.
+- Not run, by owner decision: on 2026-12-04 the owner skipped the device tests and merged the PR as it was. The deployed manifest, the Android and iPhone install flow, the standalone launch, and the layout at 390 and 320 px stay with KZ-E08-T01. Whether Chrome fires `beforeinstallprompt` without a service worker is still unconfirmed; if it does not, KZ-E14-T03 brings the service worker.

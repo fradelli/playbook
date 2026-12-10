@@ -73,12 +73,12 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer` (`51043af`).
 
 ## Subtasks
 
-- [ ] Replace the window in `training-edit-window.ts` and cover past, today before and after the planned start, untimed today, and future cases.
-- [ ] Apply the rule in `mutate-training-day.ts` and `ensure-scheduled-training-day.ts`, so a planned day older than yesterday is materialized when an activity is recorded.
-- [ ] Add the checkbox to the grid card, day list, and activity card, and remove the "Registrar treino" button.
-- [ ] Keep "Corrigir avaliação" in the editor for completed sport practices and specific workouts.
-- [ ] Update messages, unit tests, and integration tests.
-- [ ] Run the manual journey on a throwaway local database.
+- [x] Replace the window in `training-edit-window.ts` and cover past, today before and after the planned start, untimed today, and future cases.
+- [x] Apply the rule in `mutate-training-day.ts` and `ensure-scheduled-training-day.ts`, so a planned day older than yesterday is materialized when an activity is recorded.
+- [x] Add the checkbox to the grid card, day list, and activity card, and remove the "Registrar treino" button.
+- [x] Keep "Corrigir avaliação" in the editor for completed sport practices and specific workouts.
+- [x] Update messages, unit tests, and integration tests.
+- [x] Run the manual journey on a throwaway local database.
 
 ## Validation
 
@@ -89,11 +89,11 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer` (`51043af`).
 
 ## Acceptance criteria
 
-- [ ] A timed sport practice without a warm-up is marked done from the grid checkbox, and its unknown times stay empty.
-- [ ] A sport practice or specific workout from seven days ago is marked done, and the server accepts it.
-- [ ] A future activity and a later-today activity show a disabled checkbox, and the server refuses to complete them.
-- [ ] Closing the dialog without saving leaves the checkbox unchecked, and a saved activity cannot be unchecked.
-- [ ] No "Registrar treino" button remains in the grid card, day list, or activity card.
+- [x] A timed sport practice without a warm-up is marked done from the grid checkbox, and its unknown times stay empty.
+- [x] A sport practice or specific workout from seven days ago is marked done, and the server accepts it.
+- [x] A future activity and a later-today activity show a disabled checkbox, and the server refuses to complete them.
+- [x] Closing the dialog without saving leaves the checkbox unchecked, and a saved activity cannot be unchecked.
+- [x] No "Registrar treino" button remains in the grid card, day list, or activity card.
 
 ## Out of scope
 
@@ -103,4 +103,8 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer` (`51043af`).
 
 ## Result
 
-Not started.
+Delivered in Kaizen PR #107, merged into `developer` as `94302c7` on 2026-12-04. The final CI run passed all seven jobs; local `pnpm run ci` passed with 693 unit and 87 integration tests (baseline on `51043af`: 683 and 86).
+
+Manual journey on 2026-12-04, local app on a throwaway PostgreSQL with the imported plan: yesterday's Footvolley Training (2026-12-03, 12:00) opened the dialog from the grid checkbox; closing without saving left it unchecked; saving stored `completed` with intensity and energy and empty times, and the box stayed checked and ignored clicks. "Corrigir avaliação" opened from the editor. A practice on 2026-11-26 was recorded. A practice today at 20:00 and one tomorrow showed a disabled checkbox with its tooltip.
+
+Decision made during delivery: past dates show the active plan from its activation date, or from yesterday when the plan is newer. Open points: the day list and activity card were covered by unit tests only; the mockups `docs/product/telas/meu-dia.svg` and `meu-dia-grade.html` still show "Registrar treino ›".
