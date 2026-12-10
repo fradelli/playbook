@@ -15,6 +15,7 @@ Anyone with a Google account signs in to Kaizen at its own domain, hosted on Ver
 - 2026-12-10, owner: Kaizen keeps its current Next.js stack. Sign-in does not wait for the C# API of [KZ-E15](../E15-accounts-and-csharp-api/README.md); Suna migrates to C# first.
 - 2026-12-10, owner: Google is the only sign-in method, and sign-up is open. Any Google account creates its own account and workspace.
 - 2026-12-10, owner: Vercel hosts Kaizen for now. A VPS or AWS may replace it later, so the app must not depend on features that only Vercel offers.
+- 2026-12-10, owner: the imported training and nutrition plans and the import from the repository files under `data/` stop existing. KZ-E17-T07 plans the removal, and a file import in the app replaces it later ([KZ-E09-T11](../E09-future-evolution/T11-import-plans-from-file.md), `P3`).
 - 2026-12-10, owner: every task of this epic is `P1`.
 
 ## Scope
@@ -34,6 +35,7 @@ Anyone with a Google account signs in to Kaizen at its own domain, hosted on Ver
 - Workspaces shared by several accounts, and one account shared by Kaizen and Suna.
 - The Suna domain: [SU-E03-T01](../../../suna/epics/E03-domain-and-hosting/T01-connect-suna-domain.md).
 - The preview and production releases: [KZ-E08](../E08-personal-release/README.md).
+- Importing plans from an Excel or JSON file: [KZ-E09-T11](../E09-future-evolution/T11-import-plans-from-file.md).
 
 ## Order
 

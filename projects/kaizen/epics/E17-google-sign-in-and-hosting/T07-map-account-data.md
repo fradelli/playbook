@@ -20,6 +20,10 @@ Classify every table and data source as owned by a workspace, shared by every ac
 - The imports read the owner's files under `data/` (`active.json`, `plans/`, `profile.json`, `schedule.json`, `nutrition/`), and `scripts/ensure-fixed-workspace.ts` creates one workspace.
 - `Workspace` has no owner column, and the catalog tables (`prisma/models/catalog.prisma`) have no `workspace_id`.
 
+## Decisions
+
+- 2026-12-10, owner: the imported training and nutrition plans stop existing, and so does the import from the repository files under `data/`. A file import in the app replaces it later: KZ-E09-T11, `P3`.
+
 ## Inputs
 
 - `prisma/models/platform.prisma`, `prisma/models/training.prisma`, `prisma/models/workout-plans.prisma`, `prisma/models/nutrition.prisma`, `prisma/models/agenda.prisma`, and `prisma/models/catalog.prisma` — tables and keys.
@@ -39,7 +43,8 @@ Classify every table and data source as owned by a workspace, shared by every ac
 
 - [ ] List every Prisma model and every `data/` source with its current owner.
 - [ ] Check that every child table of a workspace table reaches it through a composite key with `workspace_id`.
-- [ ] Decide, with the owner, whether imported training and nutrition plans become per workspace or stay as the owner's content.
+- [ ] Plan the removal of the imported plans, `ImportBatch`, `PlanActivation`, and the imports from `data/`.
+- [ ] Plan where the owner's current training and nutrition plans and their history move, so that no workout or meal record is lost.
 - [ ] Define what a new account sees on its first sign-in: schedule, workouts, plans, nutrition, and catalog.
 - [ ] List the queries, imports, and checks that assume a single workspace.
 - [ ] Plan the migrations and the order, and add the roadmap tasks.
@@ -54,13 +59,14 @@ Classify every table and data source as owned by a workspace, shared by every ac
 
 - [ ] Every Prisma model and every `data/` source has one row with its owner and the change needed.
 - [ ] The map states what a new account starts with in the schedule, workouts, plans, nutrition, and catalog.
-- [ ] Every table without `workspace_id` is marked as shared on purpose or has a planned change.
+- [ ] Every table without `workspace_id` is marked as shared on purpose, removed with the repository import, or has a planned change.
 - [ ] Every planned change has a roadmap task.
 - [ ] The owner's approval is recorded with its date.
 
 ## Out of scope
 
 - Schema changes and code: KZ-E17-T04, KZ-E17-T05, and the tasks this map creates.
+- The file import: KZ-E09-T11.
 
 ## Result
 

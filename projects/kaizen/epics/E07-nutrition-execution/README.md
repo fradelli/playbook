@@ -3,6 +3,10 @@
 ## Expected outcome
 The day's meal plan can be viewed, with choice, adherence, alternative, and comment recordable in the fixed workspace.
 
+## Context
+
+- 2026-12-10, owner: the imported nutrition plan and the import from `data/nutrition/` stop existing. [KZ-E17-T07](../E17-google-sign-in-and-hosting/T07-map-account-data.md) plans where nutrition plans live per workspace, and its result changes the tasks of this epic.
+
 ## Order
 | Task    | Depends on | Outcome                                           |
 | ------- | ---------- | ------------------------------------------------- |

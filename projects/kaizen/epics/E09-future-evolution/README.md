@@ -27,6 +27,7 @@ privacy, contracts, risks, exact inputs, and success criterion.
 | KZ-E09-T08 | KZ-E09-T06, KZ-E09-T07            | Multilingual experience and fallback validated                |
 | [KZ-E09-T09](T09-localize-current-interface.md) | — | Current interface internationalized in Portuguese and English (anticipated) |
 | [KZ-E09-T10](T10-explore-gamification-and-friend-challenges.md) | KZ-E08-T05 | Personal streaks, badges, and friend challenges evaluated |
+| [KZ-E09-T11](T11-import-plans-from-file.md) | KZ-E06-T29, KZ-E17-T07 | A plan imported from an Excel or JSON file is reviewed and edited before it is saved |
 
 Sleep and general activities come before i18n so that the four product
 journeys (workouts, nutrition, sleep, and activities) share the same localization
