@@ -17,6 +17,7 @@ Kaizen holds the most recent rules (design, architecture, documentation, pull re
 - Progressive web app rules for offline behavior, service workers, and push.
 - Branch prefix per agent.
 - Review method and finding format for pull requests.
+- Rules for React forms built with react-hook-form and Zod.
 
 ## Out of scope
 
@@ -37,6 +38,7 @@ Kaizen holds the most recent rules (design, architecture, documentation, pull re
 | PB-E02-T08 | PB-E02-T07 | Task branches start with `claude/` or `codex/`, after the agent that creates them |
 | PB-E02-T09 | — | `standards/general/pull-request-review.md` defines the review order, finding format, and severities |
 | PB-E02-T10 | — | Each Portuguese document is moved to its project or translated, and the playbook holds no Portuguese prose |
+| PB-E02-T11 | — | `standards/frontend/react-hook-form.md` defines the provider, schema, field, step form, and test rules |
 
 Status lives only in the project `README.md`.
 
