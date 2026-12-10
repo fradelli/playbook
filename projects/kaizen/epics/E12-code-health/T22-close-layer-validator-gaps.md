@@ -48,7 +48,7 @@ Checked on 2026-12-01 against `developer` (`eeb0bbf`), with one fixture per case
 - [ ] Detect runtime import cycles, ignoring type-only imports.
 - [ ] Add the fixtures.
 - [ ] Run the validator on `src/` and fix or list each violation found.
-- [ ] Record in `Result` each pipeline stage, owner interruption, and review round.
+- [ ] Before `finish-task` removes the worktree, record each pipeline stage, owner interruption, owner decision, review round, and skill feedback finding in the pull request body, and summarize them in `Result`, so PB-E05-T10 can read them after `.delivery/` is gone.
 
 ## Validation
 

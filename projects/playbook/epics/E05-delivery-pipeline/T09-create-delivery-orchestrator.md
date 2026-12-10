@@ -16,6 +16,7 @@ One command says where a task stands and which skill each stage uses, runs the s
 
 - The stage skills are still planned. The orchestrator runs a stage from its row in the contract until the catalog marks its skill as available, so each later skill task only switches its stage to the skill.
 - Sessions start a task with no shared way to find its stage, so each one rereads the task and chooses its own order.
+- PRs #76, #77, #78, and #81 merged the deliverables. A check on 2026-12-10 found that `scripts/delivery-state.mjs` misroutes a task with a merged planning branch, an open pull request without evidence for its head, and a change whose class stages are partly done; the subtasks below close each case.
 
 ## Decisions
 
@@ -57,6 +58,10 @@ One command says where a task stands and which skill each stage uses, runs the s
 - [ ] Stop at the owner decisions of the contract and say what is missing, with a proposal.
 - [ ] Report each stage with its skill, output, evidence, and next stage.
 - [ ] Record skill feedback in the stage report, and at Finish propose each item as a skill change or a new skill.
+- [ ] Take a branch as the delivery branch only when `ACTIVE.md` names it for the task, or when its pull request carries the task and the change in the fast track. Ignore a merged planning branch with a warning, so a `PLANNED` task goes to Refine the task and a `READY` task goes to Start.
+- [ ] Write in the contract that an open pull request without evidence for its head goes to Verify before Review, and make the reader follow it.
+- [ ] Define in the contract how the reader finds the first class stage without output, including the written reason of Document and Record, and return that stage instead of `change`.
+- [ ] Keep the change plan current until `change-plan.md` itself changes.
 
 ## Validation
 
@@ -65,11 +70,12 @@ One command says where a task stands and which skill each stage uses, runs the s
 - Start a delivery, stop after Plan the change, and resume in a new session; it continues at the first stage of the class.
 - Give it an idea with no task; it starts at Brief.
 - Give it a task with gaps; it goes to Refine the task.
+- `node --test scripts/delivery-state.test.mjs` covers a merged planning branch of a `PLANNED` task and of a `READY` task, an open pull request with evidence for an older commit, and each stage of the `feature` and `fix` classes after the first commit.
 
 ## Acceptance criteria
 
 - [ ] No stage runs before the done condition of the one before it.
-- [ ] A new session resumes at the stage that the repository state shows.
+- [ ] A new session resumes at the stage that the repository state shows, including a `PLANNED` or `READY` task with a merged planning branch, an open pull request without evidence for its head, and a change whose class stages are partly done.
 - [ ] Each stage report names the skill of the stage and says whether it ran as a skill or from the contract.
 - [ ] Both hosts have a Fradelli agent definition linked to the shared workflow; invocation adapters route to it without recursive delegation, and the orchestrator keeps no status file.
 - [ ] No skill file changes during a delivery; skill feedback reaches the owner as proposals.
