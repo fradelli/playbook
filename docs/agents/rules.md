@@ -105,7 +105,8 @@ external: [Maintainer merges the version PR]   # conditions that are not tasks; 
 
 - The local checkout of this repository stays on `main`.
 - Status changes (status in the indexes, `ACTIVE.md`, and the checked items and `Result` of a finished task) are made in that checkout and stay uncommitted during the day. This keeps status independent from the code branch where the task is being built.
-- Planning changes (new epics or tasks, dependencies, scope, standards) go through a pull request with an `<agent>/<ID>-<description>` branch. Build the branch in a separate worktree from `origin/main`, for example `git worktree add ../playbook-<ID> -b <agent>/<ID>-<description> origin/main`, so that uncommitted status changes stay out of the pull request. Remove the worktree after the merge.
+- Planning changes (new epics or tasks, dependencies, scope, standards) go through a pull request with an `<agent>/<ID>-<description>` branch. Build the branch in a separate worktree from `origin/main`, for example `git worktree add ../playbook-<ID> -b <agent>/<ID>-<description> origin/main`, so that uncommitted status changes stay out of the pull request.
+- After a playbook pull request merges, sync the shared main checkout with `git pull --rebase --autostash` on `main`, one synchronization at a time, then remove the worktree and its local branch. The next task then reads the merged roadmap instead of waiting for the daily status commit.
 - Follow the [shared roadmap workflow](workflows/update-roadmap.md) for either kind of change. Use the repository skill entry point in the current agent, or read the workflow directly when skill discovery is unavailable.
 
 ### Daily status commit
@@ -143,6 +144,18 @@ Every repository, this one included, follows the [pull request standard](../../s
 2. Update the project `ACTIVE.md`.
 3. When finishing, check only proven items and fill `Result` with short evidence.
 4. In the code repository, follow its own rules (Changeset in the design system, CHANGELOG in Kaizen, and so on).
+
+## Fast track
+
+When the owner asks for work that no task covers, ask once, before planning: plan and implement now, or only create the task? This holds in every Fradelli repository.
+
+- **Only create the task:** the normal route. The task enters through its planning pull request, and its delivery starts after the merge, once it is `READY`.
+- **Plan and implement now:** the answer approves the brief and promotes the task. Write the task and carry out the change in the same session, without waiting for the planning pull request to merge.
+  - The task enters the index as `READY`, with `P1` unless the owner names another level, because its work has already started.
+  - In the playbook, one branch and one pull request carry the task and the change. The body maps each acceptance criterion to its evidence.
+  - In another repository, open the playbook planning pull request and the project pull request together, and link them to each other. The planning pull request merges first or at the same time.
+  - The main checkout gets no `IN_PROGRESS` status or `ACTIVE.md` block while the task file exists only on its branch. After the merge, sync the main checkout and close the task with `finish-task`.
+- Do not ask when a task already covers the work or the owner has already chosen.
 
 ## Standards
 
