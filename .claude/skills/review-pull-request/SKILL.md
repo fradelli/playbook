@@ -1,0 +1,8 @@
+---
+name: review-pull-request
+description: Review a pull request independently against repository rules, task acceptance criteria, and risk. Produce actionable findings or update a prior review for the current head.
+---
+
+# Review a pull request
+
+Follow [the review workflow](../../../docs/agents/workflows/review-pull-request.md) and the repository rules. Use the caller's scope and prior decisions.

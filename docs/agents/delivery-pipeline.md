@@ -79,7 +79,7 @@ A skill is `available` when its workflow and both entry points exist. The task t
 | `write-changelog` | Record the change for consumers | Changelog entry or Changeset | planned | PB-E05-T07 |
 | `verify-change` | Collect proof | The evidence table | available | PB-E05-T05 |
 | `open-pull-request` | Propose the change | The pull request | planned | PB-E05-T07 |
-| `review-pull-request` | Judge the change in a clean context | The findings report | planned | PB-E05-T08 |
+| `review-pull-request` | Judge the change in a clean context | The findings report | available | PB-E05-T08 |
 | `finish-task` | Close a delivery | The task `Result` | available | PB-E05-T04 |
 | `build-interface` | Build screens | Interface code in an app | planned | PB-E05-T11 |
 | `change-component` | Change the design system | Component code and stories | planned | PB-E05-T11 |
