@@ -1,0 +1,40 @@
+# Open the pull request
+
+## Role
+
+Propose the verified delivery in the repository's review format and report CI for the proposed head.
+
+## Use when
+
+The committed delivery has verification evidence and is ready to propose.
+
+## Do not use when
+
+The request is for review, merge, or a local draft only.
+
+## Inputs
+
+The mapped repository and base, PR template, task, committed head, and verification evidence.
+
+## Steps
+
+1. Read the repository map, its pull request template, the task and the `verify-change` evidence. Resolve the target base and committed head. Inspect `git diff <base>...<head>` and confirm the evidence names that head. Return stale or incomplete evidence to verification.
+2. Use the repository's title, branch and template rules. Describe the behavior and real files in the final diff. Leave out work that was reverted or is still uncommitted. Mark a validation item only when current-head evidence from `verify-change` says it passed. Record any skipped or inapplicable check and the reason.
+3. Find a pull request for the exact branch and target base. Update it or push the scoped branch and open a draft unless the owner specified otherwise. Preserve other contributors' review comments.
+4. Confirm the published head matches the verified commit and inspect the required checks. Report the results and links, or record pending or unavailable checks and how to resume the check at that head. Return failures to verification. The owner decides and performs the merge.
+
+## Done when
+
+The pull request shows the verified head and the required checks have a result. Pending checks remain a resumption point.
+
+## Output
+
+Pull request URL, verified head, CI results and any open gate.
+
+## Stop and ask
+
+Required evidence is missing, the target base is ambiguous, or the existing pull request belongs to different work.
+
+## Standards
+
+Follow the [pull request standard](../../../standards/general/pull-requests.md) and the repository template.
