@@ -51,34 +51,34 @@ Read [CLAUDE.md](../../CLAUDE.md) first, then [ACTIVE.md](ACTIVE.md).
 | PB-E03-T03 | DONE | — | [Add the project map view to the roadmap viewer](epics/E03-roadmap-viewer/T03-add-project-map-view.md) | PB-E03-T01 |
 | PB-E03-T04 | DONE | — | [Use the design system tokens in the roadmap viewer](epics/E03-roadmap-viewer/T04-use-design-system-tokens.md) | PB-E03-T01 |
 | PB-E03-T05 | DONE | — | [Use Lucide icons in the roadmap viewer](epics/E03-roadmap-viewer/T05-use-lucide-icons.md) | PB-E03-T01 |
-| PB-E03-T06 | IN_PROGRESS | P1 | [Reload the roadmap viewer on code changes and open it to the local network](epics/E03-roadmap-viewer/T06-reload-viewer-and-open-local-network.md) | PB-E03-T01 |
+| PB-E03-T06 | DONE | — | [Reload the roadmap viewer on code changes and open it to the local network](epics/E03-roadmap-viewer/T06-reload-viewer-and-open-local-network.md) | PB-E03-T01 |
 | PB-E03-T07 | DONE | — | [Define the operational viewer contract](epics/E03-roadmap-viewer/T07-design-visual-map-for-developers.md) | PB-E03-T03 |
 | PB-E03-T08 | DONE | — | [Use design system components in the roadmap viewer](epics/E03-roadmap-viewer/T08-use-design-system-components.md) | PB-E03-T07, DS-E01-T06, DS-E02-T09, DS-E02-T10, DS-E02-T11, DS-E02-T12 |
 | PB-E03-T09 | DONE | — | [Unify task eligibility and recommendation rules](epics/E03-roadmap-viewer/T09-unify-task-eligibility.md) | PB-E03-T07 |
 | PB-E03-T10 | DONE | — | [Model operational conditions](epics/E03-roadmap-viewer/T10-model-operational-conditions.md) | PB-E03-T09 |
 | PB-E03-T11 | DONE | — | [Generate contextual task prompts](epics/E03-roadmap-viewer/T11-generate-contextual-task-prompts.md) | PB-E03-T10 |
 | PB-E03-T12 | DONE | — | [Build the operational dashboard and task panel](epics/E03-roadmap-viewer/T12-build-operational-dashboard.md) | PB-E03-T08, PB-E03-T11 |
-| PB-E03-T13 | READY | P1 | [Add the task dependency graph](epics/E03-roadmap-viewer/T13-add-task-dependency-graph.md) | PB-E03-T12 |
+| PB-E03-T13 | DONE | — | [Add the task dependency graph](epics/E03-roadmap-viewer/T13-add-task-dependency-graph.md) | PB-E03-T12 |
 | PB-E03-T14 | PLANNED | P1 | [Complete live snapshot recovery and verification](epics/E03-roadmap-viewer/T14-verify-live-operational-updates.md) | PB-E03-T13 |
 | PB-E03-T15 | DONE | — | [Align the viewer visual details with the design system](epics/E03-roadmap-viewer/T15-align-viewer-visual-details.md) | PB-E03-T12 |
 | PB-E03-T16 | PLANNED | P3 | [Use the design system lilac tone for the Blocked badge](epics/E03-roadmap-viewer/T16-use-design-system-lilac-badge.md) | DS-E02-T13 |
 | PB-E03-T17 | DONE | — | [Organize the document library](epics/E03-roadmap-viewer/T17-organize-document-library.md) | — |
-| PB-E03-T18 | READY | P1 | [Show epic progress on the map](epics/E03-roadmap-viewer/T18-show-epic-progress-on-map.md) | — |
-| PB-E03-T19 | READY | P1 | [Use a glass background for the viewer tooltips](epics/E03-roadmap-viewer/T19-use-glass-tooltip.md) | — |
+| PB-E03-T18 | DONE | — | [Show epic progress on the map](epics/E03-roadmap-viewer/T18-show-epic-progress-on-map.md) | — |
+| PB-E03-T19 | DONE | — | [Use a glass background for the viewer tooltips](epics/E03-roadmap-viewer/T19-use-glass-tooltip.md) | — |
 | PB-E04-T01 | DONE | — | [Add priority levels to roadmap tasks](epics/E04-task-priority/T01-add-task-priority.md) | — |
 | PB-E04-T02 | DONE | — | [Show task priority in the roadmap viewer](epics/E04-task-priority/T02-show-priority-in-viewer.md) | PB-E04-T01 |
 | PB-E05-T01 | DONE | — | [Define the delivery pipeline contract](epics/E05-delivery-pipeline/T01-define-delivery-pipeline-contract.md) | — |
 | PB-E05-T02 | DONE | — | [Check the skills by script](epics/E05-delivery-pipeline/T02-check-skills-by-script.md) | PB-E05-T01 |
 | PB-E05-T03 | DONE | — | [Create the skills that write a brief, plan a task, and refine it](epics/E05-delivery-pipeline/T03-create-task-planning-skills.md) | PB-E05-T02 |
 | PB-E05-T04 | DONE | — | [Create the skills that map a repository, start a task, and finish it](epics/E05-delivery-pipeline/T04-create-start-and-finish-skills.md) | PB-E05-T02 |
-| PB-E05-T05 | READY | P2 | [Create the skills that plan, implement, and verify a change](epics/E05-delivery-pipeline/T05-create-change-skills.md) | PB-E05-T04 |
-| PB-E05-T06 | PLANNED | P2 | [Create the skills that write tests and documentation](epics/E05-delivery-pipeline/T06-create-test-and-documentation-skills.md) | PB-E05-T05 |
-| PB-E05-T07 | READY | P2 | [Create the skills that write the changelog and open the pull request](epics/E05-delivery-pipeline/T07-create-changelog-and-pull-request-skills.md) | PB-E05-T04, PB-E02-T09 |
-| PB-E05-T08 | READY | P2 | [Create the pull request review skill](epics/E05-delivery-pipeline/T08-create-review-skill.md) | PB-E05-T02, PB-E02-T09 |
-| PB-E05-T09 | PLANNED | P2 | [Create the delivery orchestrator](epics/E05-delivery-pipeline/T09-create-delivery-orchestrator.md) | PB-E05-T02 |
+| PB-E05-T05 | DONE | — | [Create the skills that plan, implement, and verify a change](epics/E05-delivery-pipeline/T05-create-change-skills.md) | PB-E05-T04 |
+| PB-E05-T06 | DONE | — | [Create the skills that write tests and documentation](epics/E05-delivery-pipeline/T06-create-test-and-documentation-skills.md) | PB-E05-T05 |
+| PB-E05-T07 | DONE | — | [Create the skills that write the changelog and open the pull request](epics/E05-delivery-pipeline/T07-create-changelog-and-pull-request-skills.md) | PB-E05-T04, PB-E02-T09 |
+| PB-E05-T08 | DONE | — | [Create the pull request review skill](epics/E05-delivery-pipeline/T08-create-review-skill.md) | PB-E05-T02, PB-E02-T09 |
+| PB-E05-T09 | READY | P2 | [Create the delivery orchestrator](epics/E05-delivery-pipeline/T09-create-delivery-orchestrator.md) | PB-E05-T02 |
 | PB-E05-T10 | PLANNED | P2 | [Apply the findings of the pilot delivery](epics/E05-delivery-pipeline/T10-apply-pilot-findings.md) | KZ-E12-T22 |
 | PB-E05-T11 | PLANNED | P2 | [Create the frontend and design system skills](epics/E05-delivery-pipeline/T11-create-frontend-skills.md) | PB-E05-T06, PB-E05-T10, PB-E02-T03 |
 | PB-E05-T12 | PLANNED | P3 | [Create the C# API standard](epics/E05-delivery-pipeline/T12-create-csharp-api-standard.md) | KZ-E15-T02, PB-E02-T03 |
 | PB-E05-T13 | PLANNED | P3 | [Create the C# API skills](epics/E05-delivery-pipeline/T13-create-csharp-skills.md) | PB-E05-T06, PB-E05-T10, PB-E05-T12, KZ-E15-T03 |
-| PB-E05-T14 | READY | P1 | [Create backend mapping and migration planning skills](epics/E05-delivery-pipeline/T14-create-backend-planning-skills.md) | PB-E05-T02, PB-E05-T03 |
-| PB-E05-T15 | READY | P1 | [Add the fast track and sync main after a merge](epics/E05-delivery-pipeline/T15-add-fast-track-and-main-sync.md) | — |
+| PB-E05-T14 | DONE | — | [Create backend mapping and migration planning skills](epics/E05-delivery-pipeline/T14-create-backend-planning-skills.md) | PB-E05-T02, PB-E05-T03 |
+| PB-E05-T15 | DONE | — | [Add the fast track and sync main after a merge](epics/E05-delivery-pipeline/T15-add-fast-track-and-main-sync.md) | — |

@@ -30,10 +30,10 @@ Every pull request and changelog entry describes the final diff in the form its 
 
 ## Subtasks
 
-- [ ] `write-changelog`: read the three-dot diff against the base branch of the map, and use the changelog or the Changeset that the map names.
-- [ ] `write-changelog`: state the SemVer impact with its reason, or why there is no entry.
-- [ ] `open-pull-request`: fill the repository template, with evidence from `verify-change` only.
-- [ ] `open-pull-request`: read the CI result and report it. Merge stays with the owner.
+- [x] `write-changelog`: read the three-dot diff against the base branch of the map, and use the changelog or the Changeset that the map names.
+- [x] `write-changelog`: state the SemVer impact with its reason, or why there is no entry.
+- [x] `open-pull-request`: fill the repository template, with evidence from `verify-change` only.
+- [x] `open-pull-request`: read the CI result and report it. Merge stays with the owner.
 
 ## Validation
 
@@ -42,9 +42,9 @@ Every pull request and changelog entry describes the final diff in the form its 
 
 ## Acceptance criteria
 
-- [ ] Neither text includes uncommitted or reverted work.
-- [ ] `open-pull-request` marks no validation item without evidence.
-- [ ] `write-changelog` supports a changelog file and a Changeset.
+- [x] Neither text includes uncommitted or reverted work.
+- [x] `open-pull-request` marks no validation item without evidence.
+- [x] `write-changelog` supports a changelog file and a Changeset.
 
 ## Out of scope
 
@@ -52,4 +52,9 @@ Every pull request and changelog entry describes the final diff in the form its 
 
 ## Result
 
-Not started.
+Delivered in [PR #109](https://github.com/fradelli/playbook/pull/109), squash-merged into main at `8392c46` on 2026-12-10 from head `39db155`.
+
+- `docs/agents/workflows/write-changelog.md` and `docs/agents/workflows/open-pull-request.md`, both entry points each, and their `available` rows in `docs/agents/delivery-pipeline.md`.
+- `write-changelog` reads `git diff <base>...<head>` from the map, supports a changelog file and a Changeset, and states the SemVer impact with its reason or why no entry applies. `open-pull-request` fills the template, marks only items with current-head evidence, reports CI, and leaves the merge to the owner.
+- A fixture branch with a committed fix, a reverted experiment, and an uncommitted edit produced a changelog entry and a pull request summary that named only the committed fix.
+- `roadmap:check` (304 tasks), `skill:check` (23 skills), `npm test` (181 passed, rerun in an isolated worktree), and `git diff --check` passed at `39db155`; Roadmap check and Viewer build CI passed. An independent review found no blocking finding.

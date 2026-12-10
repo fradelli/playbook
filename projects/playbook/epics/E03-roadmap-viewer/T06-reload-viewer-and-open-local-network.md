@@ -64,7 +64,7 @@ An open roadmap viewer, on this computer or on another one in the local network,
 - [x] A change to `viewer/server.mjs` or an imported `scripts/` module restarts the server on the same host and port and reloads open pages.
 - [x] The header shows the current commit after a commit or a pull, in the main checkout and in a worktree.
 - [x] A change under `projects/` still redraws open pages without a full page reload.
-- [ ] With `--host <LAN address>` a second computer opens the viewer and receives live updates; without it the server accepts only `127.0.0.1`.
+- [x] With `--host <LAN address>` a second computer opens the viewer and receives live updates; without it the server accepts only `127.0.0.1`.
 
 ## Out of scope
 
@@ -79,6 +79,8 @@ An open roadmap viewer, on this computer or on another one in the local network,
 
 ## Result
 
+- Delivered by [PR #52](https://github.com/fradelli/playbook/pull/52) (`98d513f`) and [PR #54](https://github.com/fradelli/playbook/pull/54) (`55d51df`), both confirmed merged and contained in main. Closed on 2026-12-08 after the maintainer confirmed the remaining second-device check. The earlier local checks and default loopback evidence are recorded below.
+
 - `viewer/start.mjs` starts the server and restarts it, on the port of its first start, when `viewer/server.mjs` or a `scripts/` module changes. It waits for the next change when the code has an error.
 - `viewer/server.mjs` sends `change`, `reload`, and `hello` events, watches the Git log of HEAD, and has `--host`. `viewer/live.js` reloads the page even when `app.js` has an error.
 - `scripts/viewer-server.test.mjs` runs the real viewer in a temporary repository and in its worktree: redraw, reload, restart, recovery from an error, commit, pull, fixed port, and wrong options. `npm test` passes three times in a row (83 tests).
@@ -86,5 +88,5 @@ An open roadmap viewer, on this computer or on another one in the local network,
 - One computer: without `--host` its four LAN addresses were refused; with `--host` the LAN address answered `200` and `127.0.0.1` was refused. Killing `start.mjs` left no process.
 - Fix: on Windows, reading a file with an old access time restarted the server, reloaded, or redrew the page. `viewer/watch-changes.mjs` now compares modification time and size, with a test that failed before it.
 - Ctrl+C sent to the terminal tab of the app returned it to the prompt, and the port was free for the next start.
-- Open point: access from a second computer is not proven.
+- 2026-12-08, maintainer-attested validation: the viewer was opened on a second computer and received live updates over the local network. This confirms the remaining second-device acceptance criterion; the agent did not independently operate that device.
 - A change to `viewer/start.mjs`, `viewer/watch-changes.mjs`, or `package.json` still needs a manual restart.

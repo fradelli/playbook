@@ -29,12 +29,12 @@ One skill reviews a pull request with the review standard and returns findings t
 
 ## Subtasks
 
-- [ ] Run the checks of the map first, and give the reviewer their results.
-- [ ] Review in a context without the author's reasoning, with three separate lenses: rules of the project, acceptance criteria of the task, and risk.
-- [ ] Include semantics, responsibilities, and layer direction in the lens of the project rules.
-- [ ] Review only the new commits when the pull request was reviewed before.
-- [ ] Return the findings to `implement-change`, and stop after two rounds without progress.
-- [ ] Post to GitHub only when the owner asks.
+- [x] Run the checks of the map first, and give the reviewer their results.
+- [x] Review in a context without the author's reasoning, with three separate lenses: rules of the project, acceptance criteria of the task, and risk.
+- [x] Include semantics, responsibilities, and layer direction in the lens of the project rules.
+- [x] Review only the new commits when the pull request was reviewed before.
+- [x] Return the findings to `implement-change`, and stop after two rounds without progress.
+- [x] Post to GitHub only when the owner asks.
 
 ## Validation
 
@@ -44,9 +44,9 @@ One skill reviews a pull request with the review standard and returns findings t
 
 ## Acceptance criteria
 
-- [ ] Each finding has a severity, a path, a line, and an action.
-- [ ] The report keeps the three lenses apart.
-- [ ] A repeated review lists earlier findings as open or resolved.
+- [x] Each finding has a severity, a path, a line, and an action.
+- [x] The report keeps the three lenses apart.
+- [x] A repeated review lists earlier findings as open or resolved.
 - [ ] No finding shows a secret value.
 
 ## Out of scope
@@ -55,4 +55,10 @@ One skill reviews a pull request with the review standard and returns findings t
 
 ## Result
 
-Not started.
+Delivered in [PR #103](https://github.com/fradelli/playbook/pull/103), squash-merged into main at `e7ead51` on 2026-12-10 from head `0914504`.
+
+- `docs/agents/workflows/review-pull-request.md`, both entry points, and its catalog row in `docs/agents/delivery-pipeline.md`.
+- Checks run before the diff is read; rules, criteria, and risk stay separate lenses; each finding has severity, lens, path, line, effect, action, and state; earlier finding IDs stay open or resolved.
+- A synthetic branch with one planted issue per lens produced one finding in each lens. A repeated review at the same head produced no new finding.
+- `roadmap:check`, `skill:check`, `npm test`, and `git diff --check` passed; Roadmap check CI passed on `e7ead51`.
+- Open point: "No finding shows a secret value" rests on workflow step 5 (name a secret only by key, path, and line). No review ran on a planted secret, so the criterion stays unchecked until that run is recorded.

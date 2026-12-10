@@ -48,11 +48,11 @@ The maintainer reads from the project map which epics are done, which are under 
 
 ## Subtasks
 
-- [ ] Draw each station by status, with the progress arc for epics under way or blocked.
-- [ ] Color prerequisites by their project and remove the center status dot.
-- [ ] Add the share of done tasks to the tooltip and the accessible name.
-- [ ] Replace the status legend of the map with a legend of the shapes.
-- [ ] Describe the encoding in the `Map` paragraph of `README.md`.
+- [x] Draw each station by status, with the progress arc for epics under way or blocked.
+- [x] Color prerequisites by their project and remove the center status dot.
+- [x] Add the share of done tasks to the tooltip and the accessible name.
+- [x] Replace the status legend of the map with a legend of the shapes.
+- [x] Describe the encoding in the `Map` paragraph of `README.md`.
 
 ## Validation
 
@@ -61,10 +61,10 @@ The maintainer reads from the project map which epics are done, which are under 
 
 ## Acceptance criteria
 
-- [ ] Done epics show a full ring and a center dot, epics in progress, blocked, or with a done task show an arc as long as their progress, and epics with no done task have no color.
-- [ ] Prerequisites take the color of their project, and no station keeps the center status dot.
-- [ ] The tooltip and the accessible name of each station give its status and share of done tasks.
-- [ ] The map legend names every shape the map draws.
+- [x] Done epics show a full ring and a center dot, epics in progress, blocked, or with a done task show an arc as long as their progress, and epics with no done task have no color.
+- [x] Prerequisites take the color of their project, and no station keeps the center status dot.
+- [x] The tooltip and the accessible name of each station give its status and share of done tasks.
+- [x] The map legend names every shape the map draws.
 
 ## Out of scope
 
@@ -73,4 +73,9 @@ The maintainer reads from the project map which epics are done, which are under 
 
 ## Result
 
-Not started.
+Delivered in [PR #100](https://github.com/fradelli/playbook/pull/100), squash-merged into main at `54e493a` on 2026-12-04. Roadmap and Viewer build CI passed on head `bd01846`.
+
+- On the Kaizen map, the only project with a map, all 21 stations matched their epic: done epics show a full ring and a center dot in the area color; KZ-E06, KZ-E13, and KZ-E14 (in progress) and READY or PLANNED epics with done tasks, such as KZ-E10 at 80% and PB-E01 at 75%, show their arc; KZ-E07, KZ-E08, KZ-E15, and KZ-E16 stay gray. The six-color status dot is gone; the done dot is the area-colored mark of the later decision.
+- Prerequisites take their project color (Kaizen cyan). Tooltips and accessible names give the status and share of done tasks. The legend names each shape, and its blocked arc is lilac; no map has a blocked epic today.
+- Pointer and Tab highlight neighbors, leaving a station clears the highlight, and keyboard focus marks the station ID. At 390 px the map scrolls inside its card with no page overflow.
+- A hover renders only the stations whose highlight changes (21 of 21 before, 1 to 10 after, read from the React fiber tree). The same pull request fixed the Documents rows, the dependency graph colors, and the findings of a viewer audit; 181 tests, roadmap and skill checks, viewer typecheck, build, and `git diff --check` passed.

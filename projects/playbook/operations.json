@@ -6,10 +6,11 @@
       "taskId": "PB-E03-T06",
       "kind": "manual_validation",
       "stage": "completion",
-      "state": "pending",
-      "reason": "The viewer needs verification from a second computer.",
+      "state": "resolved",
+      "reason": "The maintainer confirmed on 2026-12-08 that a second computer opens the viewer and receives live updates over the local network.",
       "action": "Open the viewer with --host from another computer and confirm that an edit under projects/ appears there.",
-      "owner": { "kind": "maintainer" }
+      "owner": { "kind": "maintainer" },
+      "evidence": ["projects/playbook/epics/E03-roadmap-viewer/T06-reload-viewer-and-open-local-network.md#result"]
     }
   ]
 }

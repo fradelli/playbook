@@ -37,9 +37,9 @@ The maintainer keeps seeing the map and the page behind a tooltip, instead of a 
 
 ## Subtasks
 
-- [ ] Define the glass tooltip classes once and apply them to the task, help, and map tooltips.
-- [ ] Fall back to the solid background for reduced transparency.
-- [ ] Add the glass tooltip to the candidates of DS-E02-T13.
+- [x] Define the glass tooltip classes once and apply them to the task, help, and map tooltips.
+- [x] Fall back to the solid background for reduced transparency.
+- [x] Add the glass tooltip to the candidates of DS-E02-T13.
 
 ## Validation
 
@@ -48,9 +48,9 @@ The maintainer keeps seeing the map and the page behind a tooltip, instead of a 
 
 ## Acceptance criteria
 
-- [ ] Every viewer tooltip shows the map or page behind it through a 50% background with a 4 px blur.
-- [ ] With reduced transparency, tooltips are solid.
-- [ ] DS-E02-T13 lists a glass option on `Tooltip` as a candidate.
+- [x] Every viewer tooltip shows the map or page behind it through a 50% background with a 4 px blur.
+- [x] With reduced transparency, tooltips are solid.
+- [x] DS-E02-T13 lists a glass option on `Tooltip` as a candidate.
 
 ## Out of scope
 
@@ -59,4 +59,8 @@ The maintainer keeps seeing the map and the page behind a tooltip, instead of a 
 
 ## Result
 
-Not started.
+Delivered in [PR #101](https://github.com/fradelli/playbook/pull/101), squash-merged into main at `444a9d6`, and [PR #102](https://github.com/fradelli/playbook/pull/102), squash-merged at `d1b17c2`, both on 2026-12-10. Roadmap check and Viewer build CI passed on heads `85111ec` and `f070f27`.
+
+- `GLASS_TOOLTIP` in `viewer/src/components/pieces.tsx` gives the task chip, info, and map station tooltips one `--tooltip-background`: `--fd-color-surface` at 50%, with a 4 px blur and the glass border and shadow tokens. On the Kaizen map the station tooltip computes to the surface at 0.5 alpha with `blur(4px)`, and the maintainer approved the look.
+- PR #102 fixed a gap found after #101: with `data-fd-transparency="reduce"` the popup turned solid but the arrow kept the glass. Now both compute to the elevated surface with no blur. The system `prefers-reduced-transparency` rule was checked in the built CSS, because the browser pane cannot switch that preference on.
+- DS-E02-T13 lists a glass surface option on `Tooltip` as a candidate. 181 tests, roadmap check, viewer typecheck, build, and `git diff --check` passed.

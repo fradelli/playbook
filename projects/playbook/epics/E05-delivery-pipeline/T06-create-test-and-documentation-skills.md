@@ -30,12 +30,12 @@ Tests prove each behavior that a change adds, and documents describe the final s
 
 ## Subtasks
 
-- [ ] `write-tests`: choose the lowest level that proves the behavior, cover the failure paths, and use fictitious data.
-- [ ] `write-tests`: confirm that each new test fails without the change.
-- [ ] `write-tests`: let each stack add its own section.
-- [ ] `write-documentation`: find the document that owns the fact, update it, and link from the others.
-- [ ] `write-documentation`: describe the final diff, not the steps that led to it.
-- [ ] `write-documentation`: place comments last, after name, test, and check.
+- [x] `write-tests`: choose the lowest level that proves the behavior, cover the failure paths, and use fictitious data.
+- [x] `write-tests`: confirm that each new test fails without the change.
+- [x] `write-tests`: let each stack add its own section.
+- [x] `write-documentation`: find the document that owns the fact, update it, and link from the others.
+- [x] `write-documentation`: describe the final diff, not the steps that led to it.
+- [x] `write-documentation`: place comments last, after name, test, and check.
 
 ## Validation
 
@@ -44,10 +44,17 @@ Tests prove each behavior that a change adds, and documents describe the final s
 
 ## Acceptance criteria
 
-- [ ] `write-tests` requires proof that a new test fails without the change.
-- [ ] `write-documentation` creates no second owner for a fact.
-- [ ] The order name, test, check, comment is in `write-documentation`.
+- [x] `write-tests` requires proof that a new test fails without the change.
+- [x] `write-documentation` creates no second owner for a fact.
+- [x] The order name, test, check, comment is in `write-documentation`.
 
 ## Result
 
-Not started.
+Delivered in [PR #112](https://github.com/fradelli/playbook/pull/112), squash-merged into main at `3f6e7e4` on 2026-12-10 from head `de982e4`.
+
+- `docs/agents/workflows/write-tests.md` and `docs/agents/workflows/write-documentation.md`, both entry points each, and their `available` catalog rows. `write-tests` has a `### Stack sections` slot for PB-E05-T11 and PB-E05-T13.
+- Kaizen demonstration on a disposable local branch from `origin/developer` `a9838d4`:
+  - Refactor: the warm-up rule of the workout summary moved from JSX into `summarizeWorkoutSets`. With the guard planted out, the test failed with `AssertionError: expected 2 to be 1`; restored, it passed 4/4.
+  - Fix: on test commit `6e94e7c`, `expected { date: '2026-10-27', …(1) } to be null` failed; fix commit `7b43238` passed 8/8 with the same command.
+  - `write-documentation` changed no owner document and recorded the reason.
+- `roadmap:check` (305 tasks), `skill:check` (25 skills), `npm test` (181 passed), and `git diff --check` passed; CI passed on `de982e4`. The independent review closed 8 findings and ended with none open.

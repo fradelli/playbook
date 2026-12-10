@@ -31,9 +31,9 @@ The maintainer can inspect task prerequisites and dependents without losing the 
 
 ## Subtasks
 
-- [ ] Render a focused task graph with prerequisite-to-dependent arrows and labelled states.
-- [ ] Add explicit project and epic scope, neighborhood expansion, and a list alternative.
-- [ ] Integrate selection with the task panel and preserve viewport on data refresh.
+- [x] Render a focused task graph with prerequisite-to-dependent arrows and labelled states.
+- [x] Add explicit project and epic scope, neighborhood expansion, and a list alternative.
+- [x] Integrate selection with the task panel and preserve viewport on data refresh.
 
 ## Validation
 
@@ -43,10 +43,10 @@ The maintainer can inspect task prerequisites and dependents without losing the 
 
 ## Acceptance criteria
 
-- [ ] The graph uses task nodes and correctly directed dependency edges.
-- [ ] Selecting a node opens the same task panel and shareable selection.
-- [ ] Keyboard users can inspect equivalent dependency information through a list.
-- [ ] Data refresh preserves the graph viewport and handles removal of the selected task.
+- [x] The graph uses task nodes and correctly directed dependency edges.
+- [x] Selecting a node opens the same task panel and shareable selection.
+- [x] Keyboard users can inspect equivalent dependency information through a list.
+- [x] Data refresh preserves the graph viewport and handles removal of the selected task.
 
 ## Out of scope
 
@@ -54,4 +54,10 @@ The maintainer can inspect task prerequisites and dependents without losing the 
 
 ## Result
 
-Not started.
+Delivered in [PR #96](https://github.com/fradelli/playbook/pull/96), squash-merged into main at `825282e` on 2026-12-04. The merged implementation matches the verified delivery head `1949a93`.
+
+- The Dependencies view draws focused task nodes and prerequisite-to-dependent arrows, with explicit project/epic scope, neighborhood expansion, labelled status and eligibility, and an equivalent relationship list.
+- Node and list selection open the shared task panel with a shareable URL. Browser checks confirmed keyboard activation, Escape dismissal and focus restoration, plus no document overflow at 320 and 390 px.
+- A valid refresh removing selected task PB-E03-T14 retained zoom at 150%, SVG width 1386 and horizontal scroll at 205 px. The panel explained the missing task; dismissal restored focus to the task selector. Temporary fixtures were restored.
+- All 181 tests, roadmap and skill checks, viewer typecheck/build and whitespace checks passed. Four graph fixtures cover direction, branching, scope, expansion, cycles, missing references and removal; reversing edges made the expected tests fail.
+- PR CI and the merged-main CI [run](https://github.com/fradelli/playbook/actions/runs/47433749245) passed. Independent review has no blocking finding. README documents the graph controls and routes; no dependency or data contract changed.

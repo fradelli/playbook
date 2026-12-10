@@ -38,11 +38,11 @@ Let the owner plan and implement urgent work in one session and one round of pul
 
 ## Subtasks
 
-- [ ] Write the fast track rule: the owner question, the READY entry with P1, one pull request in the playbook, paired pull requests elsewhere, and closure after the merge.
-- [ ] Add the main checkout sync after a playbook merge to the rules and to `update-roadmap` and `finish-task`.
-- [ ] Make Fradelli ask the question before planning new work, and list it in the owner decisions.
-- [ ] Add the fast track exceptions to `plan-task` and `start-task`, and the project route to the integration standard.
-- [ ] Deliver this task through the fast track itself.
+- [x] Write the fast track rule: the owner question, the READY entry with P1, one pull request in the playbook, paired pull requests elsewhere, and closure after the merge.
+- [x] Add the main checkout sync after a playbook merge to the rules and to `update-roadmap` and `finish-task`.
+- [x] Make Fradelli ask the question before planning new work, and list it in the owner decisions.
+- [x] Add the fast track exceptions to `plan-task` and `start-task`, and the project route to the integration standard.
+- [x] Deliver this task through the fast track itself.
 
 ## Validation
 
@@ -51,10 +51,10 @@ Let the owner plan and implement urgent work in one session and one round of pul
 
 ## Acceptance criteria
 
-- [ ] Before planning work that no task covers, Fradelli asks the owner whether to plan and implement now or only create the task.
-- [ ] The rules say how a fast track task enters the roadmap, which pull requests carry it in the playbook and in another repository, and how it is closed after the merge.
-- [ ] After a playbook pull request merges, the rules, `update-roadmap`, and `finish-task` sync the shared main checkout before the worktree is removed or status is edited.
-- [ ] This task was planned and implemented in one pull request.
+- [x] Before planning work that no task covers, Fradelli asks the owner whether to plan and implement now or only create the task.
+- [x] The rules say how a fast track task enters the roadmap, which pull requests carry it in the playbook and in another repository, and how it is closed after the merge.
+- [x] After a playbook pull request merges, the rules, `update-roadmap`, and `finish-task` sync the shared main checkout before the worktree is removed or status is edited.
+- [x] This task was planned and implemented in one pull request.
 
 ## Decisions
 
@@ -64,4 +64,9 @@ Let the owner plan and implement urgent work in one session and one round of pul
 
 ## Result
 
-Not started.
+Planned and implemented together in [playbook PR #106](https://github.com/fradelli/playbook/pull/106), the first delivery through the fast track. Squash-merged into `main` at `e1db372` on 2026-12-10, from head `427f963`.
+
+- `docs/agents/rules.md` has the "Fast track" section and the main checkout sync in "Changing this repository". `docs/agents/delivery-pipeline.md` lists the owner question in "Owner decisions", and `fradelli.md` step 1 asks it.
+- `plan-task` and `start-task` carry the fast track exceptions. `update-roadmap` step 5 and `finish-task` step 3 sync the main checkout after a playbook merge, and the integration standard covers project repositories.
+- `npm run roadmap:check` (291 tasks), `npm run skill:check` (14 skills), `npm test` (181 passed), and `git diff --check` passed on the branch.
+- The new sync was applied to close this task: `git pull --rebase --autostash` on the shared main checkout brought `e1db372` in, keeping the uncommitted status changes.

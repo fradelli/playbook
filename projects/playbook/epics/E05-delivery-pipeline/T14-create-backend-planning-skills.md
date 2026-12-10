@@ -34,9 +34,9 @@ Map an existing backend feature and plan its migration with observable parity, c
 
 ## Subtasks
 
-- [ ] Define distinct mapping and planning ownership and stop boundaries.
-- [ ] Apply both skills to GET /sports with pinned source references.
-- [ ] Integrate navigation and validate the delivery.
+- [x] Define distinct mapping and planning ownership and stop boundaries.
+- [x] Apply both skills to GET /sports with pinned source references.
+- [x] Integrate navigation and validate the delivery.
 
 ## Validation
 
@@ -45,11 +45,11 @@ Map an existing backend feature and plan its migration with observable parity, c
 
 ## Acceptance criteria
 
-- [ ] Both skills have valid canonical workflows and matching Codex/Claude entry points.
-- [ ] The map distinguishes observed behavior, runtime evidence and gaps with source revisions.
-- [ ] The migration plan connects each scoped behavior to parity checks and defines route ownership, rollback and owner decisions.
-- [ ] The Suna pilot identifies the constant-backed catalog and does not claim database, session or live UI migration coverage.
-- [ ] No application, schema, deployment or traffic changes occur in this delivery.
+- [x] Both skills have valid canonical workflows and matching Codex/Claude entry points.
+- [x] The map distinguishes observed behavior, runtime evidence and gaps with source revisions.
+- [x] The migration plan connects each scoped behavior to parity checks and defines route ownership, rollback and owner decisions.
+- [x] The Suna pilot identifies the constant-backed catalog and does not claim database, session or live UI migration coverage.
+- [x] No application, schema, deployment or traffic changes occur in this delivery.
 
 ## Out of scope
 
@@ -58,4 +58,9 @@ Map an existing backend feature and plan its migration with observable parity, c
 
 ## Result
 
-Local skill and pilot artifacts are prepared for review. Runtime migration parity is a future implementation gate, not a result of this task.
+Delivered in [PR #108](https://github.com/fradelli/playbook/pull/108), squash-merged into main at `5ed906e` on 2026-12-10 from head `513f819`.
+
+- `map-backend-feature` and `plan-backend-migration` have workflows, both entry points, and conditional routing in `docs/agents/workflows/fradelli.md`. The same pull request registered five C# helper skills for PB-E05-T13.
+- `docs/plans/suna-sports-feature-map.md` maps GET /sports from pinned sources and shows that it reads constants, not PostgreSQL. `docs/plans/suna-sports-migration-plan.md` links each scoped behavior to parity checks S1 to S8 and covers route ownership, rollback, and owner decisions.
+- `roadmap:check` (304 tasks), `skill:check` (21 skills), `npm test` (181 tests), and `git diff --check` passed. The independent review in the pull request body found no blocking finding.
+- The diff changes only the playbook. Runtime parity, C# compilation, and database or provider tests did not run; they stay a gate of the future implementation.

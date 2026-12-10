@@ -1,11 +1,5 @@
 # Active task
 
-- **Task:** [PB-E03-T06](epics/E03-roadmap-viewer/T06-reload-viewer-and-open-local-network.md)
-- **Status:** IN_PROGRESS
-- **Branch:** `claude/PB-E03-T06-implement-viewer-reload`
-- **Main input:** `viewer/server.mjs`
-- **Next action:** PRs #52 and #54 are merged. Open the viewer from a second computer with `--host` and confirm that an edit under `projects/` shows there; then finish the task.
-
 - **Task:** [PB-E02-T02](epics/E02-shared-standards/T02-define-stack-profiles.md)
 - **Status:** IN_PROGRESS
 - **Branch:** `codex/PB-E02-T02-define-stack-profiles`
@@ -14,6 +8,18 @@
 
 ## Resumption and parallel work
 
+- 2026-12-10: PB-E05-T06 done (PR #112, `3f6e7e4`); `write-tests` and `write-documentation` are available. The next READY candidates are PB-E02-T11 (P1, merged in PR #110 and waiting for its closure) and PB-E05-T09 (P2).
+- 2026-12-10: PB-E05-T06 started on Claude on `claude/PB-E05-T06-create-test-and-documentation-skills`; PR #109 no longer holds the skill catalog.
+- 2026-12-10: PB-E05-T09 is READY (P2) by the owner's decision; PR #111 (`56ef498`) recorded the three routing gaps of the state reader.
+- 2026-12-10: PB-E05-T07 done (PR #109, `8392c46`); `write-changelog` and `open-pull-request` describe only the committed final diff.
+- 2026-12-10: PB-E05-T15 done (PR #106, `e1db372`); the fast track and the main checkout sync after a playbook merge are in the rules, `update-roadmap`, and `finish-task`.
+- 2026-12-10: PB-E05-T08 done (PR #103, `e7ead51`); independent review covers rules, acceptance criteria, and risk. The criterion on secret values waits for a review run on a planted secret.
+- 2026-12-10: PB-E05-T14 done (PR #108, `5ed906e`); backend mapping and migration planning were validated on the Suna catalog.
+- 2026-12-10: PB-E03-T19 done (PRs #101 and #102, `d1b17c2`); viewer tooltips use a lighter glass background, solid for reduced transparency, and DS-E02-T13 lists a glass option on `Tooltip`.
+- 2026-12-08: PB-E03-T06 done (PRs #52 and #54); the maintainer confirmed access and live updates from a second computer on the local network.
+- 2026-12-08: PB-E03-T18 done (PR #100, `54e493a`); the map shows epic progress, and the same pull request fixed the Documents rows, the dependency graph colors, and the viewer audit findings.
+- 2026-12-06: PB-E03-T13 done (PR #96, `825282e`); PB-E03-T14 (P1) has no open dependency and remains PLANNED pending readiness and owner promotion.
+- 2026-12-04: PB-E05-T05 done (PR #93, `1ae5a28`); PB-E05-T06 has no open dependency.
 - 2026-12-03: PB-E05-T04 done (PR #92, `e6139d5`); PB-E05-T05 and PB-E05-T07 are READY.
 - 2026-12-03: PB-E03-T17 done (PR #91, `e2ceea4`); Documents groups reference materials and exposes skill workflows and copyable prompts.
 - 2026-12-03: PB-E03-T15 done (PRs #88 and #89, `36ed2e5`); DS-E02-T13 is READY and PB-E03-T16 waits for it.
