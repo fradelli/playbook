@@ -30,6 +30,8 @@ Read the selected row of [Stages](../delivery-pipeline.md#stages) and its entry 
 
 | Evidence | Route |
 | --- | --- |
+| Existing backend feature needs tracing | `map-backend-feature` |
+| Backend migration needs destination, parity and coexistence decisions | `plan-backend-migration` |
 | Scope or outcome unsettled | `write-brief` |
 | A material choice blocks the current stage | `clarify-decisions` |
 | Domain behavior or terms conflict | `define-rules`, then return to the calling stage |

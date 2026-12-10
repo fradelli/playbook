@@ -59,7 +59,7 @@ The owner merges between Review and Finish.
 
 ## Skill catalog
 
-A skill is `available` when its workflow and both entry points exist. The task that delivers a skill changes its state here.
+A skill is `available` when its workflow and both entry points exist and pass the skill contract checks. Availability describes callable instructions, not completed application delivery or proven runtime behavior. A skill still enforces its target architecture, task readiness, authorization and evidence prerequisites. The delivering task may retain later standard alignment or runtime validation work.
 
 | Skill | Role | Owns | State | Task |
 | --- | --- | --- | --- | --- |
@@ -70,6 +70,8 @@ A skill is `available` when its workflow and both entry points exist. The task t
 | `write-brief` | Turn an idea into a brief the owner approves | The brief | available | PB-E05-T03 |
 | `plan-task` | Turn an idea into a task | The text of a new task | available | PB-E05-T03 |
 | `refine-task` | Close the gaps of a task | The gap report and the definition of ready | available | PB-E05-T03 |
+| `map-backend-feature` | Trace an existing backend capability | The backend feature map | available | PB-E05-T14 |
+| `plan-backend-migration` | Plan destination and coexistence | The backend migration proposal | available | PB-E05-T14 |
 | `map-repository` | Describe a repository to the pipeline | The repository map | available | PB-E05-T04 |
 | `start-task` | Open a delivery | The baseline | available | PB-E05-T04 |
 | `plan-change` | Link criteria to files and checks | The change plan | available | PB-E05-T05 |
@@ -83,10 +85,11 @@ A skill is `available` when its workflow and both entry points exist. The task t
 | `finish-task` | Close a delivery | The task `Result` | available | PB-E05-T04 |
 | `build-interface` | Build screens | Interface code in an app | planned | PB-E05-T11 |
 | `change-component` | Change the design system | Component code and stories | planned | PB-E05-T11 |
-| `create-endpoint` | Add a use case behind an endpoint | Endpoint and handler code in a C# API | planned | PB-E05-T13 |
-| `add-integration` | Call an external service | Integration code in a C# API | planned | PB-E05-T13 |
-| `add-logging` | Make operations observable | Log code in a C# API | planned | PB-E05-T13 |
-| `change-database` | Change stored data | Schema and migration in a C# API | planned | PB-E05-T13 |
+| `bootstrap-csharp-api` | Establish an authorized API foundation | C# API foundation and bootstrap evidence | available | PB-E05-T13 |
+| `create-endpoint` | Add a use case behind an endpoint | Endpoint and handler code in a C# API | available | PB-E05-T13 |
+| `add-integration` | Call an external service | Integration code in a C# API | available | PB-E05-T13 |
+| `add-logging` | Make operations observable | Log code in a C# API | available | PB-E05-T13 |
+| `change-database` | Change stored data | Schema and migration in a C# API | available | PB-E05-T13 |
 
 A skill that needs a roadmap edit uses the `update-roadmap` workflow for it. Fradelli is an agent, checked separately from this catalog; its Claude slash-command adapter is not a stage skill.
 
@@ -98,11 +101,12 @@ Families are navigation in this catalog, not extra discovery directories or mand
 | --- | --- | --- |
 | Discovery | `write-brief`, `clarify-decisions`, `define-rules` | Outcome, owner choice, or domain behavior is unresolved |
 | Task preparation | `plan-task`, `refine-task` | Approved scope needs tasks, or a task has readiness gaps |
+| Backend analysis | `map-backend-feature`, `plan-backend-migration` | A bounded backend feature needs investigation or a migration proposal |
 | Delivery setup | `map-repository`, `start-task`, `plan-change` | A ready task enters delivery |
 | Execution | `implement-change`, `write-tests`, `write-documentation`, `write-changelog` | The change class calls for its output |
 | Verification and closure | `verify-change`, `open-pull-request`, `review-pull-request`, `finish-task` | Evidence, PR, review, or merged work needs the next step |
 | Maintenance | `update-roadmap`, `review-delivery` | Roadmap edits or observed process friction need attention |
-| Stack work | `build-interface`, `change-component`, `create-endpoint`, `add-integration`, `add-logging`, `change-database` | The repository map matches the change type |
+| Stack work | `build-interface`, `change-component`, `bootstrap-csharp-api`, `create-endpoint`, `add-integration`, `add-logging`, `change-database` | The repository map matches the change type |
 
 Catalog availability remains authoritative. A family does not make its planned skills available. `clarify-decisions` and `define-rules` are conditional helpers inside briefing/refinement or a later stage with a newly discovered gap. They return evidence to that stage instead of adding mandatory interviews to every task.
 

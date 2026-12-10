@@ -51,7 +51,8 @@ Claude and Codex plan, refine, and deliver any task through the same ordered ski
 | [PB-E05-T10](T10-apply-pilot-findings.md) | KZ-E12-T22 | The skills carry the corrections from one real delivery |
 | [PB-E05-T11](T11-create-frontend-skills.md) | PB-E05-T10, PB-E02-T03 | `build-interface` and `change-component` follow the frontend standards |
 | [PB-E05-T12](T12-create-csharp-api-standard.md) | KZ-E15-T02, PB-E02-T03 | `standards/backend/csharp-api.md` holds the rules shared by every C# API |
-| [PB-E05-T13](T13-create-csharp-skills.md) | PB-E05-T10, PB-E05-T12, KZ-E15-T03 | `create-endpoint`, `add-integration`, `add-logging`, and `change-database` follow the C# standard |
+| [PB-E05-T13](T13-create-csharp-skills.md) | PB-E05-T10, PB-E05-T12, KZ-E15-T03 | `bootstrap-csharp-api` and the four C# change skills align with the approved standard and receive runtime validation |
+| [PB-E05-T14](T14-create-backend-planning-skills.md) | PB-E05-T02, PB-E05-T03 | Backend feature maps and migration plans precede application changes |
 | [PB-E05-T15](T15-add-fast-track-and-main-sync.md) | — | The owner can plan and implement urgent work at once, and the main checkout is synced after every playbook merge |
 
 KZ-E00-T27 prepares the pilot, KZ-E12-T22 is the pilot, and DS-E00-T13 and SU-E00-T04 bring the other repositories in. Status lives only in the project `README.md`.
