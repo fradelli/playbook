@@ -22,7 +22,7 @@ The brief and its approval, the target project index, relevant task titles, [tas
 2. Split distinct repositories into separate tasks. Within one repository, prefer small end-to-end outcomes that can be verified independently. For a broad mechanical migration that cannot remain valid in vertical slices, propose expand, migrate, and contract tasks with explicit integration checks.
 3. State each task's outcome, dependencies, proposed priority, and acceptance criteria. Keep dependencies that genuinely block the task; dependency-free does not mean READY without the owner's decision and the readiness check. Reuse agreed decomposition and priorities, asking only about missing choices.
 4. Draft every task using the template and writing standard. Inputs name exact paths and relevant sections; validate their existence or distinguish a new deliverable from an existing input. Every criterion names a way to prove it. Check shared-file conflicts with active work.
-5. Apply the definition of ready through `refine-task`. Use `update-roadmap` for task files, matching dependency tables, and the planning PR. Preserve the owner's priority and status choices; do not mark a task READY or start it merely because its file was created.
+5. Apply the definition of ready through `refine-task`. Use `update-roadmap` for task files, matching dependency tables, and the planning PR. Preserve the owner's priority and status choices; do not mark a task READY or start it merely because its file was created. In the [fast track](../rules.md#fast-track), the owner's choice makes the task READY with P1 unless the owner names another level, and delivery continues without waiting for the planning pull request to merge.
 
 ## Done when
 

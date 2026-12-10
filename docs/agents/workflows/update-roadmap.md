@@ -63,7 +63,8 @@ Keep the roadmap files in agreement when a task is planned, changes status, or r
 
 - For status updates, leave changes uncommitted unless a daily status commit is requested or required by the shared rules.
 - For a daily status commit, coordinate exclusive Git synchronization on main, pull with rebase/autostash, validate, stage only status changes, and use `status: YYYY-MM-DD` with task events in the body.
-- For planning, stage only this change, use the task-prefixed commit format, and open a PR following the [pull request standard](../../../standards/general/pull-requests.md). Use existing user authorization.
+- For planning, stage only this change, use the task-prefixed commit format, and open a PR following the [pull request standard](../../../standards/general/pull-requests.md). Use existing user authorization. In the [fast track](../rules.md#fast-track), the same PR also carries the implementation when the task is in the playbook.
+- After a playbook PR merges, sync the shared main checkout with `git pull --rebase --autostash` on `main`, one synchronization at a time, then remove the planning worktree and its local branch.
 - Use the available authorized GitHub integration. If it lacks the required permission, use authenticated `gh` when available; do not copy credentials or infer authentication from a configured tool name.
 - Merge only within authorized scope, after required checks pass. Do not silently include another session's status edits.
 

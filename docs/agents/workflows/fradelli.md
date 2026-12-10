@@ -20,7 +20,7 @@ The caller's request, repository path, stopping point, decisions and authorizati
 
 ### 1. Locate the task and evidence
 
-For an idea, search open task titles by outcome before creating work. Without a task, use `write-brief`, then `plan-task` after approval. For a PR, read its task ID. For a task, run `node scripts/delivery-state.mjs <ID> --repo <repository>` from this playbook. Resolve warnings; do not search old completed tasks to guess state.
+For an idea, search open task titles by outcome before creating work. Without a task, ask the owner whether to plan and implement now or only create the task ([fast track](../rules.md#fast-track)). Then use `write-brief`, then `plan-task` after approval. In the fast track, the request is the brief when it settles the scope, and delivery continues right after `plan-task`, on the planning branch in the playbook or beside it in another repository. For a PR, read its task ID. For a task, run `node scripts/delivery-state.mjs <ID> --repo <repository>` from this playbook. Resolve warnings; do not search old completed tasks to guess state.
 
 The JSON is a stage candidate, not proof of semantic readiness. Inspect the selected task for an unresolved rule or decision that would change the work. Use `refine-task` when that evidence contradicts readiness. An existing branch does not settle a product question. For a task already DONE, follow its residual checkpoint instead of repeating delivery.
 
