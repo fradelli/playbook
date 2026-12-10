@@ -15,6 +15,7 @@ Existing components are accessible, consistent, and fully cataloged before and d
 - A distribution bar, as a recorded exception to the Mira recipes.
 - The complete Lucide catalog.
 - Improvements found by the roadmap viewer.
+- Token and component gaps found by Kaizen.
 
 ## Out of scope
 
@@ -37,6 +38,9 @@ Existing components are accessible, consistent, and fully cataloged before and d
 | [DS-E02-T11](T11-add-distribution-bar.md) | DS-E02-T10 | Distribution bar published |
 | [DS-E02-T12](T12-export-complete-lucide-catalog.md) | — | Every Lucide icon available from the package |
 | [DS-E02-T13](T13-collect-roadmap-viewer-improvements.md) | — | Design system gaps found by the roadmap viewer decided and published, starting with a lilac StatusBadge tone |
+| [DS-E02-T14](T14-add-font-size-token-below-xs.md) | — | A 10px font size token below `xs` |
+| [DS-E02-T15](T15-add-card-background-surface.md) | — | A Card surface on the page background |
+| [DS-E02-T16](T16-add-opt-in-static-motion.md) | — | Motion turned off by a root attribute |
 
 Status lives only in the project `README.md`.
 
