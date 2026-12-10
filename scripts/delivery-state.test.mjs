@@ -64,7 +64,11 @@ describe("deriveStage follows the table of Resuming a delivery", () => {
 
   test("the first class stage without a line in stage-outputs.md runs next", () => {
     const cases = [
+      ["feature", [], "implement-change"],
       ["feature", ["Implement"], "write-tests"],
+      ["feature", ["Implement", "Test", "Document"], "write-changelog"],
+      ["fix", ["Test", "Implement"], "write-documentation"],
+      ["fix", ["Test", "Implement", "Document", "Record"], "verify-change"],
       ["feature", ["Implement", "Test"], "write-documentation"],
       ["fix", ["Test"], "implement-change"],
       ["fix", ["Test", "Implement", "Document"], "write-changelog"],
@@ -149,7 +153,9 @@ describe("selectDeliveryBranch", () => {
     assert.deepEqual(selectDeliveryBranch({ status: "IN_PROGRESS", activeBranch: candidates[1], candidates, pullRequestOf: planning }), { name: candidates[1], ignored: [candidates[0]] });
     assert.equal(selectDeliveryBranch({ status: "IN_PROGRESS", activeBranch: null, candidates: [candidates[0]], pullRequestOf: planning }).name, null);
     assert.equal(selectDeliveryBranch({ status: "IN_PROGRESS", activeBranch: null, candidates: [candidates[0]], pullRequestOf: () => "unknown" }).name, candidates[0]);
-    assert.equal(selectDeliveryBranch({ status: "READY", activeBranch: null, candidates: [candidates[0]], pullRequestOf: () => "unknown" }).name, null);
+    assert.equal(selectDeliveryBranch({ status: "READY", activeBranch: null, candidates: [candidates[0]], pullRequestOf: () => "unknown", createsTask: () => false }).name, null);
+    assert.equal(selectDeliveryBranch({ status: "READY", activeBranch: null, candidates: [candidates[0]], pullRequestOf: () => "unknown", createsTask: () => true }).name, candidates[0]);
+    assert.equal(selectDeliveryBranch({ status: "READY", activeBranch: null, candidates: [candidates[0]], pullRequestOf: () => null, createsTask: () => true }).name, candidates[0]);
     assert.equal(selectDeliveryBranch({ status: "BLOCKED", activeBranch: candidates[0], candidates, pullRequestOf: delivery }).name, null);
   });
 });
@@ -295,6 +301,30 @@ describe("deliveryState reads a fixture playbook and repository", () => {
     git(repo, "branch", "claude/PB-E01-T01-build-thing");
     const state = deliveryState("PB-E01-T01", { playbook, repo, pullRequest: merged(["projects/playbook/epics/E01-x/T01-build-thing.md", "scripts/thing.mjs"]) });
     assert.equal(state.stage.skill, "finish-task");
+  });
+
+  test("in the playbook, only the branch that adds the task file delivers a READY task, with or without a pull request", () => {
+    setStatus("READY");
+    const taskFile = "projects/playbook/epics/E01-x/T01-build-thing.md";
+    git(playbook, "init", "-q", "-b", "main");
+    git(playbook, "remote", "add", "origin", "https://github.com/fradelli/example.git");
+    git(playbook, "add", ".");
+    git(playbook, "reset", "-q", "--", taskFile);
+    git(playbook, "commit", "-q", "-m", "roadmap without the task");
+    const fastTrack = "claude/PB-E01-T01-build-thing";
+    git(playbook, "branch", fastTrack);
+    git(playbook, "add", taskFile);
+    git(playbook, "commit", "-q", "-m", "merge the fast track");
+    git(playbook, "branch", planningBranch);
+    git(playbook, "update-ref", "refs/remotes/origin/main", "HEAD");
+    git(playbook, "symbolic-ref", "refs/remotes/origin/HEAD", "refs/remotes/origin/main");
+    const code = merged([taskFile, "scripts/thing.mjs"]);
+    for (const pullRequest of [() => null, () => "unknown", code]) {
+      const state = deliveryState("PB-E01-T01", { playbook, repo: playbook, pullRequest });
+      assert.equal(state.branch?.name, fastTrack);
+      assert.ok(state.warnings.some((warning) => warning.includes(planningBranch)));
+    }
+    assert.equal(deliveryState("PB-E01-T01", { playbook, repo: playbook, pullRequest: code }).stage.skill, "finish-task");
   });
 
   test("the baseline and the change plan stay current after later commits, and old evidence does not", () => {

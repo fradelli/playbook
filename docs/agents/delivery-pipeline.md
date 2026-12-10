@@ -221,7 +221,7 @@ There is no status file. Status stays in the roadmap, and `fradelli` finds the s
 | An open pull request and a report without blocking findings | None: the owner merges |
 | A merged pull request and a task that is not `DONE` | Finish |
 
-The delivery branch is the branch that `ACTIVE.md` names for the task. Without that name, a branch whose name holds the task ID counts only when the task is `IN_PROGRESS` and the branch is the only one, or when its pull request delivers a `READY` task in the [fast track](rules.md#fast-track). A pull request that changes only files under `projects/` plans the task. In the playbook, a fast-track pull request also adds the task file. A task that is neither `READY` nor `IN_PROGRESS` goes to Refine the task whatever its branches, and the reader names every branch it does not take.
+The delivery branch is the branch that `ACTIVE.md` names for the task. Without that name, a branch whose name holds the task ID counts only when the task is `IN_PROGRESS` and the branch is the only one, or when it delivers a `READY` task in the [fast track](rules.md#fast-track), with or without a pull request. A branch whose pull request changes only files under `projects/` plans the task and never counts. In the playbook, a fast-track branch adds the task file: the file is missing where the branch left the base branch. In another repository no branch plans a task. A task that is neither `READY` nor `IN_PROGRESS` goes to Refine the task whatever its branches, and the reader names every branch it does not take.
 
 The baseline, the change plan, the evidence, the findings, and the stage outputs stay in `.delivery/<task ID>/` in the worktree. Git ignores the folder, and it goes away with the worktree.
 
@@ -235,7 +235,7 @@ The baseline, the change plan, the evidence, the findings, and the stage outputs
 
 `node scripts/delivery-state.mjs <task ID> --repo <repository root>` reads the roadmap, Git, these artifacts, and the pull request, and prints the stage as JSON. It writes nothing, and it reports `unknown` for what it cannot read, such as the pull request without `gh`.
 
-- Each artifact names the commit it describes. Evidence or findings for another commit are stale, and their stage runs again. The baseline and the change plan stay current while their commit is the head or one of its ancestors; the change plan stays valid until the plan itself changes.
+- Each artifact names the commit it describes. Evidence or findings for another commit are stale, and their stage runs again. The baseline and the change plan describe where the delivery started: the reader reports them current while their commit is the head or one of its ancestors, and it does not route on that. The change plan stays valid until the plan itself changes, so after a rebase drops its commit, update its `Commit:` line instead of planning again.
 - An artifact is missing on another machine or in a cloud session. Run its stage again.
 - Never put a secret or personal data in an artifact.
 

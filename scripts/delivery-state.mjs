@@ -158,15 +158,15 @@ export const isPlanningPullRequest = (pullRequest) =>
 
 // The delivery branch of a task, as "Resuming a delivery" defines it. Pure: the facts in, the branch name and the
 // ignored candidates out. `pullRequestOf` returns the pull request of a branch, null, or "unknown". `createsTask`
-// says whether a branch adds the task file; outside the playbook a task branch never holds the task file.
+// says whether a branch adds the task file; outside the playbook no branch plans a task, so every branch may deliver.
 export function selectDeliveryBranch({ status, activeBranch, candidates, pullRequestOf, createsTask = () => true }) {
   if (status !== "READY" && status !== "IN_PROGRESS") return { name: null, ignored: candidates };
   if (activeBranch) return { name: activeBranch, ignored: candidates.filter((name) => name !== activeBranch) };
   const delivering = candidates.filter((name) => {
     const pullRequest = pullRequestOf(name);
-    if (!pullRequest || pullRequest === "unknown") return status === "IN_PROGRESS";
-    if (isPlanningPullRequest(pullRequest)) return false;
-    // A READY task has not started; only a fast-track pull request, which adds the task with its change, delivers it.
+    if (pullRequest && pullRequest !== "unknown" && isPlanningPullRequest(pullRequest)) return false;
+    // A READY task has not started; only a fast-track branch, which adds the task with its change, delivers it,
+    // with or without a pull request.
     return status === "IN_PROGRESS" || createsTask(name);
   });
   const name = delivering.length === 1 ? delivering[0] : null;
@@ -294,7 +294,11 @@ export function deliveryState(id, { playbook = PLAYBOOK_ROOT, repo, offline = fa
   const { branch, ignored } = root
     ? readBranch(root, id, { status: roadmap.task.status, activeBranch: roadmap.active?.branch ?? null, baseBranch, pullRequestOf, taskFile: sameRepository(root, playbook) ? roadmap.task.file : null })
     : { branch: null, ignored: [] };
-  if (ignored.length) warnings.push(`Not taken as the delivery branch of ${id} (planning, or not named in ACTIVE.md): ${ignored.join(", ")}.`);
+  if (ignored.length) {
+    warnings.push(
+      `Not taken as the delivery branch of ${id}: ${ignored.join(", ")}. A delivery branch is named in ACTIVE.md, is the only non-planning branch of an IN_PROGRESS task, or adds the task file of a READY task.`,
+    );
+  }
 
   const folder = branch?.worktree ? join(branch.worktree, ".delivery", id) : null;
   const isAncestor = (commit) => Boolean(branch?.head) && run("git", ["merge-base", "--is-ancestor", commit, branch.head], root) !== null;
