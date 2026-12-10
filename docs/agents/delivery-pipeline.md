@@ -237,6 +237,7 @@ The pipeline stops and asks before any of these:
 
 | Decision | Stage |
 | --- | --- |
+| Plan and implement now, or only create the task ([fast track](rules.md#fast-track)) | Before Plan the task |
 | Priority, and moving a task to `READY` | Plan the task, Refine the task |
 | A choice that the task, its Inputs, and the standards do not settle | Any |
 | A change of scope, or an acceptance criterion that cannot be met | Plan the change, Implement |
@@ -247,7 +248,7 @@ The pipeline stops and asks before any of these:
 | A change to a skill, or a new skill | Finish |
 | Merge, release, publication, and deletion of data | After Review |
 
-Starting a delivery authorizes the status edits, the task branch, its commits, its push, and its pull request. It authorizes nothing else in the table. Group the questions, and give each one a proposal.
+Starting a delivery authorizes the status edits, the task branch, its commits, its push, and its pull request. Choosing the fast track also authorizes the planning branch and its pull request, and the `READY` entry with `P1` unless the owner names another level. Neither authorizes anything else in the table. Group the questions, and give each one a proposal.
 
 ## Skill feedback
 
