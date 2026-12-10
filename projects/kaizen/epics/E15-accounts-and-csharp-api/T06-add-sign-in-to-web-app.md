@@ -67,4 +67,4 @@ Let a person sign in, stay signed in, and sign out of the Kaizen web app.
 
 ## Result
 
-Not started.
+Cancelled on 2026-12-10 by the owner: Kaizen gets sign-in in the Next.js app first. Replaced by KZ-E17-T03.

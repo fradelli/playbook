@@ -16,8 +16,8 @@ Prove in preview that only a signed-in account reaches its own workspace data.
 
 - `docs/plans/release/E08.md`: epic plan.
 - `docs/decisions/PRIVACY-AND-OPERATIONS.md`: privacy and operations decision.
-- `docs/decisions/CSHARP-API-AND-AUTHENTICATION.md`: sign-in, cookies, and public pages.
-- `src/lib/security/workspace.ts`: workspace resolution after KZ-E15-T07.
+- `docs/decisions/GOOGLE-SIGN-IN-AND-HOSTING.md`: sign-in, cookies, and public pages.
+- `src/lib/security/workspace.ts`: workspace resolution after KZ-E17-T05.
 - `next.config.ts`: headers and configuration.
 - Preview environment published in KZ-E08-T01.
 
@@ -28,7 +28,7 @@ Prove in preview that only a signed-in account reaches its own workspace data.
 ## Subtasks
 
 - [ ] Confirm that reads and mutations without a session reach no workspace data.
-- [ ] Confirm that two invited accounts cannot reach each other's data.
+- [ ] Confirm that two accounts cannot reach each other's data.
 - [ ] Confirm the attributes of the session cookies, sign-out, and session revocation.
 - [ ] Test that a client-supplied `workspace_id` does not change ownership.
 - [ ] Verify private cache, indexing, headers, logs, and errors.
@@ -37,7 +37,7 @@ Prove in preview that only a signed-in account reaches its own workspace data.
 
 ## Validation
 
-- Run the read and mutation smoke test against the preview URL without a session and with two invited accounts, and inspect the persisted workspaces.
+- Run the read and mutation smoke test against the preview URL without a session and with two accounts, and inspect the persisted workspaces.
 
 ## Acceptance criteria
 

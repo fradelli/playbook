@@ -8,7 +8,8 @@ Every Kaizen area reads and writes through the C# API, and the Next.js app no lo
 
 - 2026-11-30, owner: migrate gradually, after authentication, in the same API.
 - 2026-11-30, owner: the order is nutrition, which starts in C#, then the schedule, then workouts.
-- 2026-11-30, owner: the work of this epic is `P2`.
+- 2026-11-30, owner: the work of this epic is `P2`. Replaced on 2026-12-10.
+- 2026-12-10, owner: the work of this epic moves to `P3`; Kaizen keeps its current Next.js stack for now, and Suna migrates to C# first.
 
 ## Scope
 

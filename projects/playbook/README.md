@@ -77,6 +77,6 @@ Read [CLAUDE.md](../../CLAUDE.md) first, then [ACTIVE.md](ACTIVE.md).
 | PB-E05-T09 | PLANNED | P2 | [Create the delivery orchestrator](epics/E05-delivery-pipeline/T09-create-delivery-orchestrator.md) | PB-E05-T02 |
 | PB-E05-T10 | PLANNED | P2 | [Apply the findings of the pilot delivery](epics/E05-delivery-pipeline/T10-apply-pilot-findings.md) | KZ-E12-T22 |
 | PB-E05-T11 | PLANNED | P2 | [Create the frontend and design system skills](epics/E05-delivery-pipeline/T11-create-frontend-skills.md) | PB-E05-T10, PB-E02-T03 |
-| PB-E05-T12 | PLANNED | P2 | [Create the C# API standard](epics/E05-delivery-pipeline/T12-create-csharp-api-standard.md) | KZ-E15-T02, PB-E02-T03 |
-| PB-E05-T13 | PLANNED | P2 | [Create the C# API skills](epics/E05-delivery-pipeline/T13-create-csharp-skills.md) | PB-E05-T10, PB-E05-T12, KZ-E15-T03 |
+| PB-E05-T12 | PLANNED | P3 | [Create the C# API standard](epics/E05-delivery-pipeline/T12-create-csharp-api-standard.md) | KZ-E15-T02, PB-E02-T03 |
+| PB-E05-T13 | PLANNED | P3 | [Create the C# API skills](epics/E05-delivery-pipeline/T13-create-csharp-skills.md) | PB-E05-T10, PB-E05-T12, KZ-E15-T03 |
 | PB-E05-T15 | READY | P1 | [Add the fast track and sync main after a merge](epics/E05-delivery-pipeline/T15-add-fast-track-and-main-sync.md) | — |

@@ -29,6 +29,7 @@ Prepare the production database, variables, branch, and configuration without re
 
 - [ ] Associate `master` with production.
 - [ ] Create a database and secrets exclusive to production.
+- [ ] Create the production Google OAuth client with the production redirect address.
 - [ ] Apply migrations and import in a controlled way.
 - [ ] Run CI on the promoted SHA and require evidence from preview.
 - [ ] Use a pinned Vercel CLI and a prebuilt deploy.

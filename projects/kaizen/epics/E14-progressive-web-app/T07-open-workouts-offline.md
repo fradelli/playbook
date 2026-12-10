@@ -14,7 +14,7 @@ Open the workouts of today and tomorrow without a connection, even when the user
 
 ## Context
 
-- Kaizen has no accounts yet. [KZ-E15-T09](../E15-accounts-and-csharp-api/T09-add-accounts-to-offline-map.md) defines the account rules of stored workouts and drafts.
+- Kaizen has no accounts yet. [KZ-E17-T06](../E17-google-sign-in-and-hosting/T06-add-accounts-to-offline-map.md) defines the account rules of stored workouts and drafts.
 
 ## Decisions
 
