@@ -11,6 +11,10 @@ depends_on: [KZ-E06-T03]
 ## Objective
 Make the active version, the origin, and the documentary history of the workout visible.
 
+## Decisions
+
+- 2026-12-10, owner: this task is refined when it starts. The owner runs the front end locally during the work and decides what changes on screen as it goes; `refine-task` records those decisions before the code changes.
+
 ## Inputs
 - `docs/history/implementation/E06.md`
 - `data/active.json`

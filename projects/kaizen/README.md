@@ -141,12 +141,13 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E09-T02 | PLANNED | P3 | [Implement sleep tracking](epics/E09-future-evolution/T02-implement-sleep-tracking.md) | KZ-E09-T01, KZ-E14-T08 |
 | KZ-E09-T03 | PLANNED | P3 | [Implement general activity logging](epics/E09-future-evolution/T03-implement-general-activity-tracking.md) | KZ-E09-T01, KZ-E14-T08 |
 | KZ-E09-T04 | PLANNED | P3 | [Validate sleep and activity journeys](epics/E09-future-evolution/T04-validate-sleep-and-activity-flows.md) | KZ-E09-T02, KZ-E09-T03 |
-| KZ-E09-T05 | PLANNED | P3 | [Design i18n architecture and English-first policy](epics/E09-future-evolution/T05-design-i18n-and-english-policy.md) | KZ-E06-T05, KZ-E07-T05, KZ-E09-T04 |
-| KZ-E09-T06 | PLANNED | P3 | [Internationalize product and canonical content](epics/E09-future-evolution/T06-internationalize-product-content.md) | KZ-E09-T05 |
-| KZ-E09-T07 | PLANNED | P3 | [Migrate documentation and delivery to English](epics/E09-future-evolution/T07-migrate-documentation-to-english.md) | KZ-E09-T05 |
-| KZ-E09-T08 | PLANNED | P3 | [Validate multilingual experience](epics/E09-future-evolution/T08-validate-multilingual-experience.md) | KZ-E09-T06, KZ-E09-T07 |
+| KZ-E09-T05 | CANCELLED | — | [Design i18n architecture and English-first policy](epics/E09-future-evolution/T05-design-i18n-and-english-policy.md) | KZ-E06-T05, KZ-E07-T05, KZ-E09-T04 |
+| KZ-E09-T06 | CANCELLED | — | [Internationalize product and canonical content](epics/E09-future-evolution/T06-internationalize-product-content.md) | KZ-E09-T05 |
+| KZ-E09-T07 | CANCELLED | — | [Migrate documentation and delivery to English](epics/E09-future-evolution/T07-migrate-documentation-to-english.md) | KZ-E09-T05 |
+| KZ-E09-T08 | CANCELLED | — | [Validate multilingual experience](epics/E09-future-evolution/T08-validate-multilingual-experience.md) | KZ-E09-T06, KZ-E09-T07 |
 | KZ-E09-T09 | DONE | — | [Internationalize the current interface in Portuguese and English](epics/E09-future-evolution/T09-localize-current-interface.md) | — |
 | KZ-E09-T10 | PLANNED | P3 | [Explore gamification and friend challenges](epics/E09-future-evolution/T10-explore-gamification-and-friend-challenges.md) | KZ-E08-T05 |
+| KZ-E09-T11 | PLANNED | P1 | [Show the product in English, Portuguese, and Spanish](epics/E09-future-evolution/T11-add-spanish-product-copy.md) | — |
 | KZ-E10-T01 | DONE | — | [Integrate the portfolio visual language into Kaizen](epics/E10-portfolio-visual-alignment/T01-implement-portfolio-visual-alignment.md) | KZ-E06-T25 |
 | KZ-E10-T02 | DONE | — | [Player and activity record in a modal](epics/E10-portfolio-visual-alignment/T02-activity-player-and-completion-modal.md) | KZ-E10-T01 |
 | KZ-E10-T03 | DONE | — | [Fix navigation and standardize dialog actions](epics/E10-portfolio-visual-alignment/T03-dialog-actions.md) | KZ-E10-T02 |

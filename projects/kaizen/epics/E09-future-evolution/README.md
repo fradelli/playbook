@@ -7,6 +7,10 @@ Post-MVP backlog kept separate from the current critical path.
 
 The user authorized anticipating [KZ-E09-T09](T09-localize-current-interface.md), limited to the current interface in Portuguese and English with automatic detection. The new catalog will be integrated separately. Spanish and the broad English-first policy remain in the backlog. This authorization overrides the time restriction below only for KZ-E09-T09.
 
+## Anticipation approved on 2026-12-10
+
+The owner anticipated [KZ-E09-T11](T11-add-spanish-product-copy.md) with priority `P1`: product copy in English, Portuguese, and Spanish. It takes over the product scope of KZ-E09-T06 and the validation of KZ-E09-T08. KZ-E09-T05 and KZ-E09-T07 are cancelled; KZ-E00-T18 writes the repository in English.
+
 ## Creation rule
 
 Tasks remain `PLANNED` until the personal MVP is validated. Before a
@@ -27,6 +31,7 @@ privacy, contracts, risks, exact inputs, and success criterion.
 | KZ-E09-T08 | KZ-E09-T06, KZ-E09-T07            | Multilingual experience and fallback validated                |
 | [KZ-E09-T09](T09-localize-current-interface.md) | — | Current interface internationalized in Portuguese and English (anticipated) |
 | [KZ-E09-T10](T10-explore-gamification-and-friend-challenges.md) | KZ-E08-T05 | Personal streaks, badges, and friend challenges evaluated |
+| [KZ-E09-T11](T11-add-spanish-product-copy.md) | — | Product shown in English, Portuguese, and Spanish (anticipated) |
 
 Sleep and general activities come before i18n so that the four product
 journeys (workouts, nutrition, sleep, and activities) share the same localization

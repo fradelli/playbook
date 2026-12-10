@@ -54,4 +54,4 @@ Make English the operating language of the repository for developers, agents, an
 
 ## Result
 
-Not started.
+Cancelled on 2026-12-10 by the owner. KZ-E00-T18 writes the whole repository in English.

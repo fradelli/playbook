@@ -59,4 +59,4 @@ Migrate the four product journeys to the approved i18n catalog, using English as
 
 ## Result
 
-Not started.
+Cancelled on 2026-12-10 by the owner. Its product scope moves to KZ-E09-T11, which adds Spanish to the current journeys and decides how canonical content is shown. Journeys not built yet follow the three catalogs when they are built.

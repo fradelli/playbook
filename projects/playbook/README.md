@@ -44,6 +44,7 @@ Read [CLAUDE.md](../../CLAUDE.md) first, then [ACTIVE.md](ACTIVE.md).
 | PB-E02-T07 | DONE | — | [Create the branch and release standard](epics/E02-shared-standards/T07-create-branch-and-release-standard.md) | PB-E02-T04 |
 | PB-E02-T08 | DONE | — | [Define the branch prefix per agent](epics/E02-shared-standards/T08-define-agent-branch-prefix.md) | PB-E02-T07 |
 | PB-E02-T09 | DONE | — | [Create the pull request review standard](epics/E02-shared-standards/T09-create-pull-request-review-standard.md) | — |
+| PB-E02-T10 | PLANNED | P3 | [Sort the Portuguese documents of the playbook](epics/E02-shared-standards/T10-sort-portuguese-documents.md) | — |
 | PB-E03-T01 | DONE | — | [Move the roadmap viewer](epics/E03-roadmap-viewer/T01-move-roadmap-viewer.md) | PB-E01-T01, PB-E01-T02 |
 | PB-E03-T02 | DONE | — | [Apply the Fradelli logo to the roadmap viewer](epics/E03-roadmap-viewer/T02-apply-fradelli-logo.md) | PB-E03-T01 |
 | PB-E03-T03 | DONE | — | [Add the project map view to the roadmap viewer](epics/E03-roadmap-viewer/T03-add-project-map-view.md) | PB-E03-T01 |
