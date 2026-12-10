@@ -1,12 +1,23 @@
 # Active task
 
-- **Task:** No task selected
-- **Status:** —
-- **Main input:** —
-- **Next action:** the next candidate is [KZ-E13-T02](epics/E13-installable-web-app/T02-show-install-hint-on-mobile.md), the only `READY` P0 task. Before it starts, the owner decides its four open points (see the 2026-12-03 line below) and `refine-task` updates it.
+- **Task:** [KZ-E10-T10](epics/E10-portfolio-visual-alignment/T10-install-published-ui-release.md)
+- **Status:** IN_PROGRESS
+- **Branch:** `claude/KZ-E10-T10-install-published-ui-release`
+- **Main input:** `fradelli/design-system: CHANGELOG.md`, sections `0.8.0` and `0.9.0`
+- **Next action:** plan the change, then install `0.9.0` from public npm, add the close labels, and settle the four CSS findings.
 
 ## Resumption and parallel work
 
+- 2026-12-10: KZ-E10-T10 started on `claude/KZ-E10-T10-install-published-ui-release` from `origin/developer` (`be4fc44`); `pnpm run ci` passed at the baseline with the local test database.
+- 2026-12-10: KZ-E00-T26 resumed by the owner. Its 2026-11-29 work was never committed; it is redone from the current `developer`.
+- 2026-12-10: KZ-E06-T28 done (Kaizen PR #112, `a4439f0`); KZ-E06-T29 has no open dependency and remains PLANNED pending owner promotion.
+- 2026-12-10: KZ-E06-T28 pushed and opened as Kaizen PR #112 (head `efe6437`). The workout order on the plan page follows the planning default, main workouts then warm-ups. `pnpm run ci` passed in parts (736 unit and 93 integration tests, build, audit), and the manual journey passed on a throwaway database, including the start dialog, the 11:15 rounding, the chosen warm-up, and no duplicate on a second start.
+- 2026-12-04: KZ-E06-T28 implemented and verified on `3ddb28b` (not pushed): `pnpm run ci` passed with `database-test`, and the journey matched all 7 workouts and 42 exercises of the imported plan, apart from the workout order. Waiting for the owner to choose the order before the pull request.
+- 2026-12-04: KZ-E06-T28 started on `claude/KZ-E06-T28-show-active-training-plan-on-plans-page` from `origin/developer` (`f2ef474`); every local baseline gate passed, and integration tests need a local test database.
+- 2026-12-04: KZ-E13-T02 done (Kaizen PR #108, `f2ef474`). The owner skipped the device tests and merged it as it was; they stay with KZ-E08-T01. KZ-E13 is done. Every dependency of KZ-E14-T03 is now done; it stays PLANNED until the owner promotes it.
+- 2026-12-04: KZ-E13-T02 refined with the owner's decisions (playbook PR #95: no real-device check, no service worker; device checks move to KZ-E08-T01) and started on `claude/KZ-E13-T02-show-install-hint-on-mobile`.
+- 2026-12-04: KZ-E06-T27 done (Kaizen PR #107, `94302c7`); its manual journey also closed KZ-E06-T23.
+- 2026-12-04: KZ-E06-T27 planned with P1 (playbook PR #94): a completion checkbox replaces the record button and the execution window loses its lower limit. KZ-E06-T23 depends on it and waits for its manual journey. The owner promoted KZ-E06-T27 to READY on 2026-12-04, and it started the same day.
 - 2026-12-03: KZ-E12-T02 done (PR #105, `51043af`); KZ-E12-T12 is READY.
 - 2026-12-03: KZ-E06-T23 manual journey failed: a timed practice without a warm-up has no record action in the schedule grid (see its `Result`). The fix waits for a task; the unpublished plan for KZ-E11-T09 to KZ-E11-T11 is kept on the local branch `claude/KZ-E11-T09-plan-activity-editor`.
 - 2026-12-03: KZ-E12-T02 made READY and started by owner decision, in parallel with other work.
@@ -27,7 +38,7 @@
 - Own roadmap app and multi-project hub: a proposal with no registered task or plan. Do not start without an approved task.
 - KZ-E06-T26 keeps the original commits and results in the task itself. Do not repeat the implementation from the old checkpoints.
 - The [drag and drop](https://github.com/fradelli/nextjs-kaizen-app/blob/developer/docs/plans/agenda/AGENDA-DRAG-AND-DROP.md) plan is linked to [KZ-E11](epics/E11-schedule-evolution/README.md), without starting its execution. The [documentation reorganization](https://github.com/fradelli/nextjs-kaizen-app/blob/developer/docs/REORGANIZATION-2026-11.md) preserves existing statuses and dependencies.
-- KZ-E06-T23: implementation delivered, full manual journey pending. KZ-E06-T14: virtual keyboard and safe area on a physical device pending.
+- KZ-E06-T14: virtual keyboard and safe area on a physical device pending.
 - KZ-E06-T22 and KZ-E06-T25 remain done; see their respective tasks for details.
 - Technical audit of 2026-11-23 on `developer` (`364c71f`) recorded as KZ-E00-T12 to KZ-E00-T16 and in [KZ-E12](epics/E12-code-health/README.md). KZ-E00-T12 is done: the supported agent is now Claude Code, with contracts in `CLAUDE.md` and branches `claude/<ID>-descricao`. KZ-E00-T16 is done: CI runs i18n and Prisma formatting, and coverage covers all of `src/`. KZ-E00-T13 and KZ-E00-T14 are `READY`. None of them replaces the active task without a decision from the owner.
 

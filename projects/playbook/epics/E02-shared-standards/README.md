@@ -36,6 +36,7 @@ Kaizen holds the most recent rules (design, architecture, documentation, pull re
 | PB-E02-T07 | PB-E02-T04 | `standards/general/branches-and-releases.md` defines branches, environments, promotion, hotfix, and changelog for apps |
 | PB-E02-T08 | PB-E02-T07 | Task branches start with `claude/` or `codex/`, after the agent that creates them |
 | PB-E02-T09 | — | `standards/general/pull-request-review.md` defines the review order, finding format, and severities |
+| PB-E02-T10 | — | Each Portuguese document is moved to its project or translated, and the playbook holds no Portuguese prose |
 
 Status lives only in the project `README.md`.
 

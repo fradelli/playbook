@@ -70,4 +70,4 @@ Unknowns, not to be turned into defaults:
 
 ## Result
 
-Not started.
+Cancelled on 2026-12-10 by the owner. KZ-E09-T09 already delivered the i18n architecture with `next-intl`, and the language policy is the shared rule in `fradelli/playbook: docs/agents/rules.md` (section "Language"). Spanish moves to KZ-E09-T11.

@@ -52,4 +52,4 @@ Prove that the product, content, and repository operation work in English and in
 
 ## Result
 
-Not started.
+Cancelled on 2026-12-10 by the owner. KZ-E09-T11 validates the three languages.
