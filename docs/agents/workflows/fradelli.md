@@ -48,7 +48,7 @@ Run the skill in this agent context. Read each stable source once; reread only a
 
 At Start, update status and ACTIVE through `update-roadmap`. Use [Change classes](../delivery-pipeline.md#change-classes) for the stages after the change plan. Keep baseline, plan, evidence, and findings in `.delivery/<ID>/` with the headers from [Resuming a delivery](../delivery-pipeline.md#resuming-a-delivery). Do not create another status store.
 
-Check the stage's done condition with evidence, then re-run the state reader. For `change`, run the first missing output of the class. If it cannot advance, fix the missing or stale artifact. Stop after two rounds without progress. Retain a checkpoint on an owner decision; the caller relays it and resumes after an answer. The owner merges before Finish.
+Check the stage's done condition with evidence. After a class stage, add its line to `.delivery/<ID>/stage-outputs.md`, with the output or the reason it has none, then re-run the state reader, which returns the next class stage without a line. Follow its warnings about branches it did not take. If it cannot advance, fix the missing or stale artifact. Stop after two rounds without progress. Retain a checkpoint on an owner decision; the caller relays it and resumes after an answer. The owner merges before Finish.
 
 ## Done when
 

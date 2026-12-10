@@ -210,17 +210,20 @@ There is no status file. Status stays in the roadmap, and `fradelli` finds the s
 | --- | --- |
 | No task | Brief, or Plan the task when the owner already approved a brief |
 | A task with a gap | Refine the task |
-| A `READY` task and no branch | Start |
-| A branch and no baseline | Start, to record the baseline |
-| A branch and no change plan | Plan the change |
-| A change plan and a planned change that is not in the diff | The first stage of the class with missing output |
+| A `READY` task and no delivery branch | Start |
+| A delivery branch and no baseline | Start, to record the baseline |
+| A delivery branch and no change plan | Plan the change |
+| A change plan and a class stage without its line in `stage-outputs.md` | The first such stage of the class |
 | The planned diff and no evidence for the current commit | Verify |
 | Evidence for the current commit and no pull request | Propose |
-| An open pull request without a findings report for its last commit | Review |
+| An open pull request without evidence for its last commit | Verify |
+| An open pull request with evidence and without a findings report for its last commit | Review |
 | An open pull request and a report without blocking findings | None: the owner merges |
 | A merged pull request and a task that is not `DONE` | Finish |
 
-The baseline, the change plan, the evidence, and the findings stay in `.delivery/<task ID>/` in the worktree. Git ignores the folder, and it goes away with the worktree.
+The delivery branch is the branch that `ACTIVE.md` names for the task. Without that name, a branch whose name holds the task ID counts only when the task is `IN_PROGRESS` and the branch is the only one, or when its pull request delivers a `READY` task in the [fast track](rules.md#fast-track). A pull request that changes only files under `projects/` plans the task. In the playbook, a fast-track pull request also adds the task file. A task that is neither `READY` nor `IN_PROGRESS` goes to Refine the task whatever its branches, and the reader names every branch it does not take.
+
+The baseline, the change plan, the evidence, the findings, and the stage outputs stay in `.delivery/<task ID>/` in the worktree. Git ignores the folder, and it goes away with the worktree.
 
 | Artifact | File | Header lines |
 | --- | --- | --- |
@@ -228,10 +231,11 @@ The baseline, the change plan, the evidence, and the findings stay in `.delivery
 | Change plan | `change-plan.md` | `Commit: <hash>`, `Class: <class>` |
 | Evidence | `evidence.md` | `Commit: <hash>` |
 | Findings | `findings.md` | `Commit: <hash>`, `Blocking: <count>` |
+| Stage outputs | `stage-outputs.md` | None; one line per finished class stage: `Implement:`, `Test:`, `Document:`, or `Record:`, then its output or the reason it has none |
 
 `node scripts/delivery-state.mjs <task ID> --repo <repository root>` reads the roadmap, Git, these artifacts, and the pull request, and prints the stage as JSON. It writes nothing, and it reports `unknown` for what it cannot read, such as the pull request without `gh`.
 
-- Each artifact names the commit it describes. An artifact for another commit is stale, and its stage runs again. The change plan stays valid until the plan itself changes.
+- Each artifact names the commit it describes. Evidence or findings for another commit are stale, and their stage runs again. The baseline and the change plan stay current while their commit is the head or one of its ancestors; the change plan stays valid until the plan itself changes.
 - An artifact is missing on another machine or in a cloud session. Run its stage again.
 - Never put a secret or personal data in an artifact.
 

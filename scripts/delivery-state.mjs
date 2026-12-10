@@ -23,6 +23,14 @@ export const ARTIFACTS = {
   findings: "findings.md",
 };
 
+// The output line each class stage writes to .delivery/<ID>/stage-outputs.md.
+export const STAGE_NAMES = {
+  "implement-change": "Implement",
+  "write-tests": "Test",
+  "write-documentation": "Document",
+  "write-changelog": "Record",
+};
+
 // The stages between Plan the change and Propose, per change class.
 export const CLASS_STAGES = {
   feature: ["implement-change", "write-tests", "write-documentation", "write-changelog", "verify-change"],
@@ -45,6 +53,12 @@ function run(command, args, cwd) {
 }
 
 const git = (cwd, ...args) => run("git", args, cwd);
+// Two paths belong to one repository when they share the Git common directory, so worktrees of the playbook match.
+const commonDir = (path) => git(path, "rev-parse", "--path-format=absolute", "--git-common-dir");
+const sameRepository = (a, b) => {
+  const [first, second] = [commonDir(a), commonDir(b)];
+  return Boolean(first && second) && resolve(first).toLowerCase() === resolve(second).toLowerCase();
+};
 
 // An artifact describes the commit on its "Commit:" line; a short hash of at least seven characters matches.
 export function sameCommit(recorded, head) {
@@ -59,15 +73,27 @@ export function parseArtifact(text) {
   return { commit: field("Commit"), class: field("Class")?.toLowerCase() ?? null, blocking: blocking === null ? null : Number(blocking) };
 }
 
-export function readArtifacts(folder, head) {
-  return Object.fromEntries(
-    Object.entries(ARTIFACTS).map(([key, name]) => {
-      const path = folder && join(folder, name);
-      if (!path || !existsSync(path)) return [key, { exists: false }];
-      const fields = parseArtifact(read(path));
-      return [key, { exists: true, ...fields, current: sameCommit(fields.commit, head) }];
-    }),
-  );
+// One line per finished class stage: "Implement: ...", "Test (contract fallback): ...".
+export function parseStageOutputs(text) {
+  const names = Object.values(STAGE_NAMES);
+  return [...text.matchAll(/^([A-Z][a-z]+)\b[^:\n]*:/gm)].map((match) => match[1]).filter((name) => names.includes(name));
+}
+
+// The baseline and the change plan describe where the delivery started, so they stay current while their commit is
+// the head or one of its ancestors. Evidence and findings describe the head itself.
+const FROM_START = new Set(["baseline", "changePlan"]);
+
+export function readArtifacts(folder, head, isAncestor = () => false) {
+  const entries = Object.entries(ARTIFACTS).map(([key, name]) => {
+    const path = folder && join(folder, name);
+    if (!path || !existsSync(path)) return [key, { exists: false }];
+    const fields = parseArtifact(read(path));
+    const current = sameCommit(fields.commit, head) || (FROM_START.has(key) && Boolean(fields.commit) && isAncestor(fields.commit));
+    return [key, { exists: true, ...fields, current }];
+  });
+  const outputs = folder && join(folder, "stage-outputs.md");
+  const stageOutputs = outputs && existsSync(outputs) ? { exists: true, stages: parseStageOutputs(read(outputs)) } : { exists: false, stages: [] };
+  return { ...Object.fromEntries(entries), stageOutputs };
 }
 
 export function findTask(playbook, id) {
@@ -126,20 +152,50 @@ export function parseWorktrees(porcelain) {
     .filter((worktree) => worktree.path);
 }
 
-function readBranch(repo, id, activeBranch, baseBranch) {
+// A pull request that changes only roadmap files under projects/ plans the task; it does not deliver it.
+export const isPlanningPullRequest = (pullRequest) =>
+  Array.isArray(pullRequest?.files) && pullRequest.files.length > 0 && pullRequest.files.every((file) => file.startsWith("projects/"));
+
+// The delivery branch of a task, as "Resuming a delivery" defines it. Pure: the facts in, the branch name and the
+// ignored candidates out. `pullRequestOf` returns the pull request of a branch, null, or "unknown". `createsTask`
+// says whether a branch adds the task file; outside the playbook a task branch never holds the task file.
+export function selectDeliveryBranch({ status, activeBranch, candidates, pullRequestOf, createsTask = () => true }) {
+  if (status !== "READY" && status !== "IN_PROGRESS") return { name: null, ignored: candidates };
+  if (activeBranch) return { name: activeBranch, ignored: candidates.filter((name) => name !== activeBranch) };
+  const delivering = candidates.filter((name) => {
+    const pullRequest = pullRequestOf(name);
+    if (!pullRequest || pullRequest === "unknown") return status === "IN_PROGRESS";
+    if (isPlanningPullRequest(pullRequest)) return false;
+    // A READY task has not started; only a fast-track pull request, which adds the task with its change, delivers it.
+    return status === "IN_PROGRESS" || createsTask(name);
+  });
+  const name = delivering.length === 1 ? delivering[0] : null;
+  return { name, ignored: candidates.filter((candidate) => candidate !== name) };
+}
+
+function readBranch(repo, id, { status, activeBranch, baseBranch, pullRequestOf, taskFile }) {
   const refs = (git(repo, "for-each-ref", "--format=%(refname:short)", "refs/heads", "refs/remotes/origin") ?? "").split("\n").filter(Boolean);
   const names = [...new Set(refs.map((ref) => ref.replace(/^origin\//, "")))];
   const candidates = names.filter((name) => name.includes(`/${id}-`) || name.startsWith(`${id}-`));
-  const name = activeBranch ?? (candidates.length === 1 ? candidates[0] : null);
-  if (!name) return { branch: null, candidates };
+  const refOf = (name) => (refs.includes(name) ? name : `origin/${name}`);
+  const baseRef = baseBranch && (refs.includes(`origin/${baseBranch}`) ? `origin/${baseBranch}` : baseBranch);
+  // In the playbook, a branch adds the task when the task file is missing where the branch left the base.
+  const createsTask = taskFile
+    ? (name) => {
+        const fork = baseRef && git(repo, "merge-base", refOf(name), baseRef);
+        return Boolean(fork) && git(repo, "cat-file", "-e", `${fork}:${taskFile}`) === null;
+      }
+    : undefined;
+  const { name, ignored } = selectDeliveryBranch({ status, activeBranch, candidates, pullRequestOf, createsTask });
+  if (!name) return { branch: null, candidates, ignored };
 
   const local = names.includes(name) && refs.includes(name);
   const ref = local ? name : refs.includes(`origin/${name}`) ? `origin/${name}` : null;
-  if (!ref) return { branch: { name, exists: false }, candidates };
+  if (!ref) return { branch: { name, exists: false }, candidates, ignored };
 
   const base = baseBranch && (refs.includes(`origin/${baseBranch}`) ? `origin/${baseBranch}` : refs.includes(baseBranch) ? baseBranch : null);
   const worktree = parseWorktrees(git(repo, "worktree", "list", "--porcelain")).find((entry) => entry.branch === name)?.path ?? null;
-  const status = worktree === null ? null : git(worktree, "status", "--porcelain");
+  const porcelain = worktree === null ? null : git(worktree, "status", "--porcelain");
   return {
     branch: {
       name,
@@ -147,17 +203,18 @@ function readBranch(repo, id, activeBranch, baseBranch) {
       head: git(repo, "rev-parse", ref),
       worktree,
       commitsAhead: base ? Number(git(repo, "rev-list", "--count", `${base}..${ref}`)) : null,
-      uncommitted: status === null ? null : status.split("\n").filter(Boolean).length,
+      uncommitted: porcelain === null ? null : porcelain.split("\n").filter(Boolean).length,
     },
     candidates,
+    ignored,
   };
 }
 
 function readPullRequest(repo, branch) {
-  const output = run("gh", ["pr", "list", "--head", branch, "--state", "all", "--json", "number,state,url,headRefOid,isDraft", "--limit", "1"], repo);
+  const output = run("gh", ["pr", "list", "--head", branch, "--state", "all", "--json", "number,state,url,headRefOid,isDraft,files", "--limit", "1"], repo);
   if (output === null) return "unknown";
   const [pr] = JSON.parse(output);
-  return pr ? { number: pr.number, state: pr.state, url: pr.url, head: pr.headRefOid, draft: pr.isDraft } : null;
+  return pr ? { number: pr.number, state: pr.state, url: pr.url, head: pr.headRefOid, draft: pr.isDraft, files: (pr.files ?? []).map((file) => file.path) } : null;
 }
 
 function readBaseBranch(repo) {
@@ -180,8 +237,12 @@ export function deriveStage({ task, branch, artifacts, pullRequest }) {
   if (pullRequest?.state === "MERGED") return stage("finish-task", "The pull request is merged and the task is not DONE.");
 
   if (pullRequest?.state === "OPEN") {
+    const head = pullRequest.head ?? branch?.head;
+    if (!artifacts.evidence?.exists || !sameCommit(artifacts.evidence.commit, head)) {
+      return stage("verify-change", "The pull request has no evidence for its last commit.");
+    }
     const findings = artifacts.findings;
-    const current = findings.exists && sameCommit(findings.commit, pullRequest.head ?? branch?.head);
+    const current = findings.exists && sameCommit(findings.commit, head);
     if (!current) return stage("review-pull-request", "The pull request has no findings report for its last commit.");
     if (findings.blocking > 0) return stage("implement-change", `The findings report has ${findings.blocking} blocking finding(s).`);
     if (findings.blocking === null) return stage("review-pull-request", "The findings report does not say how many findings block.");
@@ -207,7 +268,13 @@ export function deriveStage({ task, branch, artifacts, pullRequest }) {
   if (branch.commitsAhead === 0 && branch.uncommitted === 0) {
     return stage(stages[0], `The change plan is a ${plan.class} and nothing changed since the plan.`, { classStages: stages });
   }
-  return stage("change", `Run the first stage of the ${plan.class} class whose output is missing, then verify-change.`, { classStages: stages });
+  const done = artifacts.stageOutputs?.stages ?? [];
+  const missing = stages.find((skill) => skill === "verify-change" || !done.includes(STAGE_NAMES[skill]));
+  const reason =
+    missing === "verify-change"
+      ? `Every ${plan.class} stage has its line in stage-outputs.md and the evidence is not current.`
+      : `${STAGE_NAMES[missing]} is the first ${plan.class} stage without a line in stage-outputs.md.`;
+  return stage(missing, reason, { classStages: stages });
 }
 
 export function deliveryState(id, { playbook = PLAYBOOK_ROOT, repo, offline = false, pullRequest } = {}) {
@@ -223,12 +290,16 @@ export function deliveryState(id, { playbook = PLAYBOOK_ROOT, repo, offline = fa
 
   const { baseBranch, map } = root ? readBaseBranch(root) : { baseBranch: null, map: null };
   if (root && !map) warnings.push(`The repository has no ${MAP}; the base branch comes from origin/HEAD.`);
-  const { branch, candidates } = root ? readBranch(root, id, roadmap.active?.branch ?? null, baseBranch) : { branch: null, candidates: [] };
-  if (!branch && candidates.length > 1) warnings.push(`Several branches match ${id} and ACTIVE.md names none: ${candidates.join(", ")}.`);
+  const pullRequestOf = (name) => (pullRequest ?? (offline ? () => "unknown" : readPullRequest))(root, name);
+  const { branch, ignored } = root
+    ? readBranch(root, id, { status: roadmap.task.status, activeBranch: roadmap.active?.branch ?? null, baseBranch, pullRequestOf, taskFile: sameRepository(root, playbook) ? roadmap.task.file : null })
+    : { branch: null, ignored: [] };
+  if (ignored.length) warnings.push(`Not taken as the delivery branch of ${id} (planning, or not named in ACTIVE.md): ${ignored.join(", ")}.`);
 
   const folder = branch?.worktree ? join(branch.worktree, ".delivery", id) : null;
-  const artifacts = readArtifacts(folder, branch?.head);
-  const pr = branch?.exists ? (pullRequest ?? (offline ? () => "unknown" : readPullRequest))(root, branch.name) : null;
+  const isAncestor = (commit) => Boolean(branch?.head) && run("git", ["merge-base", "--is-ancestor", commit, branch.head], root) !== null;
+  const artifacts = readArtifacts(folder, branch?.head, isAncestor);
+  const pr = branch?.exists ? pullRequestOf(branch.name) : null;
 
   const facts = { task: roadmap.task, branch, artifacts, pullRequest: pr };
   const next = deriveStage(facts);

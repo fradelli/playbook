@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterEach, beforeEach, describe, test } from "node:test";
 
-import { CLASS_STAGES, deliveryState, deriveStage, parseArtifact, parseWorktrees, sameCommit } from "./delivery-state.mjs";
+import { CLASS_STAGES, deliveryState, deriveStage, parseArtifact, parseStageOutputs, parseWorktrees, sameCommit, selectDeliveryBranch } from "./delivery-state.mjs";
 
 const HEAD = "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678";
 const OTHER = "ffffffffffffffffffffffffffffffffffffffff";
@@ -134,7 +134,31 @@ describe("deriveStage follows the table of Resuming a delivery", () => {
   });
 });
 
+describe("selectDeliveryBranch", () => {
+  const delivery = () => ({ state: "MERGED", files: ["projects/playbook/README.md", "scripts/thing.mjs"] });
+  const planning = () => ({ state: "MERGED", files: ["projects/playbook/README.md"] });
+
+  test("a READY task in the playbook takes a code pull request only when it adds the task file", () => {
+    const candidates = ["claude/PB-E01-T01-x"];
+    assert.equal(selectDeliveryBranch({ status: "READY", activeBranch: null, candidates, pullRequestOf: delivery, createsTask: () => false }).name, null);
+    assert.equal(selectDeliveryBranch({ status: "READY", activeBranch: null, candidates, pullRequestOf: delivery, createsTask: () => true }).name, candidates[0]);
+  });
+
+  test("ACTIVE.md wins, planning pull requests never deliver, and an unknown pull request counts only in progress", () => {
+    const candidates = ["claude/PB-E01-T01-a", "claude/PB-E01-T01-b"];
+    assert.deepEqual(selectDeliveryBranch({ status: "IN_PROGRESS", activeBranch: candidates[1], candidates, pullRequestOf: planning }), { name: candidates[1], ignored: [candidates[0]] });
+    assert.equal(selectDeliveryBranch({ status: "IN_PROGRESS", activeBranch: null, candidates: [candidates[0]], pullRequestOf: planning }).name, null);
+    assert.equal(selectDeliveryBranch({ status: "IN_PROGRESS", activeBranch: null, candidates: [candidates[0]], pullRequestOf: () => "unknown" }).name, candidates[0]);
+    assert.equal(selectDeliveryBranch({ status: "READY", activeBranch: null, candidates: [candidates[0]], pullRequestOf: () => "unknown" }).name, null);
+    assert.equal(selectDeliveryBranch({ status: "BLOCKED", activeBranch: candidates[0], candidates, pullRequestOf: delivery }).name, null);
+  });
+});
+
 describe("artifact and Git parsing", () => {
+  test("parseStageOutputs reads the stage names of finished class stages", () => {
+    assert.deepEqual(parseStageOutputs("# Stage outputs\n\nImplement: done.\nTest (contract fallback): two tests.\nReview: not a class stage.\nRecord: no changelog policy.\n"), ["Implement", "Test", "Record"]);
+  });
+
   test("parseArtifact reads the header lines", () => {
     assert.deepEqual(parseArtifact("# Findings\n\nCommit: abc1234\nBlocking: 3\n"), { commit: "abc1234", class: null, blocking: 3 });
     assert.deepEqual(parseArtifact("Commit: abc1234\nClass: Tooling\n"), { commit: "abc1234", class: "tooling", blocking: null });
