@@ -15,6 +15,8 @@ A session in the Kaizen repository delivers a task through the shared pipeline.
 ## Context
 
 - `.claude/skills/` is ignored by Git, because it holds local installations such as the Prisma skills.
+- The [playbook integration standard](../../../../standards/general/playbook-integration.md#delivery-pipeline) replaced paired skill adapters with native agent definitions and forbids a dispatch-only `.agents/skills/fradelli` skill.
+- Open decision: Kaizen `AGENTS.md` says Claude Code is the only supported agent, while this task asks Codex to find `fradelli`. The owner decides whether the Codex definition and check stay in scope.
 
 ## Inputs
 
@@ -28,7 +30,7 @@ A session in the Kaizen repository delivers a task through the shared pipeline.
 ## Deliverables
 
 - `docs/agents/repository-map.json`.
-- `.claude/skills/fradelli/SKILL.md` and `.agents/skills/fradelli/SKILL.md`, pointing to the playbook clone.
+- Native agent definitions in `.claude/agents/fradelli.md` and `.codex/agents/fradelli.toml`, pointing to the playbook clone, and the optional Claude command adapter `.claude/skills/fradelli/SKILL.md`.
 - `CLAUDE.md` and `AGENTS.md` with the pipeline entry.
 - `.gitignore` that keeps local skills ignored, versions only `fradelli`, and ignores `.delivery/`.
 
@@ -41,13 +43,13 @@ A session in the Kaizen repository delivers a task through the shared pipeline.
 
 ## Validation
 
-- `npm run skill:check` in the playbook accepts the map and the entry points.
+- `npm run skill:check -- <Kaizen repository root>` in the playbook accepts the map, the native definitions, and the adapter.
 - `pnpm docs:check` and `git diff --check` pass.
 
 ## Acceptance criteria
 
 - [ ] The map passes the check of the playbook.
-- [ ] `git ls-files` lists the map and both entry points.
+- [ ] `git ls-files` lists the map, both native definitions, and the Claude adapter, and no `.agents/skills/fradelli` exists.
 - [ ] Claude and Codex find `fradelli` in a new session.
 - [ ] The entry points hold no procedure and no local absolute path.
 

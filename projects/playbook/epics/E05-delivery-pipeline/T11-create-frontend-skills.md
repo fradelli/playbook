@@ -3,7 +3,7 @@ id: PB-E05-T11
 epic: PB-E05
 project: playbook
 repository: fradelli/playbook
-depends_on: [PB-E05-T10, PB-E02-T03]
+depends_on: [PB-E05-T06, PB-E05-T10, PB-E02-T03]
 ---
 
 # Create the frontend and design system skills
