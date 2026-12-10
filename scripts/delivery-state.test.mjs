@@ -15,6 +15,8 @@ const artifacts = (overrides = {}) => ({ baseline: none, changePlan: none, evide
 const branch = (overrides = {}) => ({ name: "claude/PB-E01-T01-x", exists: true, head: HEAD, commitsAhead: 0, uncommitted: 0, ...overrides });
 const baseline = { exists: true, commit: HEAD.slice(0, 7), current: true };
 const plan = (cls = "feature") => ({ exists: true, commit: HEAD, class: cls, current: true });
+const verified = { exists: true, commit: HEAD, current: true };
+const outputs = (...stages) => ({ exists: true, stages });
 
 describe("deriveStage follows the table of Resuming a delivery", () => {
   test("a task that is not ready goes to refine-task", () => {
@@ -48,15 +50,36 @@ describe("deriveStage follows the table of Resuming a delivery", () => {
     });
   }
 
-  test("a plan with changes and no current evidence asks for the first missing output of the class", () => {
+  test("a plan with changes and no stage outputs starts at the first stage of its class", () => {
     const result = deriveStage({
       task: task("IN_PROGRESS"),
       branch: branch({ commitsAhead: 2 }),
       artifacts: artifacts({ baseline, changePlan: plan("fix"), evidence: { exists: true, commit: OTHER, current: false } }),
       pullRequest: null,
     });
-    assert.equal(result.skill, "change");
+    assert.equal(result.skill, "write-tests");
     assert.deepEqual(result.classStages, CLASS_STAGES.fix);
+    assert.match(result.reason, /stage-outputs\.md/);
+  });
+
+  test("the first class stage without a line in stage-outputs.md runs next", () => {
+    const cases = [
+      ["feature", ["Implement"], "write-tests"],
+      ["feature", ["Implement", "Test"], "write-documentation"],
+      ["fix", ["Test"], "implement-change"],
+      ["fix", ["Test", "Implement", "Document"], "write-changelog"],
+      ["feature", ["Implement", "Test", "Document", "Record"], "verify-change"],
+      ["documentation", ["Document"], "verify-change"],
+    ];
+    for (const [cls, done, expected] of cases) {
+      const result = deriveStage({
+        task: task("IN_PROGRESS"),
+        branch: branch({ commitsAhead: 1 }),
+        artifacts: artifacts({ baseline, changePlan: plan(cls), stageOutputs: outputs(...done) }),
+        pullRequest: null,
+      });
+      assert.equal(result.skill, expected, `${cls} after ${done.join(", ")}`);
+    }
   });
 
   test("current evidence and no pull request goes to open-pull-request", () => {
@@ -72,26 +95,34 @@ describe("deriveStage follows the table of Resuming a delivery", () => {
     assert.match(result.reason, /Check first/);
   });
 
+  test("an open pull request without evidence for its head goes to verify-change before review", () => {
+    for (const evidence of [none, { exists: true, commit: OTHER, current: false }]) {
+      const findings = { exists: true, commit: HEAD, blocking: 0 };
+      const result = deriveStage({ task: task("IN_PROGRESS"), branch: branch(), artifacts: artifacts({ evidence, findings }), pullRequest: { state: "OPEN", head: HEAD } });
+      assert.equal(result.skill, "verify-change");
+    }
+  });
+
   test("an open pull request without findings for its last commit goes to review-pull-request", () => {
     const findings = { exists: true, commit: OTHER, blocking: 0 };
-    const result = deriveStage({ task: task("IN_PROGRESS"), branch: branch(), artifacts: artifacts({ findings }), pullRequest: { state: "OPEN", head: HEAD } });
+    const result = deriveStage({ task: task("IN_PROGRESS"), branch: branch(), artifacts: artifacts({ evidence: verified, findings }), pullRequest: { state: "OPEN", head: HEAD } });
     assert.equal(result.skill, "review-pull-request");
   });
 
   test("blocking findings send the work back to implement-change", () => {
     const findings = { exists: true, commit: HEAD, blocking: 2 };
-    const result = deriveStage({ task: task("IN_PROGRESS"), branch: branch(), artifacts: artifacts({ findings }), pullRequest: { state: "OPEN", head: HEAD } });
+    const result = deriveStage({ task: task("IN_PROGRESS"), branch: branch(), artifacts: artifacts({ evidence: verified, findings }), pullRequest: { state: "OPEN", head: HEAD } });
     assert.equal(result.skill, "implement-change");
   });
 
   test("findings that do not count the blocking ones are reviewed again", () => {
     const findings = { exists: true, commit: HEAD, blocking: null };
-    assert.equal(deriveStage({ task: task("IN_PROGRESS"), branch: branch(), artifacts: artifacts({ findings }), pullRequest: { state: "OPEN", head: HEAD } }).skill, "review-pull-request");
+    assert.equal(deriveStage({ task: task("IN_PROGRESS"), branch: branch(), artifacts: artifacts({ evidence: verified, findings }), pullRequest: { state: "OPEN", head: HEAD } }).skill, "review-pull-request");
   });
 
   test("a review without blocking findings leaves the merge to the owner", () => {
     const findings = { exists: true, commit: HEAD, blocking: 0 };
-    assert.equal(deriveStage({ task: task("IN_PROGRESS"), branch: branch(), artifacts: artifacts({ findings }), pullRequest: { state: "OPEN", head: HEAD } }).skill, "owner-merge");
+    assert.equal(deriveStage({ task: task("IN_PROGRESS"), branch: branch(), artifacts: artifacts({ evidence: verified, findings }), pullRequest: { state: "OPEN", head: HEAD } }).skill, "owner-merge");
   });
 
   test("a merged pull request and a task that is not DONE goes to finish-task", () => {
@@ -198,6 +229,66 @@ describe("deliveryState reads a fixture playbook and repository", () => {
     const state = deliveryState("PB-E01-T01", { playbook, repo, pullRequest: () => null });
     assert.equal(state.stage.skill, "write-tests");
     assert.equal(state.stage.skillState, null);
+  });
+
+  const setStatus = (status, active = false) => {
+    write(playbook, {
+      "projects/playbook/README.md": [
+        "| ID | Status | Priority | Task | Depends on |",
+        "| --- | --- | --- | --- | --- |",
+        `| PB-E01-T01 | ${status} | P2 | [Build the thing](epics/E01-x/T01-build-thing.md) | PB-E01-T02 |`,
+        "| PB-E01-T02 | DONE | — | [Plan the thing](epics/E01-x/T02-plan-thing.md) | — |",
+        "",
+      ].join("\n"),
+      "projects/playbook/ACTIVE.md": active
+        ? "# Active task\n\n- **Task:** [PB-E01-T01](epics/E01-x/T01-build-thing.md)\n- **Status:** IN_PROGRESS\n- **Branch:** `claude/PB-E01-T01-build-thing`\n- **Main input:** `x`\n- **Next action:** Build.\n\n## Resumption and parallel work\n"
+        : "# Active task\n\nNo task selected.\n\n## Resumption and parallel work\n",
+    });
+  };
+  const planningBranch = "claude/PB-E01-T01-plan-the-thing";
+  const merged = (files) => () => ({ number: 7, state: "MERGED", head: HEAD, files });
+
+  test("a merged planning branch of a PLANNED task goes to refine-task and is named in a warning", () => {
+    setStatus("PLANNED");
+    git(repo, "branch", planningBranch);
+    for (const pullRequest of [merged(["projects/playbook/epics/E01-x/T01-build-thing.md"]), () => "unknown"]) {
+      const state = deliveryState("PB-E01-T01", { playbook, repo, pullRequest });
+      assert.equal(state.stage.skill, "refine-task");
+      assert.ok(state.warnings.some((warning) => warning.includes(planningBranch)));
+    }
+  });
+
+  test("a merged planning branch of a READY task goes to start-task", () => {
+    setStatus("READY");
+    git(repo, "branch", planningBranch);
+    const state = deliveryState("PB-E01-T01", { playbook, repo, pullRequest: merged(["projects/playbook/README.md", "projects/playbook/epics/E01-x/T01-build-thing.md"]) });
+    assert.equal(state.stage.skill, "start-task");
+    assert.ok(state.warnings.some((warning) => warning.includes(planningBranch)));
+  });
+
+  test("a merged fast-track pull request of a READY task goes to finish-task", () => {
+    setStatus("READY");
+    git(repo, "branch", "claude/PB-E01-T01-build-thing");
+    const state = deliveryState("PB-E01-T01", { playbook, repo, pullRequest: merged(["projects/playbook/epics/E01-x/T01-build-thing.md", "scripts/thing.mjs"]) });
+    assert.equal(state.stage.skill, "finish-task");
+  });
+
+  test("the baseline and the change plan stay current after later commits, and old evidence does not", () => {
+    const worktree = join(root, "worktree");
+    git(repo, "worktree", "add", "-q", "-b", "claude/PB-E01-T01-build-thing", worktree, "main");
+    const start = git(worktree, "rev-parse", "HEAD");
+    write(worktree, {
+      ".delivery/PB-E01-T01/baseline.md": `Commit: ${start}\n`,
+      ".delivery/PB-E01-T01/change-plan.md": `Commit: ${start}\nClass: feature\n`,
+      ".delivery/PB-E01-T01/evidence.md": `Commit: ${start}\n`,
+      "thing.txt": "thing\n",
+    });
+    git(worktree, "add", "thing.txt");
+    git(worktree, "commit", "-q", "-m", "build the thing");
+    const state = deliveryState("PB-E01-T01", { playbook, repo, pullRequest: () => null });
+    assert.equal(state.artifacts.baseline.current, true);
+    assert.equal(state.artifacts.changePlan.current, true);
+    assert.equal(state.artifacts.evidence.current, false);
   });
 
   test("a repository that is not the task repository is reported", () => {
