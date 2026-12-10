@@ -76,8 +76,8 @@ A skill is `available` when its workflow and both entry points exist and pass th
 | `start-task` | Open a delivery | The baseline | available | PB-E05-T04 |
 | `plan-change` | Link criteria to files and checks | The change plan | available | PB-E05-T05 |
 | `implement-change` | Carry out the plan, or hand it to the stack skill | Code with no stack skill | available | PB-E05-T05 |
-| `write-tests` | Prove behavior | Tests | planned | PB-E05-T06 |
-| `write-documentation` | Keep documents true | Documents | planned | PB-E05-T06 |
+| `write-tests` | Prove behavior | Tests | available | PB-E05-T06 |
+| `write-documentation` | Keep documents true | Documents | available | PB-E05-T06 |
 | `write-changelog` | Record the change for consumers | Changelog entry or Changeset | available | PB-E05-T07 |
 | `verify-change` | Collect proof | The evidence table | available | PB-E05-T05 |
 | `open-pull-request` | Propose the change | The pull request | available | PB-E05-T07 |
