@@ -69,14 +69,15 @@ export function PriorityMark({ task, show = "all" }: { task: Task; show?: "all" 
 
 // Tooltips use a lighter glass than the design system's, so the map and the page behind them show through: the surface
 // token at 50% instead of the 80% of --fd-surface-glass-background, and a 4 px blur instead of the 12 px of
-// --fd-surface-glass-blur. The glass border and shadow tokens apply as they are. Both the popup and its arrow go back to
-// solid when the system or the page asks for less transparency, as fd-surface-glass does. Tooltip has no surface option
-// in @fradelli/ui 0.9.0, so this stays an exception until DS-E02-T13 adds one (PB-E03-T19).
+// --fd-surface-glass-blur. The glass border and shadow tokens apply as they are. The popup and its arrow read one
+// --tooltip-background, which turns solid when the system or the page asks for less transparency, as fd-surface-glass
+// does. Tooltip has no surface option in @fradelli/ui 0.9.0, so this stays an exception until DS-E02-T13 adds one
+// (PB-E03-T19).
 export const GLASS_TOOLTIP = cn(
-  "bg-[color-mix(in_srgb,var(--fd-color-surface)_50%,transparent)] ring-(--fd-surface-glass-border) shadow-(--fd-surface-glass-shadow) backdrop-blur-xs",
-  "*:data-side:bg-[color-mix(in_srgb,var(--fd-color-surface)_50%,transparent)] *:data-side:fill-[color-mix(in_srgb,var(--fd-color-surface)_50%,transparent)]",
-  "[@media(prefers-reduced-transparency:reduce)]:bg-surface-elevated [@media(prefers-reduced-transparency:reduce)]:backdrop-blur-none",
-  "[:root[data-fd-transparency=reduce]_&]:bg-surface-elevated [:root[data-fd-transparency=reduce]_&]:backdrop-blur-none",
+  "[--tooltip-background:color-mix(in_srgb,var(--fd-color-surface)_50%,transparent)] bg-(--tooltip-background) ring-(--fd-surface-glass-border) shadow-(--fd-surface-glass-shadow) backdrop-blur-xs",
+  "*:data-side:bg-(--tooltip-background) *:data-side:fill-(--tooltip-background)",
+  "[@media(prefers-reduced-transparency:reduce)]:[--tooltip-background:var(--fd-color-surface-elevated)] [@media(prefers-reduced-transparency:reduce)]:backdrop-blur-none",
+  "[:root[data-fd-transparency=reduce]_&]:[--tooltip-background:var(--fd-color-surface-elevated)] [:root[data-fd-transparency=reduce]_&]:backdrop-blur-none",
 );
 
 // One Tooltip for every TaskChip inside it. Each chip is a trigger that passes its lines as the payload, so a page
