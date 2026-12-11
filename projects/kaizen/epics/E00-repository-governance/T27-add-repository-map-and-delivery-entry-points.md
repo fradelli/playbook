@@ -10,53 +10,63 @@ depends_on: [PB-E05-T09]
 
 ## Objective
 
-A session in the Kaizen repository delivers a task through the shared pipeline.
+A new Kaizen session in Claude Code or Codex finds the native Fradelli agent, which reads the shared pipeline and uses the verified repository map.
 
 ## Context
 
-- `.claude/skills/` is ignored by Git, because it holds local installations such as the Prisma skills.
-- The [playbook integration standard](../../../../standards/general/playbook-integration.md#delivery-pipeline) replaced paired skill adapters with native agent definitions and forbids a dispatch-only `.agents/skills/fradelli` skill.
-- Open decision: Kaizen `AGENTS.md` says Claude Code is the only supported agent, while this task asks Codex to find `fradelli`. The owner decides whether the Codex definition and check stay in scope.
+- Kaizen `origin/developer` at `a9838d45027e932ce067b699f7c49ed7409933cd` tracks no repository map, native Fradelli definitions, or Fradelli command adapter. `CLAUDE.md` and `AGENTS.md` both specify Claude Code only. `.gitignore` excludes `.claude/skills/` and personal Claude settings but has no `.delivery/` entry.
+- The shared pipeline standard and project validator require both native profiles as soon as either is present. The legacy paired skill route produces a migration warning and does not validate native discovery. A standalone map check does not satisfy the project gate.
+- PB-E05-T09 delivered the shared agent and the state reader through Playbook PRs #76, #77, #78, #81, #111, and #113. New-session Codex discovery for Kaizen remains unverified.
+
+## Decisions
+
+- 2026-12-10, owner: Kaizen will support both Claude Code and Codex through native Fradelli agents. Prove native dispatch in a separate fresh Kaizen session for each host.
 
 ## Inputs
 
-- `fradelli/playbook: docs/agents/delivery-pipeline.md` — stage contract and repository map.
-- `fradelli/playbook: docs/agents/workflows/map-repository.md` — how to write the map.
-- `fradelli/playbook: standards/general/playbook-integration.md` — pipeline entry.
-- `CLAUDE.md` — context route and validation.
-- `package.json` — gates.
-- `.gitignore` — rule for `.claude/skills/`.
+- `fradelli/playbook: docs/agents/delivery-pipeline.md` — Repository map and Resuming a delivery.
+- `fradelli/playbook: docs/agents/repository-map.schema.json` — map shape and required fields.
+- `fradelli/playbook: docs/agents/workflows/map-repository.md` — verification and citation of map facts.
+- `fradelli/playbook: standards/general/playbook-integration.md` — Delivery pipeline.
+- `fradelli/playbook: scripts/skill-check.mjs` — project checks for maps and native agent entries.
+- `CLAUDE.md` — Playbook, delivery, validation, changelog, and host policy.
+- `AGENTS.md` — supported host and entry route.
+- `package.json` — current scripts and CI gates.
+- `.gitignore` — Claude local files and skills.
+- `scripts/validate-doc-catalog.mjs`, `scripts/validate-doc-links.mjs`, and `docs/DOCUMENTATION-STANDARD.md` — documentation gates and required headers.
 
 ## Deliverables
 
-- `docs/agents/repository-map.json`.
-- Native agent definitions in `.claude/agents/fradelli.md` and `.codex/agents/fradelli.toml`, pointing to the playbook clone, and the optional Claude command adapter `.claude/skills/fradelli/SKILL.md`.
-- `CLAUDE.md` and `AGENTS.md` with the pipeline entry.
-- `.gitignore` that keeps local skills ignored, versions only `fradelli`, and ignores `.delivery/`.
+- `docs/agents/repository-map.json` with verified base, gates, rules, review paths, and changelog policy, plus `.delivery/` ignored. Preserve the ignore rules for personal Claude settings and local skills.
+- Track `.claude/agents/fradelli.md` and `.codex/agents/fradelli.toml`; update `CLAUDE.md` and `AGENTS.md` to authorize both hosts, tell each how to invoke Fradelli and reconcile the Claude-only branch instruction with the shared agent-prefix rule.
+- Invoke the native Claude agent directly. If a slash command is requested, add only `.claude/skills/fradelli/SKILL.md` as a thin command adapter and narrow the Git ignore exception to that file.
 
 ## Subtasks
 
-- [ ] Run `map-repository` and review each fact of the map.
-- [ ] Version only the `fradelli` entry point in `.claude/skills/`.
-- [ ] Add the entry points without copying the procedure.
-- [ ] Start a Claude session and a Codex session, and confirm that each one finds `fradelli`.
+- [ ] Run `map-repository` against the current Kaizen integration branch and verify each fact against its source.
+- [ ] Add both definitions and update the two Kaizen instructions together so their host and branch guidance agrees.
+- [ ] Resolve the Playbook clone through the repository's Playbook section. Keep agent definitions limited to routing. If adding the Claude command, pass the request to the native agent and verify the narrow ignore exception.
+- [ ] Run the project checker and capture discovery and native dispatch separately in a fresh Claude Code session and a fresh Codex session.
 
 ## Validation
 
-- `npm run skill:check -- <Kaizen repository root>` in the playbook accepts the map, the native definitions, and the adapter.
-- `pnpm docs:check` and `git diff --check` pass.
+- `npm run skill:check -- <Kaizen repository root>` from the Playbook must validate the actual Kaizen checkout as a project. `pnpm docs:check` in Kaizen must pass its catalog and link checks, and `git diff --check` must pass. Inspect tracked paths and use `git check-ignore` for delivery artifacts, personal settings, and unrelated Claude skills. The map is JSON, while the documentation catalog validates Markdown.
+- From two separate fresh sessions rooted in Kaizen, one in Claude Code and one in Codex, discover and invoke the native `fradelli` agent with the same existing Kaizen task and ask it to report the next stage without starting work. Record each host, tested revision, invocation route, and observed shared workflow or next stage. A static check or discovery from a Playbook session alone does not prove native dispatch in Kaizen.
+- If an optional Claude slash command is tracked, verify that it dispatches to the same native agent and forwards the request in a fresh Kaizen session.
 
 ## Acceptance criteria
 
-- [ ] The map passes the check of the playbook.
-- [ ] `git ls-files` lists the map, both native definitions, and the Claude adapter, and no `.agents/skills/fradelli` exists.
-- [ ] Claude and Codex find `fradelli` in a new session.
-- [ ] The entry points hold no procedure and no local absolute path.
+- [ ] The verified map matches the Kaizen source and passes the project-level Playbook check together with the both native entries.
+- [ ] Both definitions are tracked, both instruction files agree on support, and each host shows discovery and native dispatch from its own new Kaizen session.
+- [ ] Native entries contain lightweight routing without workflow procedures or machine-specific absolute paths. No dispatch-only `.agents/skills/fradelli` entry exists.
+- [ ] Delivery artifacts, local Claude skills, and personal Claude settings stay ignored. If a Claude slash command is included, only its adapter is tracked from the skills directory and its dispatch is verified.
 
 ## Out of scope
 
-- Changing the gates of the repository.
+- Changes to the Kaizen application or its validation gates.
+- Changes to the shared Playbook integration standard or checker.
+- Promotion or priority changes as part of this refinement.
 
 ## Result
 
-Not started.
+The owner approved native support for Claude Code and Codex. The Kaizen implementation and fresh-session checks have not started.
