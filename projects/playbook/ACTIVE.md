@@ -8,6 +8,8 @@
 
 ## Resumption and parallel work
 
+- 2026-12-10: PB-E05-T09 done (PR #113, `769c123`); `fradelli` resumes from the state reader, which now ignores planning branches, sends unverified pull requests to Verify, and reads class stage outputs. KZ-E00-T27 has no open dependency and stays PLANNED pending refinement and owner promotion; its Codex scope is an open decision.
+- 2026-12-10: PB-E05-T09 started on Claude on `claude/PB-E05-T09-fix-resume-routing`.
 - 2026-12-10: PB-E05-T06 done (PR #112, `3f6e7e4`); `write-tests` and `write-documentation` are available. The next READY candidates are PB-E02-T11 (P1, merged in PR #110 and waiting for its closure) and PB-E05-T09 (P2).
 - 2026-12-10: PB-E05-T06 started on Claude on `claude/PB-E05-T06-create-test-and-documentation-skills`; PR #109 no longer holds the skill catalog.
 - 2026-12-10: PB-E05-T09 is READY (P2) by the owner's decision; PR #111 (`56ef498`) recorded the three routing gaps of the state reader.
