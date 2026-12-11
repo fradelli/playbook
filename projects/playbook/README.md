@@ -82,3 +82,4 @@ Read [CLAUDE.md](../../CLAUDE.md) first, then [ACTIVE.md](ACTIVE.md).
 | PB-E05-T13 | PLANNED | P3 | [Create the C# API skills](epics/E05-delivery-pipeline/T13-create-csharp-skills.md) | PB-E05-T06, PB-E05-T10, PB-E05-T12, KZ-E15-T03 |
 | PB-E05-T14 | DONE | — | [Create backend mapping and migration planning skills](epics/E05-delivery-pipeline/T14-create-backend-planning-skills.md) | PB-E05-T02, PB-E05-T03 |
 | PB-E05-T15 | DONE | — | [Add the fast track and sync main after a merge](epics/E05-delivery-pipeline/T15-add-fast-track-and-main-sync.md) | — |
+| PB-E05-T16 | READY | P1 | [Add a React frontend review checklist](epics/E05-delivery-pipeline/T16-add-react-frontend-review-checklist.md) | — |
