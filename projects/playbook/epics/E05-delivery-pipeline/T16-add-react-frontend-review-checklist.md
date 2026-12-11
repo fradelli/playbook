@@ -25,9 +25,9 @@ Reviewers apply the same checks for React code quality and user-facing behavior 
 
 ## Subtasks
 
-- [ ] Document the applicable frontend review checks.
-- [ ] Route React-related diffs to the checklist from the review workflow.
-- [ ] Verify the routing and each checklist area against representative examples.
+- [x] Document the applicable frontend review checks.
+- [x] Route React-related diffs to the checklist from the review workflow.
+- [x] Verify the routing and each checklist area against representative examples.
 
 ## Validation
 
@@ -36,10 +36,13 @@ Reviewers apply the same checks for React code quality and user-facing behavior 
 
 ## Acceptance criteria
 
-- [ ] The workflow directs reviewers to the checklist when changes affect React UI or its supporting behavior.
-- [ ] The checklist covers readability, responsibilities, reuse and composition, HTML and accessibility, state and effects, and unused code.
-- [ ] The checklist asks for evidence for findings and preserves project-specific conventions and recorded decisions.
+- [x] The workflow directs reviewers to the checklist when changes affect React UI or its supporting behavior.
+- [x] The checklist covers readability, responsibilities, reuse and composition, HTML and accessibility, state and effects, and unused code.
+- [x] The checklist asks for evidence for findings and preserves project-specific conventions and recorded decisions.
 
 ## Result
 
-Not started.
+- [PR #115](https://github.com/fradelli/playbook/pull/115) merged as `80ff6b4`. Its tree matches the verified PR head `0e776cf`.
+- The [review workflow](../../../../docs/agents/workflows/review-pull-request.md) routes React changes to the [shared checklist](../../../../standards/frontend/react-review.md). The six review areas require evidence for findings and defer to project conventions and recorded decisions.
+- Manual walkthroughs covered a redundant derived state, an action inaccessible to keyboard users, and routing for a backend-only change. Validation used representative examples.
+- Local roadmap, skill, and whitespace checks passed along with all 191 tests. [Roadmap check and Viewer build passed on GitHub.](https://github.com/fradelli/playbook/actions/runs/48711405313)
