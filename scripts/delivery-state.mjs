@@ -179,11 +179,14 @@ function readBranch(repo, id, { status, activeBranch, baseBranch, pullRequestOf,
   const candidates = names.filter((name) => name.includes(`/${id}-`) || name.startsWith(`${id}-`));
   const refOf = (name) => (refs.includes(name) ? name : `origin/${name}`);
   const baseRef = baseBranch && (refs.includes(`origin/${baseBranch}`) ? `origin/${baseBranch}` : baseBranch);
-  // In the playbook, a branch adds the task when the task file is missing where the branch left the base.
+  // In the playbook, a fast-track branch adds the task: the task file is missing where the branch left the base, and the
+  // branch changes a file outside projects/, which a squash-merged planning branch never does.
   const createsTask = taskFile
     ? (name) => {
         const fork = baseRef && git(repo, "merge-base", refOf(name), baseRef);
-        return Boolean(fork) && git(repo, "cat-file", "-e", `${fork}:${taskFile}`) === null;
+        if (!fork || git(repo, "cat-file", "-e", `${fork}:${taskFile}`) !== null) return false;
+        const changed = (git(repo, "diff", "--name-only", fork, refOf(name)) ?? "").split("\n").filter(Boolean);
+        return changed.some((file) => !file.startsWith("projects/"));
       }
     : undefined;
   const { name, ignored } = selectDeliveryBranch({ status, activeBranch, candidates, pullRequestOf, createsTask });
