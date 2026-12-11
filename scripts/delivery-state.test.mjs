@@ -303,16 +303,26 @@ describe("deliveryState reads a fixture playbook and repository", () => {
     assert.equal(state.stage.skill, "finish-task");
   });
 
-  test("in the playbook, only the branch that adds the task file delivers a READY task, with or without a pull request", () => {
+  test("in the playbook, only the branch that adds the task file with a change outside projects/ delivers a READY task", () => {
     setStatus("READY");
     const taskFile = "projects/playbook/epics/E01-x/T01-build-thing.md";
+    const taskText = "---\nid: PB-E01-T01\nepic: PB-E01\nproject: playbook\nrepository: fradelli/example\ndepends_on: [PB-E01-T02]\n---\n\n# Build the thing\n";
     git(playbook, "init", "-q", "-b", "main");
     git(playbook, "remote", "add", "origin", "https://github.com/fradelli/example.git");
     git(playbook, "add", ".");
     git(playbook, "reset", "-q", "--", taskFile);
     git(playbook, "commit", "-q", "-m", "roadmap without the task");
+    // Both branches leave main before the task file exists: the fast track also changes code, the squash-merged
+    // planning branch changes only projects/.
     const fastTrack = "claude/PB-E01-T01-build-thing";
-    git(playbook, "branch", fastTrack);
+    const squashedPlanning = "claude/PB-E01-T01-add-the-thing";
+    for (const [name, files] of [[fastTrack, { [taskFile]: taskText, "scripts/thing.mjs": "export {};\n" }], [squashedPlanning, { [taskFile]: taskText }]]) {
+      const worktree = join(root, name.replaceAll("/", "-"));
+      git(playbook, "worktree", "add", "-q", "-b", name, worktree, "main");
+      write(worktree, files);
+      git(worktree, "add", ".");
+      git(worktree, "commit", "-q", "-m", name);
+    }
     git(playbook, "add", taskFile);
     git(playbook, "commit", "-q", "-m", "merge the fast track");
     git(playbook, "branch", planningBranch);
@@ -322,7 +332,7 @@ describe("deliveryState reads a fixture playbook and repository", () => {
     for (const pullRequest of [() => null, () => "unknown", code]) {
       const state = deliveryState("PB-E01-T01", { playbook, repo: playbook, pullRequest });
       assert.equal(state.branch?.name, fastTrack);
-      assert.ok(state.warnings.some((warning) => warning.includes(planningBranch)));
+      assert.ok(state.warnings.some((warning) => warning.includes(planningBranch) && warning.includes(squashedPlanning)));
     }
     assert.equal(deliveryState("PB-E01-T01", { playbook, repo: playbook, pullRequest: code }).stage.skill, "finish-task");
   });
