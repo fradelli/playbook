@@ -52,12 +52,12 @@ Make Kaizen install the exact `@fradelli/ui@0.9.0` from public npm, without a to
 
 ## Subtasks
 
-- [ ] Read the `0.8.0` and `0.9.0` release notes.
-- [ ] Remove the scope mapping, install with `pnpm add -E @fradelli/ui@0.9.0`, and remove the tarballs.
-- [ ] Remove the GitHub Packages registry and token from CI when nothing else uses them.
-- [ ] Add the required close labels and run the affected tests.
-- [ ] Compare each duplicated CSS rule with the package contract; remove the duplicates.
-- [ ] Register the missing tokens in the design system roadmap.
+- [x] Read the `0.8.0` and `0.9.0` release notes.
+- [x] Remove the scope mapping, install with `pnpm add -E @fradelli/ui@0.9.0`, and remove the tarballs.
+- [x] Remove the GitHub Packages registry and token from CI when nothing else uses them.
+- [x] Add the required close labels and run the affected tests.
+- [x] Compare each duplicated CSS rule with the package contract; remove the duplicates.
+- [x] Register the missing tokens in the design system roadmap.
 - [ ] Check desktop and mobile Chromium on Today, the schedule, and the workout executor.
 
 ## Validation
@@ -69,10 +69,10 @@ Make Kaizen install the exact `@fradelli/ui@0.9.0` from public npm, without a to
 
 ## Acceptance criteria
 
-- [ ] `package.json` pins `@fradelli/ui` to `0.9.0`, without a range.
-- [ ] `vendor/` contains no `@fradelli/ui` tarball.
-- [ ] The pull request CI installs `@fradelli/ui` from public npm, without a token, and passes.
-- [ ] Each of the four CSS findings listed in Inputs is removed or has a comment naming the missing package contract.
+- [x] `package.json` pins `@fradelli/ui` to `0.9.0`, without a range.
+- [x] `vendor/` contains no `@fradelli/ui` tarball.
+- [x] The pull request CI installs `@fradelli/ui` from public npm, without a token, and passes.
+- [x] Each of the four CSS findings listed in Inputs is removed or has a comment naming the missing package contract.
 
 ## Out of scope
 
@@ -82,4 +82,7 @@ Make Kaizen install the exact `@fradelli/ui@0.9.0` from public npm, without a to
 
 ## Result
 
-Not started.
+- [Kaizen PR #114](https://github.com/fradelli/nextjs-kaizen-app/pull/114) merged into `developer` at `a9838d4`: pinned `@fradelli/ui` to `0.9.0` from public npm, removed the tarball and registry token, and supplied the required close labels.
+- The merged CSS removes the logo fallbacks and documents the missing contracts for static motion, 10px calendar labels, and the Card background. [Playbook PR #107](https://github.com/fradelli/playbook/pull/107) registered DS-E02-T14 to DS-E02-T16 at `48dc84d`.
+- [Pull request CI](https://github.com/fradelli/nextjs-kaizen-app/actions/runs/48587599688) passed on `92ea8c7`, including the frozen install without a registry token. Local `pnpm run ci` passed on `8ee61ba`; the final change adjusted only a CI comment.
+- The pull request records desktop and mobile Chromium checks for the schedule and workout executor. It does not identify a separate Today check.

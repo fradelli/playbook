@@ -43,10 +43,10 @@ A new Kaizen session in Claude Code or Codex finds the native Fradelli agent, wh
 
 ## Subtasks
 
-- [ ] Run `map-repository` against the current Kaizen integration branch and verify each fact against its source.
-- [ ] Add both definitions and update the two Kaizen instructions together so their host and branch guidance agrees.
-- [ ] Resolve the Playbook clone through the repository's Playbook section. Keep agent definitions limited to routing. If adding the Claude command, pass the request to the native agent and verify the narrow ignore exception.
-- [ ] Run the project checker and capture discovery and native dispatch separately in a fresh Claude Code session and a fresh Codex session.
+- [x] Run `map-repository` against the current Kaizen integration branch and verify each fact against its source.
+- [x] Add both definitions and update the two Kaizen instructions together so their host and branch guidance agrees.
+- [x] Resolve the Playbook clone through the repository's Playbook section. Keep agent definitions limited to routing. If adding the Claude command, pass the request to the native agent and verify the narrow ignore exception.
+- [x] Run the project checker and capture discovery and native dispatch separately in a fresh Claude Code session and a fresh Codex session.
 
 ## Validation
 
@@ -56,10 +56,10 @@ A new Kaizen session in Claude Code or Codex finds the native Fradelli agent, wh
 
 ## Acceptance criteria
 
-- [ ] The verified map matches the Kaizen source and passes the project-level Playbook check together with the both native entries.
-- [ ] Both definitions are tracked, both instruction files agree on support, and each host shows discovery and native dispatch from its own new Kaizen session.
-- [ ] Native entries contain lightweight routing without workflow procedures or machine-specific absolute paths. No dispatch-only `.agents/skills/fradelli` entry exists.
-- [ ] Delivery artifacts, local Claude skills, and personal Claude settings stay ignored. If a Claude slash command is included, only its adapter is tracked from the skills directory and its dispatch is verified.
+- [x] The verified map matches the Kaizen source and passes the project-level Playbook check together with the both native entries.
+- [x] Both definitions are tracked, both instruction files agree on support, and each host shows discovery and native dispatch from its own new Kaizen session.
+- [x] Native entries contain lightweight routing without workflow procedures or machine-specific absolute paths. No dispatch-only `.agents/skills/fradelli` entry exists.
+- [x] Delivery artifacts, local Claude skills, and personal Claude settings stay ignored. If a Claude slash command is included, only its adapter is tracked from the skills directory and its dispatch is verified.
 
 ## Out of scope
 
@@ -69,4 +69,7 @@ A new Kaizen session in Claude Code or Codex finds the native Fradelli agent, wh
 
 ## Result
 
-The owner approved native support for Claude Code and Codex. The Kaizen implementation and fresh-session checks have not started.
+- [Kaizen PR #116](https://github.com/fradelli/nextjs-kaizen-app/pull/116) merged into `developer` on 2026-12-11 at `2cf7a1952915c029c598fc07e00263ee89f98331`. All seven [GitHub checks](https://github.com/fradelli/nextjs-kaizen-app/actions/runs/48787894575) passed and the integrated tree matches the reviewed head.
+- The Playbook project and map checks passed. The ignore check confirmed that `.delivery/`, personal Claude settings, and unrelated skills remain ignored. Both native definitions are tracked.
+- Claude Code 2.1.341, fresh session `f62e8822-ffd6-42f8-9e26-949517b8d22e`: the host discovered the repository-defined `fradelli` and dispatched it through the Agent tool with `subagent_type=fradelli`. The tool result completed without error. Fradelli resolved the shared Playbook workflow and called the state reader, which returned `READY` and `start-task` for KZ-E00-T25.
+- Codex CLI 0.174.0-alpha.17, fresh session `01a2653d-d37f-7382-b1f3-dfab7b22c0d4`: on integrated commit `2cf7a19`, `spawn_agent` selected the native `fradelli` role. Fradelli read the shared Playbook workflow and the state reader returned `READY` and `start-task` for KZ-E00-T25. The read-only session used a per-invocation Windows MXC override after the legacy elevated setup failed its provisioning diagnostic. The saved sandbox setting did not change.

@@ -53,11 +53,11 @@ A commit in the Kaizen repository is rejected when its code fails lint or the ty
 
 ## Subtasks
 
-- [ ] Install the dependencies with `pnpm add -D husky lint-staged` and add the `prepare` script.
-- [ ] Create `.lintstagedrc.json` and `.husky/pre-commit`, with the hook recorded as executable in Git.
-- [ ] Add `.gitattributes` limited to `.husky/`, and confirm that no other tracked file changes.
-- [ ] Document the gate in `CLAUDE.md` and `README.md`.
-- [ ] Measure the hook time for one changed file, with and without the TypeScript cache.
+- [x] Install the dependencies with `pnpm add -D husky lint-staged` and add the `prepare` script.
+- [x] Create `.lintstagedrc.json` and `.husky/pre-commit`, with the hook recorded as executable in Git.
+- [x] Add `.gitattributes` limited to `.husky/`, and confirm that no other tracked file changes.
+- [x] Document the gate in `CLAUDE.md` and `README.md`.
+- [x] Measure the hook time for one changed file, with and without the TypeScript cache.
 
 ## Validation
 
@@ -70,11 +70,11 @@ A commit in the Kaizen repository is rejected when its code fails lint or the ty
 
 ## Acceptance criteria
 
-- [ ] On Windows, a commit with an ESLint error that has no automatic fix, or with an ESLint warning, is rejected.
-- [ ] On Windows, a commit with a TypeScript error is rejected.
-- [ ] A commit with only a formatting deviation succeeds and contains the formatted file.
-- [ ] ESLint and Prettier run only on staged files.
-- [ ] A new worktree has the hook active after `pnpm install`.
+- [x] On Windows, a commit with an ESLint error that has no automatic fix, or with an ESLint warning, is rejected.
+- [x] On Windows, a commit with a TypeScript error is rejected.
+- [x] A commit with only a formatting deviation succeeds and contains the formatted file.
+- [x] ESLint and Prettier run only on staged files.
+- [x] A new worktree has the hook active after `pnpm install`.
 
 ## Out of scope
 
@@ -92,4 +92,8 @@ A commit in the Kaizen repository is rejected when its code fails lint or the ty
 
 ## Result
 
-Not started.
+- Merged [Kaizen PR #117](https://github.com/fradelli/nextjs-kaizen-app/pull/117) into `developer` at `22103b1fae1cad98d4eabbec9dc40a60895f95e3`. The merge tree matches reviewed head `a31750864f01faa10c8daf06266684e1cb0ea4fc`.
+- Independent review found no issues. All seven [CI jobs](https://github.com/fradelli/nextjs-kaizen-app/actions/runs/48895970245) passed. The local CI script suite passed all 63 tests.
+- Windows fixtures rejected the ESLint error, ESLint warning, and TS2322 with exit code 1 and no change to HEAD. Formatting-only commit `4f09ad0` preserved its unstaged hunk and left an unstaged lint error untouched.
+- Frozen install activated `.husky/_` in a new worktree. Git reported mode `100755` and `i/lf w/lf`. Renormalization staged only the eight delivery files.
+- One-file hook runs took 16.59 s cold and 11.52 s warm. The dependency audit passed at the moderate threshold and reported one low-severity advisory.

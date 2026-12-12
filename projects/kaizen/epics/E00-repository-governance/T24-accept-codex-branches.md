@@ -36,9 +36,9 @@ The Kaizen governance check accepts task branches created by Claude and by Codex
 
 ## Subtasks
 
-- [ ] Change the branch pattern and its error message.
-- [ ] Test both accepted prefixes, an unknown prefix, and a `codex/` branch without a `KZ-` ID.
-- [ ] Update the three documents.
+- [x] Change the branch pattern and its error message.
+- [x] Test both accepted prefixes, an unknown prefix, and a `codex/` branch without a `KZ-` ID.
+- [x] Update the three documents.
 
 ## Validation
 
@@ -47,9 +47,9 @@ The Kaizen governance check accepts task branches created by Claude and by Codex
 
 ## Acceptance criteria
 
-- [ ] The governance tests accept `claude/KZ-E04-T05-x` and `codex/KZ-E04-T05-x`.
-- [ ] The governance tests reject `feature/KZ-E04-T05-x` and `codex/E04-T05-x`.
-- [ ] `CLAUDE.md` states one prefix per agent.
+- [x] The governance tests accept `claude/KZ-E04-T05-x` and `codex/KZ-E04-T05-x`.
+- [x] The governance tests reject `feature/KZ-E04-T05-x` and `codex/E04-T05-x`.
+- [x] `CLAUDE.md` states one prefix per agent.
 
 ## Out of scope
 
@@ -57,4 +57,6 @@ The Kaizen governance check accepts task branches created by Claude and by Codex
 
 ## Result
 
-Not started.
+- [Kaizen PR #115](https://github.com/fradelli/nextjs-kaizen-app/pull/115) merged into `developer` at `9ab7750`.
+- Governance accepts `claude/KZ-E04-T05-x` and `codex/KZ-E04-T05-x`, and rejects `feature/KZ-E04-T05-x` and `codex/E04-T05-x`. The valid Codex fixture fails against the baseline and passes with the change.
+- The agent instructions, pull request standard and decision record specify the branch prefixes. Local script tests (63), documentation, formatting and diff checks passed on `22cfed9`. Independent review found no blocking issue. All seven [GitHub CI jobs](https://github.com/fradelli/nextjs-kaizen-app/actions/runs/48711363422) passed.

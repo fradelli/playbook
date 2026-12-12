@@ -1,13 +1,21 @@
 # Active task
 
-- **Task:** [KZ-E10-T10](epics/E10-portfolio-visual-alignment/T10-install-published-ui-release.md)
-- **Status:** IN_PROGRESS
-- **Branch:** `claude/KZ-E10-T10-install-published-ui-release`
-- **Main input:** `fradelli/design-system: CHANGELOG.md`, sections `0.8.0` and `0.9.0`
-- **Next action:** plan the change, then install `0.9.0` from public npm, add the close labels, and settle the four CSS findings.
+- **Task:** No task selected
+- **Status:** —
+- **Main input:** —
+- **Next action:** [KZ-E17-T01](epics/E17-google-sign-in-and-hosting/T01-decide-sign-in-and-hosting.md) (READY, P1).
 
 ## Resumption and parallel work
 
+- 2026-12-11: KZ-E00-T25 done ([Kaizen PR #117](https://github.com/fradelli/nextjs-kaizen-app/pull/117), `22103b1`). The Windows commit fixtures passed, independent review found no blockers, and all seven CI jobs passed.
+
+- 2026-12-11: KZ-E00-T27 done (Kaizen PR #116, `2cf7a19`); fresh Claude Code and Codex sessions dispatched the native Fradelli agent and reported the same task state.
+- 2026-12-11: KZ-E00-T27 started on `codex/KZ-E00-T27-add-repository-map` from `9ab7750`. The documentation and whitespace baseline passed. The project checker reports the missing map and agent entries that this task delivers.
+- 2026-12-11: KZ-E00-T24 done (Kaizen PR #115, `9ab7750`); pull request governance accepts Codex task branches. The owner authorized starting KZ-E00-T27 after the merge.
+- 2026-12-11: KZ-E00-T27 stays READY pending a delivery route that accepts Codex branches. Kaizen CI on `a9838d4` accepts only `claude/`; KZ-E00-T24 owns the validator change.
+- 2026-12-11: KZ-E10-T10 done (Kaizen PR #114, `a9838d4`); Playbook PR #107 registered DS-E02-T14 to DS-E02-T16. The owner selected KZ-E00-T27 for the next start.
+- 2026-12-10: KZ-E10-T10 independent review of Kaizen PR #114: changes needed, one major (the PR said the design system tasks were registered) and one minor (stale CI cache comment). Fixed: the owner set `P3`, playbook PR #107 proposes DS-E02-T14 to T16, the comment was fixed in `92ea8c7`, and PR CI passed on it.
+- 2026-12-10: KZ-E10-T10 opened as Kaizen PR #114 (head `8ee61ba`): `@fradelli/ui` 0.9.0 from public npm, no registry token in CI, close labels, and the four CSS findings settled. PR CI and local `pnpm run ci` passed; desktop and mobile Chromium checks passed on a throwaway database.
 - 2026-12-10: KZ-E10-T10 started on `claude/KZ-E10-T10-install-published-ui-release` from `origin/developer` (`be4fc44`); `pnpm run ci` passed at the baseline with the local test database.
 - 2026-12-10: KZ-E00-T26 resumed by the owner. Its 2026-11-29 work was never committed; it is redone from the current `developer`.
 - 2026-12-10: KZ-E06-T28 done (Kaizen PR #112, `a4439f0`); KZ-E06-T29 has no open dependency and remains PLANNED pending owner promotion.
