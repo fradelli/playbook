@@ -8,6 +8,7 @@
 
 ## Resumption and parallel work
 
+- 2026-12-12: PB-E02-T11 closed after verifying the standard and its index link in [PR #110](https://github.com/fradelli/playbook/pull/110), merged as `a70c604`.
 - 2026-12-11: PB-E05-T16 done (PR #115, `80ff6b4`); React reviews use the shared checklist when changes affect the UI or behavior that supports it.
 - 2026-12-10: PB-E05-T09 done (PR #113, `769c123`); `fradelli` resumes from the state reader, which now ignores planning branches, sends unverified pull requests to Verify, and reads class stage outputs. KZ-E00-T27 has no open dependency and stays PLANNED pending refinement and owner promotion; its Codex scope is an open decision.
 - 2026-12-10: PB-E05-T09 started on Claude on `claude/PB-E05-T09-fix-resume-routing`.

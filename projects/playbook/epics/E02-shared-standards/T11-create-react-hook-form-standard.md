@@ -39,11 +39,11 @@ Give every Fradelli React form built with react-hook-form and Zod one set of rul
 
 ## Subtasks
 
-- [ ] Write the provider, schema, and field rules from the source pattern, without product names, components, or paths.
-- [ ] Re-check the step form rules against Zod 4 and react-hook-form 7.80, and drop the rules that depend on library internals.
-- [ ] Write the test rules.
-- [ ] Link the standard in `standards/README.md`.
-- [ ] Run `npm run roadmap:check`, `npm run skill:check`, `npm test`, and `git diff --check`.
+- [x] Write the provider, schema, and field rules from the source pattern, without product names, components, or paths.
+- [x] Re-check the step form rules against Zod 4 and react-hook-form 7.80, and drop the rules that depend on library internals.
+- [x] Write the test rules.
+- [x] Link the standard in `standards/README.md`.
+- [x] Run `npm run roadmap:check`, `npm run skill:check`, `npm test`, and `git diff --check`.
 
 ## Validation
 
@@ -52,10 +52,10 @@ Give every Fradelli React form built with react-hook-form and Zod one set of rul
 
 ## Acceptance criteria
 
-- [ ] `standards/frontend/react-hook-form.md` states its scope and the library versions at the top, and each rule is one imperative list item.
-- [ ] The step form rules use one schema with `trigger`, and a cross-step rule uses `when`.
-- [ ] The standard names no product, component, or path from the source codebase.
-- [ ] `standards/README.md` links to the standard.
+- [x] `standards/frontend/react-hook-form.md` states its scope and the library versions at the top, and each rule is one imperative list item.
+- [x] The step form rules use one schema with `trigger`, and a cross-step rule uses `when`.
+- [x] The standard names no product, component, or path from the source codebase.
+- [x] `standards/README.md` links to the standard.
 
 ## Out of scope
 
@@ -64,4 +64,6 @@ Give every Fradelli React form built with react-hook-form and Zod one set of rul
 
 ## Result
 
-Not started.
+[PR #110](https://github.com/fradelli/playbook/pull/110) merged as `a70c604`. The standard states its scope and versions, uses imperative rules and generic examples, and is linked from the standards index. Its step form rules use one schema and `trigger`, with an example of a cross-step refinement guarded by `when`. The PR records checks with Zod 4.4.3 and react-hook-form 7.80.
+
+Roadmap and skill checks, the test suite, and `git diff --check` passed.
