@@ -105,7 +105,7 @@ external: [Maintainer merges the version PR]   # conditions that are not tasks; 
 
 - The local checkout of this repository stays on `main`.
 - Status changes (status in the indexes, `ACTIVE.md`, and the checked items and `Result` of a finished task) are made in that checkout and stay uncommitted during the day. This keeps status independent from the code branch where the task is being built.
-- Planning changes (new epics or tasks, dependencies, scope, standards) go through a pull request with an `<agent>/<ID>-<description>` branch. Build the branch in a separate worktree from `origin/main`, for example `git worktree add ../playbook-<ID> -b <agent>/<ID>-<description> origin/main`, so that uncommitted status changes stay out of the pull request.
+- Planning changes (new epics or tasks, dependencies, scope, standards) go through a pull request with an `<agent>/<ID>-<description>` branch. Build the branch in a separate worktree from `origin/main`, for example `git worktree add ../playbook-<ID> -b <agent>/<ID>-<description> origin/main`, which places it in the playbook folder of the [local workspace](../../standards/general/playbook-integration.md#local-workspace), so that uncommitted status changes stay out of the pull request.
 - After a playbook pull request merges, sync the shared main checkout with `git pull --rebase --autostash` on `main`, one synchronization at a time, then remove the worktree and its local branch. The next task then reads the merged roadmap instead of waiting for the daily status commit.
 - Follow the [shared roadmap workflow](workflows/update-roadmap.md) for either kind of change. Use the repository skill entry point in the current agent, or read the workflow directly when skill discovery is unavailable.
 

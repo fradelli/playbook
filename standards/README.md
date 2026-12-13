@@ -28,6 +28,6 @@ Each project declares the profile it follows. General rules apply to every proje
 - [Delivery pipeline contract](../docs/agents/delivery-pipeline.md): stages, skill catalog, skill template, and repository map. The skills are being built by [PB-E05](../projects/playbook/epics/E05-delivery-pipeline/README.md).
 - [Forms with react-hook-form and Zod](frontend/react-hook-form.md): provider, schema, fields, step forms, and tests, for every React form built with react-hook-form.
 - [React frontend review](frontend/react-review.md) — checklist and evidence for reviews of React changes.
-- [Playbook integration](general/playbook-integration.md): the section each project repository copies, reading order, rule placement, status changes, and local setup.
+- [Playbook integration](general/playbook-integration.md): the section each project repository copies, the local workspace, reading order, rule placement, status changes, and local setup.
 
 The pull request and dependency standards came from the former Sandicts shared docs in PB-E00-T02, without Jira. The [rule inventory](INVENTORY.md) compares them with the Kaizen versions.
