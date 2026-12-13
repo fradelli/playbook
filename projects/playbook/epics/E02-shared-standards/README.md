@@ -18,6 +18,7 @@ Kaizen holds the most recent rules (design, architecture, documentation, pull re
 - Branch prefix per agent.
 - Review method and finding format for pull requests.
 - Rules for React forms built with react-hook-form and Zod.
+- Local workspace layout for checkouts and manual worktrees.
 
 ## Out of scope
 
@@ -39,6 +40,7 @@ Kaizen holds the most recent rules (design, architecture, documentation, pull re
 | PB-E02-T09 | — | `standards/general/pull-request-review.md` defines the review order, finding format, and severities |
 | PB-E02-T10 | — | Each Portuguese document is moved to its project or translated, and the playbook holds no Portuguese prose |
 | PB-E02-T11 | — | `standards/frontend/react-hook-form.md` defines the provider, schema, field, step form, and test rules |
+| PB-E02-T12 | — | `standards/general/playbook-integration.md` places each project's checkouts and manual worktrees in one project folder |
 
 Status lives only in the project `README.md`.
 
