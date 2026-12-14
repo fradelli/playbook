@@ -186,6 +186,8 @@ function documentKind(path) {
 }
 
 const documentTitles = {
+  "templates/BUSINESS-RULES-AREA-TEMPLATE.md": "Business rules area template",
+  "templates/BUSINESS-RULES-INDEX-TEMPLATE.md": "Business rules index template",
   "templates/EPIC-TEMPLATE.md": "Epic template",
   "templates/TASK-TEMPLATE.md": "Task template",
 };

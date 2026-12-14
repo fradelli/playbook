@@ -4,6 +4,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { brokenLinks } from "./markdown-links.mjs";
+import { checkBusinessRules } from "./business-rules-check.mjs";
 import { mapProblems, parseMapTables } from "./roadmap-map.mjs";
 
 import { isDependencySatisfied, priorityOrder } from "./roadmap-task-state.mjs";
@@ -161,6 +162,9 @@ export function checkRoadmap(root) {
   for (const file of linked) {
     for (const target of brokenLinks(file)) errors.push(`${at(file)}: broken link ${target}`);
   }
+
+  // Business rules: format of each projects/<project>/business-rules/ folder and rule anchors.
+  errors.push(...checkBusinessRules(root, PROJECT_PREFIXES, linked));
 
   // Project indexes.
   const index = new Map(); // task ID -> { project, status, priority, dependsOn }

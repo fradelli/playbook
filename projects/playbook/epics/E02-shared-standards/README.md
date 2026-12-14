@@ -43,6 +43,7 @@ Kaizen holds the most recent rules (design, architecture, documentation, pull re
 | PB-E02-T11 | — | `standards/frontend/react-hook-form.md` defines the provider, schema, field, step form, and test rules |
 | PB-E02-T12 | — | `standards/general/playbook-integration.md` places each project's checkouts and manual worktrees in one project folder |
 | PB-E02-T13 | — | Business rules of every product live in `projects/<project>/business-rules/` of the playbook |
+| PB-E02-T14 | — | Every business rule follows one template, and `roadmap:check` enforces it |
 
 Status lives only in the project `README.md`.
 
