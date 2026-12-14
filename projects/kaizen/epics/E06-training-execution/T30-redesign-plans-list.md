@@ -6,11 +6,11 @@ repository: fradelli/nextjs-kaizen-app
 depends_on: [KZ-E06-T28]
 ---
 
-# Redesign the plans list and plan page and choose the active plan in the app
+# Redesign the plans list, plan page, and workout page and choose the active plan in the app
 
 ## Objective
 
-Make the Plans page a compact list with one card per plan, named by the person, that opens the plan when clicked, and that renames the plan or makes it the active one from a menu. Turn the plan page into a summary of its workouts, each opening its own page, where the workout starts. The active training plan becomes data owned by the database instead of `data/active.json`.
+Make the Plans page a compact list with one card per plan, named by the person, that opens the plan when clicked, and that renames the plan from a pencil beside its name. Turn the plan page into a summary of its workouts, where the plan becomes active. Each workout opens the workout screen, read only until "Iniciar treino". The active training plan becomes data owned by the database instead of `data/active.json`.
 
 ## Context
 
@@ -28,10 +28,14 @@ Made by the owner on 2026-12-14:
 - Plan and implement now (fast track), with priority `P1`.
 - A plan has a name the person edits. Until it is renamed, an imported plan shows a neutral "unnamed plan" label, never an invented name. The technical ID and the version stay visible only on the plan page.
 - One card per plan: it shows the active version, or the newest version when the plan is not active. Earlier versions stay reachable from the plan page with their history.
-- The card menu offers "Renomear" and "Tornar ativo" in this task. Future workouts from the previous plan stay on the schedule until KZ-E06-T13.
+- Renaming is a pencil beside the plan name, and activation lives in the plan page menu. Future workouts from the previous plan stay on the schedule until KZ-E06-T13.
 - The active plan is chosen only in the database. The import no longer activates training plans from `data/active.json`, and moving the plan definitions themselves out of JSON is a separate task.
 - On 2026-12-14 the owner added the plan page redesign to this task, from an approved reference image: header with the plan name, version, workout count, edit button, and menu; a "Treinos do plano" section of compact workout cards; no workout start on the plan page; no Programação or Evolução tabs yet.
 - The plan has no description field, so the header shows none. The edit button renames the plan until KZ-E06-T29 delivers the editor. "Novo treino" stays disabled, and the workout cards have no menu, because adding, editing, duplicating, reordering, and removing workouts have no use case, and imported versions are immutable in the database.
+- On 2026-12-14 the owner also decided:
+  - a plan workout opens the workout screen itself, read only until "Iniciar treino", instead of a separate reading page;
+  - plan cards and workout cards are one card, with only the tile and the description changing;
+  - the rename pencil sits beside the name, the plan cards lose their actions menu, and every back control is the same arrow button.
 
 ## Inputs
 
@@ -52,20 +56,22 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer` (`22103b1`).
 
 - The page header is a small label, followed by an action bar with "Novo plano" and a search field. The search filters plans by name. "Novo plano" stays disabled until KZ-E06-T29 delivers the editor.
 - Each card shows a plan icon, the plan name, the workout count, and an active indicator, with no version badge and no "Abrir" button.
-- Clicking the card or pressing Enter on it opens the plan. Opening the menu or choosing an action does not open the plan.
+- Clicking the card or pressing Enter on it opens the plan. The rename pencil opens its dialog without opening the plan.
 - "Renomear" opens a dialog with the current name. Saving trims the name, rejects an empty one, and updates the list.
 - "Tornar ativo" appears only on inactive plans. It names the plan being replaced and asks for confirmation. Confirming supersedes the current activation and activates the chosen version in one transaction; repeating it changes nothing.
 - The import still loads plan versions and their schedule, and it no longer creates or changes training activations. Nutrition activation keeps following its pointer.
 - Workouts already recorded keep the version they used.
-- The plan page header shows the plan icon, name, active badge, version, and workout count, with an edit button that renames the plan and a menu with "Tornar ativo" and the plan versions. Viewing an inactive version links to the active one.
-- The plan page lists the main workouts as compact cards lettered A, B, C in plan order, then the warm-ups. Each card shows the workout name, exercise count, and planned duration, and opens the workout page. The plan page has no exercise lists and no workout start.
+- The plan page header shows the plan icon, name, active badge, version, and workout count, with a pencil beside the name that renames the plan and a menu with "Tornar ativo" and the plan versions. Viewing an inactive version links to the active one.
+- The plan page lists the main workouts as compact cards lettered A, B, C in plan order, then the warm-ups. Each card shows the workout name, exercise count, and planned duration, and opens the workout screen. The plan page has no exercise lists and no workout start.
+- The workout screen of a plan workout shows the exercises, their empty sets, history, and execution tips read only, with "Iniciar treino" at the top for a main workout of the active plan. Starting opens the workout screen of today's workout, where sets are recorded.
 
 ## Deliverables
 
 - An additive migration with a table for plan names keyed by plan ID, and `plan_activation.pointer_import_batch_id` made optional for activations chosen in the app.
 - Use cases and Server Actions to rename a plan and to activate a plan version, with origin and input validated on the server.
-- The grouped list, the redesigned cards, the search, and the menu, built with `@fradelli/ui` components and Lucide icons.
+- The grouped list, the shared link card, the search, and the rename pencil, built with `@fradelli/ui` components and Lucide icons.
 - The redesigned plan page: header, versions menu, workout cards, and empty state, without the workout start.
+- The read-only workout screen of a plan workout, replacing the workout reading page.
 - The import and the persisted data check updated for activations owned by the database.
 - `pt-BR` and `en` messages, unit and integration tests, and a Kaizen `CHANGELOG.md` entry.
 
@@ -73,8 +79,9 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer` (`22103b1`).
 
 - [ ] Add the migration and the name and activation repository methods.
 - [ ] Add the rename and activate use cases and Server Actions.
-- [ ] Group the list by plan and redesign the page, cards, search, and menu.
+- [ ] Group the list by plan and redesign the page, cards, search, and rename pencil.
 - [ ] Redesign the plan page with the header, versions menu, and workout cards.
+- [ ] Open plan workouts on the read-only workout screen.
 - [ ] Stop the import from activating training plans and update the persisted data check.
 - [ ] Add messages, tests, and the CHANGELOG entry.
 - [ ] Check the page on desktop and mobile, by mouse and keyboard, on a local database.
@@ -88,11 +95,12 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer` (`22103b1`).
 ## Acceptance criteria
 
 - [ ] The list shows one card per plan, without technical IDs, version badges, or an "Abrir" button.
-- [ ] Clicking a card opens the plan, and the menu works without opening it.
+- [ ] Clicking a card opens the plan, and the rename pencil works without opening it.
 - [ ] Renaming a plan shows the new name in the list and on the plan page after reloading.
 - [ ] Making another plan active leaves exactly one active plan, and running the import again keeps it.
 - [ ] Searching by name filters the list.
-- [ ] The plan page shows the workouts as cards in plan order, each opening its workout page, with no workout start and no technical plan ID.
+- [ ] The plan page shows the workouts as cards in plan order, each opening the workout screen, with no workout start and no technical plan ID.
+- [ ] The workout screen of a plan workout records nothing until "Iniciar treino".
 - [ ] Recorded workouts and earlier plan versions remain available.
 
 ## Out of scope
