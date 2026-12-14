@@ -36,6 +36,7 @@ projects/<project>/
   README.md     canonical status of epics and tasks
   ACTIVE.md     selected task and next action
   OVERVIEW.md   map by area, and the viewer map tables (optional)
+  business-rules/  approved business rules: README.md index and one file per business area (optional)
   epics/E00-<slug>/README.md
   epics/E00-<slug>/T01-<slug>.md
 ```
@@ -159,7 +160,7 @@ When the owner asks for work that no task covers, ask once, before planning: pla
 
 ## Standards
 
-Shared rules live in `standards/`. A rule that applies to one product only stays in that product's repository. How a project repository reads this playbook, where a new rule goes, and how status commits arrive from another repository are defined in the [playbook integration standard](../../standards/general/playbook-integration.md). Stack-specific rules are grouped by stack profile so that a full-stack Next.js app and a Next.js app with a separate API can share the common principles. The layout is defined in [PB-E02](../../projects/playbook/epics/E02-shared-standards/README.md).
+Shared rules live in `standards/`. The business rules of one product live in `projects/<project>/business-rules/`; any other rule that applies to one product only stays in that product's repository. How a project repository reads this playbook, where a new rule goes, and how status commits arrive from another repository are defined in the [playbook integration standard](../../standards/general/playbook-integration.md). Stack-specific rules are grouped by stack profile so that a full-stack Next.js app and a Next.js app with a separate API can share the common principles. The layout is defined in [PB-E02](../../projects/playbook/epics/E02-shared-standards/README.md).
 
 ## Validation
 
@@ -176,7 +177,7 @@ The roadmap check enforces:
 - A `Map` table in a project `OVERVIEW.md` places every epic of the project exactly once, in a phase of its `Phases` table.
 - Open tasks have at least one acceptance criterion, only allowed optional sections, and no "not recorded" placeholder. Known debt is listed in `scripts/writing-baseline.json`, which may only shrink.
 
-Links under `docs/` are not checked until the legacy Suna documents move out ([PB-E00-T03](../../projects/playbook/epics/E00-repository-foundation/T03-relocate-suna-product-docs.md)).
+Links under `docs/` are not checked, because it still holds legacy Suna documents; [PB-E00-T03](../../projects/playbook/epics/E00-repository-foundation/T03-relocate-suna-product-docs.md) moves their business rules to `projects/suna/business-rules/`.
 
 ## Agent coordination
 

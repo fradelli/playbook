@@ -19,10 +19,11 @@ Kaizen holds the most recent rules (design, architecture, documentation, pull re
 - Review method and finding format for pull requests.
 - Rules for React forms built with react-hook-form and Zod.
 - Local workspace layout for checkouts and manual worktrees.
+- Product business rules, kept only in the playbook under `projects/<project>/business-rules/`.
 
 ## Out of scope
 
-- Product business rules, which stay in each product repository.
+- Moving the business rules of a product; each project moves its own.
 - Rewriting project code to follow the standards; those are project tasks.
 
 ## Order
@@ -41,6 +42,7 @@ Kaizen holds the most recent rules (design, architecture, documentation, pull re
 | PB-E02-T10 | — | Each Portuguese document is moved to its project or translated, and the playbook holds no Portuguese prose |
 | PB-E02-T11 | — | `standards/frontend/react-hook-form.md` defines the provider, schema, field, step form, and test rules |
 | PB-E02-T12 | — | `standards/general/playbook-integration.md` places each project's checkouts and manual worktrees in one project folder |
+| PB-E02-T13 | — | Business rules of every product live in `projects/<project>/business-rules/` of the playbook |
 
 Status lives only in the project `README.md`.
 

@@ -57,10 +57,11 @@ fradelli/
 
 ## Reading order when implementing
 
-1. The project repository's `CLAUDE.md`: product rules, boundaries, and validation commands.
+1. The project repository's `CLAUDE.md`: repository rules, boundaries, and validation commands.
 2. The playbook `CLAUDE.md` and `projects/<project>/ACTIVE.md`.
 3. The selected task and only its Inputs, at the sections listed.
 4. The standards the task cites, plus the writing and pull request standards.
+5. The area files under `projects/<project>/business-rules/` that the task cites, when it changes product behavior.
 
 Do not read the project index, finished tasks, or other standards unless the task needs them for planning or a status change.
 
@@ -93,9 +94,41 @@ Native Codex files use the inherited profile: `name` and `description` as double
 | --- | --- |
 | Every Fradelli project | `standards/general/` in the playbook, through a playbook pull request |
 | One stack profile | `standards/profiles/<profile>.md` in the playbook, through a playbook pull request |
-| One product only | That product repository, in its `CLAUDE.md` or `docs/` |
+| The business of one product: what the product does, allows, and refuses | `projects/<project>/business-rules/` in the playbook, through a playbook pull request, following [Business rules](#business-rules) |
+| How one product repository is built: code, structure, and validation | That product repository, in its `CLAUDE.md` or `docs/` |
 
-When a rule is found in a product repository but applies more widely, move it to the playbook in its own pull request and replace the local copy with a link. Do not delete a rule before its new home exists.
+When a rule is found in a product repository but applies more widely, or is a business rule, move it to the playbook in its own pull request and replace the local copy with a link. Do not delete a rule before its new home exists.
+
+## Business rules
+
+Approved business rules of a product live in `projects/<project>/business-rules/` of the playbook. The playbook holds the approved specification; each app repository links to the revision it implements or consumes.
+
+### Writing a rule
+
+- Keep `projects/<project>/business-rules/README.md` as the product index, and link it from `projects/<project>/README.md`.
+- Group rules in one Markdown file per business area, linked from the index.
+- Give each rule a stable ID with the project prefix, `<PREFIX>-BR-<NNN>`, such as `SU-BR-001` or `KZ-BR-001`. Never reuse or renumber an ID.
+- Put an explicit anchor before the rule heading, such as `<a id="kz-br-001"></a>`, so links survive title edits.
+- Write a short statement of the approved behavior, plus examples for consequential conditions and edge cases.
+- Publish only approved behavior. Record a difference between the code and an approved rule as a discrepancy for the owner, not as a rule.
+- Write rules and examples in US English. Quote Brazilian Portuguese only for localized UI copy shown to users in Brazil.
+- Use generic examples. The playbook is public: leave out private records, personal context, and credentials.
+
+### Linking an app repository
+
+- Link the app root `README.md` to the live product index.
+- When the app implements the rules, also pin the implemented revision with the full SHA of a merged playbook commit: `https://github.com/fradelli/playbook/blob/<full-sha>/projects/<project>/business-rules/README.md`.
+- Route other entry points, such as `CLAUDE.md` and the documentation index, to those README links instead of repeating them.
+- Cite rule IDs in the tests and pull request descriptions that enforce or change a rule.
+- Remove duplicate rule text from the app only after the playbook rule and the app link are verified.
+
+### Changing a rule
+
+1. Open the playbook pull request and the app pull request together, link them to each other, and cite the affected rule IDs.
+2. Merge the playbook pull request first.
+3. Update the app pin to the resulting merged SHA when the app behavior matches it.
+
+Keep the cleanup of old rule locations until consumers switch to the new links, so historical app revisions stay traceable.
 
 ## Status changes from another repository
 

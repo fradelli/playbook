@@ -25,7 +25,7 @@ Read [CLAUDE.md](../../CLAUDE.md) first, then [ACTIVE.md](ACTIVE.md).
 | --- | --- | --- | --- | --- |
 | PB-E00-T01 | DONE | — | [Create the playbook structure](epics/E00-repository-foundation/T01-create-playbook-structure.md) | — |
 | PB-E00-T02 | DONE | — | [Retire Jira and legacy Sandicts routing](epics/E00-repository-foundation/T02-retire-jira-and-legacy-routing.md) | PB-E00-T01 |
-| PB-E00-T03 | BLOCKED | P2 | [Relocate Suna product documentation](epics/E00-repository-foundation/T03-relocate-suna-product-docs.md) | PB-E00-T01, Owner decides the repository for Suna business rules |
+| PB-E00-T03 | READY | P1 | [Publish the Suna business rules in the playbook](epics/E00-repository-foundation/T03-relocate-suna-product-docs.md) | PB-E00-T01 |
 | PB-E00-T04 | DONE | — | [Create the roadmap check](epics/E00-repository-foundation/T04-create-roadmap-check.md) | PB-E00-T01 |
 | PB-E00-T05 | DONE | — | [Allow parallel tasks per project](epics/E00-repository-foundation/T05-allow-parallel-tasks.md) | PB-E00-T04 |
 | PB-E00-T06 | DONE | — | [Remove the in-progress limit](epics/E00-repository-foundation/T06-remove-in-progress-limit.md) | PB-E00-T05 |
@@ -47,6 +47,7 @@ Read [CLAUDE.md](../../CLAUDE.md) first, then [ACTIVE.md](ACTIVE.md).
 | PB-E02-T10 | PLANNED | P3 | [Sort the Portuguese documents of the playbook](epics/E02-shared-standards/T10-sort-portuguese-documents.md) | — |
 | PB-E02-T11 | DONE | — | [Create the react-hook-form standard](epics/E02-shared-standards/T11-create-react-hook-form-standard.md) | — |
 | PB-E02-T12 | READY | P1 | [Define the local workspace layout](epics/E02-shared-standards/T12-define-local-workspace-layout.md) | — |
+| PB-E02-T13 | READY | P1 | [Keep product business rules in the playbook](epics/E02-shared-standards/T13-keep-business-rules-in-playbook.md) | — |
 | PB-E03-T01 | DONE | — | [Move the roadmap viewer](epics/E03-roadmap-viewer/T01-move-roadmap-viewer.md) | PB-E01-T01, PB-E01-T02 |
 | PB-E03-T02 | DONE | — | [Apply the Fradelli logo to the roadmap viewer](epics/E03-roadmap-viewer/T02-apply-fradelli-logo.md) | PB-E03-T01 |
 | PB-E03-T03 | DONE | — | [Add the project map view to the roadmap viewer](epics/E03-roadmap-viewer/T03-add-project-map-view.md) | PB-E03-T01 |

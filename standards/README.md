@@ -1,6 +1,6 @@
 # Standards
 
-Shared rules for every Fradelli project. Product business rules stay in each product repository.
+Shared rules for every Fradelli project. The business rules of each product live in `projects/<project>/business-rules/`, not here.
 
 This folder is being built by [PB-E02](../projects/playbook/epics/E02-shared-standards/README.md). Approved layout, from [PB-E02-T01](../projects/playbook/epics/E02-shared-standards/T01-inventory-kaizen-rules.md):
 
