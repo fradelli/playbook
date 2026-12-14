@@ -26,6 +26,11 @@ Made by the owner on 2026-12-04:
 - Creation and editing come after the read-only page of [KZ-E06-T28](T28-show-active-training-plan-on-plans-page.md).
 - Priority `P1`.
 
+Made by the owner on 2026-12-14, while delivering [KZ-E06-T30](T30-redesign-plans-list.md):
+
+- Plan versions are not kept for their own sake. To the person a plan is one plan: no version number, no versions menu, and changing the plan is just changing it.
+- Saving a change keeps the earlier composition only while a recorded workout uses it, hidden from the screens. A composition that no recorded workout uses is replaced, not stored.
+
 ## Inputs
 
 All paths are in `fradelli/nextjs-kaizen-app`, branch `developer` (`94302c7`).
@@ -45,9 +50,10 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer` (`94302c7`).
 - The `/plans` list from KZ-E06-T28 includes the created plans and shows "Criar plano", also when it is empty.
 - "Criar plano" opens the editor focused on the plan name. The first save creates an available, inactive plan and returns its permanent address.
 - The editor adds workouts, blocks, exercises from the catalog, and sets with type, dose, load, and rest. Items move up and down by keyboard.
-- "Salvar plano" publishes the whole composition in one transaction. Repeating a lost save returns the same plan. A concurrent edit keeps the inputs and offers the new version.
+- "Salvar plano" publishes the whole composition in one transaction. Repeating a lost save returns the same plan. A concurrent edit keeps the inputs and offers the newer plan.
 - Opening a saved plan shows it in reading mode. "Editar" starts a working copy, and leaving with changes asks for confirmation.
 - The active plan and the schedule do not change.
+- No screen shows a plan version. A workout recorded before a change still shows what was prescribed when it was done.
 - Offline behavior: the editor keeps a local draft and shows a failure when saving is not possible. No offline queue is added.
 
 ## Deliverables
@@ -82,6 +88,7 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer` (`94302c7`).
 - [ ] Changing only the second rest to 75 s and reopening shows 45, 75, and 120 s.
 - [ ] Repeating the create request returns the same plan.
 - [ ] The active plan and the schedule are unchanged after these steps.
+- [ ] Changing a plan with no recorded workout stores no earlier composition; changing one with a recorded workout keeps that workout's prescription.
 
 ## Out of scope
 
