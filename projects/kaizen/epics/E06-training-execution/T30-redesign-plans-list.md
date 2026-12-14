@@ -37,6 +37,8 @@ Made by the owner on 2026-12-14:
   - plan cards and workout cards are one card, with only the tile and the description changing;
   - the rename pencil sits beside the name, the plan cards lose their actions menu, and every back control is the same arrow button.
   - the pencil edits the name in place, with no dialog: Enter or leaving the field saves, and Esc gives up.
+  - the in-place title editor is a shared component for every title in the app, and plan workouts are renamed with it too.
+  - a renamed workout shows its new name everywhere, workouts already done included. The imported name stays in the workout definition.
 
 ## Inputs
 
@@ -58,18 +60,21 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer` (`22103b1`).
 - The page header is a small label, followed by an action bar with "Novo plano" and a search field. The search filters plans by name. "Novo plano" stays disabled until KZ-E06-T29 delivers the editor.
 - Each card shows a plan icon, the plan name, the workout count, and an active indicator, with no version badge and no "Abrir" button.
 - Clicking the card or pressing Enter on it opens the plan. The rename pencil turns the name into a field without opening the plan.
-- "Renomear" opens a dialog with the current name. Saving trims the name, rejects an empty one, and updates the list.
+- The pencil makes the name editable where it is, all selected. Saving trims the name, rejects an empty one, and updates the list.
 - "Tornar ativo" appears only on inactive plans. It names the plan being replaced and asks for confirmation. Confirming supersedes the current activation and activates the chosen version in one transaction; repeating it changes nothing.
 - The import still loads plan versions and their schedule, and it no longer creates or changes training activations. Nutrition activation keeps following its pointer.
 - Workouts already recorded keep the version they used.
 - The plan page header shows the plan icon, name, active badge, version, and workout count, with a pencil beside the name that renames the plan and a menu with "Tornar ativo" and the plan versions. Viewing an inactive version links to the active one.
 - The plan page lists the main workouts as compact cards lettered A, B, C in plan order, then the warm-ups. Each card shows the workout name, exercise count, and planned duration, and opens the workout screen. The plan page has no exercise lists and no workout start.
+- A pencil beside a main workout name renames the workout in every version of the plan. The plan, the workout screen, the schedule, and workouts already done show the new name. Warm-ups keep their names.
 - The workout screen of a plan workout shows the exercises, their empty sets, history, and execution tips read only, with "Iniciar treino" at the top for a main workout of the active plan. Starting opens the workout screen of today's workout, where sets are recorded.
 
 ## Deliverables
 
 - An additive migration with a table for plan names keyed by plan ID, and `plan_activation.pointer_import_batch_id` made optional for activations chosen in the app.
-- Use cases and Server Actions to rename a plan and to activate a plan version, with origin and input validated on the server.
+- An additive migration with a table for workout names keyed by plan ID and workout ID, read wherever a workout name is shown.
+- The shared in-place title editor in `src/components/shared`.
+- Use cases and Server Actions to rename a plan, to rename a workout, and to activate a plan version, with origin and input validated on the server.
 - The grouped list, the shared link card, the search, and the rename pencil, built with `@fradelli/ui` components and Lucide icons.
 - The redesigned plan page: header, versions menu, workout cards, and empty state, without the workout start.
 - The read-only workout screen of a plan workout, replacing the workout reading page.
@@ -90,7 +95,7 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer` (`22103b1`).
 ## Validation
 
 - `pnpm run ci` passes, including PostgreSQL integrations and build.
-- Integration tests prove that renaming persists, that activation leaves exactly one current training activation, and that importing again keeps the activation chosen in the app.
+- Integration tests prove that renaming persists, that a renamed workout shows its new name on the plan and on finished workouts while the record keeps its imported name, that activation leaves exactly one current training activation, and that importing again keeps the activation chosen in the app.
 - Manual check on a local database, desktop and mobile, by mouse and keyboard.
 
 ## Acceptance criteria
@@ -98,6 +103,7 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer` (`22103b1`).
 - [ ] The list shows one card per plan, without technical IDs, version badges, or an "Abrir" button.
 - [ ] Clicking a card opens the plan, and the rename pencil works without opening it.
 - [ ] Renaming a plan shows the new name in the list and on the plan page after reloading.
+- [ ] Renaming a workout shows the new name on the plan, the workout screen, the schedule, and workouts already done.
 - [ ] Making another plan active leaves exactly one active plan, and running the import again keeps it.
 - [ ] Searching by name filters the list.
 - [ ] The plan page shows the workouts as cards in plan order, each opening the workout screen, with no workout start and no technical plan ID.
@@ -110,7 +116,7 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer` (`22103b1`).
 - Archiving, deactivating, and deleting plans.
 - Reconciling future schedule activities after activation ([KZ-E06-T13](T13-reconcile-future-activities-on-plan-change.md)).
 - The weekly programming, the rotating workout sequence, and the Programação and Evolução tabs.
-- Adding, editing, duplicating, reordering, and removing workouts.
+- Adding, editing (beyond the name), duplicating, reordering, and removing workouts.
 - Moving plan definitions from JSON to the database.
 
 ## Result
