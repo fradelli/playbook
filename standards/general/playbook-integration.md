@@ -105,12 +105,28 @@ Approved business rules of a product live in `projects/<project>/business-rules/
 
 ### Writing a rule
 
-- Keep `projects/<project>/business-rules/README.md` as the product index, and link it from `projects/<project>/README.md`.
-- Group rules in one Markdown file per business area, linked from the index.
+Start from the [index template](../../templates/BUSINESS-RULES-INDEX-TEMPLATE.md) and the [area template](../../templates/BUSINESS-RULES-AREA-TEMPLATE.md). `npm run roadmap:check` enforces the format below.
+
+- Keep `projects/<project>/business-rules/README.md` as the product index, link it from `projects/<project>/README.md`, and link every area file from it.
+- Group rules in one Markdown file per business area. `##` headings may group rules inside an area.
 - Give each rule a stable ID with the project prefix, `<PREFIX>-BR-<NNN>`, such as `SU-BR-001` or `KZ-BR-001`. Never reuse or renumber an ID.
-- Put an explicit anchor before the rule heading, such as `<a id="kz-br-001"></a>`, so links survive title edits.
-- Write a short statement of the approved behavior, plus examples for consequential conditions and edge cases.
-- Publish only approved behavior. Record a difference between the code and an approved rule as a discrepancy for the owner, not as a rule.
+- Write each rule as a `###` heading `<ID> · <title>`, right after an explicit anchor with the ID in lowercase, such as `<a id="kz-br-001"></a>`, so links survive title edits. Link to a rule through that anchor.
+- Give each rule these fields, as a bold label list, and write `None.` when a field is empty:
+
+  | Field | Holds |
+  | --- | --- |
+  | `Status` | `Approved`, or `Retired` for a rule that no longer applies |
+  | `Rule` | The approved behavior in one sentence |
+  | `Trigger` | The action or event that applies the rule |
+  | `Preconditions` | What must hold for the rule to apply |
+  | `Result` | What the product does, allows, or refuses |
+  | `Exceptions` | When the result differs, and what happens instead |
+  | `Decision` | The date and who approved the rule, and the task or pull request when there is one |
+  | `Replaced by` | Only for a retired rule: the rule ID that replaces it, or `None.` |
+
+- Follow the fields with an examples table, `| Case | Given | When | Then |`, with at least one row. Add a row for each consequential condition and edge case.
+- Keep a retired rule in place with its ID, so old app pins still resolve.
+- Publish only approved behavior. List each difference between the code and a rule, or each proposed rule still waiting for the owner, in `discrepancies.md` of the same folder, as a table `| Rule | Source | Current behavior | Proposed behavior | Owner decision |`. Remove the row once the owner decides and the rule or the code follows.
 - Write rules and examples in US English. Quote Brazilian Portuguese only for localized UI copy shown to users in Brazil.
 - Use generic examples. The playbook is public: leave out private records, personal context, and credentials.
 

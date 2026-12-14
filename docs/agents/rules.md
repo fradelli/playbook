@@ -175,6 +175,7 @@ The roadmap check enforces:
 - No `READY` task has an open dependency.
 - Every open task has a priority from `P0` to `P3`, every `DONE` or `CANCELLED` task shows `—`, and no open task depends on an open task of a lower priority.
 - A `Map` table in a project `OVERVIEW.md` places every epic of the project exactly once, in a phase of its `Phases` table.
+- Each `projects/<project>/business-rules/` folder follows the [business rule format](../../standards/general/playbook-integration.md#writing-a-rule): a linked index, rule IDs with the project prefix, anchors, required fields, a known status, and examples; and every link to a rule anchor lands on it.
 - Open tasks have at least one acceptance criterion, only allowed optional sections, and no "not recorded" placeholder. Known debt is listed in `scripts/writing-baseline.json`, which may only shrink.
 
 Links under `docs/` are not checked, because it still holds legacy Suna documents; [PB-E00-T03](../../projects/playbook/epics/E00-repository-foundation/T03-relocate-suna-product-docs.md) moves their business rules to `projects/suna/business-rules/`.

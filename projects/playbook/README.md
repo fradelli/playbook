@@ -48,6 +48,7 @@ Read [CLAUDE.md](../../CLAUDE.md) first, then [ACTIVE.md](ACTIVE.md).
 | PB-E02-T11 | DONE | — | [Create the react-hook-form standard](epics/E02-shared-standards/T11-create-react-hook-form-standard.md) | — |
 | PB-E02-T12 | READY | P1 | [Define the local workspace layout](epics/E02-shared-standards/T12-define-local-workspace-layout.md) | — |
 | PB-E02-T13 | READY | P1 | [Keep product business rules in the playbook](epics/E02-shared-standards/T13-keep-business-rules-in-playbook.md) | — |
+| PB-E02-T14 | READY | P1 | [Define the business rule format and check it](epics/E02-shared-standards/T14-define-business-rule-format.md) | — |
 | PB-E03-T01 | DONE | — | [Move the roadmap viewer](epics/E03-roadmap-viewer/T01-move-roadmap-viewer.md) | PB-E01-T01, PB-E01-T02 |
 | PB-E03-T02 | DONE | — | [Apply the Fradelli logo to the roadmap viewer](epics/E03-roadmap-viewer/T02-apply-fradelli-logo.md) | PB-E03-T01 |
 | PB-E03-T03 | DONE | — | [Add the project map view to the roadmap viewer](epics/E03-roadmap-viewer/T03-add-project-map-view.md) | PB-E03-T01 |
@@ -67,6 +68,7 @@ Read [CLAUDE.md](../../CLAUDE.md) first, then [ACTIVE.md](ACTIVE.md).
 | PB-E03-T17 | DONE | — | [Organize the document library](epics/E03-roadmap-viewer/T17-organize-document-library.md) | — |
 | PB-E03-T18 | DONE | — | [Show epic progress on the map](epics/E03-roadmap-viewer/T18-show-epic-progress-on-map.md) | — |
 | PB-E03-T19 | DONE | — | [Use a glass background for the viewer tooltips](epics/E03-roadmap-viewer/T19-use-glass-tooltip.md) | — |
+| PB-E03-T20 | PLANNED | P2 | [Show the business rules in the viewer](epics/E03-roadmap-viewer/T20-show-business-rules.md) | PB-E02-T14 |
 | PB-E04-T01 | DONE | — | [Add priority levels to roadmap tasks](epics/E04-task-priority/T01-add-task-priority.md) | — |
 | PB-E04-T02 | DONE | — | [Show task priority in the roadmap viewer](epics/E04-task-priority/T02-show-priority-in-viewer.md) | PB-E04-T01 |
 | PB-E05-T01 | DONE | — | [Define the delivery pipeline contract](epics/E05-delivery-pipeline/T01-define-delivery-pipeline-contract.md) | — |
