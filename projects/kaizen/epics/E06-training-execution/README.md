@@ -34,6 +34,7 @@ The day's workout, preparation, mobility, or rest can be viewed and recorded in 
 | KZ-E06-T27 | — | Completion checkbox for external activities on any past date |
 | KZ-E06-T28 | — | Plans list, plan page, and workout start from a plan |
 | KZ-E06-T29 | KZ-E06-T28 | Create and edit training plans |
+| KZ-E06-T30 | KZ-E06-T28 | Plans list by plan name, with renaming and activation in the app |
 
 Tasks KZ-E06-T06 to KZ-E06-T22 are a complementary round. None starts
 automatically or expands the KZ-E06-T05 gate without new prioritization. When
