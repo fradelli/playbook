@@ -18,7 +18,7 @@ Kaizen holds the most recent rules (design, architecture, documentation, pull re
 - Branch prefix per agent.
 - Review method and finding format for pull requests.
 - Rules for React forms built with react-hook-form and Zod.
-- Local workspace layout for checkouts and manual worktrees.
+- Local workspace layout for checkouts, manual worktrees, and local files.
 - Product business rules, kept only in the playbook under `projects/<project>/business-rules/`.
 
 ## Out of scope
@@ -44,6 +44,7 @@ Kaizen holds the most recent rules (design, architecture, documentation, pull re
 | PB-E02-T12 | — | `standards/general/playbook-integration.md` places each project's checkouts and manual worktrees in one project folder |
 | PB-E02-T13 | — | Business rules of every product live in `projects/<project>/business-rules/` of the playbook |
 | PB-E02-T14 | — | Every business rule follows one template, and `roadmap:check` enforces it |
+| PB-E02-T15 | — | The workspace root holds only the project folders, and a finished task leaves no temporary files |
 
 Status lives only in the project `README.md`.
 

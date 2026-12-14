@@ -37,7 +37,7 @@ docs/            legacy Suna documentation, being relocated (see PB-E00-T03)
 
 ## Local workspace
 
-Clone this repository and the project repositories in the [local workspace](standards/general/playbook-integration.md#local-workspace): one folder per project under `fradelli/`, holding the main checkouts and the manual worktrees of that project. This clone lives in `fradelli/pb/playbook`.
+Clone this repository and the project repositories in the [local workspace](standards/general/playbook-integration.md#local-workspace): one folder per project under `fradelli/`, holding the main checkouts, the manual worktrees, and the local files of that project. This clone lives in `fradelli/pb/playbook`.
 
 Project repositories point agents to this clone for the active task and shared standards, following the [playbook integration standard](standards/general/playbook-integration.md).
 
