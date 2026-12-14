@@ -55,6 +55,15 @@ fradelli/
 - Moving an existing worktree is the owner's decision. An agent never moves one on its own, least of all one with local changes.
 - Every project folder sits at the same depth, so a project repository reaches the playbook main checkout at `../../pb/playbook`.
 
+### Local files
+
+A local file is any file in the workspace that no repository holds, such as a log, a backup, or downloaded data.
+
+- The workspace root holds only the project folders and `local-references.md`, the notes of the workstation that agents read.
+- A local file of one project that must last, such as a branch backup or research data, goes in `_local/` inside the folder of its project, for example `kz/_local/branch-backups/`. It never goes inside a checkout, next to the checkouts, or in the workspace root.
+- A temporary file of a task, such as a CI log, a downloaded fixture, or a draft, goes in the temporary folder of the session. When another session must read it, it goes in `_local/<ID>/` inside the folder of the project of the task, for example `ds/_local/DS-E02-T10/`. [Finishing the task](../../docs/agents/workflows/finish-task.md) removes it.
+- Moving or deleting an existing local file is the owner's decision, as for worktrees.
+
 ## Reading order when implementing
 
 1. The project repository's `CLAUDE.md`: repository rules, boundaries, and validation commands.
