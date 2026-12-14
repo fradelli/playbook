@@ -14,6 +14,7 @@ Public repository with governed branches, documentation, content publication, an
 - Local and post-merge CI parity and CI setup reuse (sweep of 2026-11-24).
 - Pre-commit code gate, with the same validations as the Suna frontend.
 - Repository map and entry points of the delivery pipeline.
+- Local playbook path aligned with the grouped workspace.
 
 ## Out of scope
 - Migration of personal data.
@@ -49,6 +50,7 @@ Public repository with governed branches, documentation, content publication, an
 | [KZ-E00-T25](T25-add-pre-commit-gate.md) | — | Commits with lint or type errors are rejected locally |
 | [KZ-E00-T26](T26-remove-manual-input-templates.md) | — | Repository without the root `templates/` folder |
 | [KZ-E00-T27](T27-add-repository-map-and-delivery-entry-points.md) | PB-E05-T09 | Sessions in this repository reach the shared delivery pipeline |
+| [KZ-E00-T28](T28-update-local-playbook-path.md) | — | Kaizen resolves the playbook clone from the grouped local workspace |
 
 Status lives only in the project `README.md`.
 
