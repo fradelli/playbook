@@ -30,6 +30,8 @@ Made by the owner on 2026-12-14, while delivering [KZ-E06-T30](T30-redesign-plan
 
 - Plan versions are not kept for their own sake. To the person a plan is one plan: no version number, no versions menu, and changing the plan is just changing it.
 - Saving a change keeps the earlier composition only while a recorded workout uses it, hidden from the screens. A composition that no recorded workout uses is replaced, not stored.
+- Plans live in the database, and nothing is controlled by JSON. The imported plans move once into the editable model; after that, `data/plans` and the training activation in `data/active.json` stop being a source, and files no longer used are deleted.
+- Each card on the plan page ends in a "⋯" menu built only from design system components and icons, replacing the arrow: a workout can be deleted, and a warm-up can be linked to a workout or deleted. On the Plans page, the menu deletes a plan and makes it active. Deleting keeps the history of workouts already done.
 
 ## Inputs
 
