@@ -4,47 +4,62 @@ epic: PB-E00
 project: playbook
 repository: fradelli/playbook
 depends_on: [PB-E00-T01]
-external: [Owner decides the repository for Suna business rules]
 ---
 
-# Relocate Suna product documentation
+# Publish the Suna business rules in the playbook
 
 ## Objective
 
-Move the Suna product context, scope, business rules, and glossary out of the shared playbook, following the rule that product business rules stay with the product.
+The approved Suna business rules live in `projects/suna/business-rules/`, with `SU-BR-<NNN>` IDs, and the old Sandicts rules file only points there.
 
-## Context
+## Decisions
 
-Suna has a separate frontend (`fradelli/nextjs-suna-app`) and API (`fradelli/nestjs-suna-api`). The owner has not yet decided which repository holds Suna business rules, or whether a `projects/suna/docs/` exception is preferred.
+- 2026-12-14, owner: approved business rules stay in the playbook, under `projects/<project>/business-rules/`, and Suna is the pilot of the migration. This replaces the earlier plan to move the Suna rules out of the playbook.
 
 ## Inputs
 
-- `docs/product/` — Suna product context, MVP scope, specifications, and backlog.
-- `docs/business-rules/sandicts-business-rules.md` — Suna business rules.
-- `docs/glossary/domain-glossary.md` — Suna domain glossary.
-- `docs/decisions/` — decisions to sort into Suna-specific and shared.
-- `docs/engineering/` — guides to sort into Suna-specific and shared.
+- `standards/general/playbook-integration.md` — section "Business rules", for the layout, IDs, anchors, and language.
+- `docs/business-rules/sandicts-business-rules.md` — the current Suna rules, the starting point.
+- `docs/product/` — supporting product documents, read for behavior the rules file leaves out.
+- `docs/glossary/domain-glossary.md` — the terms the rules use.
+- `fradelli/nestjs-suna-api: src/modules/` — use cases and their tests, to check what the API enforces.
+- `fradelli/nestjs-suna-api: openapi/suna-api.json` — the API contract the frontend consumes.
+- `fradelli/nextjs-suna-app: src/features/` — how the frontend offers actions and handles API refusals.
 
 ## Deliverables
 
-- Suna documents moved to the chosen location, with a SU- follow-up task in the target repository when it is not this one.
-- Shared documents left for PB-E02.
+- `projects/suna/business-rules/README.md`: the Suna index, linked from `projects/suna/README.md`.
+- One file per business area under `projects/suna/business-rules/`, each rule with an `SU-BR-<NNN>` ID, an explicit anchor, a statement, and examples.
+- `projects/suna/business-rules/discrepancies.md`: each difference between the current rules and the API, its tests, or the frontend contract, pending owner approval.
+- `docs/business-rules/sandicts-business-rules.md` reduced to a short pointer to the Suna index, and every playbook reference updated.
 
 ## Subtasks
 
-- [ ] Record the owner's decision on the target location.
-- [ ] Classify each document under `docs/` as Suna-specific or shared.
-- [ ] Move the Suna-specific documents and update links.
+- [ ] Map each rule of the Sandicts file to a business area and an ID.
+- [ ] Check each rule against the API use cases, their tests, and the frontend contract, and record each gap as a discrepancy.
+- [ ] Ask the owner to approve the rules and decide each discrepancy, and publish only approved behavior.
+- [ ] Write the index and area files, and link the index from the Suna project README.
+- [ ] Replace the old rules file with a pointer and update playbook references with `rg "sandicts-business-rules"`.
 
 ## Validation
 
-- No Suna-specific product document remains outside the chosen location.
-- `git diff --check` passes.
+- Run `npm run roadmap:check` and `git diff --check`; both pass, which proves the relative links in `projects/` resolve.
+- Open each anchor link of the index in the GitHub preview of the branch; each lands on its rule.
+- Search with `rg "sandicts-business-rules"` and check that each match is the pointer or a historical document.
 
 ## Acceptance criteria
 
-- [ ] Every document under `docs/` has a recorded destination.
+- [ ] Every rule of `docs/business-rules/sandicts-business-rules.md` has an `SU-BR-<NNN>` rule under `projects/suna/business-rules/` or a recorded reason for leaving it out.
+- [ ] Every rule has an explicit anchor, a statement, and at least one example.
+- [ ] Every published rule is approved by the owner, and every open discrepancy is listed in `discrepancies.md`.
+- [ ] `docs/business-rules/sandicts-business-rules.md` holds only a pointer to the Suna index.
+
+## Out of scope
+
+- Linking the Suna repositories, which SU-E00-T05 and SU-E00-T06 do.
+- Moving the other Suna product documents under `docs/product/`, `docs/decisions/`, and `docs/engineering/`; plan their cleanup separately when needed.
+- Changing Suna code to match a rule.
 
 ## Result
 
-Not started. Blocked on the owner's decision.
+Not started.

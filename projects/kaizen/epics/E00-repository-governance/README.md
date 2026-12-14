@@ -15,6 +15,7 @@ Public repository with governed branches, documentation, content publication, an
 - Pre-commit code gate, with the same validations as the Suna frontend.
 - Repository map and entry points of the delivery pipeline.
 - Local playbook path aligned with the grouped workspace.
+- Kaizen business rules published in the playbook under `projects/kaizen/business-rules/`, and linked from the app.
 
 ## Out of scope
 - Migration of personal data.
@@ -51,6 +52,8 @@ Public repository with governed branches, documentation, content publication, an
 | [KZ-E00-T26](T26-remove-manual-input-templates.md) | — | Repository without the root `templates/` folder |
 | [KZ-E00-T27](T27-add-repository-map-and-delivery-entry-points.md) | PB-E05-T09 | Sessions in this repository reach the shared delivery pipeline |
 | [KZ-E00-T28](T28-update-local-playbook-path.md) | — | Kaizen resolves the playbook clone from the grouped local workspace |
+| [KZ-E00-T29](T29-publish-kaizen-business-rules.md) | PB-E00-T03, Owner approves the Kaizen rules review | Approved Kaizen business rules live in `projects/kaizen/business-rules/` |
+| [KZ-E00-T30](T30-link-kaizen-to-business-rules.md) | KZ-E00-T29 | Kaizen links to the live rules and pins the revision it implements |
 
 Status lives only in the project `README.md`.
 

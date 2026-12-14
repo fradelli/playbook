@@ -8,7 +8,7 @@ The former Suna docs repository works as the shared Fradelli playbook, with road
 
 - Repository structure, rules, and templates.
 - Removal of Jira and Sandicts-specific routing.
-- Relocation of Suna product documents.
+- Publication of the Suna business rules under `projects/suna/business-rules/`.
 - An automated roadmap check.
 
 ## Out of scope
@@ -22,7 +22,7 @@ The former Suna docs repository works as the shared Fradelli playbook, with road
 | --- | --- | --- |
 | PB-E00-T01 | — | Structure, rules, templates, and the playbook roadmap |
 | PB-E00-T02 | PB-E00-T01 | No Jira or Sandicts routing left |
-| PB-E00-T03 | PB-E00-T01, Owner decides the repository for Suna business rules | Suna product documents live with the Suna project |
+| PB-E00-T03 | PB-E00-T01 | Approved Suna business rules live in `projects/suna/business-rules/` |
 | PB-E00-T04 | PB-E00-T01 | `npm run roadmap:check` runs locally and in CI |
 | PB-E00-T05 | PB-E00-T04 | Up to three tasks in progress per project, each listed in `ACTIVE.md` |
 | PB-E00-T06 | PB-E00-T05 | Any number of tasks in progress per project, each listed in `ACTIVE.md` |

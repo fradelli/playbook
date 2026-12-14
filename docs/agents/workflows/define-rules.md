@@ -21,7 +21,7 @@ The relevant brief or task, existing product rules and glossary if present, and 
 1. Identify the concepts and actors in the disputed behavior. Read existing definitions before inventing terms. Distinguish observed implementation from approved product behavior; neither silently overrides the other.
 2. For each rule, state its trigger, preconditions, result, and exception. Exercise a normal example and a meaningful boundary or failure example. Include permissions, repeated operations, and offline behavior only where the feature makes them relevant.
 3. Surface contradictions with source paths. Use `clarify-decisions` for unresolved product choices; do not choose a policy simply because existing code happens to implement it.
-4. Write approved rules in the product document that owns them, or in the task's Expected behavior section when the scope is task-local. Keep a glossary for terms only. Propose an ADR only for a consequential tradeoff whose reason would otherwise be lost. If ownership is unclear, propose a destination to the owner before writing a new canonical rule document.
+4. Write approved rules in the playbook, in the area file under `projects/<project>/business-rules/` that owns them, or in the task's Expected behavior section when the scope is task-local. Keep a glossary for terms only. Propose an ADR only for a consequential tradeoff whose reason would otherwise be lost. If ownership is unclear, propose a destination to the owner before writing a new canonical rule document.
 5. Link each accepted rule to an observable acceptance example. Return unresolved choices to briefing or refinement; do not start implementation with invented rules.
 
 ## Done when

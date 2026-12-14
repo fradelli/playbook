@@ -4,8 +4,7 @@ The playbook holds what Fradelli builds and how it is built:
 
 - **Roadmap:** epics, tasks, status, and the active task of every project.
 - **Standards:** shared architecture, organization, code, documentation, and delivery rules that apply across projects.
-
-Business rules that belong to a single product stay in that product's repository.
+- **Business rules:** what each product does, allows, and refuses, in `projects/<project>/business-rules/`.
 
 This repository is public. Never commit credentials, unnecessary personal identity, medical context, or personal comments.
 
