@@ -36,6 +36,7 @@ Made by the owner on 2026-12-14:
   - a plan workout opens the workout screen itself, read only until "Iniciar treino", instead of a separate reading page;
   - plan cards and workout cards are one card, with only the tile and the description changing;
   - the rename pencil sits beside the name, the plan cards lose their actions menu, and every back control is the same arrow button.
+  - the pencil edits the name in place, with no dialog: Enter or leaving the field saves, and Esc gives up.
 
 ## Inputs
 
@@ -56,7 +57,7 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer` (`22103b1`).
 
 - The page header is a small label, followed by an action bar with "Novo plano" and a search field. The search filters plans by name. "Novo plano" stays disabled until KZ-E06-T29 delivers the editor.
 - Each card shows a plan icon, the plan name, the workout count, and an active indicator, with no version badge and no "Abrir" button.
-- Clicking the card or pressing Enter on it opens the plan. The rename pencil opens its dialog without opening the plan.
+- Clicking the card or pressing Enter on it opens the plan. The rename pencil turns the name into a field without opening the plan.
 - "Renomear" opens a dialog with the current name. Saving trims the name, rejects an empty one, and updates the list.
 - "Tornar ativo" appears only on inactive plans. It names the plan being replaced and asks for confirmation. Confirming supersedes the current activation and activates the chosen version in one transaction; repeating it changes nothing.
 - The import still loads plan versions and their schedule, and it no longer creates or changes training activations. Nutrition activation keeps following its pointer.
