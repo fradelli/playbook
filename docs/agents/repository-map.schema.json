@@ -20,8 +20,8 @@
   "properties": {
     "$schema": { "type": "string" },
     "repository": { "type": "string", "pattern": "^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$" },
-    "project": { "enum": ["design-system", "kaizen", "suna", "playbook"] },
-    "prefix": { "enum": ["DS", "KZ", "SU", "PB"] },
+    "project": { "enum": ["design-system", "kaizen", "suna", "playbook", "portfolio"] },
+    "prefix": { "enum": ["DS", "KZ", "SU", "PB", "PF"] },
     "kind": { "enum": ["app", "package", "api", "playbook"] },
     "baseBranch": { "$ref": "#/$defs/text" },
     "install": { "$ref": "#/$defs/text" },
