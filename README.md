@@ -20,6 +20,7 @@ Rules for working here: [CLAUDE.md](CLAUDE.md).
 | `KZ-` | Kaizen | `fradelli/nextjs-kaizen-app` | Next.js full-stack | [Index](projects/kaizen/README.md) | [Active](projects/kaizen/ACTIVE.md) |
 | `SU-` | Suna | `fradelli/nextjs-suna-app`, `fradelli/nestjs-suna-api` | Next.js + NestJS API | [Index](projects/suna/README.md) | [Active](projects/suna/ACTIVE.md) |
 | `PB-` | Playbook | `fradelli/playbook` | Documentation | [Index](projects/playbook/README.md) | [Active](projects/playbook/ACTIVE.md) |
+| `PF-` | Portfolio | `developerlucaslima/dev-lucas-lima-web` | Next.js front end | [Index](projects/portfolio/README.md) | [Active](projects/portfolio/ACTIVE.md) |
 
 Stack profiles are planned in [PB-E02](projects/playbook/epics/E02-shared-standards/README.md).
 
@@ -90,7 +91,7 @@ Skills come from the available entries in the [delivery catalog](docs/agents/del
 its workflow and offers a copyable prompt. The Fradelli entry shows how to invoke it in Codex and Claude Code.
 Project roadmap and active-task documents still open at their existing URLs.
 
-Color marks only status, priority, keyboard focus, and project. A color swatch comes before a project name: sky for Design system, cyan for Kaizen, orange for Suna, and pink for Playbook, hues that differ from the status colors and the primary yellow. Blocked is lilac, and only a P0 badge is red. A new project adds its color to `PROJECT_COLOR` in `viewer/src/lib/roadmap.ts`; until then it shows a neutral swatch.
+Color marks only status, priority, keyboard focus, and project. A color swatch comes before a project name: sky for Design system, cyan for Kaizen, orange for Suna, pink for Playbook, and peach for Portfolio, hues that differ from the status colors and the primary yellow. Blocked is lilac, and only a P0 badge is red. A new project adds its color to `PROJECT_COLOR` in `viewer/src/lib/roadmap.ts`; until then it shows a neutral swatch.
 
 ## Fradelli agent
 
