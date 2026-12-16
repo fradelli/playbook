@@ -41,6 +41,8 @@ Existing components are accessible, consistent, and fully cataloged before and d
 | [DS-E02-T14](T14-add-font-size-token-below-xs.md) | — | A 10px font size token below `xs` |
 | [DS-E02-T15](T15-add-card-background-surface.md) | — | A Card surface on the page background |
 | [DS-E02-T16](T16-add-opt-in-static-motion.md) | — | Motion turned off by a root attribute |
+| [DS-E02-T17](T17-brighten-filled-button-tones.md) | — | Filled button tones more vivid in the same hues |
+| [DS-E02-T18](T18-add-caption-token-and-interactive-card.md) | — | A caption type token and an interactive Card state |
 
 Status lives only in the project `README.md`.
 
