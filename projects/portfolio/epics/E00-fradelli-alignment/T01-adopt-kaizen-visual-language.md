@@ -53,11 +53,11 @@ The portfolio runs on `@fradelli/ui` 0.9.0 from public npm, follows the Kaizen v
 
 - [x] Add the Fradelli repository files and pass `npm run skill:check -- <portfolio root>` from the playbook.
 - [x] Install `@fradelli/ui@0.9.0` from public npm and remove the GitHub Packages configuration.
-- [ ] Replace the local textarea, tooltip, and toast with the package subpaths, with labels from the messages.
+- [x] Replace the local textarea, tooltip, and toast with the package subpaths, with labels from the messages.
 - [x] Move every icon to `@fradelli/ui/lucide-icons` or a local brand logo component.
-- [ ] Load IBM Plex Sans and Figtree, and remove local styles that the package contract covers.
-- [ ] Rewrite `docs/DESIGN-SYSTEM-PORTFOLIO.md` in English and fill `CHANGELOG.md`.
-- [ ] Check PT and EN at 320, 390, 768, and 1440 px in Chromium.
+- [x] Load IBM Plex Sans and Figtree, and remove local styles that the package contract covers.
+- [x] Rewrite `docs/DESIGN-SYSTEM-PORTFOLIO.md` in English and fill `CHANGELOG.md`.
+- [x] Check PT and EN at 320, 390, 768, and 1440 px in Chromium.
 
 ## Validation
 
@@ -82,28 +82,16 @@ The portfolio runs on `@fradelli/ui` 0.9.0 from public npm, follows the Kaizen v
 
 ## Result
 
-In progress, paused on 2026-12-15 at the owner's request. The work is pushed to `claude/PF-E00-T01-adopt-kaizen-visual-language` in `developerlucaslima/dev-lucas-lima-web`, without a pull request. It does not build yet.
+Delivered in `developerlucaslima/dev-lucas-lima-web` PR #27 (`a9e4796`), waiting for the owner's merge. The acceptance criteria are checked at Finish.
 
-Done on the branch:
+- `@fradelli/ui` 0.9.0 from public npm; no GitHub Packages registry or token in `.npmrc` or the workflows.
+- IBM Plex Sans and Figtree; icons, Textarea, Tooltip, and Toaster from the package; 15 brand logos in `src/components/shared/brand-icon/`, licensed in `docs/DESIGN-SYSTEM-PORTFOLIO.md`.
+- `react-icons`, `lucide-react`, `@radix-ui/react-tooltip`, and `sonner` removed; glass surfaces replaced with package tokens.
+- `CLAUDE.md`, English `AGENTS.md`, native Fradelli agents, repository map, and `CHANGELOG.md`; `skill:check` passed.
+- `npm run ci` passed: format, lint, types, structure, 19 tests, and build. Chromium: no horizontal scroll at 320, 390, 768, and 1440 px; fonts, stars, tooltip, PT, form validation, and the moon and rocket scene checked.
 
-- Baseline: `npm run ci` passed on `f5642ab` before any edit.
-- `CLAUDE.md`, `AGENTS.md` in English, native Fradelli agents, `docs/agents/repository-map.json`, `CHANGELOG.md` with empty sections, an English pull request template, and `/.delivery/` ignored. `npm run skill:check -- <portfolio root>` passed.
-- `@fradelli/ui` pinned to `0.9.0` from `registry.npmjs.org`. `.npmrc` removed; both workflows have no GitHub Packages registry, token, or `packages: read`.
-- `src/components/shared/brand-icon/` draws the 14 brand logos from local path data. `react-icons`, `lucide-react`, `@radix-ui/react-tooltip`, and `sonner` are uninstalled.
-- Other icons come from `@fradelli/ui/lucide-icons`; `Code2` became `CodeXml`.
-- Textarea, Tooltip, and Toaster come from the package. The toast close label is in `Contact.submitToastMessages.closeLabel` of both message files.
+Open points:
 
-Open points, in order:
-
-1. `src/i18n/locale-switcher/hooks/use-locale-switcher.ts` still imports `sonner`; move it to `toast.add({ type: 'error', title })` from `@fradelli/ui/toast`.
-2. Run `npm run ci`. Format, lint, types, structure, tests, and build have not run since the changes.
-3. Check the Base UI `TooltipTrigger` in `skill-badge.tsx`: it now renders the button itself, and the disabled state under reduced motion needs a browser check.
-4. Load IBM Plex Sans and Figtree in `src/app/layout.tsx`, as `fradelli/nextjs-kaizen-app: src/app/fonts.ts` does; Inter is still loaded.
-5. Replace `fd-surface-glass` in the three style files that use it with the package surfaces, and compare cards, buttons, fields, colors, and the hero title with the Kaizen style guide. Keep the motion that the decisions keep.
-6. Rewrite `docs/DESIGN-SYSTEM-PORTFOLIO.md` in English with the sections `Current integration`, `Local exceptions`, and `Brand logos`. `Brand logos` gives the sources and licenses: Font Awesome Free (CC BY 4.0, attribution required), Remix Icon (Apache 2.0), Simple Icons (CC0), and Lucide (ISC). `brand-icon.constants.ts` and the repository map already link to it.
-7. Fill `CHANGELOG.md`, run the browser checks in Validation, and run `npm audit`.
-8. Open the portfolio pull request to `developer` only when the owner asks, and link it to the playbook planning pull request.
-
-Known behavior changes to confirm with the owner: the package Toaster shows at the bottom right instead of the top left.
-
-Open owner decisions: whether the Portuguese plans in `docs/PLANO-*.md` move to English, and whether the local clone moves into the `fradelli/` workspace.
+- The success and error toasts and the reduced-motion preference were not checked in a browser.
+- `npm audit` reports `next` (critical), `zod` (high), and `semver` (moderate), with the same versions as `developer`.
+- Owner decisions: translating `docs/PLANO-*.md` to English, and moving the local clone into `fradelli/`.
