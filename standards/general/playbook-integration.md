@@ -23,6 +23,7 @@ The roadmap and the shared standards live in [`fradelli/playbook`](https://githu
 | `fradelli/nextjs-kaizen-app` | `kaizen` | `KZ` | `../../pb/playbook` |
 | `fradelli/nextjs-suna-app` | `suna` | `SU` | `../../pb/playbook` |
 | `fradelli/nestjs-suna-api` | `suna` | `SU` | `../../pb/playbook` |
+| `developerlucaslima/dev-lucas-lima-web` | `portfolio` | `PF` | `../../fradelli/pb/playbook` |
 
 The paths are relative to the main checkout of each repository in the [local workspace](#local-workspace).
 
@@ -54,6 +55,7 @@ fradelli/
 - A worktree that a tool creates and manages, such as a Codex worktree in `.codex/worktrees`, stays where the tool puts it. Do not reproduce it in the workspace with a junction, a link, or a copy.
 - Moving an existing worktree is the owner's decision. An agent never moves one on its own, least of all one with local changes.
 - Every project folder sits at the same depth, so a project repository reaches the playbook main checkout at `../../pb/playbook`.
+- The portfolio main checkout lives outside `fradelli/`, in `personal/dev-lucas-lima-web` next to it, so it reaches the playbook at `../../fradelli/pb/playbook`. Moving it into the workspace is an open owner decision.
 
 ### Local files
 

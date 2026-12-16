@@ -24,6 +24,7 @@ Finished tasks are evidence, not default context. A selected task that is alread
 | `KZ-` | `projects/kaizen/` | `kaizen` |
 | `SU-` | `projects/suna/` | `suna` |
 | `PB-` | `projects/playbook/` | `playbook` |
+| `PF-` | `projects/portfolio/` | `portfolio` |
 
 - IDs are unique across the whole repository and carry the project prefix: `KZ-E00-T12`, `DS-E03-T01`.
 - Epic folders and task files do not carry the prefix in their names: `projects/kaizen/epics/E00-repository-governance/T01-initialize-repository.md`. The prefix lives in the ID, the frontmatter, and the text.
@@ -47,7 +48,7 @@ projects/<project>/
 ---
 id: KZ-E00-T12
 epic: KZ-E00
-project: kaizen                          # design-system | kaizen | suna | playbook
+project: kaizen                          # design-system | kaizen | suna | playbook | portfolio
 repository: fradelli/nextjs-kaizen-app   # where the work happens; Inputs paths are relative to it
 depends_on: [KZ-E00-T03, DS-E04-T01]     # may depend on tasks of other projects
 external: [Maintainer merges the version PR]   # conditions that are not tasks; omit when empty

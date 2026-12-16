@@ -16,6 +16,7 @@ export const PROJECT_PREFIXES = {
   kaizen: "KZ-",
   suna: "SU-",
   playbook: "PB-",
+  portfolio: "PF-",
 };
 
 export const REQUIRED_SECTIONS = [

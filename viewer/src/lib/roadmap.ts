@@ -29,6 +29,7 @@ export const PROJECT_COLOR: Record<string, ColorSwatchColor> = {
   kaizen: "cyan",
   suna: "orange",
   playbook: "pink",
+  portfolio: "peach",
 };
 
 // StatusBadge has no rose tone, so CANCELLED keeps the neutral one. It has no lilac tone either: BLOCKED starts from the
