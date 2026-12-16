@@ -10,7 +10,7 @@ related:
   - docs/product/sandicts-open-match-model.md
   - docs/product/sandicts-open-match-implementation-roadmap.md
   - docs/product/sandicts-academy-plan-model.md
-  - docs/business-rules/sandicts-business-rules.md
+  - projects/suna/business-rules/README.md
   - fradelli/reactjs-sandicts-web:docs/frontend/sandicts-frontend-tech-decisions.md
   - fradelli/reactjs-sandicts-web:docs/frontend/sandicts-mvp-delivery-roadmap.md
   - fradelli/reactjs-sandicts-web:docs/frontend/sandicts-frontend-planning.md
@@ -53,7 +53,7 @@ transformar uma suposicao em regra de produto.
 Quando houver conflito entre documentos, preferir:
 
 1. `docs/product/sandicts-mvp-scope.md`
-2. `docs/business-rules/sandicts-business-rules.md`
+2. `projects/suna/business-rules/README.md`
 3. este documento
 4. drafts de descoberta do frontend
 5. comportamento legado do `sports-rats-web`

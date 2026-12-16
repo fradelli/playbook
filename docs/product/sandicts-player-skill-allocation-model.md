@@ -7,7 +7,7 @@ canonical: docs/product/sandicts-player-skill-allocation-model.md
 related:
   - docs/product/sandicts-v2-backlog.md
   - docs/product/sandicts-mvp-scope.md
-  - docs/business-rules/sandicts-business-rules.md
+  - projects/suna/business-rules/README.md
 scope: product, v2, player-progression, levels, skills
 read-when:
   - planning V2 player progression

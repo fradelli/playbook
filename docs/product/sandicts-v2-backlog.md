@@ -10,7 +10,7 @@ related:
   - docs/product/sandicts-player-skill-allocation-model.md
   - docs/product/sandicts-academy-plan-model.md
   - docs/product/sandicts-scope-checklist.md
-  - docs/business-rules/sandicts-business-rules.md
+  - projects/suna/business-rules/README.md
 scope: product, v2, future, player-progression, tournaments, b2b, social
 read-when:
   - deciding whether a feature should wait until V2

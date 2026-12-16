@@ -9,7 +9,7 @@ related:
   - docs/decisions/api-contract-governance.md
   - docs/product/sandicts-product-context.md
   - docs/product/sandicts-mvp-scope.md
-  - docs/business-rules/sandicts-business-rules.md
+  - projects/suna/business-rules/README.md
   - docs/glossary/domain-glossary.md
 scope: documentation, product-rules, frontend-backend-alignment, source-of-truth, codex
 read-when:
@@ -83,7 +83,7 @@ Sandicts uses a hybrid documentation model.
 Simple, stable rules remain consolidated in the shared overview documents,
 especially:
 
-- `docs/business-rules/sandicts-business-rules.md`
+- `projects/suna/business-rules/README.md`
 - `docs/product/sandicts-mvp-scope.md`
 - `docs/product/sandicts-v2-backlog.md`
 

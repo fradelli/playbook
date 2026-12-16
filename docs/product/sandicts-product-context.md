@@ -5,7 +5,7 @@ role: source-of-truth
 priority: high
 canonical: docs/product/sandicts-product-context.md
 related:
-  - docs/business-rules/sandicts-business-rules.md
+  - projects/suna/business-rules/README.md
   - docs/product/sandicts-mvp-scope.md
   - docs/product/sandicts-open-match-model.md
   - docs/product/sandicts-academy-plan-model.md

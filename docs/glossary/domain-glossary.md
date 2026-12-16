@@ -10,7 +10,7 @@ related:
   - docs/product/sandicts-open-match-model.md
   - docs/product/sandicts-academy-plan-model.md
   - docs/product/sandicts-player-skill-allocation-model.md
-  - docs/business-rules/sandicts-business-rules.md
+  - projects/suna/business-rules/README.md
 scope: domain-vocabulary, entity-names, frontend-backend-alignment
 read-when:
   - naming Sandicts entities, routes, screens, modules, DTOs, or Jira issues

@@ -4,6 +4,8 @@ Canonical status of every `SU-` epic and task. Task files do not repeat the stat
 
 Read [CLAUDE.md](../../CLAUDE.md) first, then [ACTIVE.md](ACTIVE.md).
 
+Approved product behavior: [Suna business rules](business-rules/README.md).
+
 Migration pending: [PB-E01-T03](../playbook/epics/E01-project-migration/T03-create-suna-roadmap.md).
 
 ## States

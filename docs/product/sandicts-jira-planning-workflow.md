@@ -11,7 +11,7 @@ related:
   - docs/product/sandicts-player-skill-allocation-model.md
   - docs/product/sandicts-v2-backlog.md
   - docs/product/sandicts-scope-checklist.md
-  - docs/business-rules/sandicts-business-rules.md
+  - projects/suna/business-rules/README.md
   - docs/ai/pull-request-standard.md
   - docs/ai/task-finalization-workflow.md
   - fradelli/reactjs-sandicts-web:docs/frontend/sandicts-frontend-planning.md
@@ -82,7 +82,7 @@ Use these documents as the hierarchy of truth:
 
 1. `docs/product/sandicts-product-context.md`
 2. `docs/product/sandicts-mvp-scope.md`
-3. `docs/business-rules/sandicts-business-rules.md`
+3. `projects/suna/business-rules/README.md`
 4. `docs/product/sandicts-v2-backlog.md`
 5. `docs/product/sandicts-scope-checklist.md`
 6. `fradelli/reactjs-sandicts-web:docs/frontend/sandicts-frontend-tech-decisions.md`
@@ -397,7 +397,7 @@ Success criteria
 Related docs
 
 - `docs/product/sandicts-mvp-scope.md`
-- `docs/business-rules/sandicts-business-rules.md`
+- `projects/suna/business-rules/README.md`
 ```
 
 ### Story Template
