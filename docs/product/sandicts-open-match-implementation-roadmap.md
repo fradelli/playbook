@@ -8,7 +8,7 @@ related:
   - docs/product/sandicts-open-match-model.md
   - docs/product/sandicts-mvp-functional-spec.md
   - docs/product/sandicts-jira-planning-workflow.md
-  - docs/business-rules/sandicts-business-rules.md
+  - projects/suna/business-rules/README.md
 scope: product, delivery, roadmap, open-matches, backend, frontend, e2e, jira
 read-when:
   - planning or implementing the Open Matches epic

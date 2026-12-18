@@ -6,7 +6,7 @@ priority: high
 canonical: docs/engineering/code-semantics.md
 related:
   - docs/glossary/domain-glossary.md
-  - docs/business-rules/sandicts-business-rules.md
+  - projects/suna/business-rules/README.md
 scope: naming, code-organization, backend, frontend, codex
 read-when:
   - adding or renaming functions, files, modules, hooks, or domain contracts

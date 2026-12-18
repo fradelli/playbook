@@ -11,7 +11,7 @@ related:
   - docs/product/sandicts-academy-plan-model.md
   - docs/product/sandicts-scope-checklist.md
   - docs/product/sandicts-v2-backlog.md
-  - docs/business-rules/sandicts-business-rules.md
+  - projects/suna/business-rules/README.md
 scope: product, mvp, marketplace, reservations, open-matches, organizations, academies, payments
 read-when:
   - deciding whether a feature belongs in the Sandicts MVP
