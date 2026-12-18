@@ -12,7 +12,7 @@ Read [CLAUDE.md](../../CLAUDE.md) first, then [ACTIVE.md](ACTIVE.md).
 
 | ID | Status | Epic | Outcome |
 | --- | --- | --- | --- |
-| PB-E00 | BLOCKED | [Repository foundation](epics/E00-repository-foundation/README.md) | The former Suna docs repository works as the shared playbook |
+| PB-E00 | IN_PROGRESS | [Repository foundation](epics/E00-repository-foundation/README.md) | The former Suna docs repository works as the shared playbook |
 | PB-E01 | PLANNED | [Project migration](epics/E01-project-migration/README.md) | Design system, Kaizen, and Suna roadmaps live here |
 | PB-E02 | IN_PROGRESS | [Shared standards](epics/E02-shared-standards/README.md) | Architecture and organization rules shared across projects |
 | PB-E03 | IN_PROGRESS | [Roadmap viewer](epics/E03-roadmap-viewer/README.md) | The interactive viewer reads every project from this repository, carries the Fradelli logo, and maps each project by area and phase |
@@ -25,7 +25,7 @@ Read [CLAUDE.md](../../CLAUDE.md) first, then [ACTIVE.md](ACTIVE.md).
 | --- | --- | --- | --- | --- |
 | PB-E00-T01 | DONE | — | [Create the playbook structure](epics/E00-repository-foundation/T01-create-playbook-structure.md) | — |
 | PB-E00-T02 | DONE | — | [Retire Jira and legacy Sandicts routing](epics/E00-repository-foundation/T02-retire-jira-and-legacy-routing.md) | PB-E00-T01 |
-| PB-E00-T03 | READY | P1 | [Publish the Suna business rules in the playbook](epics/E00-repository-foundation/T03-relocate-suna-product-docs.md) | PB-E00-T01 |
+| PB-E00-T03 | IN_PROGRESS | P1 | [Publish the Suna business rules in the playbook](epics/E00-repository-foundation/T03-relocate-suna-product-docs.md) | PB-E00-T01 |
 | PB-E00-T04 | DONE | — | [Create the roadmap check](epics/E00-repository-foundation/T04-create-roadmap-check.md) | PB-E00-T01 |
 | PB-E00-T05 | DONE | — | [Allow parallel tasks per project](epics/E00-repository-foundation/T05-allow-parallel-tasks.md) | PB-E00-T04 |
 | PB-E00-T06 | DONE | — | [Remove the in-progress limit](epics/E00-repository-foundation/T06-remove-in-progress-limit.md) | PB-E00-T05 |

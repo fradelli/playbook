@@ -6,7 +6,15 @@
 - **Main input:** `standards/INVENTORY.md`
 - **Next action:** Reconcile the inventory with the Kaizen and Suna architecture sources and draft both stack profiles.
 
+- **Task:** [PB-E00-T03](epics/E00-repository-foundation/T03-relocate-suna-product-docs.md)
+- **Status:** IN_PROGRESS
+- **Branch:** `claude/PB-E00-T03-publish-suna-business-rules`
+- **Main input:** `docs/business-rules/sandicts-business-rules.md`
+- **Next action:** The owner reviews the draft rule inventory and decides each discrepancy; then write the index and area files with only approved rules.
+
 ## Resumption and parallel work
+
+- 2026-12-15: PB-E00-T03 started on Claude on `claude/PB-E00-T03-publish-suna-business-rules`; the epic PB-E00 moves from BLOCKED to IN_PROGRESS.
 
 - 2026-12-12: PB-E02-T11 closed after verifying the standard and its index link in [PR #110](https://github.com/fradelli/playbook/pull/110), merged as `a70c604`.
 - 2026-12-11: PB-E05-T16 done (PR #115, `80ff6b4`); React reviews use the shared checklist when changes affect the UI or behavior that supports it.

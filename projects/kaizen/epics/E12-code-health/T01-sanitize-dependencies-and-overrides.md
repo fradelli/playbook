@@ -31,18 +31,24 @@ Findings from the 2026-11-23 audit:
 - Updated `minimumReleaseAgeExclude`.
 
 ## Subtasks
-- [ ] Pin the `lucide-react` version.
-- [ ] Check each override against the lockfile and the security advisory.
-- [ ] Remove or update overrides that have no effect.
-- [ ] Update the minimum-age exclusions.
+- [x] Pin the `lucide-react` version.
+- [x] Check each override against the lockfile and the security advisory.
+- [x] Remove or update overrides that have no effect.
+- [x] Update the minimum-age exclusions.
 
 ## Validation
 - `pnpm install --frozen-lockfile` and `pnpm audit --audit-level=moderate` pass.
 - `pnpm why <package>` confirms the version applied by each remaining override.
 
 ## Acceptance criteria
-- [ ] No direct dependency uses a version range.
-- [ ] Every override in `pnpm-workspace.yaml` matches a version resolved in `pnpm-lock.yaml` and has a recorded advisory.
+- [x] No direct dependency uses a version range.
+- [x] Every override in `pnpm-workspace.yaml` matches a version resolved in `pnpm-lock.yaml` and has a recorded advisory.
 
 ## Result
-Not started.
+
+Done on 2026-12-16: [Kaizen PR #121](https://github.com/fradelli/nextjs-kaizen-app/pull/121), squash-merged into `developer` as `16eb136`; all seven CI checks passed.
+
+- `lucide-react` 1.90.0, `husky` 9.1.7, and `lint-staged` 17.7.0 are exact, at the versions already resolved.
+- Removed the overrides that matched nothing (`@prisma/config@7.10.0>deepmerge-ts`, `prisma@7.10.0>mysql2`, `minimatch@10.2.6>brace-expansion`) and `minimumReleaseAgeExclude`. Every remaining override names its advisory, including `semver@>=6.0.0 <6.3.2` (GHSA-rfgr-cjwv-66j6), which arrived through Kaizen PR #122.
+- Local on `587d320`: `pnpm install --frozen-lockfile`, `pnpm audit --audit-level=moderate` (one low finding), `pnpm why` for each override, and `pnpm run ci` (783 unit and 99 integration tests) passed.
+- Left for KZ-E12-T21: `minimatch` 11.0.10 (low GHSA-3924-r96c-gp9w). Left for the owner: `vendor/braces/` and its override, whose advisory was withdrawn.

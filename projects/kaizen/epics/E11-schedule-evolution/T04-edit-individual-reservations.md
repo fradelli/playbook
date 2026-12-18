@@ -34,9 +34,9 @@ Create the missing contracts to edit only the selected reservation, without movi
 
 ## Subtasks
 
-- [ ] Define commands and validate the revision of the reservation and of the affected parents.
-- [ ] Reuse occupancy, the time grid, history, and receipts.
-- [ ] Integrate the editor and the gesture using the same operation.
+- [x] Define commands and validate the revision of the reservation and of the affected parents.
+- [x] Reuse occupancy, the time grid, history, and receipts.
+- [x] Integrate the editor and the gesture using the same operation.
 
 ## Validation
 
@@ -45,9 +45,9 @@ Create the missing contracts to edit only the selected reservation, without movi
 
 ## Acceptance criteria
 
-- [ ] The reservation keeps its ID, todoId, and shared checkbox.
-- [ ] Editing one reservation does not move the parent or its siblings.
-- [ ] Internal occupancy, cancellation, retry, and concurrency are covered by tests.
+- [x] The reservation keeps its ID, todoId, and shared checkbox.
+- [x] Editing one reservation does not move the parent or its siblings.
+- [x] Internal occupancy, cancellation, retry, and concurrency are covered by tests.
 
 ## Out of scope
 
@@ -55,4 +55,9 @@ Create the missing contracts to edit only the selected reservation, without movi
 
 ## Result
 
-Not started. Backlog recorded on 2026-11-21 during the documentation reconciliation. Status lives only in the roadmap index.
+Done on 2026-12-16: [Kaizen PR #123](https://github.com/fradelli/nextjs-kaizen-app/pull/123), squash-merged into `developer` as `ee3177f`; all seven CI checks passed, including Dependency audit.
+
+- `place_reservation` moves or resizes one reservation by ID, checking the revision of the reservation and of the receiving block, and touches the block it leaves and the block it enters. The task, its checkbox, its block, and its other reservations are not written.
+- The gesture (drag and both edges) and the reservation editor send the same command; offline both wait, and the editor keeps its values.
+- Local tests: 782 unit, 104 integration (5 new: identity, occupancy, nested block, stale revisions, retry, concurrency, rollback), and 14 Chromium browser tests, one new. Build, data, docs, and script checks passed.
+- Not done: physical iOS and Android and screen reader checks. The owner still confirms the two placement decisions in `fradelli/nextjs-kaizen-app: docs/evidence/agenda/KZ-E11-T04-RESERVATION-PLACEMENT.md`: a task dropped outside any block, or stretched past its block's edge, leaves the block.

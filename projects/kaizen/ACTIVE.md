@@ -1,12 +1,28 @@
 # Active task
 
-- **Task:** No task selected
-- **Status:** —
-- **Main input:** —
-- **Next action:** [KZ-E17-T01](epics/E17-google-sign-in-and-hosting/T01-decide-sign-in-and-hosting.md) (READY, P1).
+- **Task:** [KZ-E17-T01](epics/E17-google-sign-in-and-hosting/T01-decide-sign-in-and-hosting.md) — Decide the sign-in library and the hosting constraints
+- **Status:** IN_PROGRESS
+- **Branch:** `claude/KZ-E17-T01-decide-sign-in-and-hosting`
+- **Main input:** `fradelli/nextjs-kaizen-app: docs/decisions/PUBLIC-SINGLE-WORKSPACE-MODE.md`
+- **Next action:** Kaizen PR #118 is merged (`3185d04`). Before finishing, the owner decides whether the criterion "names the production and preview addresses" is met by the layout fixed relative to the unbought domain, or stays open until KZ-E17-T02.
+
+- **Task:** [KZ-E10-T09](epics/E10-portfolio-visual-alignment/T09-complete-mira-adoption.md) — Complete the adoption of the Mira design system
+- **Status:** IN_PROGRESS
+- **Branch:** none; the next batch starts a new branch from `developer`
+- **Main input:** `fradelli/nextjs-kaizen-app: docs/product/telas/guia-de-estilo.md`
+- **Next action:** after KZ-E06-T29 and KZ-E11-T04 merge, promote the deep-imported training components and share the session section; then reconcile the schedule CSS Modules with the Card recipe.
 
 ## Resumption and parallel work
 
+- 2026-12-17: KZ-E12-T24 done (Kaizen PR #126, `c7ec74f`); `developer` passes the dependency audit again. KZ-E06-T29 merged (Kaizen PR #124, `7433cbd`); its reduced scope and the four tasks split from it go through a playbook pull request before it is closed.
+- 2026-12-16: KZ-E11-T04 done (Kaizen PR #123, `ee3177f`); KZ-E11 has no READY task left. KZ-E12-T01 done (Kaizen PR #121, `16eb136`); KZ-E12-T21 has no open dependency and stays PLANNED pending owner promotion. KZ-E12-T23 cancelled: Kaizen PR #122 fixed `semver` first, and its PR #125 was closed.
+- 2026-12-14: KZ-E06-T30 done (Kaizen PR #120, `6e72ca3`); its index row was left READY until 2026-12-17.
+- 2026-12-16: KZ-E11-T04 opened as [Kaizen PR #123](https://github.com/fradelli/nextjs-kaizen-app/pull/123) (head `48fa556`). PR CI passes except the dependency audit, which fails on the `semver` advisory that KZ-E12-T23 remediates.
+- 2026-12-15: KZ-E11-T04 started on `claude/KZ-E11-T04-edit-individual-reservations` from `origin/developer` (`6e72ca3`), in parallel with KZ-E06-T29 and KZ-E12-T01.
+- 2026-12-16: KZ-E10-T09 plan screen batch merged ([Kaizen PR #122](https://github.com/fradelli/nextjs-kaizen-app/pull/122), `4cb1d8e`; planning in playbook PR #124). It also pins `semver` 6.x to 6.3.2, which unblocks the required dependency audit for the other open pull requests once they update from `developer`.
+- 2026-12-15: KZ-E10-T09 resumed on `claude/KZ-E10-T09-standardize-screens` from `origin/developer` (`6e72ca3`), with the screen standardization the owner approved on 2026-12-15. KZ-E06-T29 runs in parallel and touches the same plan pages.
+- 2026-12-14: KZ-E17-T01 decision approved by the owner and opened as Kaizen PR #118 (`74c09b9`). The Kaizen domain is not bought yet, so the addresses are fixed relative to it; `CSHARP-API-AND-AUTHENTICATION.md` never existed, so nothing was marked deferred.
+- 2026-12-13: KZ-E17-T01 started on `claude/KZ-E17-T01-decide-sign-in-and-hosting` from `origin/developer` (`22103b1`); the documentation and whitespace baseline passed.
 - 2026-12-11: KZ-E00-T25 done ([Kaizen PR #117](https://github.com/fradelli/nextjs-kaizen-app/pull/117), `22103b1`). The Windows commit fixtures passed, independent review found no blockers, and all seven CI jobs passed.
 
 - 2026-12-11: KZ-E00-T27 done (Kaizen PR #116, `2cf7a19`); fresh Claude Code and Codex sessions dispatched the native Fradelli agent and reported the same task state.

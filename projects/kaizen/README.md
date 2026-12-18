@@ -20,18 +20,18 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E03 | DONE | [Product and architecture](epics/E03-product-and-architecture/README.md) | P0, architecture, and implementation guide approved |
 | KZ-E04 | DONE | [Next.js foundation](epics/E04-nextjs-foundation/README.md) | Minimal application with gates and the shared design system |
 | KZ-E05 | DONE | [Database, import, and access](epics/E05-database-and-import/README.md) | Sound persistence and import; access deferred by explicit decision |
-| KZ-E06 | IN_PROGRESS | [Training execution](epics/E06-training-execution/README.md) | Usable training lookup and recording |
+| KZ-E06 | READY | [Training execution](epics/E06-training-execution/README.md) | Usable training lookup and recording |
 | KZ-E07 | PLANNED | [Nutrition execution](epics/E07-nutrition-execution/README.md) | Usable nutrition lookup and recording |
 | KZ-E08 | PLANNED | [Personal release](epics/E08-personal-release/README.md) | Local, preview, and production verified |
 | KZ-E09 | PLANNED | [Future evolution](epics/E09-future-evolution/README.md) | Backlog after the personal MVP |
 | KZ-E10 | IN_PROGRESS | [Visual alignment with the portfolio](epics/E10-portfolio-visual-alignment/README.md) | Historical base delivered; Mira adoption being completed |
-| KZ-E11 | READY | [Schedule evolution](epics/E11-schedule-evolution/README.md) | Validate the integrated base and evolve interactions while preserving history |
+| KZ-E11 | PLANNED | [Schedule evolution](epics/E11-schedule-evolution/README.md) | Validate the integrated base and evolve interactions while preserving history |
 | KZ-E12 | READY | [Technical code health](epics/E12-code-health/README.md) | Code aligned with the architecture after the technical audit |
 | KZ-E13 | DONE | [Installable web app](epics/E13-installable-web-app/README.md) | Transparent browser icon and a mobile hint to add Kaizen to the home screen |
 | KZ-E14 | IN_PROGRESS | [Progressive web app](epics/E14-progressive-web-app/README.md) | Installed Kaizen works offline as its offline map allows and sends workout reminders |
 | KZ-E15 | READY | [Accounts and C# API](epics/E15-accounts-and-csharp-api/README.md) | Kaizen accounts and sign-in move to a C# API |
 | KZ-E16 | PLANNED | [Backend migration to C#](epics/E16-backend-migration/README.md) | Every area reads and writes through the C# API |
-| KZ-E17 | READY | [Google sign-in and hosting](epics/E17-google-sign-in-and-hosting/README.md) | Anyone with a Google account signs in at the Kaizen domain and reaches only their own workspace |
+| KZ-E17 | IN_PROGRESS | [Google sign-in and hosting](epics/E17-google-sign-in-and-hosting/README.md) | Anyone with a Google account signs in at the Kaizen domain and reaches only their own workspace |
 
 ## Tasks
 
@@ -130,7 +130,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E06-T27 | DONE | — | [Mark external activities as done with a checkbox](epics/E06-training-execution/T27-mark-external-activities-done-with-checkbox.md) | — |
 | KZ-E06-T28 | DONE | — | [List training plans, open one, and start a workout from it](epics/E06-training-execution/T28-show-active-training-plan-on-plans-page.md) | — |
 | KZ-E06-T29 | DONE | — | [Create and edit training plans](epics/E06-training-execution/T29-create-and-edit-training-plans.md) | KZ-E06-T28 |
-| KZ-E06-T30 | READY | P1 | [Redesign the plans list, plan page, and workout page and choose the active plan in the app](epics/E06-training-execution/T30-redesign-plans-list.md) | KZ-E06-T28 |
+| KZ-E06-T30 | DONE | — | [Redesign the plans list, plan page, and workout page and choose the active plan in the app](epics/E06-training-execution/T30-redesign-plans-list.md) | KZ-E06-T28 |
 | KZ-E06-T31 | PLANNED | P1 | [Add the training plan editor](epics/E06-training-execution/T31-add-training-plan-editor.md) | KZ-E06-T29 |
 | KZ-E06-T32 | PLANNED | P1 | [Add the "⋯" menus to plan and workout cards](epics/E06-training-execution/T32-add-plan-card-menus.md) | KZ-E06-T29 |
 | KZ-E06-T33 | PLANNED | P1 | [Follow the per-set prescription in the workout screen](epics/E06-training-execution/T33-follow-per-set-prescription-in-workouts.md) | KZ-E06-T29 |
@@ -166,17 +166,17 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E10-T06 | DONE | — | [Per-session form drafts](epics/E10-portfolio-visual-alignment/T06-session-form-drafts.md) | KZ-E10-T05 |
 | KZ-E10-T07 | DONE | — | [Fix the findings of the draft review](epics/E10-portfolio-visual-alignment/T07-fix-draft-review.md) | KZ-E10-T06 |
 | KZ-E10-T08 | DONE | — | [Adjust Today and the app entry](epics/E10-portfolio-visual-alignment/T08-today-navigation.md) | KZ-E10-T07 |
-| KZ-E10-T09 | READY | P1 | [Complete the adoption of the Mira design system](epics/E10-portfolio-visual-alignment/T09-complete-mira-adoption.md) | KZ-E10-T08 |
+| KZ-E10-T09 | IN_PROGRESS | P1 | [Complete the adoption of the Mira design system](epics/E10-portfolio-visual-alignment/T09-complete-mira-adoption.md) | KZ-E10-T08 |
 | KZ-E10-T10 | DONE | — | [Install `@fradelli/ui` 0.9.0 from public npm](epics/E10-portfolio-visual-alignment/T10-install-published-ui-release.md) | DS-E04-T03 |
 | KZ-E11-T01 | DONE | — | [Validate the integrated schedule base](epics/E11-schedule-evolution/T01-validate-integrated-schedule.md) | — |
 | KZ-E11-T02 | DONE | — | [Validate the selection and drag-and-drop POC](epics/E11-schedule-evolution/T02-prototype-calendar-interactions.md) | KZ-E11-T01 |
 | KZ-E11-T03 | DONE | — | [Integrate the approved gestures with persistence](epics/E11-schedule-evolution/T03-persist-calendar-interactions.md) | KZ-E11-T02 |
-| KZ-E11-T04 | READY | P1 | [Move and resize an individual reservation](epics/E11-schedule-evolution/T04-edit-individual-reservations.md) | KZ-E11-T03 |
+| KZ-E11-T04 | DONE | — | [Move and resize an individual reservation](epics/E11-schedule-evolution/T04-edit-individual-reservations.md) | KZ-E11-T03 |
 | KZ-E11-T05 | DONE | — | [Link and unlink common activities](epics/E11-schedule-evolution/T05-link-common-activities.md) | KZ-E11-T03 |
 | KZ-E11-T06 | PLANNED | P3 | [Define the schedule interaction extensions](epics/E11-schedule-evolution/T06-define-calendar-extension-rules.md) | — |
 | KZ-E11-T07 | PLANNED | P3 | [Detail recurrence and time records](epics/E11-schedule-evolution/T07-plan-recurrence-and-time-records.md) | — |
 | KZ-E11-T08 | PLANNED | P3 | [Define overlap presentation and the grouper](epics/E11-schedule-evolution/T08-define-overlap-presentation.md) | — |
-| KZ-E12-T01 | READY | P1 | [Sanitize dependencies and overrides](epics/E12-code-health/T01-sanitize-dependencies-and-overrides.md) | KZ-E00-T13 |
+| KZ-E12-T01 | DONE | — | [Sanitize dependencies and overrides](epics/E12-code-health/T01-sanitize-dependencies-and-overrides.md) | KZ-E00-T13 |
 | KZ-E12-T02 | DONE | — | [Apply security headers and error and loading pages](epics/E12-code-health/T02-add-security-headers-and-route-states.md) | — |
 | KZ-E12-T03 | PLANNED | P2 | [Align the schedule with the architecture boundaries](epics/E12-code-health/T03-align-schedule-with-architecture-boundaries.md) | — |
 | KZ-E12-T04 | PLANNED | P2 | [Unify the Zod schemas between client and server](epics/E12-code-health/T04-unify-zod-schemas.md) | KZ-E12-T03 |
@@ -198,8 +198,8 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E12-T20 | PLANNED | P2 | [Split the oversized training UI components](epics/E12-code-health/T20-split-oversized-training-components.md) | KZ-E12-T13 |
 | KZ-E12-T21 | PLANNED | P2 | [Triage the open dependency updates and plan the major upgrades](epics/E12-code-health/T21-triage-dependency-updates.md) | KZ-E12-T01 |
 | KZ-E12-T22 | PLANNED | P2 | [Close the gaps in the layer boundary validator](epics/E12-code-health/T22-close-layer-validator-gaps.md) | KZ-E00-T27, PB-E05-T03, PB-E05-T05, PB-E05-T06, PB-E05-T07, PB-E05-T08 |
-| KZ-E12-T23 | READY | P1 | [Remediate the semver 6.3.1 audit advisory](epics/E12-code-health/T23-remediate-semver-advisory.md) | — |
-| KZ-E12-T24 | READY | P1 | [Remediate the vite 8.2.4 audit advisory](epics/E12-code-health/T24-remediate-vite-advisory.md) | — |
+| KZ-E12-T23 | CANCELLED | — | [Remediate the semver 6.3.1 audit advisory](epics/E12-code-health/T23-remediate-semver-advisory.md) | — |
+| KZ-E12-T24 | DONE | — | [Remediate the vite 8.2.4 audit advisory](epics/E12-code-health/T24-remediate-vite-advisory.md) | — |
 | KZ-E13-T01 | DONE | — | [Remove the background from the Kaizen browser icon](epics/E13-installable-web-app/T01-remove-icon-background.md) | Owner sends the Kaizen icon files with a transparent background |
 | KZ-E13-T02 | DONE | — | [Show an install hint on mobile](epics/E13-installable-web-app/T02-show-install-hint-on-mobile.md) | KZ-E13-T01 |
 | KZ-E14-T01 | DONE | — | [Map every Kaizen area for offline use](epics/E14-progressive-web-app/T01-map-offline-areas.md) | — |
@@ -223,7 +223,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E15-T08 | PLANNED | P3 | [Publish the API preview](epics/E15-accounts-and-csharp-api/T08-publish-api-preview.md) | KZ-E15-T04, Owner approves the API hosting |
 | KZ-E15-T09 | CANCELLED | — | [Add accounts and sessions to the offline map](epics/E15-accounts-and-csharp-api/T09-add-accounts-to-offline-map.md) | KZ-E15-T01 |
 | KZ-E16-T01 | PLANNED | P3 | [Plan the backend migration by area](epics/E16-backend-migration/T01-plan-migration-by-area.md) | KZ-E15-T01 |
-| KZ-E17-T01 | READY | P1 | [Decide the sign-in library and the hosting constraints](epics/E17-google-sign-in-and-hosting/T01-decide-sign-in-and-hosting.md) | — |
+| KZ-E17-T01 | IN_PROGRESS | P1 | [Decide the sign-in library and the hosting constraints](epics/E17-google-sign-in-and-hosting/T01-decide-sign-in-and-hosting.md) | — |
 | KZ-E17-T02 | PLANNED | P1 | [Connect the Kaizen domain to Vercel](epics/E17-google-sign-in-and-hosting/T02-connect-kaizen-domain.md) | KZ-E17-T01, Owner buys the Kaizen domain |
 | KZ-E17-T03 | PLANNED | P1 | [Add Google sign-in to the web app](epics/E17-google-sign-in-and-hosting/T03-add-google-sign-in.md) | KZ-E17-T01, Owner creates the local Google OAuth client |
 | KZ-E17-T04 | PLANNED | P1 | [Link workspaces to accounts](epics/E17-google-sign-in-and-hosting/T04-link-workspaces-to-accounts.md) | KZ-E17-T03, KZ-E17-T07 |

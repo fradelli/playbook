@@ -84,13 +84,13 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer` (`22103b1`).
 
 ## Subtasks
 
-- [ ] Add the migration and the name and activation repository methods.
-- [ ] Add the rename and activate use cases and Server Actions.
-- [ ] Group the list by plan and redesign the page, cards, search, and rename pencil.
-- [ ] Redesign the plan page with the header, activation menu, and workout cards.
-- [ ] Open plan workouts on the read-only workout screen.
-- [ ] Stop the import from activating training plans and update the persisted data check.
-- [ ] Add messages, tests, and the CHANGELOG entry.
+- [x] Add the migration and the name and activation repository methods.
+- [x] Add the rename and activate use cases and Server Actions.
+- [x] Group the list by plan and redesign the page, cards, search, and rename pencil.
+- [x] Redesign the plan page with the header, activation menu, and workout cards.
+- [x] Open plan workouts on the read-only workout screen.
+- [x] Stop the import from activating training plans and update the persisted data check.
+- [x] Add messages, tests, and the CHANGELOG entry.
 - [ ] Check the page on desktop and mobile, by mouse and keyboard, on a local database.
 
 ## Validation
@@ -101,15 +101,15 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer` (`22103b1`).
 
 ## Acceptance criteria
 
-- [ ] The list shows one card per plan, without technical IDs, version badges, or an "Abrir" button.
-- [ ] Clicking a card opens the plan, and the rename pencil works without opening it.
-- [ ] Renaming a plan shows the new name in the list and on the plan page after reloading.
-- [ ] Renaming a workout shows the new name on the plan, the workout screen, the schedule, and workouts already done.
-- [ ] Making another plan active leaves exactly one active plan, and running the import again keeps it.
-- [ ] Searching by name filters the list.
-- [ ] The plan page shows the workouts as cards in plan order, each opening the workout screen, with no workout start and no technical plan ID.
-- [ ] The workout screen of a plan workout records nothing until "Iniciar treino".
-- [ ] Recorded workouts keep what they recorded, and no screen shows a plan version.
+- [x] The list shows one card per plan, without technical IDs, version badges, or an "Abrir" button.
+- [x] Clicking a card opens the plan, and the rename pencil works without opening it.
+- [x] Renaming a plan shows the new name in the list and on the plan page after reloading.
+- [x] Renaming a workout shows the new name on the plan, the workout screen, the schedule, and workouts already done.
+- [x] Making another plan active leaves exactly one active plan, and running the import again keeps it.
+- [x] Searching by name filters the list.
+- [x] The plan page shows the workouts as cards in plan order, each opening the workout screen, with no workout start and no technical plan ID.
+- [x] The workout screen of a plan workout records nothing until "Iniciar treino".
+- [x] Recorded workouts keep what they recorded, and no screen shows a plan version.
 
 ## Out of scope
 
@@ -122,4 +122,8 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer` (`22103b1`).
 
 ## Result
 
-Not started.
+Done on 2026-12-14: [Kaizen PR #120](https://github.com/fradelli/nextjs-kaizen-app/pull/120), merged into `developer` as `6e72ca3`; all seven CI checks passed. Planning in playbook PR #118.
+
+- One named card per plan with search, in-place renaming of plans and workouts (`EditableText`), workout names in `training_session_name`, the active plan chosen in the app and kept by the import, and the read-only workout screen for plan workouts. Migrations `20261214040757_training_plan_names_and_app_activation` and `20261214160000_training_workout_names`, both additive.
+- `pnpm run ci`: 769 unit and 99 integration tests on PostgreSQL, build, and audit. Manual check on a local database by mouse and keyboard; the pull request records no mobile check.
+- Covered by code review only: the redirect from an earlier version, because the local database had no plan with two versions. "Iniciar treino" was not pressed.

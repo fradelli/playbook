@@ -33,10 +33,10 @@ Make `pnpm audit --audit-level=moderate` pass on `developer` again by moving `vi
 
 ## Subtasks
 
-- [ ] Reproduce the audit failure from `developer` and record `pnpm why vite`.
-- [ ] Refresh only the `vite` entries of the lockfile and what `vite` 8.2.6 requires.
-- [ ] Run the audit and `pnpm run ci`.
-- [ ] After the merge, update the blocked branches from `developer` and rerun their CI.
+- [x] Reproduce the audit failure from `developer` and record `pnpm why vite`.
+- [x] Refresh only the `vite` entries of the lockfile and what `vite` 8.2.6 requires.
+- [x] Run the audit and `pnpm run ci`.
+- [x] After the merge, update the blocked branches from `developer` and rerun their CI.
 
 ## Validation
 
@@ -46,9 +46,9 @@ Make `pnpm audit --audit-level=moderate` pass on `developer` again by moving `vi
 
 ## Acceptance criteria
 
-- [ ] `developer` passes the Dependency audit check.
-- [ ] The diff changes only `pnpm-lock.yaml` and `CHANGELOG.md`.
-- [ ] Open pull requests pass the Dependency audit check after being updated from `developer`, without carrying the fix.
+- [x] `developer` passes the Dependency audit check.
+- [x] The diff changes only `pnpm-lock.yaml` and `CHANGELOG.md`.
+- [x] Open pull requests pass the Dependency audit check after being updated from `developer`, without carrying the fix.
 
 ## Out of scope
 
@@ -57,4 +57,8 @@ Make `pnpm audit --audit-level=moderate` pass on `developer` again by moving `vi
 
 ## Result
 
-Not started.
+Done on 2026-12-17: [Kaizen PR #126](https://github.com/fradelli/nextjs-kaizen-app/pull/126), merged into `developer` as `c7ec74f`; all seven CI checks passed. Planning in playbook PR #126.
+
+- The lockfile resolves `vite` 8.2.6 (and `rolldown` 1.2.19, which it requires) instead of 8.2.4; no override and no `package.json` change.
+- `pnpm install --frozen-lockfile`, `pnpm why vite`, `pnpm audit --audit-level=moderate`, and `pnpm run ci` (796 unit and 104 integration tests) passed.
+- Kaizen PR #124 passed the Dependency audit check on `f5d5717` after merging `developer`, without carrying the fix.

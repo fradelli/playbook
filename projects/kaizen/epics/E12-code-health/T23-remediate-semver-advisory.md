@@ -58,4 +58,4 @@ Make `pnpm audit --audit-level=moderate` pass on `developer` again by moving `se
 
 ## Result
 
-Not started.
+Cancelled on 2026-12-16: superseded. Kaizen PR #122 (KZ-E10-T09, `4cb1d8e`) added the override `semver@>=6.0.0 <6.3.2: 6.3.2` to `developer`, which passed the audit again, and KZ-E12-T01 recorded the advisory ID in that override. The remediation pull request of this task, [Kaizen PR #125](https://github.com/fradelli/nextjs-kaizen-app/pull/125), was closed without merging. Kaizen PR #122 mixed the fix into a feature pull request, against `standards/general/dependency-security-remediation.md`.
