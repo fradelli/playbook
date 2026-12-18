@@ -33,8 +33,12 @@ The day's workout, preparation, mobility, or rest can be viewed and recorded in 
 | KZ-E06-T25 | KZ-E06-T24 | Add and edit modals with local drafts |
 | KZ-E06-T27 | — | Completion checkbox for external activities on any past date |
 | KZ-E06-T28 | — | Plans list, plan page, and workout start from a plan |
-| KZ-E06-T29 | KZ-E06-T28 | Create and edit training plans |
+| KZ-E06-T29 | KZ-E06-T28 | Editable plans saved atomically, with a per-set prescription |
 | KZ-E06-T30 | KZ-E06-T28 | Plans list, plan page, and read-only workout page by plan name, with in-place renaming of plans and workouts and activation in the app |
+| KZ-E06-T31 | KZ-E06-T29 | Plan editor with `/plans/new`, reading and editing modes, and a local draft |
+| KZ-E06-T32 | KZ-E06-T29 | "⋯" menus to delete workouts and plans, link warm-ups, and activate plans |
+| KZ-E06-T33 | KZ-E06-T29 | Workout screen and history follow the per-set prescription |
+| KZ-E06-T34 | KZ-E06-T29, KZ-E06-T31 | Training plans read only from the database |
 
 Tasks KZ-E06-T06 to KZ-E06-T22 are a complementary round. None starts
 automatically or expands the KZ-E06-T05 gate without new prioritization. When
