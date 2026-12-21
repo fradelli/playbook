@@ -1,0 +1,69 @@
+---
+id: DS-E02-T19
+epic: DS-E02
+project: design-system
+repository: fradelli/design-system
+depends_on: []
+---
+
+# Use the light neutral for the primary color and the focus ring
+
+## Objective
+
+Make `primary` and the focus ring use the light neutral instead of yellow, and let a component set its own focus ring color.
+
+## Context
+
+- `0.9.0` maps `color.primary`, `color.focusRing`, and `focus.color` to `primitive.color.yellow.solid`, so the default `Button`, other primary fills, and every focus ring are yellow.
+- ADR 0001 lists "Primary yellow" as a role. The owner never chose yellow as the main color.
+
+## Decisions
+
+- 2026-12-20, owner: `primary`, `focusRing`, and `focus.color` become `neutral.50`.
+- 2026-12-20, owner: a component may set its own ring color through `--fd-ring-color`, with the neutral as fallback. Button uses its own color; inputs use neutral, and destructive when invalid.
+- 2026-12-20, owner: yellow stays for the warning status, the yellow category, and the navigation tone.
+- 2026-12-20, owner: SemVer minor.
+- 2026-12-21, owner: plan and implement now, as `READY` with `P1`.
+
+## Inputs
+
+- `tokens/semantic.dark.json` — `color.primary`, `color.focusRing`, and `focus.color`.
+- `src/styles/styles.css` — the `--color-focus-ring` theme variable and the shared focus outline.
+- `src/components/button/index.tsx` — the destructive variant focus.
+- `docs/decisions/0001-shared-design-system-foundation.md` — the "Primary yellow" role this change supersedes.
+
+## Deliverables
+
+- `tokens/semantic.dark.json` and the regenerated `src/styles/tokens.generated.css` with the neutral values.
+- `src/styles/styles.css` reading `--fd-ring-color` with a neutral fallback.
+- `docs/decisions/0008-neutral-focus-and-primary.md` superseding the yellow primary role.
+- A unit test for the token values and the fallback, and a minor Changeset.
+
+## Subtasks
+
+- [ ] Change the three tokens and regenerate the CSS.
+- [ ] Read `--fd-ring-color` in the focus ring utility and the shared outline.
+- [ ] Set `--fd-ring-color` on the destructive Button.
+- [ ] Record the ADR, the test, and the Changeset.
+
+## Validation
+
+- `npm run tokens:check` passes and `npm run tokens:build` reproduces the committed CSS.
+- `npm run test:unit` passes, including the token contrast test.
+- `npm run ci` passes in GitHub CI.
+
+## Acceptance criteria
+
+- [ ] `color.primary`, `color.focusRing`, and `focus.color` resolve to `neutral.50` on `main`.
+- [ ] The focus ring utility and the shared outline use `--fd-ring-color` when set and the neutral otherwise.
+- [ ] Yellow stays in the warning status, the yellow category, and the navigation tone.
+- [ ] The pull request carries a minor Changeset that names the visual change.
+
+## Out of scope
+
+- The Accordion clipping its outward focus outline, which predates this change.
+- A package release.
+
+## Result
+
+Not started.
