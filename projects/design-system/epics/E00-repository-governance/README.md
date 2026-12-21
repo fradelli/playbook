@@ -12,6 +12,7 @@ The repository is tracked by its own roadmap, governed for Claude Code only, doc
 - Quality gate reliability and duplication.
 - Breaking change checklist for the release review.
 - Repository map and entry points of the delivery pipeline.
+- Remediation of security advisories in development dependencies.
 
 ## Out of scope
 
@@ -34,6 +35,7 @@ The repository is tracked by its own roadmap, governed for Claude Code only, doc
 | [DS-E00-T11](T11-run-ci-on-version-pull-request.md) | — | CI runs on the version pull request without approval |
 | [DS-E00-T12](T12-add-breaking-change-checklist.md) | PB-E02-T09 | Release review checks every kind of breaking change |
 | [DS-E00-T13](T13-add-repository-map-and-delivery-entry-points.md) | PB-E05-T10 | Sessions in this repository reach the shared delivery pipeline |
+| [DS-E00-T14](T14-remediate-vite-advisory.md) | — | `npm run audit` passes with `vite` 8.3.7 |
 
 Status lives only in the project `README.md`.
 
