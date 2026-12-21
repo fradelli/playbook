@@ -31,6 +31,8 @@ Made by the owner on 2026-12-15, after reviewing before and after screenshots:
 - The warm and start buttons keep their colors but must be more vivid: [DS-E02-T17](../../../design-system/epics/E02-component-quality/T17-brighten-filled-button-tones.md). The missing caption token and the interactive Card state go to [DS-E02-T18](../../../design-system/epics/E02-component-quality/T18-add-caption-token-and-interactive-card.md); the Card surface on the page background is [DS-E02-T15](../../../design-system/epics/E02-component-quality/T15-add-card-background-surface.md).
 - The schedule, its event cards, and their CSS Modules stay as they are in this task.
 
+Made by the owner on 2026-12-20, after an audit of Kaizen's use of `@fradelli/ui`: the gaps found are Kaizen not using what the design system already offers, not missing components. The only real design system gap is the opt-in static motion attribute, [DS-E02-T16](../../../design-system/epics/E02-component-quality/T16-add-opt-in-static-motion.md). The design system moves `primary` and the focus ring from yellow to the light neutral, so the schedule card stops using the focus ring token for its selection; this is the one exception to keeping the schedule as it is.
+
 ## Inputs
 
 - `docs/plans/design-system/MIRA-DESIGN-SYSTEM-MIGRATION-PLAN.md` — sequence, boundaries, and acceptance.
@@ -63,6 +65,13 @@ Made by the owner on 2026-12-15, after reviewing before and after screenshots:
 - [ ] Promote the training components imported from inside another component (`TrainingExercise`, `WorkoutTotals`, `TrainingActivityCard`, `TrainingActivityEditorContent`, `TrainingActivityModal`, `InvalidTrainingDate`) and share the session section of the plan workout page and the workout screen, after KZ-E06-T29 and KZ-E11-T04 merge.
 - [ ] Reconcile the schedule event cards and their CSS Modules with the Card recipe, with the schedule screenshots unchanged.
 - [ ] Remove competing overrides and document the remaining local composition.
+- [ ] Rebuild `LinkCard` on the design system `Item` rendered as the link, with its menu and editable title outside the link, instead of a `Card` styled as clickable.
+- [ ] Move the full-screen workout overlay from a `DialogContent` overridden by CSS to `Sheet` with `side="bottom"`; ask the design system for a full-height `Sheet` only if 85 dvh does not fit.
+- [ ] In `schedule-card.module.css`, stop using `--fd-color-focus-ring` for the selection background and the dashed border; use a surface or border token.
+- [ ] In `training-exercise.module.css`, replace `var(--color-focus-ring)` with the `--fd-` focus token.
+- [ ] Replace the fixed radius fallbacks (`4px`, `3px`, `2px`) and `--radius-sm` with the `--fd-radius-*` tokens.
+- [ ] Replace the hand-made `<p role="alert">` errors with `FieldError` in forms and `Alert` elsewhere.
+- [ ] After DS-E02-T16 ships, replace the `kaizen-static-motion` rule in `globals.css` with the design system attribute.
 - [ ] Validate complete desktop/mobile journeys and final gates.
 - [ ] After local review and the consolidated DS release (DS-E04-T01), consume that exact version. KZ-E10-T10 installs `0.9.0` first.
 
