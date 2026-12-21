@@ -88,3 +88,20 @@ How a player reserves a court slot and how the Organization operates the reserva
 | --- | --- | --- | --- |
 | Compatible | A reservation whose payment state allows confirmation | The Organization confirms it | It is `confirmed` |
 | Incompatible | A reservation whose payment `failed` | The Organization confirms it | The confirmation is refused |
+
+<a id="su-br-077"></a>
+
+### SU-BR-077 · A player reaches only their own reservations
+
+- **Status:** Approved
+- **Rule:** A player sees and cancels only their own reservations.
+- **Trigger:** A player opens or cancels a reservation.
+- **Preconditions:** The user acts as a player.
+- **Result:** The action applies to the player's own reservation; any other is refused.
+- **Exceptions:** None.
+- **Decision:** 2026-12-21, owner, PB-E00-T03.
+
+| Case | Given | When | Then |
+| --- | --- | --- | --- |
+| Own | A player with a reservation inside its change window | The player cancels it | It is `canceled` |
+| Another player | A reservation of another player | The player tries to open or cancel it | It is forbidden |

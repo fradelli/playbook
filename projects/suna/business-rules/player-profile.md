@@ -122,3 +122,74 @@ What a player profile holds, when it is complete, and how sports and levels work
 | --- | --- | --- | --- |
 | New sport | A futevolei player who never played beach tennis | The player switches to beach tennis | No level is set for beach tennis |
 | Returning | A player who left futevolei at `advanced` | The player switches back to futevolei | The level is `advanced` again |
+
+<a id="su-br-073"></a>
+
+### SU-BR-073 · The Player area needs a complete profile
+
+- **Status:** Approved
+- **Rule:** The Player area opens only with a complete player profile; Organization, Academy, and Admin contexts never require one.
+- **Trigger:** A signed-in user enters a context.
+- **Preconditions:** None.
+- **Result:** A missing or incomplete profile leads to the profile onboarding, and then to the page the user wanted; other contexts open directly.
+- **Exceptions:** None.
+- **Decision:** 2026-12-21, owner, PB-E00-T03.
+
+| Case | Given | When | Then |
+| --- | --- | --- | --- |
+| Incomplete | A user whose profile has no level | The user opens the Player area | The onboarding opens |
+| Completed | The same user, who came from a reservation page | The user completes the profile | The reservation page opens |
+| Organization | A user with an Organization and no player profile | The user opens the Organization | It opens without onboarding |
+
+<a id="su-br-074"></a>
+
+### SU-BR-074 · Onboarding suggests the name and saves only on continue
+
+- **Status:** Approved
+- **Rule:** The profile onboarding suggests the account name, selects no sport or level in advance, and saves nothing until the player continues.
+- **Trigger:** A user opens the profile onboarding.
+- **Preconditions:** The player profile is missing or incomplete.
+- **Result:** Continuing saves the name, sport, and level together; leaving before that saves nothing.
+- **Exceptions:** Values already saved in an incomplete profile show instead of the suggestion.
+- **Decision:** 2026-12-21, owner, PB-E00-T03.
+
+| Case | Given | When | Then |
+| --- | --- | --- | --- |
+| First time | An account named "Ana" without a player profile | The onboarding opens | The name shows "Ana" and can be edited; no sport or level is selected |
+| Leaves | A user who filled the form | The user leaves without continuing | Nothing is saved |
+| Continues | A user who filled the three fields | The user continues | The profile is saved and complete |
+
+<a id="su-br-075"></a>
+
+### SU-BR-075 · A display name has 2 to 80 characters
+
+- **Status:** Approved
+- **Rule:** A display name has 2 to 80 characters, not counting spaces at its start or end.
+- **Trigger:** A player saves a display name.
+- **Preconditions:** None.
+- **Result:** A name in the range is saved without the outer spaces; any other is refused.
+- **Exceptions:** None.
+- **Decision:** 2026-12-21, owner, PB-E00-T03.
+
+| Case | Given | When | Then |
+| --- | --- | --- | --- |
+| Valid | The name " Ana " | The player saves it | It is saved as "Ana" |
+| Too short | The name " A " | The player saves it | It is refused |
+| Too long | A name with 81 characters | The player saves it | It is refused |
+
+<a id="su-br-076"></a>
+
+### SU-BR-076 · Levels are deactivated, never deleted
+
+- **Status:** Approved
+- **Rule:** A sport level in use is deactivated, never deleted, and a change in what the levels mean creates a new scale with a mapping from the old one.
+- **Trigger:** Suna changes the levels of a sport.
+- **Preconditions:** None.
+- **Result:** Saved levels stay readable; names, descriptions, and order can change without changing what a level means.
+- **Exceptions:** None.
+- **Decision:** 2026-12-21, owner, PB-E00-T03.
+
+| Case | Given | When | Then |
+| --- | --- | --- | --- |
+| Retire a level | A level that players have saved | Suna retires it | It becomes inactive and those profiles still show it |
+| New meaning | A scale whose levels need new meanings | Suna changes them | A new scale is created and each old level maps to a new one |

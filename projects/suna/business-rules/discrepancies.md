@@ -2,7 +2,7 @@
 
 Differences between the Suna code and the [approved rules](README.md), and decisions the rules still wait for. Remove a row once the owner decides and the rule or the code follows.
 
-The Suna backend moves to C# (owner decision, 2026-12-15). "Current behavior" describes the NestJS API at `fradelli/nestjs-suna-api@d2e69d1` where it exists.
+The Suna backend moves to C# (owner decision, 2026-12-15). "Current behavior" describes the NestJS API at `fradelli/nestjs-suna-api@d2e69d1` and the web app at `fradelli/nextjs-suna-app@b62bc74` where they exist.
 
 | Rule | Source | Current behavior | Proposed behavior | Owner decision |
 | --- | --- | --- | --- | --- |
@@ -21,3 +21,10 @@ The Suna backend moves to C# (owner decision, 2026-12-15). "Current behavior" de
 | [SU-BR-047](payments.md#su-br-047), [SU-BR-048](payments.md#su-br-048) | Payment transitions, not decided | Not built | Define the allowed and forbidden manual transitions | Pending |
 | [SU-BR-001](accounts-and-access.md#su-br-001), [SU-BR-052](organizations.md#su-br-052) | Context rules, not decided | Not built | Define ownership, membership, and context selection for Organizations and Academies | Pending |
 | [SU-BR-055](academies.md#su-br-055) to [SU-BR-062](academies.md#su-br-062) | Plan states and limits, not decided as a task | Not built | Confirm that the published plan rules close the decision on plan states, validity, timezone, and limits | Pending |
+| [SU-BR-042](open-matches.md#su-br-042) | Match preview and search indexing, not decided | Not built | Decide which match pages search engines may index and which fields a link preview shows, for public and invite-only matches | Pending |
+| Proposed: match cost | Open matches, not decided | Not built | Decide who owes the cost of a match and how a future split shows | Pending |
+| [SU-BR-052](organizations.md#su-br-052), [SU-BR-054](academies.md#su-br-054) | Organization and Academy profile fields, not decided | Not built | Define the minimum fields of each profile and which ones are public | Pending |
+| [SU-BR-071](accounts-and-access.md#su-br-071) | Beta privacy policy and terms, not approved | No privacy or terms page in the web app | Approve the policy wording, and decide whether the Beta needs Terms of Use and how the data limit applies to profile, reservation, and manual payment tests | Pending |
+| Proposed: match metrics | Open matches, not decided | Not built | Decide the match metrics, how long they are kept, and whether player suggestions are measured | Pending |
+| [SU-BR-067](accounts-and-access.md#su-br-067) | Web app `src/features/auth/sign-in` | The sign-in page opens the requested page when there is one; a magic link opens the home page; no last active context, context choice, or no-context page | One order of destinations for every sign-in method | 2026-12-21: approved; the web app follows the rule |
+| [SU-BR-073](player-profile.md#su-br-073), [SU-BR-074](player-profile.md#su-br-074) | Web app, Player area | The Player area does not check the profile; the onboarding exists only as a prototype | An incomplete profile leads to the onboarding | 2026-12-21: approved; the web app follows the rule |

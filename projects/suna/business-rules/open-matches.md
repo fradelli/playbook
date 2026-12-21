@@ -74,6 +74,23 @@ How a player creates, shares, fills, and completes a match that others can join.
 | Reservation expires | A match linked to a `pending_payment` reservation | The reservation expires before play | The match is `canceled` and records the expiration as the cause |
 | Match canceled | A match linked to a `confirmed` reservation | The creator cancels the match | The reservation stays `confirmed` |
 
+<a id="su-br-079"></a>
+
+### SU-BR-079 · A match shows the state of its reservation
+
+- **Status:** Approved
+- **Rule:** A reservation-linked match shows whether its reservation is pending payment or confirmed.
+- **Trigger:** Someone opens a reservation-linked match, or the reservation changes status.
+- **Preconditions:** The match is linked to a reservation.
+- **Result:** The match shows the current state of the reservation.
+- **Exceptions:** A canceled or expired reservation cancels the match ([SU-BR-032](#su-br-032)).
+- **Decision:** 2026-12-21, owner, PB-E00-T03.
+
+| Case | Given | When | Then |
+| --- | --- | --- | --- |
+| Pending | A match linked to a `pending_payment` reservation | A participant opens the match | It shows that the reservation is pending payment |
+| Confirmed | The same match | The Organization confirms the reservation | The match shows the reservation as confirmed |
+
 ## Lifecycle and capacity
 
 <a id="su-br-033"></a>
@@ -268,6 +285,23 @@ How a player creates, shares, fills, and completes a match that others can join.
 | --- | --- | --- | --- |
 | Before | A match before its cutoff | A participant leaves | The participant is `left` |
 | After | A match past its cutoff | A participant leaves | Leaving is refused |
+
+<a id="su-br-078"></a>
+
+### SU-BR-078 · Only the creator removes a participant
+
+- **Status:** Approved
+- **Rule:** Only the creator removes another participant from a match.
+- **Trigger:** Someone removes a participant.
+- **Preconditions:** The match is before its cutoff ([SU-BR-043](#su-br-043)).
+- **Result:** The removed participant frees the spot and stays in the match history.
+- **Exceptions:** A participant other than the creator can leave by themselves before the cutoff.
+- **Decision:** 2026-12-21, owner, PB-E00-T03.
+
+| Case | Given | When | Then |
+| --- | --- | --- | --- |
+| Creator | A `full` match | The creator removes a confirmed participant | The spot is free and the match is `open` |
+| Not the creator | A match with two confirmed participants | One tries to remove the other | The action is forbidden |
 
 ## Completion and suggestions
 
