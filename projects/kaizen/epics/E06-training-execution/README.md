@@ -39,6 +39,7 @@ The day's workout, preparation, mobility, or rest can be viewed and recorded in 
 | KZ-E06-T32 | KZ-E06-T29 | "⋯" menus to delete workouts and plans, link warm-ups, and activate plans |
 | KZ-E06-T33 | KZ-E06-T29 | Workout screen and history follow the per-set prescription |
 | KZ-E06-T34 | KZ-E06-T29, KZ-E06-T31 | Training plans read only from the database |
+| KZ-E06-T36 | — | Corrections of completed workouts keep every change, and activities can start at midnight |
 
 Tasks KZ-E06-T06 to KZ-E06-T22 are a complementary round. None starts
 automatically or expands the KZ-E06-T05 gate without new prioritization. When
