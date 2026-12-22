@@ -13,7 +13,7 @@ Read [CLAUDE.md](../../CLAUDE.md) first, then [ACTIVE.md](ACTIVE.md).
 | ID | Status | Epic | Outcome |
 | --- | --- | --- | --- |
 | PB-E00 | DONE | [Repository foundation](epics/E00-repository-foundation/README.md) | The former Suna docs repository works as the shared playbook |
-| PB-E01 | IN_PROGRESS | [Project migration](epics/E01-project-migration/README.md) | Design system, Kaizen, and Suna roadmaps live here |
+| PB-E01 | DONE | [Project migration](epics/E01-project-migration/README.md) | Design system, Kaizen, and Suna roadmaps live here |
 | PB-E02 | IN_PROGRESS | [Shared standards](epics/E02-shared-standards/README.md) | Architecture and organization rules shared across projects |
 | PB-E03 | IN_PROGRESS | [Roadmap viewer](epics/E03-roadmap-viewer/README.md) | The interactive viewer reads every project from this repository, carries the Fradelli logo, and maps each project by area and phase |
 | PB-E04 | DONE | [Task priority](epics/E04-task-priority/README.md) | Every open task has a priority, validated by the check and shown in the viewer |

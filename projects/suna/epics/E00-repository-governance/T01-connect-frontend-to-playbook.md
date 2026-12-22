@@ -43,13 +43,13 @@ Claude and Codex find the playbook from the Suna frontend repository and deliver
 
 ## Subtasks
 
-- [ ] Create `CLAUDE.md` and `AGENTS.md`.
-- [ ] Accept `claude/SU-E00-T00-description` and `codex/SU-E00-T00-description` branches, and `[SU-E00-T00] type(scope): summary` titles.
-- [ ] Replace the `Primary Jira` check with a `Task` line that matches the title ID.
-- [ ] Keep the promotion and dependency security checks with `SU-` IDs.
-- [ ] Update the templates, the delivery documents, and `README.md`.
-- [ ] Remove `.codex/skills/jira-pr-commit-writer`, and move `.codex/skills/sandicts-frontend-project-context` to `.agents/skills/`.
-- [ ] Replace references to `fradelli/sandicts-docs` files that no longer exist.
+- [x] Create `CLAUDE.md` and `AGENTS.md`.
+- [x] Accept `claude/SU-E00-T00-description` and `codex/SU-E00-T00-description` branches, and `[SU-E00-T00] type(scope): summary` titles.
+- [x] Replace the `Primary Jira` check with a `Task` line that matches the title ID.
+- [x] Keep the promotion and dependency security checks with `SU-` IDs.
+- [x] Update the templates, the delivery documents, and `README.md`.
+- [x] Remove `.codex/skills/jira-pr-commit-writer`, and move `.codex/skills/sandicts-frontend-project-context` to `.agents/skills/`.
+- [x] Replace references to `fradelli/sandicts-docs` files that no longer exist.
 
 ## Validation
 
@@ -60,10 +60,10 @@ Claude and Codex find the playbook from the Suna frontend repository and deliver
 
 ## Acceptance criteria
 
-- [ ] `AGENTS.md` and `CLAUDE.md` lead to the playbook.
-- [ ] Governance accepts `claude/SU-E00-T01-x` and `codex/SU-E00-T01-x` with a `[SU-E00-T01]` title.
-- [ ] Governance rejects `codex/KAN-1-x`, `feature/SU-E00-T01-x`, and a `Task` line that differs from the title.
-- [ ] No current instruction sends work to Jira.
+- [x] `AGENTS.md` and `CLAUDE.md` lead to the playbook.
+- [x] Governance accepts `claude/SU-E00-T01-x` and `codex/SU-E00-T01-x` with a `[SU-E00-T01]` title.
+- [x] Governance rejects `codex/KAN-1-x`, `feature/SU-E00-T01-x`, and a `Task` line that differs from the title.
+- [x] No current instruction sends work to Jira.
 
 ## Out of scope
 
@@ -72,4 +72,9 @@ Claude and Codex find the playbook from the Suna frontend repository and deliver
 
 ## Result
 
-Not started.
+Done on 2026-12-22.
+
+- https://github.com/fradelli/nextjs-suna-app/pull/90 (`1c83ca7`): `CLAUDE.md`, `AGENTS.md`, Governance with `SU-` IDs, templates, delivery documents, and `.agents/skills/`.
+- The same pull request remediated 30 dependency advisories, as the owner decided. The required audit blocked every pull request, and a separate `SU-` fix needed the new Governance rule.
+- Evidence: the Governance script gave the expected result in 19 accepted and rejected cases, and the search for current Jira rules finds nothing. Lint, types, 277 tests, contract, build, and audit passed locally and in CI.
+- Follow-up: remove the `glob` and `minimatch` overrides when the upstream ranges select patched versions.

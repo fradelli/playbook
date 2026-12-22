@@ -8,6 +8,7 @@
 
 ## Resumption and parallel work
 
+- 2026-12-22: PB-E01 is done; SU-E00-T01 merged ([PR #90](https://github.com/fradelli/nextjs-suna-app/pull/90), `1c83ca7`) and points the Suna frontend to the playbook.
 - 2026-12-22: PB-E01-T03 done (PRs #133 and #136, `9942d3d`); `projects/suna/` holds epics SU-E04 to SU-E15. Every PB-E01 task is done; the epic stays open until SU-E00-T01 points the Suna frontend to the playbook.
 - 2026-12-21: PB-E01-T03 promoted by the owner and started on Claude on `claude/PB-E01-T03-create-suna-roadmap`; PB-E01 moves to IN_PROGRESS.
 - 2026-12-21: PB-E00-T03 done (PR #123, `1cf5a24`); 79 approved Suna rules live in `projects/suna/business-rules/`, and PB-E00 is done. SU-E00-T06 still waits for SU-E00-T01.

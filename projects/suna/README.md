@@ -37,7 +37,7 @@ Stack of the API: [the C# decision](../../docs/decisions/suna-csharp-api.md).
 
 | ID | Status | Priority | Task | Depends on |
 | --- | --- | --- | --- | --- |
-| SU-E00-T01 | IN_PROGRESS | P1 | [Connect the Suna frontend to the playbook](epics/E00-repository-governance/T01-connect-frontend-to-playbook.md) | PB-E02-T08 |
+| SU-E00-T01 | DONE | — | [Connect the Suna frontend to the playbook](epics/E00-repository-governance/T01-connect-frontend-to-playbook.md) | PB-E02-T08 |
 | SU-E00-T02 | CANCELLED | — | [Connect the Suna API to the playbook](epics/E00-repository-governance/T02-connect-api-to-playbook.md) | PB-E02-T08 |
 | SU-E00-T03 | PLANNED | P1 | [Add the pre-commit code gate](epics/E00-repository-governance/T03-add-pre-commit-gate.md) | SU-E00-T01 |
 | SU-E00-T04 | PLANNED | P2 | [Add the repository map and the delivery entry points](epics/E00-repository-governance/T04-add-repository-map-and-delivery-entry-points.md) | PB-E05-T10, SU-E00-T01 |

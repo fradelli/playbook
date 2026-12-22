@@ -28,6 +28,6 @@ Status lives only in the project `README.md`.
 
 ## Closing criteria
 
-- [ ] Every required task is `DONE`.
-- [ ] Each project repository points agents to this playbook.
-- [ ] The next eligible epic is identified.
+- [x] Every required task is `DONE`.
+- [x] Each project repository points agents to this playbook.
+- [x] The next eligible epic is identified: PB-E02.

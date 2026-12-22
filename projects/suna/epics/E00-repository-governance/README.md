@@ -41,4 +41,4 @@ Status lives only in the project `README.md`.
 ## Closing criteria
 
 - [ ] Every task that is not `CANCELLED` is `DONE`.
-- [ ] A `claude/SU-` or `codex/SU-` pull request passes Governance in the frontend.
+- [x] A `claude/SU-` or `codex/SU-` pull request passes Governance in the frontend.
