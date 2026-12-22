@@ -7,12 +7,11 @@ canonical: docs/product/sandicts-open-match-implementation-roadmap.md
 related:
   - docs/product/sandicts-open-match-model.md
   - docs/product/sandicts-mvp-functional-spec.md
-  - docs/product/sandicts-jira-planning-workflow.md
   - projects/suna/business-rules/README.md
-scope: product, delivery, roadmap, open-matches, backend, frontend, e2e, jira
+scope: product, delivery, roadmap, open-matches, backend, frontend, e2e
 read-when:
   - planning or implementing the Open Matches epic
-  - splitting open-match work into Jira issues
+  - splitting open-match work into tasks
   - sequencing backend, frontend, and E2E delivery
 do-not-read-when:
   - deciding product rules without reading the open-match model first
@@ -26,44 +25,7 @@ do-not-read-when:
 This plan translates `docs/product/sandicts-open-match-model.md` into vertical,
 testable delivery increments. It does not replace the domain rules.
 
-Jira audit date: 2026-08-08.
-
-The initial audit was read-only. After explicit approval on 2026-08-08, the
-existing Epic and share task were aligned and the missing child Stories were
-created.
-
-## Current Jira Alignment
-
-Current items:
-
-- `KAN-54` - `[MVP] Open Matches` Epic, updated with the canonical scope,
-  success criteria, delivery increments, exclusions, and open decisions
-- `KAN-151` - `[Open Matches] Build core match model and creation/discovery
-  flow`, required Story
-- `KAN-152` - `[Open Matches] Implement participation, approval, guests, and
-  waitlist`, required Story
-- `KAN-127` - `[Open Matches] Add shareable match links and social previews`,
-  retained and aligned Task
-- `KAN-153` - `[Open Matches] Synchronize reservations and operational
-  updates`, required Story
-- `KAN-154` - `[Open Matches] Complete matches and enable rebook or rematch`,
-  required Story
-- `KAN-155` - `[Open Matches] Suggest compatible players with deterministic
-  rules`, optional Low-priority Story after core validation
-
-Delivery dependency links:
-
-- `KAN-151` blocks `KAN-152`
-- `KAN-152` blocks `KAN-127` and `KAN-153`
-- `KAN-127` and `KAN-153` block `KAN-154`
-- `KAN-154` blocks optional `KAN-155`
-
-All children remain in `A fazer`. Required Stories and `KAN-127` have Medium
-priority; optional `KAN-155` has Low priority.
-
-Each item is a vertical outcome with backend contract, frontend states, and
-integrated validation. Add backend/frontend/E2E subtasks only when separate
-ownership or scheduling makes them useful.
+[SU-E14](../../projects/suna/epics/E14-open-matches/README.md) uses these increments to create its tasks.
 
 ## Decision Gate
 

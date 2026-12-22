@@ -51,4 +51,4 @@ The API README links to the live Suna business rules and pins the revision the A
 
 ## Result
 
-Not started.
+Cancelled. The C# API replaces the NestJS API (owner decision, 2026-12-15); SU-E04-T06 links the C# API to the business rules.

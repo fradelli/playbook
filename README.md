@@ -18,7 +18,7 @@ Rules for working here: [CLAUDE.md](CLAUDE.md).
 | --- | --- | --- | --- | --- | --- |
 | `DS-` | Design system | `fradelli/design-system` | Component library | [Index](projects/design-system/README.md) | [Active](projects/design-system/ACTIVE.md) |
 | `KZ-` | Kaizen | `fradelli/nextjs-kaizen-app` | Next.js full-stack | [Index](projects/kaizen/README.md) | [Active](projects/kaizen/ACTIVE.md) |
-| `SU-` | Suna | `fradelli/nextjs-suna-app`, `fradelli/nestjs-suna-api` | Next.js + NestJS API | [Index](projects/suna/README.md) | [Active](projects/suna/ACTIVE.md) |
+| `SU-` | Suna | `fradelli/nextjs-suna-app`, `fradelli/dotnet-suna-api` (planned), `fradelli/nestjs-suna-api` (until replaced) | Next.js + C# API | [Index](projects/suna/README.md) | [Active](projects/suna/ACTIVE.md) |
 | `PB-` | Playbook | `fradelli/playbook` | Documentation | [Index](projects/playbook/README.md) | [Active](projects/playbook/ACTIVE.md) |
 | `PF-` | Portfolio | `developerlucaslima/dev-lucas-lima-web` | Next.js front end | [Index](projects/portfolio/README.md) | [Active](projects/portfolio/ACTIVE.md) |
 

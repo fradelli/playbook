@@ -1,5 +1,7 @@
 # Suna sports catalog: migration proposal
 
+> Superseded on 2026-12-15 by [the C# decision](../decisions/suna-csharp-api.md). Coexistence, canary, and route rollback no longer apply. The parity cases stay as test reference for [SU-E04-T02](../../projects/suna/epics/E04-csharp-api/T02-serve-sports-catalog.md).
+
 Date: 2026-12-10. Skill applied: [plan-backend-migration](../agents/workflows/plan-backend-migration.md). Source: [feature map and pinned evidence](suna-sports-feature-map.md). Status: reviewable proposal; implementation and cutover have not started.
 
 ## Decisions and recommendation

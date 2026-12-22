@@ -71,4 +71,4 @@ Claude and Codex find the playbook from the Suna API repository and deliver `SU-
 
 ## Result
 
-Not started.
+Cancelled. The C# API replaces the NestJS API (owner decision, 2026-12-15); SU-E04-T01 connects the C# API to the playbook.

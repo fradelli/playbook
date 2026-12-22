@@ -7,7 +7,7 @@ Suna answers at its own domain, with TLS, on Vercel.
 ## Decisions
 
 - 2026-12-10, owner: Vercel hosts Suna for now. A VPS or AWS may replace it later.
-- 2026-12-10, owner: Suna is the first Fradelli product to migrate to a C# API. That migration has no task yet.
+- 2026-12-10, owner: Suna is the first Fradelli product to migrate to a C# API. [SU-E04](../E04-csharp-api/README.md) holds that migration.
 
 ## Scope
 
@@ -15,8 +15,7 @@ Suna answers at its own domain, with TLS, on Vercel.
 
 ## Out of scope
 
-- The hosting of the Suna API.
-- The C# migration.
+- The C# API and its hosting: [SU-E04](../E04-csharp-api/README.md).
 - The Kaizen domain: [KZ-E17-T02](../../../kaizen/epics/E17-google-sign-in-and-hosting/T02-connect-kaizen-domain.md).
 
 ## Order

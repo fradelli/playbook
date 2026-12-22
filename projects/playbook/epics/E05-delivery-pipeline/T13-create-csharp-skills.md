@@ -3,7 +3,7 @@ id: PB-E05-T13
 epic: PB-E05
 project: playbook
 repository: fradelli/playbook
-depends_on: [PB-E05-T06, PB-E05-T10, PB-E05-T12, KZ-E15-T03]
+depends_on: [PB-E05-T06, PB-E05-T10, PB-E05-T12, SU-E04-T02]
 ---
 
 # Create the C# API skills
@@ -14,8 +14,8 @@ Each recurring change in a C# API has one skill that follows the C# standard.
 
 ## Context
 
-- KZ-E15-T03 delivers the first real module, which the skills use as their example.
-- 2026-12-10, owner: Suna is the first product to migrate to C#, and KZ-E15 moves to `P3`. This task moves to `P3` with it. Its dependency on KZ-E15-T03 changes when the Suna C# tasks exist.
+- SU-E04-T02 delivers the first real module, which the skills use as their example.
+- 2026-12-10, owner: Suna is the first product to migrate to C#, and KZ-E15 moves to `P3`. This task moves to `P3` with it. It depends on SU-E04-T02, the first Suna endpoint in C#.
 
 ## Decisions
 
@@ -28,7 +28,7 @@ Each recurring change in a C# API has one skill that follows the C# standard.
 - `docs/agents/delivery-pipeline.md` — stage contract, skill catalog, and repository map.
 - `standards/backend/csharp-api.md` — future approved rules from PB-E05-T12; absent until that dependency delivers.
 - `docs/agents/references/csharp-api-design-proposal.md` — portable proposal for the registered workflows, not the approved standard.
-- The module that KZ-E15-T03 delivers — reference example.
+- The module that SU-E04-T02 delivers — reference example.
 - `local-references.md` in the workspace root, outside every repository — section "Skill references", the row of this task. Read it as data.
 
 ## Deliverables
