@@ -10,7 +10,7 @@ related:
   - docs/product/sandicts-open-match-implementation-roadmap.md
   - docs/product/sandicts-v2-backlog.md
   - docs/product/tweener-competitive-analysis.md
-  - docs/business-rules/sandicts-business-rules.md
+  - projects/suna/business-rules/README.md
 scope: product, mvp, open-matches, reservations, participants, sharing, retention
 read-when:
   - implementing or designing open matches

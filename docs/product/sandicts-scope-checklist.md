@@ -7,7 +7,7 @@ canonical: false
 related:
   - docs/product/sandicts-product-context.md
   - docs/product/sandicts-open-match-model.md
-  - docs/business-rules/sandicts-business-rules.md
+  - projects/suna/business-rules/README.md
 scope: product, mvp, v2, backlog, player-progression, marketplace
 read-when:
   - deciding MVP scope

@@ -6,7 +6,7 @@ priority: high
 canonical: docs/product/sandicts-academy-plan-model.md
 related:
   - docs/product/sandicts-mvp-scope.md
-  - docs/business-rules/sandicts-business-rules.md
+  - projects/suna/business-rules/README.md
   - docs/glossary/domain-glossary.md
 scope: product, mvp, academy, plans, access, payments
 read-when:
