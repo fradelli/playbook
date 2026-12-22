@@ -22,4 +22,5 @@ The portfolio is the public personal site in `developerlucaslima/dev-lucas-lima-
 | ID | Status | Priority | Task | Depends on |
 | --- | --- | --- | --- | --- |
 | PF-E00-T01 | READY | P1 | [Adopt the Kaizen visual language and `@fradelli/ui` 0.9.0](epics/E00-fradelli-alignment/T01-adopt-kaizen-visual-language.md) | — |
+| PF-E00-T02 | READY | P1 | [Organize the portfolio structure and page semantics](epics/E00-fradelli-alignment/T02-organize-structure-and-semantics.md) | — |
 | PF-E01-T01 | PLANNED | P2 | [Update the current project from Porto GO to Azul](epics/E01-professional-content/T01-update-current-project-to-azul.md) | PF-E00-T01 |
