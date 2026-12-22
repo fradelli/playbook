@@ -44,6 +44,7 @@ Application code aligned with the target architecture, with boundaries, validati
 | [KZ-E12-T22](T22-close-layer-validator-gaps.md) | KZ-E00-T27, PB-E05-T03, PB-E05-T05, PB-E05-T06, PB-E05-T07, PB-E05-T08 | The layer check rejects every import the architecture forbids |
 | [KZ-E12-T23](T23-remediate-semver-advisory.md) | — | The dependency audit passes on `developer` without the semver 6.3.1 advisory |
 | [KZ-E12-T24](T24-remediate-vite-advisory.md) | — | The dependency audit passes on `developer` without the vite 8.2.4 advisory |
+| [KZ-E12-T27](T27-remediate-mysql2-advisory.md) | — | The dependency audit passes on `developer` without the mysql2 3.24.4 advisory |
 
 Status lives only in the project `README.md`.
 
