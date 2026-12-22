@@ -3,7 +3,7 @@ id: DS-E02-T13
 epic: DS-E02
 project: design-system
 repository: fradelli/design-system
-depends_on: []
+depends_on: [DS-E02-T20]
 ---
 
 # Collect design system improvements found by the roadmap viewer
@@ -18,16 +18,23 @@ Gather in one place the design system improvements that the roadmap viewer revea
 - PB-E03-T15 turned the Blocked status lilac across the viewer. `StatusBadge` in `@fradelli/ui@0.9.0` has no lilac tone, so the viewer paints the neutral tone with the lilac primitive tokens as an exception.
 - The maintainer adds items to this task as the viewer finds new gaps.
 - First item: a lilac tone in `StatusBadge`, and in `Badge` if it fits the variant set, built from the existing lilac tokens (`--fd-primitive-color-lilac-100` to `-600`) with the same structure as the other tones: subtle background, border, foreground text, and AA contrast.
-- Candidates found on 2026-12-03, not decided:
+- Candidates found on 2026-12-03; `Decisions` holds the answer to each one:
   - a rose `StatusBadge` tone for the Cancelled status;
   - an orange or "urgent" `Badge` variant for the P0 priority, which uses `destructive` today;
   - a description or help slot in page and section headers, which the viewer builds today with its own `InfoTip` from `Tooltip` and `Button`.
-- Candidate found on 2026-12-08 by PB-E03-T19, not decided: a glass surface option on `Tooltip`, popup and arrow. The viewer approved `--fd-color-surface` at 50% with a 4 px blur and the glass border and shadow, solid for reduced transparency. The current glass token, 80% with 12 px, looks solid over a card of the same surface color.
+- Candidate found on 2026-12-08 by PB-E03-T19: a glass surface option on `Tooltip`, popup and arrow. The viewer approved `--fd-color-surface` at 50% with a 4 px blur and the glass border and shadow, solid for reduced transparency. The current glass token, 80% with 12 px, looks solid over a card of the same surface color.
 
 ## Decisions
 
 - 2026-12-03, maintainer: create this task from PB-E03-T15, with the lilac `StatusBadge` tone as its first item.
 - 2026-12-03, maintainer: the candidates are not decided; each one needs a maintainer decision before it is built.
+- 2026-12-22, owner: accepted, for one minor pull request after DS-E02-T20:
+  - a `lilac` tone in `StatusBadge` and a `lilac` variant in `Badge`, from the `color.category.lilac` tokens, in the same structure as the other tones;
+  - a `surface` option on `Tooltip`, `solid` (default, unchanged) or `glass`, with the look approved in PB-E03-T19 for popup and arrow, solid when less transparency is asked for;
+  - a help button component, the viewer's `InfoTip`: an accessible name required as a prop, the text linked by `aria-describedby`, wrapping text, and the glass surface;
+  - a document typography component, the viewer's `.prose-roadmap`: scoped styles and design system tokens only, without Markdown parsing or a new dependency.
+- 2026-12-22, owner: this approval is the recorded justification for admitting a component with one consumer.
+- Open, not decided: the rose `StatusBadge` tone for Cancelled, and the "urgent" `Badge` variant for P0.
 
 ## Inputs
 
@@ -37,19 +44,25 @@ Gather in one place the design system improvements that the roadmap viewer revea
 - `src/stories/components/status-badge` and `src/stories/components/badge` — the stories.
 - `docs/governance/component-consistency-validation.md` and `docs/governance/versioning-and-releases.md` — the rules for a new tone and for the release.
 - `fradelli/playbook: projects/playbook/epics/E03-roadmap-viewer/T15-align-viewer-visual-details.md` — the component table with the lilac exception.
-- `fradelli/playbook: viewer/src/components/pieces.tsx` — `STATUS_BADGE_CLASS`, the classes the viewer paints today.
+- `fradelli/playbook: viewer/src/components/pieces.tsx` — `STATUS_BADGE_CLASS`, `GLASS_TOOLTIP`, and `InfoTip`, which the viewer builds today.
+- `fradelli/playbook: viewer/src/styles.css` — "Prose of documents".
+- `docs/governance/component-admission.md` — the admission checklist.
+- `src/components/tooltip/index.tsx` — the current `Tooltip`.
 
 ## Deliverables
 
 - The lilac tone in `StatusBadge`, and in `Badge` when it fits, with a story and a test.
-- Each accepted candidate in `src/`, with a story and a test.
+- The `Tooltip` surface option, the help button, and the document typography component in `src/`, each with a story and a test. The two new components have a public export.
 - The decision on each candidate recorded in `Decisions`.
 - A minor Changeset and a published npm version.
 
 ## Subtasks
 
 - [ ] Add the lilac tone to `StatusBadge`, and to `Badge` when it fits.
-- [ ] Ask the maintainer to decide each candidate, and build the accepted ones.
+- [ ] Add the `Tooltip` surface option.
+- [ ] Add the help button component.
+- [ ] Add the document typography component.
+- [ ] Record the maintainer decision on the two open candidates.
 - [ ] Publish the new version and record it in `Result`, so PB-E03-T16 can adopt it.
 
 ## Validation
@@ -61,12 +74,15 @@ Gather in one place the design system improvements that the roadmap viewer revea
 ## Acceptance criteria
 
 - [ ] `StatusBadge` has a lilac tone built only from design system tokens, in the same structure as the other tones.
+- [ ] `Tooltip` has a `solid` or `glass` surface, and glass turns solid under both reduced transparency settings.
+- [ ] The help button and the document typography component have public exports, stories, and tests.
 - [ ] Every candidate has a recorded decision, and every accepted one is published.
 - [ ] A published `@fradelli/ui` version contains the lilac tone.
 
 ## Out of scope
 
 - Changing the roadmap viewer, which belongs to PB-E03-T16.
+- The page header, the project filter, and the map drawing, which stay in the viewer.
 
 ## Result
 

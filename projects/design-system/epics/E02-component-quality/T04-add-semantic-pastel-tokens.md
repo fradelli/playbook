@@ -16,6 +16,10 @@ Make ColorSwatch read only semantic tokens.
 
 ColorSwatch is a documented exception with no shadcn equivalent. Its categorical colors use `--fd-color-category-*`, but the five pastel colors (lilac, sage, peach, sky, rose) point directly to `--fd-primitive-color-*-400`, bypassing the semantic layer.
 
+## Decisions
+
+- 2026-12-22, owner: [DS-E02-T20](T20-complete-category-palette.md) delivers this task in the same pull request, with its minor Changeset instead of a separate patch one.
+
 ## Inputs
 
 - `src/components/color-swatch/index.tsx` — `colors` map.

@@ -17,6 +17,7 @@ Existing components are accessible, consistent, and fully cataloged before and d
 - Improvements found by the roadmap viewer.
 - Token and component gaps found by Kaizen.
 - Primary and focus colors.
+- One complete shade scale for every category color.
 
 ## Out of scope
 
@@ -38,13 +39,14 @@ Existing components are accessible, consistent, and fully cataloged before and d
 | [DS-E02-T10](T10-add-navigation-and-display-recipes.md) | DS-E02-T09 | Tabs, Breadcrumb, Pagination, Avatar, Spinner, and Empty published |
 | [DS-E02-T11](T11-add-distribution-bar.md) | DS-E02-T10 | Distribution bar published |
 | [DS-E02-T12](T12-export-complete-lucide-catalog.md) | — | Every Lucide icon available from the package |
-| [DS-E02-T13](T13-collect-roadmap-viewer-improvements.md) | — | Design system gaps found by the roadmap viewer decided and published, starting with a lilac StatusBadge tone |
+| [DS-E02-T13](T13-collect-roadmap-viewer-improvements.md) | DS-E02-T20 | Design system gaps found by the roadmap viewer decided and published, starting with a lilac StatusBadge tone |
 | [DS-E02-T14](T14-add-font-size-token-below-xs.md) | — | A 10px font size token below `xs` |
 | [DS-E02-T15](T15-add-card-background-surface.md) | — | A Card surface on the page background |
 | [DS-E02-T16](T16-add-opt-in-static-motion.md) | — | Motion turned off by a root attribute |
 | [DS-E02-T17](T17-brighten-filled-button-tones.md) | — | Filled button tones more vivid in the same hues |
 | [DS-E02-T18](T18-add-caption-token-and-interactive-card.md) | — | A caption type token and an interactive Card state |
 | [DS-E02-T19](T19-use-neutral-focus-and-primary.md) | — | Primary and focus ring in the light neutral, with a per-component ring color and a visible Accordion focus |
+| [DS-E02-T20](T20-complete-category-palette.md) | — | Seventeen category colors with the same six shades |
 
 Status lives only in the project `README.md`.
 
