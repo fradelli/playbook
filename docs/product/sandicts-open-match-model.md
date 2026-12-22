@@ -16,7 +16,7 @@ read-when:
   - implementing or designing open matches
   - writing open-match API contracts or user flows
   - deciding whether a match feature belongs in MVP or later
-  - planning open-match Jira work
+  - planning open-match work
 do-not-read-when:
   - changing only technical configuration
   - implementing tournaments without open-match impact
