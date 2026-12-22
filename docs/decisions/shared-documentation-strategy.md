@@ -56,7 +56,7 @@ Shared docs own:
 - business rules
 - domain glossary
 - product decisions
-- Jira roadmap and issue-writing rules
+- the roadmap and the task-writing rules
 - cross-app API behavior expectations
 
 Backend repo owns:

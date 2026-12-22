@@ -12,7 +12,7 @@ scope: product, mvp, academy, plans, access, payments
 read-when:
   - planning or implementing academy plans
   - defining plan validity, usage limits, sales, or expiration
-  - writing Academy plan Jira issues or acceptance criteria
+  - writing Academy plan tasks or acceptance criteria
 do-not-read-when:
   - changing only Organization court reservations
   - implementing V2 player progression

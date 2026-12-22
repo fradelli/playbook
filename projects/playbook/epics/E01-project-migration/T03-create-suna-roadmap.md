@@ -32,7 +32,6 @@ Suna was paused while Kaizen moved ahead. Its planning lived in Jira (`KAN-` key
 
 - [ ] Decide with the owner which open Jira items become `SU-` tasks and which are archived.
 - [ ] Create the first epics and tasks, one repository per task.
-- [ ] Register the tasks that adopt Kaizen's recent standards once PB-E02 publishes them.
 
 ## Validation
 
@@ -43,6 +42,10 @@ Suna was paused while Kaizen moved ahead. Its planning lived in Jira (`KAN-` key
 
 - [ ] Suna has an active task or a recorded next candidate.
 - [ ] No Suna planning instruction points to Jira.
+
+## Out of scope
+
+- The tasks that adopt Kaizen's recent standards, which [PB-E02-T03](../E02-shared-standards/T03-migrate-general-standards.md) registers when it publishes them (owner decision, 2026-12-22).
 
 ## Result
 

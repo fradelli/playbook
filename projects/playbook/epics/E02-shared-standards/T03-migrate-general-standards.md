@@ -17,6 +17,7 @@ Write the general, frontend, and backend rules in `standards/`, in English, from
 - 2026-11-29, maintainer: the classes, targets, layout, and conflict decisions of `standards/INVENTORY.md` are approved. The text of each rule is reviewed in its pull request.
 - 2026-11-29, maintainer: documentation follows the Kaizen form, with folders by type and the three-field header. Historical documents are not rewritten.
 - 2026-11-29, maintainer: versions are exact in every `package.json`.
+- 2026-12-22, owner: this task registers the `SU-` tasks that adopt the Kaizen standards, instead of PB-E01-T03.
 
 ## Inputs
 
@@ -27,7 +28,7 @@ Write the general, frontend, and backend rules in `standards/`, in English, from
 ## Deliverables
 
 - `standards/general/`, `standards/frontend/`, and `standards/backend/` with the migrated rules.
-- `KZ-` and `SU-` tasks to replace local copies with links to the playbook.
+- `KZ-` and `SU-` tasks to replace local copies with links to the playbook, and `SU-` tasks to adopt the standards that came from Kaizen.
 
 ## Subtasks
 
@@ -43,6 +44,7 @@ Write the general, frontend, and backend rules in `standards/`, in English, from
 ## Acceptance criteria
 
 - [ ] No general rule exists only inside a project repository.
+- [ ] Each standard that came from Kaizen and applies to Suna has an `SU-` task that adopts it, or a recorded reason to have none.
 
 ## Result
 

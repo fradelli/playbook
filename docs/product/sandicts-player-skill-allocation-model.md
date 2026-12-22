@@ -12,7 +12,7 @@ scope: product, v2, player-progression, levels, skills
 read-when:
   - planning V2 player progression
   - defining sport levels, skill budgets, or player skill profiles
-  - writing player progression Jira issues or acceptance criteria
+  - writing player progression tasks or acceptance criteria
 do-not-read-when:
   - implementing the MVP simple player level
   - planning academy commercial plans

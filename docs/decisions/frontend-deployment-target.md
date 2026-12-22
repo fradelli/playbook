@@ -182,10 +182,10 @@ The frontend deployment contract is:
 
 Protected branches accept only the forward promotion path
 `developer -> staging -> master`. Every promotion PR records its release type,
-exact source SHA, target environment, Jira scope, and rollback plan. Production
+exact source SHA, target environment, task scope, and rollback plan. Production
 promotion additionally records the stable Preview deployment and validation
 evidence for the same release. Feature, security, and recovery corrections
-enter through a temporary Jira branch targeting `developer`; neither `staging`
+enter through a temporary task branch targeting `developer`; neither `staging`
 nor `master` is patched directly.
 
 Full browser auth is validated locally and on the stable preview after
@@ -208,7 +208,7 @@ promotion to `staging`.
 - revert custom-domain DNS only when its target changed
 - preserve refresh-cookie name and path during emergency rollback
 - never widen CORS to a wildcard as a recovery measure
-- reconcile every emergency rollback with a Jira-tracked revert or fix through
+- reconcile every emergency rollback with a revert or fix tracked by a task through
   `developer -> staging -> master`
 
 ## Follow-Up Decisions

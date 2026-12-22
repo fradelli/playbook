@@ -13,7 +13,7 @@ related:
   - projects/suna/business-rules/README.md
 scope: domain-vocabulary, entity-names, frontend-backend-alignment
 read-when:
-  - naming Sandicts entities, routes, screens, modules, DTOs, or Jira issues
+  - naming Sandicts entities, routes, screens, modules, DTOs, or tasks
   - replacing old Partner terminology
   - deciding whether a concept belongs to Organization, Academy, Player, or Admin App
 do-not-read-when:
@@ -23,7 +23,7 @@ do-not-read-when:
 
 # Sandicts Domain Glossary
 
-Use these names consistently in docs, Jira, backend, frontend, and AI routing.
+Use these names consistently in docs, tasks, backend, frontend, and AI routing.
 
 ## Canonical Entity Names
 

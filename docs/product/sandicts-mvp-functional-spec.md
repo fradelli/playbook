@@ -15,11 +15,11 @@ related:
   - fradelli/reactjs-sandicts-web:docs/frontend/sandicts-mvp-delivery-roadmap.md
   - fradelli/reactjs-sandicts-web:docs/frontend/sandicts-frontend-planning.md
   - fradelli/reactjs-sandicts-web:docs/frontend/discovery/sandicts-mvp-frontend-roadmap-draft.md
-scope: product, mvp, frontend, backend, figma, jira, api-contracts
+scope: product, mvp, frontend, backend, figma, api-contracts
 read-when:
   - definir fluxos de usuario do MVP Sandicts
   - criar telas do MVP no Figma
-  - criar issues de roadmap no Jira para modulos do MVP
+  - criar tarefas de roadmap para modulos do MVP
   - desenhar contratos de API para modulos do MVP
   - planejar fatias verticais de backend e frontend
 do-not-read-when:
@@ -38,7 +38,7 @@ Use este documento como ponte entre:
 - escopo de produto
 - regras de negocio
 - telas no Figma
-- roadmap no Jira
+- roadmap em `projects/suna/`
 - contratos de API do backend
 - implementacao do frontend
 - validacao integrada
@@ -100,7 +100,7 @@ Cada fatia deve definir:
 - rascunho de contrato de API
 - telas e estados do frontend
 - necessidades para Figma
-- issues do Jira
+- tarefas `SU-`
 - gate de integracao
 
 O backend pode andar uma fatia na frente, mas nenhum modulo importante deve ser
@@ -2152,46 +2152,9 @@ Use esta lista para criar as primeiras paginas/frames no Figma.
 - consumo e correcao manual
 - validade, saldo e status de pagamento
 
-## Formato Do Roadmap No Jira
+## Roadmap
 
-Epicos recomendados:
-
-- `[MVP] Authentication and Account Access`
-- `[Frontend] Web App Foundation`
-- `[MVP] Player Profile`
-- `[MVP] Organization and Academy Onboarding`
-- `[MVP] Court Management`
-- `[MVP] Availability`
-- `[MVP] Discovery`
-- `[MVP] Reservations`
-- `[MVP] Manual Payments`
-- `[MVP] Academy Plans`
-- `[MVP] Open Matches`
-- `[MVP] Launch Hardening`
-
-Formato recomendado:
-
-```text
-Epic: [MVP] Reservations
-  Story: [Reservations] Player requests a court reservation
-    Subtask: [Backend] Implement reservation request behavior
-    Subtask: [Frontend] Build reservation request flow
-    Subtask: [E2E] Validate reservation request happy path
-```
-
-Regras:
-
-- criar epicos como ancoras de roadmap
-- criar tarefas detalhadas apenas para o modulo atual e o proximo
-- criar tarefas de decisao, prototipo e documentacao antes de implementar
-  paginas que ainda nao tem formato aprovado
-- manter tarefas de frontend e backend sob a mesma story de produto quando
-  possivel
-- adicionar validacao E2E/integracao para cada gate de modulo
-
-Para o roadmap detalhado de frontend/fullstack, incluindo tarefas de decisao,
-prototipo, documentacao, fundacao, implementacao e validacao, usar
-`fradelli/reactjs-sandicts-web:docs/frontend/sandicts-mvp-delivery-roadmap.md`.
+The [Suna roadmap](../../projects/suna/README.md) holds the epics and tasks.
 
 ## Decisoes Abertas Atuais
 
@@ -2230,7 +2193,7 @@ Usar este documento para uma rodada de planejamento nesta ordem:
 
 1. registrar tarefas de docs para as decisoes ja tomadas e docs nao commitados
 2. revisar decisoes abertas e preencher as necessarias antes do Figma
-3. criar ou ajustar epicos no Jira
+3. criar ou ajustar epicos em `projects/suna/`
 4. detalhar primeiro apenas Auth, Fundacao do Frontend e Perfil do Jogador
 5. criar prototipos/fluxos de Figma para Auth e Perfil do Jogador
 6. implementar integracao de Auth e Perfil do Jogador como primeiras fatias
