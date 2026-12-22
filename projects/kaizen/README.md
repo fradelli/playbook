@@ -201,6 +201,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E12-T22 | PLANNED | P2 | [Close the gaps in the layer boundary validator](epics/E12-code-health/T22-close-layer-validator-gaps.md) | KZ-E00-T27, PB-E05-T03, PB-E05-T05, PB-E05-T06, PB-E05-T07, PB-E05-T08 |
 | KZ-E12-T23 | CANCELLED | — | [Remediate the semver 6.3.1 audit advisory](epics/E12-code-health/T23-remediate-semver-advisory.md) | — |
 | KZ-E12-T24 | DONE | — | [Remediate the vite 8.2.4 audit advisory](epics/E12-code-health/T24-remediate-vite-advisory.md) | — |
+| KZ-E12-T27 | READY | P1 | [Remediate the mysql2 3.24.4 audit advisory](epics/E12-code-health/T27-remediate-mysql2-advisory.md) | — |
 | KZ-E13-T01 | DONE | — | [Remove the background from the Kaizen browser icon](epics/E13-installable-web-app/T01-remove-icon-background.md) | Owner sends the Kaizen icon files with a transparent background |
 | KZ-E13-T02 | DONE | — | [Show an install hint on mobile](epics/E13-installable-web-app/T02-show-install-hint-on-mobile.md) | KZ-E13-T01 |
 | KZ-E14-T01 | DONE | — | [Map every Kaizen area for offline use](epics/E14-progressive-web-app/T01-map-offline-areas.md) | — |
