@@ -44,11 +44,11 @@ Make `primary` and the focus ring use the light neutral instead of yellow, let a
 
 ## Subtasks
 
-- [ ] Change the three tokens and regenerate the CSS.
-- [ ] Read `--fd-ring-color` in the focus ring utility and the shared outline.
-- [ ] Set `--fd-ring-color` on the destructive Button.
-- [ ] Draw the Accordion trigger focus outline inward and assert it in the `Keyboard` story.
-- [ ] Record the ADR, the test, and the Changeset.
+- [x] Change the three tokens and regenerate the CSS.
+- [x] Read `--fd-ring-color` in the focus ring utility and the shared outline.
+- [x] Set `--fd-ring-color` on the destructive Button.
+- [x] Draw the Accordion trigger focus outline inward and assert it in the `Keyboard` story.
+- [x] Record the ADR, the test, and the Changeset.
 
 ## Validation
 
@@ -58,11 +58,11 @@ Make `primary` and the focus ring use the light neutral instead of yellow, let a
 
 ## Acceptance criteria
 
-- [ ] `color.primary`, `color.focusRing`, and `focus.color` resolve to `neutral.50` on `main`.
-- [ ] The focus ring utility and the shared outline use `--fd-ring-color` when set and the neutral otherwise.
-- [ ] Under keyboard focus, the Accordion trigger has a solid outline with a negative offset, closed and open, in the browser story test.
-- [ ] Yellow stays in the warning status, the yellow category, and the navigation tone.
-- [ ] The pull request carries a minor Changeset that names the visual change.
+- [x] `color.primary`, `color.focusRing`, and `focus.color` resolve to `neutral.50` on `main`.
+- [x] The focus ring utility and the shared outline use `--fd-ring-color` when set and the neutral otherwise.
+- [x] Under keyboard focus, the Accordion trigger has a solid outline with a negative offset, closed and open, in the browser story test.
+- [x] Yellow stays in the warning status, the yellow category, and the navigation tone.
+- [x] The pull request carries a minor Changeset that names the visual change.
 
 ## Out of scope
 
@@ -70,4 +70,9 @@ Make `primary` and the focus ring use the light neutral instead of yellow, let a
 
 ## Result
 
-Not started.
+Done on 2026-12-21: [design system PR #41](https://github.com/fradelli/design-system/pull/41), merged into `main` as `3f2054a`; planning in playbook PR #131 (`7b0ca1f`).
+
+- `color.primary`, `color.focusRing`, and `focus.color` alias `neutral.50`; `tokens:build` reproduced the committed CSS. A unit test asserts the values and the `--fd-ring-color` fallback.
+- The destructive Button sets `--fd-ring-color`; ADR 0008 supersedes the yellow primary role of ADR 0001; minor Changeset included.
+- The Accordion trigger draws its outline inward: in Storybook (Chromium), computed `outline-offset: -2px`, closed and open, with a full ring on screenshots. The `Keyboard` story asserts it.
+- GitHub CI passed `npm run ci` on the pull request and on the merge commit. The Release workflow opened version PR #42, which is not merged.

@@ -33,9 +33,9 @@ ColorSwatch is a documented exception with no shadcn equivalent. Its categorical
 
 ## Subtasks
 
-- [ ] Add the semantic tokens and run `npm run tokens:build`.
-- [ ] Point ColorSwatch to the semantic tokens.
-- [ ] Add a patch Changeset.
+- [x] Add the semantic tokens and run `npm run tokens:build`.
+- [x] Point ColorSwatch to the semantic tokens.
+- [x] Add a patch Changeset.
 
 ## Validation
 
@@ -44,8 +44,8 @@ ColorSwatch is a documented exception with no shadcn equivalent. Its categorical
 
 ## Acceptance criteria
 
-- [ ] No component references a primitive token directly.
+- [x] No component references a primitive token directly.
 
 ## Result
 
-Not started.
+Done on 2026-12-22 by [DS-E02-T20](T20-complete-category-palette.md), in [design system PR #43](https://github.com/fradelli/design-system/pull/43) (`b1b5ed1`). `src/lib/palette.ts`, which ColorSwatch reads, uses only `--fd-color-category-*` tokens, and `src/components` has no `primitive-color` reference. The Changeset is the minor one of DS-E02-T20.

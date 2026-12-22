@@ -39,11 +39,11 @@ Each language of the portfolio has its own indexable URL, and one visitor cannot
 
 ## Subtasks
 
-- [ ] Add the language routes, the redirect from `/`, and the search metadata.
-- [ ] Replace the language buttons with links and remove the Server Action.
-- [ ] Add the request limit with tests and its message on the form.
-- [ ] Remove the three images.
-- [ ] Update `docs/ARCHITECTURE.md` and `CHANGELOG.md`.
+- [x] Add the language routes, the redirect from `/`, and the search metadata.
+- [x] Replace the language buttons with links and remove the Server Action.
+- [x] Add the request limit with tests and its message on the form.
+- [x] Remove the three images.
+- [x] Update `docs/ARCHITECTURE.md` and `CHANGELOG.md`.
 
 ## Validation
 
@@ -53,11 +53,11 @@ Each language of the portfolio has its own indexable URL, and one visitor cannot
 
 ## Acceptance criteria
 
-- [ ] `/en` and `/pt` open directly in their languages, and `/` still works.
-- [ ] Each page names its canonical URL and the other language.
-- [ ] The language selector changes the URL and works with the keyboard.
-- [ ] The fourth message in 10 minutes from one address is rejected with a message in the active language.
-- [ ] The three unused images are gone, and the profile picture still shows.
+- [x] `/en` and `/pt` open directly in their languages, and `/` still works.
+- [x] Each page names its canonical URL and the other language.
+- [x] The language selector changes the URL and works with the keyboard.
+- [x] The fourth message in 10 minutes from one address is rejected with a message in the active language.
+- [x] The three unused images are gone, and the profile picture still shows.
 
 ## Out of scope
 
@@ -66,4 +66,15 @@ Each language of the portfolio has its own indexable URL, and one visitor cannot
 
 ## Result
 
-Not started.
+Merged into `developer` through portfolio PR #31 (`a7c43a4`) on 2026-12-22.
+
+- CI passed: format, lint, types, structure (133 files), 22 tests, and build.
+- Chromium on a production build: `/` redirects by cookie and by browser language, `/en` and `/pt` have the right `lang`, canonical, and `hreflang`, and an unknown path returns 404. The selector works with the keyboard and keeps the scroll position.
+- The fourth message in 10 minutes shows the limit message in Portuguese. The local server has no email key, so no message was sent.
+- The three images are gone, and the profile picture shows.
+
+Open points:
+
+- Portfolio PR #32 (`ecc06a1`) published it on 2026-12-22. `/`, `/en`, `/pt`, `sitemap.xml`, and `robots.txt` answer in production. No contact message was sent there, so delivery and the limit are not proven on Vercel.
+- The count is in memory for each server instance. A Vercel firewall rule would share it.
+- Changing the language clears unsent text in the contact form.

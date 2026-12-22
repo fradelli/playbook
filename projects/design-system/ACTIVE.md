@@ -1,12 +1,17 @@
 # Active task
 
-- **Task:** No task selected
-- **Status:** —
-- **Main input:** —
-- **Next action:** Choose the next design system task; the open ones are P2 or P3 and block no other project.
+- **Task:** [DS-E02-T13](epics/E02-component-quality/T13-collect-roadmap-viewer-improvements.md)
+- **Status:** BLOCKED
+- **Branch:** none; PR #44 is merged
+- **Main input:** `Decisions` and `Result` of the task
+- **Next action:** The maintainer merges version PR #42, which publishes 0.10.0, and decides the rose Cancelled tone and the urgent P0 variant. Then record the version and close the task.
 
 ## Resumption and parallel work
 
+- 2026-12-22: DS-E02-T13 delivered the four accepted items (PR #44, `da7ece1`): lilac badge, glass Tooltip surface, `InfoButton`, and `Prose`. It is BLOCKED on the release and on two open decisions.
+- 2026-12-22: DS-E02-T20 and DS-E02-T04 done (PR #43, `b1b5ed1`; playbook PR #135). Seventeen category colors share six shades; coral, lime, indigo, and magenta have no role yet.
+- 2026-12-21: DS-E02-T19 done (PR #41, `3f2054a`; playbook PR #131). Primary and focus ring use the light neutral; the Accordion focus outline is drawn inward. Version PR #42 waits for the maintainer.
+- 2026-12-21: DS-E00-T14 done (PR #40, `37f11d4`; playbook PR #129). `vite` 8.3.7 and `parse5` 8.1.1 clear the critical and high audit failures; DS-E00-T09 keeps the 12 moderate advisories.
 - 2026-12-03: DS-E00-T12 is READY, because PB-E02-T09 is done.
 - 2026-12-03: DS-E04-T03 done; `0.8.0` was the corrective release (playbook PR #80). KZ-E10-T10 is READY and installs `0.9.0`.
 - 2026-12-02: DS-E01-T07 done (PR #39, `d98a538`). The next public npm release is the first run of the new job.

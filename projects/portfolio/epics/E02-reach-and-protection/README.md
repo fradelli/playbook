@@ -24,5 +24,5 @@ Status lives only in the project `README.md`.
 
 ## Closing criteria
 
-- [ ] Every required task is `DONE`.
-- [ ] The published portfolio answers on `/en` and `/pt`.
+- [x] Every required task is `DONE`.
+- [x] The published portfolio answers on `/en` and `/pt`.

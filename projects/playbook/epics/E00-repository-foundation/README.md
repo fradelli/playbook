@@ -33,6 +33,6 @@ Status lives only in the project `README.md`.
 
 ## Closing criteria
 
-- [ ] Every required task is `DONE`.
-- [ ] Validation and decisions are recorded.
-- [ ] The next eligible epic is identified.
+- [x] Every required task is `DONE`.
+- [x] Validation and decisions are recorded.
+- [x] The next eligible epic is identified: PB-E01, through PB-E01-T03.

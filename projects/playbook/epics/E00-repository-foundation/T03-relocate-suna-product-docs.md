@@ -35,11 +35,11 @@ The approved Suna business rules live in `projects/suna/business-rules/`, with `
 
 ## Subtasks
 
-- [ ] Map each rule of the Sandicts file to a business area and an ID.
-- [ ] Check each rule against the API use cases, their tests, and the frontend contract, and record each gap as a discrepancy.
-- [ ] Ask the owner to approve the rules and decide each discrepancy, and publish only approved behavior.
-- [ ] Write the index and area files, and link the index from the Suna project README.
-- [ ] Replace the old rules file with a pointer and update playbook references with `rg "sandicts-business-rules"`.
+- [x] Map each rule of the Sandicts file to a business area and an ID.
+- [x] Check each rule against the API use cases, their tests, and the frontend contract, and record each gap as a discrepancy.
+- [x] Ask the owner to approve the rules and decide each discrepancy, and publish only approved behavior.
+- [x] Write the index and area files, and link the index from the Suna project README.
+- [x] Replace the old rules file with a pointer and update playbook references with `rg "sandicts-business-rules"`.
 
 ## Validation
 
@@ -49,10 +49,10 @@ The approved Suna business rules live in `projects/suna/business-rules/`, with `
 
 ## Acceptance criteria
 
-- [ ] Every rule of `docs/business-rules/sandicts-business-rules.md` has an `SU-BR-<NNN>` rule under `projects/suna/business-rules/` or a recorded reason for leaving it out.
-- [ ] Every rule has an explicit anchor, a statement, and at least one example.
-- [ ] Every published rule is approved by the owner, and every open discrepancy is listed in `discrepancies.md`.
-- [ ] `docs/business-rules/sandicts-business-rules.md` holds only a pointer to the Suna index.
+- [x] Every rule of `docs/business-rules/sandicts-business-rules.md` has an `SU-BR-<NNN>` rule under `projects/suna/business-rules/` or a recorded reason for leaving it out.
+- [x] Every rule has an explicit anchor, a statement, and at least one example.
+- [x] Every published rule is approved by the owner, and every open discrepancy is listed in `discrepancies.md`.
+- [x] `docs/business-rules/sandicts-business-rules.md` holds only a pointer to the Suna index.
 
 ## Out of scope
 
@@ -62,4 +62,7 @@ The approved Suna business rules live in `projects/suna/business-rules/`, with `
 
 ## Result
 
-Not started.
+- `projects/suna/business-rules/`: index, eight area files with 79 rules (`SU-BR-001` to `SU-BR-079`), and `discrepancies.md`. The owner approved the first 64 on 2026-12-15 and the other 15 on 2026-12-21, after a second read of Jira that included comments.
+- `docs/business-rules/sandicts-business-rules.md` is a pointer, and the `docs/` references point to the index. The pull request maps each section of the old file to its rules or to the reason for leaving it out.
+- Merged in PR #123 (`1cf5a24`). `roadmap:check`, `skill:check`, and `npm test` (207) passed; the 79 anchors and every rule link resolve in the GitHub rendering of `main`.
+- Open point: the decisions marked `Pending` in `discrepancies.md` wait for the owner.

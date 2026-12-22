@@ -27,5 +27,5 @@ Status lives only in the project `README.md`.
 
 ## Closing criteria
 
-- [ ] Every required task is `DONE`.
-- [ ] The published portfolio uses `@fradelli/ui` 0.9.0, IBM Plex Sans, Figtree, and Lucide icons from the package.
+- [x] Every required task is `DONE`.
+- [x] The published portfolio uses `@fradelli/ui` 0.9.0, IBM Plex Sans, Figtree, and Lucide icons from the package.

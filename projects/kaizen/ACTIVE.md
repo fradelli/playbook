@@ -4,7 +4,7 @@
 - **Status:** IN_PROGRESS
 - **Branch:** `claude/KZ-E17-T01-decide-sign-in-and-hosting`
 - **Main input:** `fradelli/nextjs-kaizen-app: docs/decisions/PUBLIC-SINGLE-WORKSPACE-MODE.md`
-- **Next action:** Kaizen PR #118 is merged (`3185d04`). Before finishing, the owner decides whether the criterion "names the production and preview addresses" is met by the layout fixed relative to the unbought domain, or stays open until KZ-E17-T02.
+- **Next action:** Kaizen PR #118 is merged (`3185d04`). The owner bought `appkaizen.com.br` on 2026-12-20, so the layout gives `https://appkaizen.com.br` and `https://preview.appkaizen.com.br`. Before finishing, the owner decides whether that meets the criterion "names the production and preview addresses", or it stays open until KZ-E17-T02 writes the name in the decision.
 
 - **Task:** [KZ-E10-T09](epics/E10-portfolio-visual-alignment/T09-complete-mira-adoption.md) — Complete the adoption of the Mira design system
 - **Status:** IN_PROGRESS
@@ -12,8 +12,17 @@
 - **Main input:** `fradelli/nextjs-kaizen-app: docs/product/telas/guia-de-estilo.md`
 - **Next action:** after KZ-E06-T29 and KZ-E11-T04 merge, promote the deep-imported training components and share the session section; then reconcile the schedule CSS Modules with the Card recipe.
 
+- **Task:** [KZ-E17-T07](epics/E17-google-sign-in-and-hosting/T07-map-account-data.md) — Map which data belongs to each account
+- **Status:** IN_PROGRESS
+- **Branch:** `claude/KZ-E17-T07-map-account-data`
+- **Main input:** `fradelli/nextjs-kaizen-app: docs/plans/accounts/ACCOUNT-DATA-MAP.md` (draft, not pushed)
+- **Next action:** the owner approves or changes the map and decides on the draft tasks kept on the local playbook branch `claude/KZ-E17-T07-plan-account-data-tasks`.
+
 ## Resumption and parallel work
 
+- 2026-12-22: KZ-E12-T27 done (Kaizen PR #130, `dffdc50`; planning in playbook PR #138); the override moves `mysql2` to 3.26.7 and `developer` passes the dependency audit again. Kaizen PRs #127, #128, and #129 pass it too after being updated from `developer`.
+- 2026-12-21: KZ-E17-T07 started on `claude/KZ-E17-T07-map-account-data` from `origin/developer` (`7433cbd`); the documentation and whitespace baseline passed. The map is drafted and waits for the owner.
+- 2026-12-20: the owner bought `appkaizen.com.br` and chose a VPS to host Kaizen, instead of Vercel. The planning change is on `claude/KZ-E17-T02-host-on-vps`.
 - 2026-12-17: KZ-E12-T24 done (Kaizen PR #126, `c7ec74f`); `developer` passes the dependency audit again. KZ-E06-T29 merged (Kaizen PR #124, `7433cbd`); its reduced scope and the four tasks split from it go through a playbook pull request before it is closed.
 - 2026-12-16: KZ-E11-T04 done (Kaizen PR #123, `ee3177f`); KZ-E11 has no READY task left. KZ-E12-T01 done (Kaizen PR #121, `16eb136`); KZ-E12-T21 has no open dependency and stays PLANNED pending owner promotion. KZ-E12-T23 cancelled: Kaizen PR #122 fixed `semver` first, and its PR #125 was closed.
 - 2026-12-14: KZ-E06-T30 done (Kaizen PR #120, `6e72ca3`); its index row was left READY until 2026-12-17.

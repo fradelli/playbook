@@ -38,10 +38,10 @@ Make `npm run audit` pass on `main` again by moving `vite` 8.3.5 and `parse5` 8.
 
 ## Subtasks
 
-- [ ] Reproduce the audit failure from `main` and record the dependency paths of `vite` and `parse5`.
-- [ ] Move the `vite` pin to 8.3.7 and refresh the lockfile.
-- [ ] Refresh only `parse5` in the lockfile.
-- [ ] Run the audit and the repository validation.
+- [x] Reproduce the audit failure from `main` and record the dependency paths of `vite` and `parse5`.
+- [x] Move the `vite` pin to 8.3.7 and refresh the lockfile.
+- [x] Refresh only `parse5` in the lockfile.
+- [x] Run the audit and the repository validation.
 
 ## Validation
 
@@ -51,9 +51,9 @@ Make `npm run audit` pass on `main` again by moving `vite` 8.3.5 and `parse5` 8.
 
 ## Acceptance criteria
 
-- [ ] `package-lock.json` on `main` resolves only `vite` 8.3.7 and only `parse5` 8.1.1 or later.
-- [ ] The CI run of the merge commit on `main` passes, including the audit.
-- [ ] The diff changes only `package.json` and `package-lock.json`.
+- [x] `package-lock.json` on `main` resolves only `vite` 8.3.7 and only `parse5` 8.1.1 or later.
+- [x] The CI run of the merge commit on `main` passes, including the audit.
+- [x] The diff changes only `package.json` and `package-lock.json`.
 
 ## Out of scope
 
@@ -62,4 +62,10 @@ Make `npm run audit` pass on `main` again by moving `vite` 8.3.5 and `parse5` 8.
 
 ## Result
 
-Not started.
+Done on 2026-12-21: [design system PR #40](https://github.com/fradelli/design-system/pull/40), merged into `main` as `37f11d4`; planning in playbook PR #129 (`f2cca8d`).
+
+- `vite` 8.3.5 to 8.3.7 (direct pin), with `rolldown` 1.2.19 and `postcss` 8.5.35, which it requires; `parse5` 8.0.1 to 8.1.1 under `jsdom` by lockfile refresh, with `entities` 9.0.0. No override.
+- On `main` before the change, `npm audit --audit-level=high` reported 1 critical (GHSA-p4f5-76q4-ffq7) and 1 high (GHSA-wp8c-jm64-5g84); after it, 12 moderate and exit code 0.
+- Locally: `npm ci`, audit, `tokens:check`, `icons:check`, `typecheck`, `format:check`, `lint`, `test:unit` (42 files, 129 tests), `storybook:build`, and `build` passed.
+- GitHub CI passed `npm run ci` on the pull request and on the merge commit, including Publish Storybook.
+- No Changeset: development dependencies only. The 12 moderate advisories stay with DS-E00-T09.

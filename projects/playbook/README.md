@@ -12,8 +12,8 @@ Read [CLAUDE.md](../../CLAUDE.md) first, then [ACTIVE.md](ACTIVE.md).
 
 | ID | Status | Epic | Outcome |
 | --- | --- | --- | --- |
-| PB-E00 | IN_PROGRESS | [Repository foundation](epics/E00-repository-foundation/README.md) | The former Suna docs repository works as the shared playbook |
-| PB-E01 | PLANNED | [Project migration](epics/E01-project-migration/README.md) | Design system, Kaizen, and Suna roadmaps live here |
+| PB-E00 | DONE | [Repository foundation](epics/E00-repository-foundation/README.md) | The former Suna docs repository works as the shared playbook |
+| PB-E01 | IN_PROGRESS | [Project migration](epics/E01-project-migration/README.md) | Design system, Kaizen, and Suna roadmaps live here |
 | PB-E02 | IN_PROGRESS | [Shared standards](epics/E02-shared-standards/README.md) | Architecture and organization rules shared across projects |
 | PB-E03 | IN_PROGRESS | [Roadmap viewer](epics/E03-roadmap-viewer/README.md) | The interactive viewer reads every project from this repository, carries the Fradelli logo, and maps each project by area and phase |
 | PB-E04 | DONE | [Task priority](epics/E04-task-priority/README.md) | Every open task has a priority, validated by the check and shown in the viewer |
@@ -25,7 +25,7 @@ Read [CLAUDE.md](../../CLAUDE.md) first, then [ACTIVE.md](ACTIVE.md).
 | --- | --- | --- | --- | --- |
 | PB-E00-T01 | DONE | — | [Create the playbook structure](epics/E00-repository-foundation/T01-create-playbook-structure.md) | — |
 | PB-E00-T02 | DONE | — | [Retire Jira and legacy Sandicts routing](epics/E00-repository-foundation/T02-retire-jira-and-legacy-routing.md) | PB-E00-T01 |
-| PB-E00-T03 | IN_PROGRESS | P1 | [Publish the Suna business rules in the playbook](epics/E00-repository-foundation/T03-relocate-suna-product-docs.md) | PB-E00-T01 |
+| PB-E00-T03 | DONE | — | [Publish the Suna business rules in the playbook](epics/E00-repository-foundation/T03-relocate-suna-product-docs.md) | PB-E00-T01 |
 | PB-E00-T04 | DONE | — | [Create the roadmap check](epics/E00-repository-foundation/T04-create-roadmap-check.md) | PB-E00-T01 |
 | PB-E00-T05 | DONE | — | [Allow parallel tasks per project](epics/E00-repository-foundation/T05-allow-parallel-tasks.md) | PB-E00-T04 |
 | PB-E00-T06 | DONE | — | [Remove the in-progress limit](epics/E00-repository-foundation/T06-remove-in-progress-limit.md) | PB-E00-T05 |
@@ -33,7 +33,7 @@ Read [CLAUDE.md](../../CLAUDE.md) first, then [ACTIVE.md](ACTIVE.md).
 | PB-E00-T08 | DONE | — | [Add the update-roadmap skill](epics/E00-repository-foundation/T08-add-update-roadmap-skill.md) | PB-E00-T04 |
 | PB-E01-T01 | DONE | — | [Import the design system roadmap](epics/E01-project-migration/T01-import-design-system-roadmap.md) | PB-E00-T01 |
 | PB-E01-T02 | DONE | — | [Migrate the Kaizen roadmap](epics/E01-project-migration/T02-migrate-kaizen-roadmap.md) | PB-E00-T01 |
-| PB-E01-T03 | PLANNED | P2 | [Create the Suna roadmap](epics/E01-project-migration/T03-create-suna-roadmap.md) | PB-E00-T03 |
+| PB-E01-T03 | DONE | — | [Create the Suna roadmap](epics/E01-project-migration/T03-create-suna-roadmap.md) | PB-E00-T03 |
 | PB-E01-T04 | DONE | — | [Define how project repositories use the playbook](epics/E01-project-migration/T04-define-repository-integration.md) | PB-E02-T04 |
 | PB-E02-T01 | DONE | — | [Inventory the Kaizen rules](epics/E02-shared-standards/T01-inventory-kaizen-rules.md) | PB-E00-T01 |
 | PB-E02-T02 | IN_PROGRESS | P2 | [Define the stack profiles](epics/E02-shared-standards/T02-define-stack-profiles.md) | PB-E02-T01 |

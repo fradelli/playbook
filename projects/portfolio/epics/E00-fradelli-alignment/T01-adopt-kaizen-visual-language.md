@@ -69,11 +69,11 @@ The portfolio runs on `@fradelli/ui` 0.9.0 from public npm, follows the Kaizen v
 
 ## Acceptance criteria
 
-- [ ] `package.json` pins `@fradelli/ui` to `0.9.0`, and CI installs it from public npm without a token.
-- [ ] No file under `src/` imports `react-icons`, `lucide-react`, `@radix-ui/react-tooltip`, or `sonner`.
-- [ ] Body text renders in IBM Plex Sans and headings in Figtree.
-- [ ] The starry background, the moon and rocket scene, and the content animations run, and stop when the system asks for reduced motion.
-- [ ] `npm run ci` and the playbook `skill:check` for the repository pass.
+- [x] `package.json` pins `@fradelli/ui` to `0.9.0`, and CI installs it from public npm without a token.
+- [x] No file under `src/` imports `react-icons`, `lucide-react`, `@radix-ui/react-tooltip`, or `sonner`.
+- [x] Body text renders in IBM Plex Sans and headings in Figtree.
+- [x] The starry background, the moon and rocket scene, and the content animations run, and stop when the system asks for reduced motion.
+- [x] `npm run ci` and the playbook `skill:check` for the repository pass.
 
 ## Out of scope
 
@@ -82,16 +82,13 @@ The portfolio runs on `@fradelli/ui` 0.9.0 from public npm, follows the Kaizen v
 
 ## Result
 
-Delivered in `developerlucaslima/dev-lucas-lima-web` PR #27 (`a9e4796`), waiting for the owner's merge. The acceptance criteria are checked at Finish.
+Merged into `developer` through portfolio PR #27 (`2c7b784`) and PR #28 (`4b562ed`) on 2026-12-16 and 2026-12-21.
 
-- `@fradelli/ui` 0.9.0 from public npm; no GitHub Packages registry or token in `.npmrc` or the workflows.
-- IBM Plex Sans and Figtree; icons, Textarea, Tooltip, and Toaster from the package; 15 brand logos in `src/components/shared/brand-icon/`, licensed in `docs/DESIGN-SYSTEM-PORTFOLIO.md`.
-- `react-icons`, `lucide-react`, `@radix-ui/react-tooltip`, and `sonner` removed; glass surfaces replaced with package tokens.
-- `CLAUDE.md`, English `AGENTS.md`, native Fradelli agents, repository map, and `CHANGELOG.md`; `skill:check` passed.
-- `npm run ci` passed: format, lint, types, structure, 19 tests, and build. Chromium: no horizontal scroll at 320, 390, 768, and 1440 px; fonts, stars, tooltip, PT, form validation, and the moon and rocket scene checked.
+- `@fradelli/ui` 0.9.0 from public npm without a token; CI passed on both pull requests.
+- IBM Plex Sans and Figtree; icons, Textarea, and Toaster from the package; 15 brand logos in `src/components/shared/brand-icon/`.
+- PR #28 closed the style gaps left by PR #27: solid cards, package titles, links, and details, and the arrow cursor.
+- Chromium, PT and EN at 320, 390, 768, and 1440 px: no horizontal scroll. The success and error toasts show, and every animation stops with reduced motion.
+- `npm audit --omit=dev` reports 0 vulnerabilities after the `next`, `zod`, and `semver` updates.
+- `skill:check` passed for the repository.
 
-Open points:
-
-- The success and error toasts and the reduced-motion preference were not checked in a browser.
-- `npm audit` reports `next` (critical), `zod` (high), and `semver` (moderate), with the same versions as `developer`.
-- Owner decisions: translating `docs/PLANO-*.md` to English, and moving the local clone into `fradelli/`.
+Production changes when the owner merges portfolio PR #30. Translating `docs/PLANO-*.md` and moving the local clone into `fradelli/` remain owner decisions.

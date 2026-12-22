@@ -37,7 +37,7 @@ Imported on 2026-11-23 by [PB-E01-T01](../playbook/epics/E01-project-migration/T
 | DS-E00-T11 | DONE | — | [Run CI on the version pull request without manual approval](epics/E00-repository-governance/T11-run-ci-on-version-pull-request.md) | — |
 | DS-E00-T12 | READY | P3 | [Add the breaking change checklist to the release review](epics/E00-repository-governance/T12-add-breaking-change-checklist.md) | PB-E02-T09 |
 | DS-E00-T13 | PLANNED | P2 | [Add the repository map and the delivery entry points](epics/E00-repository-governance/T13-add-repository-map-and-delivery-entry-points.md) | PB-E05-T10 |
-| DS-E00-T14 | READY | P1 | [Remediate the vite and parse5 audit advisories](epics/E00-repository-governance/T14-remediate-vite-advisory.md) | — |
+| DS-E00-T14 | DONE | — | [Remediate the vite and parse5 audit advisories](epics/E00-repository-governance/T14-remediate-vite-advisory.md) | — |
 | DS-E01-T01 | DONE | — | [Require the Tailwind CSS peer dependency](epics/E01-package-contract/T01-require-tailwind-peer.md) | — |
 | DS-E01-T02 | READY | P2 | [Derive export lists from one source](epics/E01-package-contract/T02-derive-export-lists-from-one-source.md) | — |
 | DS-E01-T03 | PLANNED | P2 | [Generate the Tailwind theme from tokens](epics/E01-package-contract/T03-generate-theme-from-tokens.md) | DS-E03-T02 |
@@ -48,7 +48,7 @@ Imported on 2026-11-23 by [PB-E01-T01](../playbook/epics/E01-project-migration/T
 | DS-E02-T01 | DONE | — | [Fix the menu shortcut highlight](epics/E02-component-quality/T01-fix-menu-shortcut-highlight.md) | — |
 | DS-E02-T02 | DONE | — | [Require accessible close labels](epics/E02-component-quality/T02-require-accessible-close-labels.md) | — |
 | DS-E02-T03 | READY | P2 | [Resolve the dark variant and CSS layers](epics/E02-component-quality/T03-resolve-dark-variant-and-css-layers.md) | — |
-| DS-E02-T04 | READY | P3 | [Add semantic tokens for pastel colors](epics/E02-component-quality/T04-add-semantic-pastel-tokens.md) | — |
+| DS-E02-T04 | DONE | — | [Add semantic tokens for pastel colors](epics/E02-component-quality/T04-add-semantic-pastel-tokens.md) | — |
 | DS-E02-T05 | READY | P2 | [Complete stories and standardize naming](epics/E02-component-quality/T05-complete-stories-and-naming.md) | — |
 | DS-E02-T06 | PLANNED | P3 | [Evaluate visual regression testing](epics/E02-component-quality/T06-evaluate-visual-regression.md) | DS-E02-T05 |
 | DS-E02-T07 | READY | P2 | [Lint React hooks and JSX accessibility](epics/E02-component-quality/T07-lint-react-hooks-and-accessibility.md) | — |
@@ -57,14 +57,14 @@ Imported on 2026-11-23 by [PB-E01-T01](../playbook/epics/E01-project-migration/T
 | DS-E02-T10 | DONE | — | [Add the Mira navigation and display recipes](epics/E02-component-quality/T10-add-navigation-and-display-recipes.md) | DS-E02-T09 |
 | DS-E02-T11 | DONE | — | [Add a stacked distribution bar](epics/E02-component-quality/T11-add-distribution-bar.md) | DS-E02-T10 |
 | DS-E02-T12 | DONE | — | [Export the complete Lucide catalog](epics/E02-component-quality/T12-export-complete-lucide-catalog.md) | — |
-| DS-E02-T13 | PLANNED | P3 | [Collect design system improvements found by the roadmap viewer](epics/E02-component-quality/T13-collect-roadmap-viewer-improvements.md) | DS-E02-T20 |
+| DS-E02-T13 | BLOCKED | P3 | [Collect design system improvements found by the roadmap viewer](epics/E02-component-quality/T13-collect-roadmap-viewer-improvements.md) | DS-E02-T20 |
 | DS-E02-T14 | READY | P3 | [Add a font size token below `xs`](epics/E02-component-quality/T14-add-font-size-token-below-xs.md) | — |
 | DS-E02-T15 | READY | P3 | [Add a Card surface that uses the page background](epics/E02-component-quality/T15-add-card-background-surface.md) | — |
 | DS-E02-T16 | READY | P3 | [Add an opt-in attribute that turns motion off](epics/E02-component-quality/T16-add-opt-in-static-motion.md) | — |
 | DS-E02-T17 | READY | P2 | [Brighten the filled button tones](epics/E02-component-quality/T17-brighten-filled-button-tones.md) | — |
 | DS-E02-T18 | READY | P3 | [Add a caption type token and an interactive Card state](epics/E02-component-quality/T18-add-caption-token-and-interactive-card.md) | — |
-| DS-E02-T19 | READY | P1 | [Use the light neutral for the primary color and the focus ring](epics/E02-component-quality/T19-use-neutral-focus-and-primary.md) | — |
-| DS-E02-T20 | READY | P1 | [Complete the category palette and add four colors](epics/E02-component-quality/T20-complete-category-palette.md) | — |
+| DS-E02-T19 | DONE | — | [Use the light neutral for the primary color and the focus ring](epics/E02-component-quality/T19-use-neutral-focus-and-primary.md) | — |
+| DS-E02-T20 | DONE | — | [Complete the category palette and add four colors](epics/E02-component-quality/T20-complete-category-palette.md) | — |
 | DS-E03-T01 | READY | P2 | [Record the Mira-only component decision](epics/E03-mira-adoption/T01-record-mira-only-adr.md) | — |
 | DS-E03-T02 | PLANNED | P2 | [Add shadcn token aliases and recipe configuration](epics/E03-mira-adoption/T02-add-shadcn-token-aliases.md) | DS-E03-T01 |
 | DS-E03-T03 | PLANNED | P2 | [Migrate overlays to Base UI Mira](epics/E03-mira-adoption/T03-migrate-overlays-to-mira.md) | DS-E03-T01, DS-E03-T02 |

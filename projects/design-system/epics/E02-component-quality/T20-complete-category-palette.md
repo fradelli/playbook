@@ -51,10 +51,10 @@ Give every design system color the same six shades and add coral, lime, indigo, 
 
 ## Subtasks
 
-- [ ] Complete the primitives and the semantic tokens, and regenerate the CSS.
-- [ ] Add the theme names and the palette names.
-- [ ] Update the story and the tests.
-- [ ] Record the ADR and the Changeset.
+- [x] Complete the primitives and the semantic tokens, and regenerate the CSS.
+- [x] Add the theme names and the palette names.
+- [x] Update the story and the tests.
+- [x] Record the ADR and the Changeset.
 
 ## Validation
 
@@ -65,11 +65,11 @@ Give every design system color the same six shades and add coral, lime, indigo, 
 
 ## Acceptance criteria
 
-- [ ] Each of the 17 colors has the six shades as `--fd-color-category-<name>-<shade>` and as a Tailwind CSS theme name.
-- [ ] Every value published in `0.9.0` for the 13 existing colors and gold is unchanged.
-- [ ] Ink on `solid` and foreground text on `subtle` reach 4.5:1 for every color.
-- [ ] `src/lib/palette.ts` references no primitive token and accepts coral, lime, indigo, and magenta.
-- [ ] No role, status, or control token references a new color.
+- [x] Each of the 17 colors has the six shades as `--fd-color-category-<name>-<shade>` and as a Tailwind CSS theme name.
+- [x] Every value published in `0.9.0` for the 13 existing colors and gold is unchanged.
+- [x] Ink on `solid` and foreground text on `subtle` reach 4.5:1 for every color.
+- [x] `src/lib/palette.ts` references no primitive token and accepts coral, lime, indigo, and magenta.
+- [x] No role, status, or control token references a new color.
 
 ## Out of scope
 
@@ -78,4 +78,10 @@ Give every design system color the same six shades and add coral, lime, indigo, 
 
 ## Result
 
-Not started.
+Done on 2026-12-22: [design system PR #43](https://github.com/fradelli/design-system/pull/43), merged into `main` as `b1b5ed1`; planning in playbook PR #135 (`fb07786`).
+
+- The 17 colors have the six shades in `--fd-color-category-<name>-<shade>` and in the Tailwind CSS theme. The generated CSS only gained lines.
+- `src/lib/palette.ts` reads only semantic tokens and accepts the four new names. ADR 0009 supersedes the eight-color palette.
+- Lowest contrast: ink on `solid` 6.17:1 (indigo); foreground text on `subtle` 12.64:1 (yellow).
+- 135 unit tests and the Foundations stories passed locally; the Colors story has no horizontal scroll at 1280, 390, and 320 px. `npm run ci` passed on the pull request and on `main`.
+- Not released: the Changeset waits in version PR #42. The owner still has to give the new colors a role.

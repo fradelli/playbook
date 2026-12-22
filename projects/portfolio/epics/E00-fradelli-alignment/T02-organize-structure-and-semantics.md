@@ -45,13 +45,13 @@ The portfolio has one-way imports, a semantic page structure, a contact flow tha
 
 ## Subtasks
 
-- [ ] Move the Server Actions and extend `scripts/check-structure.mjs` with a test.
-- [ ] Set the reply-to address, map server field errors, and type the contact copy without a cast.
-- [ ] Create `SectionHeader` and replace the six repeated headings.
-- [ ] Rebuild the page landmarks, the hero tagline, and the skills control.
-- [ ] Keep the stars when only the viewport height changes.
-- [ ] Remove the unused hook, duration helpers, and `revalidate`; import GSAP only from `src/lib/animation/gsap-client.ts`.
-- [ ] Write `docs/ARCHITECTURE.md` and mark the old plan as history.
+- [x] Move the Server Actions and extend `scripts/check-structure.mjs` with a test.
+- [x] Set the reply-to address, map server field errors, and type the contact copy without a cast.
+- [x] Create `SectionHeader` and replace the six repeated headings.
+- [x] Rebuild the page landmarks, the hero tagline, and the skills control.
+- [x] Keep the stars when only the viewport height changes.
+- [x] Remove the unused hook, duration helpers, and `revalidate`; import GSAP only from `src/lib/animation/gsap-client.ts`.
+- [x] Write `docs/ARCHITECTURE.md` and mark the old plan as history.
 
 ## Validation
 
@@ -62,13 +62,13 @@ The portfolio has one-way imports, a semantic page structure, a contact flow tha
 
 ## Acceptance criteria
 
-- [ ] CI fails when a file outside `src/app` imports from `src/app`.
-- [ ] A reply to a contact email goes to the visitor's address.
-- [ ] A field error returned by the server shows on its field in the active language.
-- [ ] The page has one `header`, one `main`, one `footer`, a skip link, and an accessible name on every section.
-- [ ] The keyboard reaches the skills layout through one control instead of ten.
-- [ ] The stars keep their positions when only the viewport height changes.
-- [ ] The starry background, the moon and rocket scene, the profile picture, and the content animations still show.
+- [x] CI fails when a file outside `src/app` imports from `src/app`.
+- [x] A reply to a contact email goes to the visitor's address.
+- [x] A field error returned by the server shows on its field in the active language.
+- [x] The page has one `header`, one `main`, one `footer`, a skip link, and an accessible name on every section.
+- [x] The keyboard reaches the skills layout through one control instead of ten.
+- [x] The stars keep their positions when only the viewport height changes.
+- [x] The starry background, the moon and rocket scene, the profile picture, and the content animations still show.
 
 ## Out of scope
 
@@ -78,4 +78,13 @@ The portfolio has one-way imports, a semantic page structure, a contact flow tha
 
 ## Result
 
-Not started.
+Merged into `developer` through portfolio PR #29 (`85aa812`) on 2026-12-21.
+
+- CI passed: format, lint, types, structure (126 files), 20 tests, and build. One test proves that an import of `src/app` from a feature is rejected, and another proves the reply-to address.
+- Chromium on the production build, PT and EN at 320, 390, 768, and 1440 px: no horizontal scroll; axe reports no violation; the skip link, the skills control by keyboard, and a click on a badge work.
+- A mocked server field error shows on the email field in Portuguese. The stars keep their positions when only the height changes. The profile picture, moon, rocket, and animations show.
+
+Open points:
+
+- No real contact email was sent.
+- The contact form has no request limit, and three unused profile images stay in `public/`. Both wait for the owner.

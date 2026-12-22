@@ -6,14 +6,11 @@
 - **Main input:** `standards/INVENTORY.md`
 - **Next action:** Reconcile the inventory with the Kaizen and Suna architecture sources and draft both stack profiles.
 
-- **Task:** [PB-E00-T03](epics/E00-repository-foundation/T03-relocate-suna-product-docs.md)
-- **Status:** IN_PROGRESS
-- **Branch:** `claude/PB-E00-T03-publish-suna-business-rules`
-- **Main input:** `docs/business-rules/sandicts-business-rules.md`
-- **Next action:** The owner reviews the draft rule inventory and decides each discrepancy; then write the index and area files with only approved rules.
-
 ## Resumption and parallel work
 
+- 2026-12-22: PB-E01-T03 done (PRs #133 and #136, `9942d3d`); `projects/suna/` holds epics SU-E04 to SU-E15. Every PB-E01 task is done; the epic stays open until SU-E00-T01 points the Suna frontend to the playbook.
+- 2026-12-21: PB-E01-T03 promoted by the owner and started on Claude on `claude/PB-E01-T03-create-suna-roadmap`; PB-E01 moves to IN_PROGRESS.
+- 2026-12-21: PB-E00-T03 done (PR #123, `1cf5a24`); 79 approved Suna rules live in `projects/suna/business-rules/`, and PB-E00 is done. SU-E00-T06 still waits for SU-E00-T01.
 - 2026-12-15: PB-E00-T03 started on Claude on `claude/PB-E00-T03-publish-suna-business-rules`; the epic PB-E00 moves from BLOCKED to IN_PROGRESS.
 
 - 2026-12-12: PB-E02-T11 closed after verifying the standard and its index link in [PR #110](https://github.com/fradelli/playbook/pull/110), merged as `a70c604`.
@@ -66,4 +63,3 @@
 - 2026-11-23: PB-E00-T01 created the playbook (PR #15), PB-E01-T01 imported the design system roadmap (PR #16), PB-E00-T04 added `npm run roadmap:check` (PR #17), PB-E00-T02 retired Jira (PR #18), PB-E01-T02 migrated the Kaizen roadmap (PR #19), PB-E02-T04 created the writing standard (PR #21), and PB-E02-T05 applied it to every open task (PR #22).
 - Write every new or edited task following `standards/general/writing.md`; `roadmap:check` rejects open tasks that break its checked rules, and `scripts/writing-baseline.json` is empty.
 - The Kaizen roadmap now lives in `projects/kaizen/`. Make Kaizen roadmap changes here; `roadmap/` in the Kaizen repository stays only until KZ-E00-T17 removes it.
-- PB-E00 is blocked only by PB-E00-T03, which waits for the owner to decide where Suna business and product rules live.

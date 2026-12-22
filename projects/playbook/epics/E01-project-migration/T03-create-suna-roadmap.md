@@ -30,8 +30,8 @@ Suna was paused while Kaizen moved ahead. Its planning lived in Jira (`KAN-` key
 
 ## Subtasks
 
-- [ ] Decide with the owner which open Jira items become `SU-` tasks and which are archived.
-- [ ] Create the first epics and tasks, one repository per task.
+- [x] Decide with the owner which open Jira items become `SU-` tasks and which are archived.
+- [x] Create the first epics and tasks, one repository per task.
 
 ## Validation
 
@@ -40,8 +40,8 @@ Suna was paused while Kaizen moved ahead. Its planning lived in Jira (`KAN-` key
 
 ## Acceptance criteria
 
-- [ ] Suna has an active task or a recorded next candidate.
-- [ ] No Suna planning instruction points to Jira.
+- [x] Suna has an active task or a recorded next candidate.
+- [x] No Suna planning instruction points to Jira.
 
 ## Out of scope
 
@@ -49,4 +49,9 @@ Suna was paused while Kaizen moved ahead. Its planning lived in Jira (`KAN-` key
 
 ## Result
 
-Not started.
+Done on 2026-12-22.
+
+- https://github.com/fradelli/playbook/pull/133 (`1281296`): epics SU-E04 to SU-E15 and 26 tasks, the C# decision record, and the triage of the 108 open Jira issues.
+- https://github.com/fradelli/playbook/pull/136 (`9942d3d`): the last Jira instructions removed from `docs/`.
+- Evidence: `roadmap:check`, `skill:check`, 207 tests, and `git diff --check` passed; CI passed on both pull requests. A search for "Jira" in the Suna planning documents finds only history and the cleanup that SU-E00-T01 does in the frontend.
+- Next Suna candidate: SU-E01-T01, recorded in `projects/suna/ACTIVE.md`.

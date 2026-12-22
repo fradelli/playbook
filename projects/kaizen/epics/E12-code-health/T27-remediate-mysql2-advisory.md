@@ -35,10 +35,10 @@ Make `pnpm audit --audit-level=moderate` pass on `developer` again by moving `my
 
 ## Subtasks
 
-- [ ] Reproduce the audit failure from `developer` and record `pnpm why mysql2`.
-- [ ] Add the override and refresh only the lockfile entries it changes.
-- [ ] Run the audit, the Prisma CLI, and `pnpm run ci`.
-- [ ] After the merge, update the blocked branches from `developer` and rerun their CI.
+- [x] Reproduce the audit failure from `developer` and record `pnpm why mysql2`.
+- [x] Add the override and refresh only the lockfile entries it changes.
+- [x] Run the audit, the Prisma CLI, and `pnpm run ci`.
+- [x] After the merge, update the blocked branches from `developer` and rerun their CI.
 
 ## Validation
 
@@ -49,9 +49,9 @@ Make `pnpm audit --audit-level=moderate` pass on `developer` again by moving `my
 
 ## Acceptance criteria
 
-- [ ] `developer` passes the Dependency audit check.
-- [ ] The diff changes only `pnpm-workspace.yaml`, `pnpm-lock.yaml`, and `CHANGELOG.md`.
-- [ ] Open pull requests pass the Dependency audit check after being updated from `developer`, without carrying the fix.
+- [x] `developer` passes the Dependency audit check.
+- [x] The diff changes only `pnpm-workspace.yaml`, `pnpm-lock.yaml`, and `CHANGELOG.md`.
+- [x] Open pull requests pass the Dependency audit check after being updated from `developer`, without carrying the fix.
 
 ## Out of scope
 
@@ -61,4 +61,8 @@ Make `pnpm audit --audit-level=moderate` pass on `developer` again by moving `my
 
 ## Result
 
-Not started.
+Done on 2026-12-22: [Kaizen PR #130](https://github.com/fradelli/nextjs-kaizen-app/pull/130), squash-merged into `developer` as `dffdc50`; all seven CI checks passed. Planning in playbook PR #138.
+
+- The override `prisma@7.10.1>mysql2` resolves `mysql2` 3.26.7 (and `sql-escaper` 1.10.5, which it requires) instead of 3.24.4; no `package.json` change. 3.26.7 instead of the first patched 3.25.0, because 3.26.2 to 3.26.5 add security fixes.
+- `pnpm install --frozen-lockfile`, `pnpm why mysql2`, `pnpm audit --audit-level=moderate` (one low finding), `prisma migrate deploy`, and the gates of `pnpm run ci` (809 unit and 111 integration tests) passed.
+- Updated from `developer`, Kaizen PRs #127 (`6bff916`), #128 (`0ec4f30`), and #129 (`0ac351c`) pass the Dependency audit check without carrying the fix.
