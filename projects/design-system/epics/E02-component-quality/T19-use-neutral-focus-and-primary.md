@@ -10,11 +10,12 @@ depends_on: []
 
 ## Objective
 
-Make `primary` and the focus ring use the light neutral instead of yellow, and let a component set its own focus ring color.
+Make `primary` and the focus ring use the light neutral instead of yellow, let a component set its own focus ring color, and keep the Accordion focus outline visible.
 
 ## Context
 
 - `0.9.0` maps `color.primary`, `color.focusRing`, and `focus.color` to `primitive.color.yellow.solid`, so the default `Button`, other primary fills, and every focus ring are yellow.
+- The Accordion clips overflow, so the outward shared focus outline of its trigger is hidden when closed and shows only its bottom line when open. This predates the change; the neutral color makes it more visible as a gap.
 - ADR 0001 lists "Primary yellow" as a role. The owner never chose yellow as the main color.
 
 ## Decisions
@@ -23,6 +24,7 @@ Make `primary` and the focus ring use the light neutral instead of yellow, and l
 - 2026-12-20, owner: a component may set its own ring color through `--fd-ring-color`, with the neutral as fallback. Button uses its own color; inputs use neutral, and destructive when invalid.
 - 2026-12-20, owner: yellow stays for the warning status, the yellow category, and the navigation tone.
 - 2026-12-20, owner: SemVer minor.
+- 2026-12-21, owner: include the Accordion focus fix in this task.
 - 2026-12-21, owner: plan and implement now, as `READY` with `P1`.
 
 ## Inputs
@@ -30,12 +32,13 @@ Make `primary` and the focus ring use the light neutral instead of yellow, and l
 - `tokens/semantic.dark.json` — `color.primary`, `color.focusRing`, and `focus.color`.
 - `src/styles/styles.css` — the `--color-focus-ring` theme variable and the shared focus outline.
 - `src/components/button/index.tsx` — the destructive variant focus.
+- `src/stories/components/accordion/Accordion.stories.tsx` — the `Keyboard` story.
 - `docs/decisions/0001-shared-design-system-foundation.md` — the "Primary yellow" role this change supersedes.
 
 ## Deliverables
 
 - `tokens/semantic.dark.json` and the regenerated `src/styles/tokens.generated.css` with the neutral values.
-- `src/styles/styles.css` reading `--fd-ring-color` with a neutral fallback.
+- `src/styles/styles.css` reading `--fd-ring-color` with a neutral fallback, and drawing the Accordion trigger outline inward.
 - `docs/decisions/0008-neutral-focus-and-primary.md` superseding the yellow primary role.
 - A unit test for the token values and the fallback, and a minor Changeset.
 
@@ -44,6 +47,7 @@ Make `primary` and the focus ring use the light neutral instead of yellow, and l
 - [ ] Change the three tokens and regenerate the CSS.
 - [ ] Read `--fd-ring-color` in the focus ring utility and the shared outline.
 - [ ] Set `--fd-ring-color` on the destructive Button.
+- [ ] Draw the Accordion trigger focus outline inward and assert it in the `Keyboard` story.
 - [ ] Record the ADR, the test, and the Changeset.
 
 ## Validation
@@ -56,12 +60,12 @@ Make `primary` and the focus ring use the light neutral instead of yellow, and l
 
 - [ ] `color.primary`, `color.focusRing`, and `focus.color` resolve to `neutral.50` on `main`.
 - [ ] The focus ring utility and the shared outline use `--fd-ring-color` when set and the neutral otherwise.
+- [ ] Under keyboard focus, the Accordion trigger has a solid outline with a negative offset, closed and open, in the browser story test.
 - [ ] Yellow stays in the warning status, the yellow category, and the navigation tone.
 - [ ] The pull request carries a minor Changeset that names the visual change.
 
 ## Out of scope
 
-- The Accordion clipping its outward focus outline, which predates this change.
 - A package release.
 
 ## Result

@@ -44,7 +44,7 @@ Existing components are accessible, consistent, and fully cataloged before and d
 | [DS-E02-T16](T16-add-opt-in-static-motion.md) | — | Motion turned off by a root attribute |
 | [DS-E02-T17](T17-brighten-filled-button-tones.md) | — | Filled button tones more vivid in the same hues |
 | [DS-E02-T18](T18-add-caption-token-and-interactive-card.md) | — | A caption type token and an interactive Card state |
-| [DS-E02-T19](T19-use-neutral-focus-and-primary.md) | — | Primary and focus ring in the light neutral, with a per-component ring color |
+| [DS-E02-T19](T19-use-neutral-focus-and-primary.md) | — | Primary and focus ring in the light neutral, with a per-component ring color and a visible Accordion focus |
 
 Status lives only in the project `README.md`.
 
