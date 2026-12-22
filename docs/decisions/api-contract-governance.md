@@ -70,6 +70,8 @@ All JSON errors use one stable envelope:
 - `requestId`
 - optional `issues`
 
+The C# API sends Problem Details (`type`, `title`, `status`, `detail`, `instance`) with `code`, `requestId`, and optional `issues` as extension members, as [its decision](suna-csharp-api.md) records. The envelope above describes the NestJS API until SU-E04-T08 moves the frontend.
+
 Rules:
 
 - frontend behavior branches on `statusCode` and stable `code`
@@ -109,7 +111,7 @@ These changes require:
 1. backend contract and OpenAPI update
 2. frontend regeneration
 3. representative runtime tests
-4. release notes or Jira context describing the new branch
+4. release notes or a roadmap task describing the new branch
 
 ### Breaking
 

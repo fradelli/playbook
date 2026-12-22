@@ -8,8 +8,7 @@ Suna installs on phones, opens without a connection as far as its offline map al
 
 - 2026-11-28, owner: this epic is a priority. Until [PB-E04-T01](../../../playbook/epics/E04-task-priority/T01-add-task-priority.md) adds priority levels, `ACTIVE.md` names it as the next candidate.
 - Most Suna areas are still prototypes or not built. The offline map defines how they are built, instead of redesigning them later.
-- Suna has a Next.js frontend (`fradelli/nextjs-suna-app`) and a NestJS API (`fradelli/nestjs-suna-api`), so each task names one of them.
-- `SU-E00` stays free for the repository governance that [PB-E01-T03](../../../playbook/epics/E01-project-migration/T03-create-suna-roadmap.md) creates.
+- Suna has a Next.js frontend (`fradelli/nextjs-suna-app`) and a C# API (`fradelli/dotnet-suna-api`, created by [SU-E04](../E04-csharp-api/README.md)), so each task names one of them.
 
 ## Scope
 
@@ -31,7 +30,7 @@ Suna installs on phones, opens without a connection as far as its offline map al
 | [SU-E01-T02](T02-plan-offline-work.md) | SU-E01-T01 | Each built area that changes has a task; planned areas carry their offline behavior |
 | [SU-E01-T03](T03-make-suna-installable.md) | — | Suna can be added to the home screen and opens without the browser bar |
 | [SU-E01-T04](T04-add-service-worker.md) | SU-E01-T01, SU-E01-T03, PB-E02-T06 | Installed Suna opens offline and updates to new versions |
-| [SU-E01-T05](T05-store-push-subscriptions.md) | SU-E01-T01 | The API stores subscriptions and sends a notification to a player |
+| [SU-E01-T05](T05-store-push-subscriptions.md) | SU-E01-T01, SU-E04-T03 | The API stores subscriptions and sends a notification to a player |
 | [SU-E01-T06](T06-subscribe-to-push.md) | SU-E01-T04, SU-E01-T05 | Players turn push notifications on and off |
 
 Status lives only in the project `README.md`.

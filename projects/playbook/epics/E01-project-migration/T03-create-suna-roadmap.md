@@ -20,12 +20,13 @@ Suna was paused while Kaizen moved ahead. Its planning lived in Jira (`KAN-` key
 
 - `docs/product/sandicts-open-match-implementation-roadmap.md` and `docs/product/sandicts-v2-backlog.md` — existing Suna plans, or their new location after PB-E00-T03.
 - `docs/product/sandicts-scope-checklist.md` — scope checklist.
-- `docs/product/sandicts-jira-planning-workflow.md` — sections "Recommended MVP Roadmap" (phases 0 to 11), "Fullstack Parallelization Rules", and "Dependency Map". The Jira rules in the same file are obsolete.
+- `docs/product/sandicts-jira-planning-workflow.md`, removed by this task — sections "Recommended MVP Roadmap" (phases 0 to 11), "Fullstack Parallelization Rules", and "Dependency Map". The Jira rules in the same file are obsolete.
 
 ## Deliverables
 
 - `projects/suna/README.md`, `ACTIVE.md`, and `epics/`.
-- `SU-` tasks to translate the remaining Portuguese documentation to English, following `CLAUDE.md` (section "Language"): 13 Markdown files in `fradelli/nextjs-suna-app` and 1 in `fradelli/nestjs-suna-api` on 2026-11-23.
+- `docs/decisions/suna-csharp-api.md` with the owner decision of 2026-12-15.
+- An `SU-` task to translate the remaining Portuguese documentation of `fradelli/nextjs-suna-app` to English, following `CLAUDE.md` (section "Language"). `fradelli/nestjs-suna-api` is left out because the C# API replaces it.
 
 ## Subtasks
 

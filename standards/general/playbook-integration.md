@@ -23,6 +23,7 @@ The roadmap and the shared standards live in [`fradelli/playbook`](https://githu
 | `fradelli/nextjs-kaizen-app` | `kaizen` | `KZ` | `../../pb/playbook` |
 | `fradelli/nextjs-suna-app` | `suna` | `SU` | `../../pb/playbook` |
 | `fradelli/nestjs-suna-api` | `suna` | `SU` | `../../pb/playbook` |
+| `fradelli/dotnet-suna-api` | `suna` | `SU` | `../../pb/playbook` |
 | `developerlucaslima/dev-lucas-lima-web` | `portfolio` | `PF` | `../../fradelli/pb/playbook` |
 
 The paths are relative to the main checkout of each repository in the [local workspace](#local-workspace).
@@ -42,6 +43,7 @@ fradelli/
   su/
     nextjs-suna-app/
     nestjs-suna-api/
+    dotnet-suna-api/
 ```
 
 | Folder | Project | Holds |
@@ -49,7 +51,7 @@ fradelli/
 | `ds/` | Design system | The main checkout and the manual worktrees of `fradelli/design-system` |
 | `kz/` | Kaizen | The main checkout and the manual worktrees of `fradelli/nextjs-kaizen-app` |
 | `pb/` | Playbook | The main checkout and the manual worktrees of `fradelli/playbook` |
-| `su/` | Suna | The main checkouts and the manual worktrees of `fradelli/nextjs-suna-app` and `fradelli/nestjs-suna-api` |
+| `su/` | Suna | The main checkouts and the manual worktrees of `fradelli/nextjs-suna-app`, `fradelli/nestjs-suna-api`, and `fradelli/dotnet-suna-api` |
 
 - A worktree created by hand with `git worktree add` goes in the folder of its project, next to the main checkout. Never leave one directly in `fradelli/` or in a folder that is unrelated to the project. Its name is free; from `pb/playbook`, for example, `git worktree add ../playbook-<ID> -b <branch> origin/main` creates `pb/playbook-<ID>`.
 - A worktree that a tool creates and manages, such as a Codex worktree in `.codex/worktrees`, stays where the tool puts it. Do not reproduce it in the workspace with a junction, a link, or a copy.
