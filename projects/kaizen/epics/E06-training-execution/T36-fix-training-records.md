@@ -47,10 +47,10 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer` (`7433cbd`).
 
 ## Subtasks
 
-- [ ] Write the tests and see them fail on `7433cbd`.
-- [ ] Fix the revision check, the warm-up validation, and the warm-up status.
-- [ ] Add the warm-up interval rule and use it in every place that creates a generic warm-up.
-- [ ] Run the gates and get an independent review.
+- [x] Write the tests and see them fail on `7433cbd`.
+- [x] Fix the revision check, the warm-up validation, and the warm-up status.
+- [x] Add the warm-up interval rule and use it in every place that creates a generic warm-up.
+- [x] Run the gates and get an independent review.
 
 ## Validation
 
@@ -59,10 +59,10 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer` (`7433cbd`).
 
 ## Acceptance criteria
 
-- [ ] In repeated rounds, two simultaneous corrections return one `saved` and one `conflict`, and the saved comment is the one of the winner.
-- [ ] The warm-up of a completed workout is marked and unmarked, and reads as completed and then as pending.
-- [ ] A sport activity is created at 00:00 without a warm-up, and moving one to 00:00 and back removes and restores its warm-up.
-- [ ] A legacy game is projected at 00:00, at 16:00, and without a time.
+- [x] In repeated rounds, two simultaneous corrections return one `saved` and one `conflict`, and the saved comment is the one of the winner.
+- [x] The warm-up of a completed workout is marked and unmarked, and reads as completed and then as pending.
+- [x] A sport activity is created at 00:00 without a warm-up, and moving one to 00:00 and back removes and restores its warm-up.
+- [x] A legacy game is projected at 00:00, at 16:00, and without a time.
 
 ## Out of scope
 
@@ -71,4 +71,9 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer` (`7433cbd`).
 
 ## Result
 
-Not started.
+Done on 2026-12-22: [Kaizen PR #129](https://github.com/fradelli/nextjs-kaizen-app/pull/129), squash-merged into `developer` as `84cceee`; all seven CI checks passed on the merged head `0ac351c`. Planning in playbook PR #130.
+
+- `tests/integration/training-record-corrections.test.ts` has 7 tests. On `7433cbd`, 5 fail; the other 2 cover the legacy game at 16:00 and without a time, which already worked.
+- Locally, 811 unit and 118 integration tests and the build passed on `3fe252a`, before the update from `developer` with KZ-E12-T27. The local rerun after that update was interrupted, so CI is the evidence for the merged head.
+- An independent agent review found that a warm-up was lost after passing through 00:00 and that the legacy schedule had no test. Both were fixed before the pull request; the fixes had no second independent review.
+- No browser check was done. Moving a legacy planned activity from 00:00 to a later time does not add a warm-up.
