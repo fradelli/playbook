@@ -22,6 +22,7 @@ Show the structure of the date, allow choosing the day type, and navigate with g
 
 ## Expected behavior
 
+- 2026-12-22, owner: the page shows one card per meal of the day, in the style of the exercise card, and follows the [product rules of the epic](README.md#product-rules). The owner approved the clickable prototype. Calories and macronutrients appear only after the food catalogue exists.
 - The page works online first. Offline use waits for KZ-E14-T08 (P3): read the plan of the day and write the chosen day type through one data access, with an `operationId` and one assignment per workspace and date, so the offline queue can be added later without changing the page. Target behavior from the offline map: the plan of the day opens from the device with the date and time of the data, and the chosen day type goes to the queue as "waiting to sync"; when another day type is already saved, both are shown and the user chooses (`write offline`).
 
 ## Deliverables
@@ -30,12 +31,12 @@ Show the structure of the date, allow choosing the day type, and navigate with g
 
 ## Subtasks
 
-- [ ] Organize meals in the prescribed order.
+- [ ] Show one card per meal, in the prescribed order.
 - [ ] Implement previous date, Today, and next date in `America/Sao_Paulo`.
 - [ ] Show times only when confirmed.
 - [ ] Ask for the day type when missing, without inventing a range or modules.
 - [ ] Indicate missing data without estimating it.
-- [ ] Implement empty and error states.
+- [ ] Implement empty and error states, including a workspace without a plan.
 
 ## Validation
 
@@ -44,7 +45,7 @@ Show the structure of the date, allow choosing the day type, and navigate with g
 
 ## Acceptance criteria
 
-- [ ] The page lists meals in the prescribed order and shows a time only when it is confirmed.
+- [ ] The page shows one card per meal, in the prescribed order, and shows a time only when it is confirmed.
 - [ ] A date without a day type shows a day-type choice and no range or modules.
 - [ ] Previous date, Today, and next date change the date in `America/Sao_Paulo`.
 

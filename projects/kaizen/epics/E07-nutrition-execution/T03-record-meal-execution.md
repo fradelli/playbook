@@ -10,13 +10,17 @@ depends_on: [KZ-E07-T02]
 
 ## Objective
 
-Present the approved options and record the actual outcome of each meal.
+Present the options of the active plan and record the actual outcome of each meal.
+
+## Context
+
+- 2026-12-22, owner: the [product rules of the epic](README.md#product-rules) define the meal card, its inputs, and its toggles. Review this task against them before starting.
 
 ## Inputs
 
 - `docs/plans/nutrition/E07.md`: epic plan.
 - `docs/product/P0.md`: P0 rules for states and transitions.
-- `data/nutrition/active.json`: approved options and quantities.
+- `docs/plans/accounts/ACCOUNT-DATA-MAP.md` (KZ-E17-T07, not published yet): where the plan's options and quantities live.
 - `src/lib/security/authorization.ts`: authorization of mutations.
 - `src/features/nutrition/`: feature code from KZ-E07-T01 and KZ-E07-T02.
 - `docs/plans/pwa/OFFLINE-MAP.md`: section "Planned areas".
@@ -40,7 +44,7 @@ Present the approved options and record the actual outcome of each meal.
 
 ## Validation
 
-- Compare the options shown with the public plan.
+- Compare the options shown with the plan of the workspace.
 - Tests cover each transition of the P0 rules, a missing description for a different meal, and a concurrent revision conflict.
 
 ## Acceptance criteria
