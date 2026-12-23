@@ -17,6 +17,7 @@ The Suna frontend takes tasks from the playbook, guides Claude and Codex to it, 
 - Repository map and entry points of the delivery pipeline in the frontend.
 - The link from the frontend to the Suna business rules in the playbook.
 - Frontend documents in English.
+- Dependency advisories that block the frontend CI.
 
 ## Out of scope
 
@@ -35,6 +36,7 @@ The Suna frontend takes tasks from the playbook, guides Claude and Codex to it, 
 | [SU-E00-T05](T05-link-api-to-business-rules.md) | PB-E00-T03, SU-E00-T02 | The API links to the live rules and pins the revision it implements |
 | [SU-E00-T06](T06-link-frontend-to-business-rules.md) | PB-E00-T03, SU-E00-T01 | The frontend links to the live rules |
 | [SU-E00-T07](T07-translate-frontend-documents.md) | SU-E00-T01 | The frontend documents are in English |
+| [SU-E00-T08](T08-remediate-selector-parser-advisory.md) | SU-E00-T01 | The required dependency audit passes |
 
 Status lives only in the project `README.md`.
 
