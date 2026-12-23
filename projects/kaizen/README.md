@@ -138,11 +138,12 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E06-T36 | DONE | — | [Fix corrections of completed workouts and activities at midnight](epics/E06-training-execution/T36-fix-training-records.md) | — |
 | KZ-E06-T37 | DONE | — | [Add the training page with the workouts of the active plan](epics/E06-training-execution/T37-add-the-training-page.md) | KZ-E06-T30 |
 | KZ-E06-T38 | DONE | — | [Keep training screens and editors after a failure](epics/E06-training-execution/T38-keep-training-screens-after-a-failure.md) | — |
-| KZ-E07-T01 | PLANNED | P2 | [Project the diet and the day's execution](epics/E07-nutrition-execution/T01-project-active-nutrition-plan.md) | KZ-E05-T05 |
+| KZ-E07-T01 | PLANNED | P2 | [Project the diet and the day's execution](epics/E07-nutrition-execution/T01-project-active-nutrition-plan.md) | KZ-E05-T05, KZ-E17-T09 |
 | KZ-E07-T02 | PLANNED | P2 | [Create the diet page for the day](epics/E07-nutrition-execution/T02-create-nutrition-page.md) | KZ-E04-T04, KZ-E07-T01 |
 | KZ-E07-T03 | PLANNED | P2 | [Record choices, adherence, and comments](epics/E07-nutrition-execution/T03-record-meal-execution.md) | KZ-E07-T02 |
 | KZ-E07-T04 | PLANNED | P2 | [Show safety and provenance](epics/E07-nutrition-execution/T04-show-nutrition-safety.md) | KZ-E07-T03 |
 | KZ-E07-T05 | PLANNED | P2 | [Validate the nutrition flow](epics/E07-nutrition-execution/T05-validate-nutrition-flow.md) | KZ-E07-T04 |
+| KZ-E07-T06 | PLANNED | P2 | [Create and edit nutrition plans](epics/E07-nutrition-execution/T06-create-and-edit-nutrition-plans.md) | KZ-E17-T09 |
 | KZ-E08-T01 | PLANNED | P2 | [Publish preview](epics/E08-personal-release/T01-deploy-preview.md) | KZ-E06-T05, KZ-E07-T05, KZ-E17-T02, KZ-E17-T05 |
 | KZ-E08-T02 | PLANNED | P2 | [Validate access control](epics/E08-personal-release/T02-protect-access.md) | KZ-E08-T01 |
 | KZ-E08-T03 | PLANNED | P2 | [Prepare production](epics/E08-personal-release/T03-prepare-production.md) | KZ-E08-T02, KZ-E05-T05 |
@@ -234,5 +235,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E17-T05 | PLANNED | P1 | [Require a session for workspace data](epics/E17-google-sign-in-and-hosting/T05-require-session-for-workspace-data.md) | KZ-E17-T03, KZ-E17-T04 |
 | KZ-E17-T06 | PLANNED | P1 | [Add accounts and sessions to the offline map](epics/E17-google-sign-in-and-hosting/T06-add-accounts-to-offline-map.md) | KZ-E17-T01 |
 | KZ-E17-T07 | IN_PROGRESS | P1 | [Map which data belongs to each account](epics/E17-google-sign-in-and-hosting/T07-map-account-data.md) | — |
+| KZ-E17-T08 | PLANNED | P1 | [Give training plans and the active plan a workspace](epics/E17-google-sign-in-and-hosting/T08-give-training-plans-a-workspace.md) | KZ-E17-T07 |
+| KZ-E17-T09 | PLANNED | P1 | [Give nutrition plans and the active plan a workspace](epics/E17-google-sign-in-and-hosting/T09-give-nutrition-plans-a-workspace.md) | KZ-E17-T07 |
 
 When a task finishes, the Kaizen repository also records it in its `CHANGELOG.md`.

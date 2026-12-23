@@ -48,6 +48,8 @@ Anyone with a Google account signs in to Kaizen at its own domain, hosted on Ver
 | [KZ-E17-T05](T05-require-session-for-workspace-data.md) | KZ-E17-T03, KZ-E17-T04 | No workspace data is reachable without a session |
 | [KZ-E17-T06](T06-add-accounts-to-offline-map.md) | KZ-E17-T01 | The offline map states what happens to device data per account and session |
 | [KZ-E17-T07](T07-map-account-data.md) | — | Every table and data source has an owner, and the changes for per-account data are planned |
+| [KZ-E17-T08](T08-give-training-plans-a-workspace.md) | KZ-E17-T07 | Training plans and the active plan belong to one workspace |
+| [KZ-E17-T09](T09-give-nutrition-plans-a-workspace.md) | KZ-E17-T07 | Nutrition plans and the active nutrition plan belong to one workspace |
 
 Status lives only in the project `README.md`.
 
