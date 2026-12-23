@@ -40,7 +40,7 @@ Stack of the API: [the C# decision](../../docs/decisions/suna-csharp-api.md).
 | SU-E00-T01 | DONE | — | [Connect the Suna frontend to the playbook](epics/E00-repository-governance/T01-connect-frontend-to-playbook.md) | PB-E02-T08 |
 | SU-E00-T02 | CANCELLED | — | [Connect the Suna API to the playbook](epics/E00-repository-governance/T02-connect-api-to-playbook.md) | PB-E02-T08 |
 | SU-E00-T03 | PLANNED | P1 | [Add the pre-commit code gate](epics/E00-repository-governance/T03-add-pre-commit-gate.md) | SU-E00-T01 |
-| SU-E00-T04 | IN_PROGRESS | P2 | [Add the repository map and the delivery entry points](epics/E00-repository-governance/T04-add-repository-map-and-delivery-entry-points.md) | SU-E00-T01 |
+| SU-E00-T04 | DONE | — | [Add the repository map and the delivery entry points](epics/E00-repository-governance/T04-add-repository-map-and-delivery-entry-points.md) | SU-E00-T01 |
 | SU-E00-T05 | CANCELLED | — | [Link the Suna API to the playbook business rules](epics/E00-repository-governance/T05-link-api-to-business-rules.md) | PB-E00-T03, SU-E00-T02 |
 | SU-E00-T06 | DONE | — | [Link the Suna frontend to the playbook business rules](epics/E00-repository-governance/T06-link-frontend-to-business-rules.md) | PB-E00-T03, SU-E00-T01 |
 | SU-E00-T07 | DONE | — | [Translate the frontend documents to English](epics/E00-repository-governance/T07-translate-frontend-documents.md) | SU-E00-T01 |
