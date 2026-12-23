@@ -40,7 +40,7 @@ Stack of the API: [the C# decision](../../docs/decisions/suna-csharp-api.md).
 | SU-E00-T01 | DONE | — | [Connect the Suna frontend to the playbook](epics/E00-repository-governance/T01-connect-frontend-to-playbook.md) | PB-E02-T08 |
 | SU-E00-T02 | CANCELLED | — | [Connect the Suna API to the playbook](epics/E00-repository-governance/T02-connect-api-to-playbook.md) | PB-E02-T08 |
 | SU-E00-T03 | PLANNED | P1 | [Add the pre-commit code gate](epics/E00-repository-governance/T03-add-pre-commit-gate.md) | SU-E00-T01 |
-| SU-E00-T04 | PLANNED | P2 | [Add the repository map and the delivery entry points](epics/E00-repository-governance/T04-add-repository-map-and-delivery-entry-points.md) | PB-E05-T10, SU-E00-T01 |
+| SU-E00-T04 | PLANNED | P2 | [Add the repository map and the delivery entry points](epics/E00-repository-governance/T04-add-repository-map-and-delivery-entry-points.md) | SU-E00-T01 |
 | SU-E00-T05 | CANCELLED | — | [Link the Suna API to the playbook business rules](epics/E00-repository-governance/T05-link-api-to-business-rules.md) | PB-E00-T03, SU-E00-T02 |
 | SU-E00-T06 | PLANNED | P1 | [Link the Suna frontend to the playbook business rules](epics/E00-repository-governance/T06-link-frontend-to-business-rules.md) | PB-E00-T03, SU-E00-T01 |
 | SU-E00-T07 | PLANNED | P3 | [Translate the frontend documents to English](epics/E00-repository-governance/T07-translate-frontend-documents.md) | SU-E00-T01 |
@@ -51,6 +51,7 @@ Stack of the API: [the C# decision](../../docs/decisions/suna-csharp-api.md).
 | SU-E01-T05 | PLANNED | P0 | [Store push subscriptions and send notifications](epics/E01-progressive-web-app/T05-store-push-subscriptions.md) | SU-E01-T01, SU-E04-T03 |
 | SU-E01-T06 | PLANNED | P0 | [Subscribe to push notifications](epics/E01-progressive-web-app/T06-subscribe-to-push.md) | SU-E01-T04, SU-E01-T05 |
 | SU-E02-T01 | READY | P3 | [Replace the Phosphor icons with Lucide](epics/E02-design-system-alignment/T01-replace-phosphor-with-lucide.md) | — |
+| SU-E02-T02 | PLANNED | P3 | [Verify the design system adoption outside Chromium](epics/E02-design-system-alignment/T02-verify-design-system-adoption.md) | SU-E02-T01 |
 | SU-E03-T01 | READY | P1 | [Connect the Suna domain to Vercel](epics/E03-domain-and-hosting/T01-connect-suna-domain.md) | Owner buys the Suna domain |
 | SU-E04-T01 | PLANNED | P0 | [Create the C# API repository foundation](epics/E04-csharp-api/T01-bootstrap-api-repository.md) | Owner creates the API repository |
 | SU-E04-T02 | PLANNED | P0 | [Serve the sports catalog from PostgreSQL](epics/E04-csharp-api/T02-serve-sports-catalog.md) | SU-E04-T01 |
