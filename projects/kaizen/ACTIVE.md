@@ -20,6 +20,7 @@
 
 ## Resumption and parallel work
 
+- 2026-12-22: KZ-E06-T36 done (Kaizen PR #129, `84cceee`; planning in playbook PR #130). KZ-E17-T08 changes the same training files and needs to update from `developer`.
 - 2026-12-22: KZ-E12-T27 done (Kaizen PR #130, `dffdc50`; planning in playbook PR #138); the override moves `mysql2` to 3.26.7 and `developer` passes the dependency audit again. Kaizen PRs #127, #128, and #129 pass it too after being updated from `developer`.
 - 2026-12-21: KZ-E17-T07 started on `claude/KZ-E17-T07-map-account-data` from `origin/developer` (`7433cbd`); the documentation and whitespace baseline passed. The map is drafted and waits for the owner.
 - 2026-12-20: the owner bought `appkaizen.com.br` and chose a VPS to host Kaizen, instead of Vercel. The planning change is on `claude/KZ-E17-T02-host-on-vps`.
