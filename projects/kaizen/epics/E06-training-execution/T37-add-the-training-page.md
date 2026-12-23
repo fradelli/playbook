@@ -44,11 +44,11 @@ Give training its own page in the main navigation, which lists every workout of 
 ## Subtasks
 
 - [x] Get the owner's approval of the prototype.
-- [ ] Write the screen document.
-- [ ] Read the active plan of the workspace with the existing training queries.
-- [ ] Build the page and its empty states, reusing the workout card without its editing actions.
-- [ ] Add the navigation item and check that four items fit on a phone.
-- [ ] Return from the workout page to the page the person came from.
+- [x] Write the screen document.
+- [x] Read the active plan of the workspace with the existing training queries.
+- [x] Build the page and its empty states, reusing the workout card without its editing actions.
+- [x] Add the navigation item and check that four items fit on a phone.
+- [x] Return from the workout page to the page the person came from.
 
 ## Validation
 
@@ -59,10 +59,10 @@ Give training its own page in the main navigation, which lists every workout of 
 
 ## Acceptance criteria
 
-- [ ] The page lists every workout of the active plan of the workspace, in plan order, and none of another plan.
-- [ ] After another plan becomes active in Plans, the page shows the workouts of that plan.
-- [ ] A workout opened from the page can be started, and "Back" returns to the training page.
-- [ ] Without an active plan, the page links to Plans.
+- [x] The page lists every workout of the active plan of the workspace, in plan order, and none of another plan.
+- [x] After another plan becomes active in Plans, the page shows the workouts of that plan.
+- [x] A workout opened from the page can be started, and "Back" returns to the training page.
+- [x] Without an active plan, the page links to Plans.
 
 ## Out of scope
 
@@ -72,4 +72,9 @@ Give training its own page in the main navigation, which lists every workout of 
 
 ## Result
 
-Not started.
+Done on 2026-12-22: [Kaizen PR #131](https://github.com/fradelli/nextjs-kaizen-app/pull/131), squash-merged into `developer` as `23b420e`; all seven CI checks passed on the merged head `79bf04e`. The owner tested and approved the page. Planning in playbook PR #142.
+
+- Component tests cover an active plan, no active plan, and a plan without main workouts. An integration test activates another plan and reads its workouts with two workspaces.
+- Browser check with synthetic data at 375 px and on desktop, in Portuguese and by keyboard: open a workout, go back, start it, and activate another plan.
+- After that check, the owner asked for the plan name as the title and "Treinos" as the page name. The new header was checked again on phone and desktop; starting a workout was not repeated.
+- The page still uses the generic loading screen. The active plan is shared by all workspaces until KZ-E17-T08.
