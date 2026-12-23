@@ -51,11 +51,11 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer`.
 
 ## Subtasks
 
-- [ ] Write the tests and see them fail without the fixes.
-- [ ] Fix the activity form, the action feedback, the warm-up switch, and the messages.
-- [ ] Add the error screen of the workout overlay.
-- [ ] Fix the schedule editor.
-- [ ] Run the gates, check the scenarios in a browser, and get an independent review.
+- [x] Write the tests and see them fail without the fixes.
+- [x] Fix the activity form, the action feedback, the warm-up switch, and the messages.
+- [x] Add the error screen of the workout overlay.
+- [x] Fix the schedule editor.
+- [x] Run the gates, check the scenarios in a browser, and get an independent review.
 
 ## Validation
 
@@ -65,11 +65,11 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer`.
 
 ## Acceptance criteria
 
-- [ ] A specific training is edited and saved with the same type.
-- [ ] With the connection failing, a correction keeps the typed value and shows a message.
-- [ ] With the connection failing, and with a conflict, the warm-up switch shows a message.
-- [ ] After a change of week, the editor of an item from the previous week does not show a creation form.
-- [ ] A failed read of a workout opened over the schedule shows the error in the overlay, and the retry loads the workout.
+- [x] A specific training is edited and saved with the same type.
+- [x] With the connection failing, a correction keeps the typed value and shows a message.
+- [x] With the connection failing, and with a conflict, the warm-up switch shows a message.
+- [x] After a change of week, the editor of an item from the previous week does not show a creation form.
+- [x] A failed read of a workout opened over the schedule shows the error in the overlay, and the retry loads the workout.
 
 ## Out of scope
 
@@ -80,4 +80,10 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer`.
 
 ## Result
 
-Not started.
+Done on 2026-12-23: [Kaizen PR #132](https://github.com/fradelli/nextjs-kaizen-app/pull/132), squash-merged into `developer` as `d91372e`; all seven CI checks passed on the merged head `c13504e`. Planning in playbook PR #143.
+
+- The regression tests failed without the fixes and pass with them. All unit tests passed locally; the integration tests ran only in CI, because no server code changed.
+- Five temporary scenarios passed in Chromium on the production build with PostgreSQL 18, at desktop size. The warm-up conflict failed in one earlier run, probably because the script changed the database while the page was refreshing.
+- An independent agent review approved the change, and a second one approved the adjustments made after it.
+- Not checked: phone width, a click on the button that leaves the overlay error, and the space between its two buttons, which was added after the browser check.
+- If a save reaches the server but its answer is lost, trying again returns a conflict until the page is reloaded. The message now shows it.
