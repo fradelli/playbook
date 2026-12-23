@@ -32,7 +32,7 @@ The required dependency audit of the Suna frontend passes again.
 
 ## Subtasks
 
-- [ ] Raise the override to the patched version and refresh the lockfile.
+- [x] Raise the override to the patched version and refresh the lockfile.
 
 ## Validation
 
@@ -41,8 +41,8 @@ The required dependency audit of the Suna frontend passes again.
 
 ## Acceptance criteria
 
-- [ ] The audit reports no vulnerability of moderate severity or higher.
-- [ ] No other package version changes.
+- [x] The audit reports no vulnerability of moderate severity or higher.
+- [x] No other package version changes.
 
 ## Out of scope
 
@@ -50,4 +50,7 @@ The required dependency audit of the Suna frontend passes again.
 
 ## Result
 
-Not started.
+Done on 2026-12-22.
+
+- https://github.com/fradelli/nextjs-suna-app/pull/94 (`8d2887b`): the override moved to `postcss-selector-parser` 7.1.8, which also drops its dependency `cssesc`. No other package changed.
+- Evidence: `npm audit` reports 0 vulnerabilities, and the six required CI checks passed.

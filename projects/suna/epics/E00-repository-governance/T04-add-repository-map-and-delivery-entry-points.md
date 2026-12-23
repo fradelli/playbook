@@ -39,8 +39,8 @@ A session in the Suna frontend repository delivers a task through the shared pip
 
 ## Subtasks
 
-- [ ] Run `map-repository` and review each fact of the map.
-- [ ] Add the native definitions without copying the procedure.
+- [x] Run `map-repository` and review each fact of the map.
+- [x] Add the native definitions without copying the procedure.
 - [ ] Start a Claude session and a Codex session, and confirm that each one finds `fradelli`.
 
 ## Validation
@@ -50,10 +50,10 @@ A session in the Suna frontend repository delivers a task through the shared pip
 
 ## Acceptance criteria
 
-- [ ] The map passes the check of the playbook.
-- [ ] `git ls-files` lists the map and both native definitions.
+- [x] The map passes the check of the playbook.
+- [x] `git ls-files` lists the map and both native definitions.
 - [ ] Claude and Codex find `fradelli` in a new session.
-- [ ] The native definitions hold no procedure and no local absolute path.
+- [x] The native definitions hold no procedure and no local absolute path.
 
 ## Out of scope
 
@@ -61,4 +61,9 @@ A session in the Suna frontend repository delivers a task through the shared pip
 
 ## Result
 
-Not started.
+In progress since 2026-12-22.
+
+- https://github.com/fradelli/nextjs-suna-app/pull/92 (`00a6a5b`): the map, both native definitions, and the pipeline entry. `skill:check` passes on `developer`.
+- Claude: a new session dispatched `fradelli`, which returned `start-task` for SU-E01-T01.
+- Codex: a new session returned the same stage without the native agent, because the project folder is not trusted there.
+- Pending: the owner trusts the folder in Codex, then a new Codex session repeats the proof.

@@ -31,9 +31,9 @@ The frontend repository has no Portuguese prose outside product copy.
 
 ## Subtasks
 
-- [ ] Search every Markdown file for Portuguese prose.
-- [ ] Remove a document that is only finished history instead of translating it, with the owner's approval.
-- [ ] Translate the others and keep quoted product copy.
+- [x] Search every Markdown file for Portuguese prose.
+- [x] Remove a document that is only finished history instead of translating it, with the owner's approval.
+- [x] Translate the others and keep quoted product copy.
 
 ## Validation
 
@@ -42,9 +42,14 @@ The frontend repository has no Portuguese prose outside product copy.
 
 ## Acceptance criteria
 
-- [ ] No Markdown file has a Portuguese sentence outside quoted product copy.
-- [ ] No link points to a removed file.
+- [x] No Markdown file has a Portuguese sentence outside quoted product copy.
+- [x] No link points to a removed file.
 
 ## Result
 
-Not started.
+Done on 2026-12-22.
+
+- https://github.com/fradelli/nextjs-suna-app/pull/93 (`540775c`): the remaining documents are in English. The owner approved the removal of the design system adoption plan and report.
+- The rollback rule, the reason for the explicit ESLint plugins, and the two E2E environments moved to the technical decisions. The open checks moved to SU-E02-T02.
+- Evidence: on `developer`, Portuguese remains only in the files that the pull request lists as product copy, every relative link of the changed files resolves, and the six required CI checks passed.
+- Follow-up for SU-E14 and SU-E06: the screens specification leaves the open match place undecided, omits the intent, visibility, and level policy of SU-BR-029, and has no state for an email that was not invited (SU-BR-006).

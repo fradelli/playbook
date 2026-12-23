@@ -31,9 +31,9 @@ The API enforces the rules. The frontend reads available actions from the API co
 
 ## Subtasks
 
-- [ ] Add the live link to `README.md`.
-- [ ] Route `docs/README.md` and other entry points to the README link.
-- [ ] Replace each reference to `fradelli/sandicts-docs` found with `rg -n "sandicts-docs"`.
+- [x] Add the live link to `README.md`.
+- [x] Route `docs/README.md` and other entry points to the README link.
+- [x] Replace each reference to `fradelli/sandicts-docs` found with `rg -n "sandicts-docs"`.
 
 ## Validation
 
@@ -43,9 +43,9 @@ The API enforces the rules. The frontend reads available actions from the API co
 
 ## Acceptance criteria
 
-- [ ] `README.md` links to `projects/suna/business-rules/README.md` on the playbook `main`.
-- [ ] `docs/README.md` sends readers to the README link.
-- [ ] No current document references `fradelli/sandicts-docs`.
+- [x] `README.md` links to `projects/suna/business-rules/README.md` on the playbook `main`.
+- [x] `docs/README.md` sends readers to the README link.
+- [x] No current document references `fradelli/sandicts-docs`.
 
 ## Out of scope
 
@@ -53,4 +53,7 @@ The API enforces the rules. The frontend reads available actions from the API co
 
 ## Result
 
-Not started.
+Done on 2026-12-22.
+
+- https://github.com/fradelli/nextjs-suna-app/pull/91 (`21562d7`): `README.md` links to the live index, and `docs/README.md` and `docs/ai/index.md` route to it.
+- Evidence: the live link returns 200, the search for `sandicts-docs` finds nothing on `developer`, and the six required CI checks passed.
