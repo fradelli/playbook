@@ -17,6 +17,7 @@ Residual validation of the base, POC and integration of the first increment, edi
 | [KZ-E11-T06](T06-define-calendar-extension-rules.md) | — | Define the schedule interaction extensions |
 | [KZ-E11-T07](T07-plan-recurrence-and-time-records.md) | — | Detail recurrence and time records |
 | [KZ-E11-T08](T08-define-overlap-presentation.md) | — | Define overlap presentation and the grouper |
+| [KZ-E11-T12](T12-keep-items-of-edited-blocks.md) | — | Keep the items of an edited or deleted block |
 
 The dependencies above are the initial planning sequence. Status exists only in [roadmap/README.md](../../README.md). T06–T08 are independent documentation refinements; they do not authorize implementation. KZ-E10-T09 remains the selected task. T03 requires approval of the POC results, in addition to the technical dependency.
 
