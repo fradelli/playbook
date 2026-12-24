@@ -1,6 +1,6 @@
 /* Roadmap viewer styles. Components, colors, and tokens come from @fradelli/ui; Tailwind CSS compiles its
    class names. This file adds only what the design system has no component for, which the maintainer
-   approved as exceptions in PB-E03-T08: the prose of documents and the SVG drawing of the map. */
+   approved as exceptions in PB-E03-T08: the SVG drawing of the map, and two rules for documents. */
 @import "tailwindcss";
 @import "@fradelli/ui/styles.css";
 @source "../node_modules/@fradelli/ui/dist/components";
@@ -28,99 +28,16 @@
   }
 }
 
-/* ---------- Prose of documents ---------- */
+/* ---------- Documents ---------- */
 
+/* The design system Prose styles the documents. These two rules belong to the viewer: an anchor stops below the
+   sticky header, and a sentence that replaces a missing record looks quieter. */
 @layer components {
 
-.prose-roadmap {
-  overflow-wrap: anywhere;
-  font-size: var(--fd-font-size-md);
-  line-height: 1.6;
-}
-.prose-roadmap :where(h1, h2, h3, h4) {
-  font-family: var(--font-heading);
-  font-weight: 600;
-  line-height: 1.3;
+.document-prose :where(h1, h2, h3, h4) {
   scroll-margin-top: 5rem;
 }
-.prose-roadmap h1 {
-  font-size: var(--fd-font-size-xl);
-  margin: 1.25rem 0 0.75rem;
-}
-.prose-roadmap h2 {
-  font-size: var(--fd-font-size-lg);
-  margin: 1.75rem 0 0.625rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--fd-color-border);
-}
-.prose-roadmap > h2:first-child {
-  border-top: 0;
-  padding-top: 0;
-  margin-top: 0;
-}
-.prose-roadmap h3 {
-  font-size: var(--fd-font-size-md);
-  margin: 1.25rem 0 0.5rem;
-}
-.prose-roadmap h4 {
-  font-size: var(--fd-font-size-sm);
-  margin: 1rem 0 0.375rem;
-}
-.prose-roadmap :where(p, li) {
-  max-width: 60rem;
-}
-.prose-roadmap p {
-  margin: 0.625rem 0;
-}
-.prose-roadmap :where(ul, ol) {
-  margin: 0.5rem 0;
-  padding-left: 1.375rem;
-}
-.prose-roadmap ul {
-  list-style: disc;
-}
-.prose-roadmap ol {
-  list-style: decimal;
-}
-.prose-roadmap li {
-  margin: 0.25rem 0;
-}
-.prose-roadmap li[data-check] {
-  list-style: none;
-  margin-left: -1.25rem;
-}
-.prose-roadmap a,
-.prose-inline a {
-  color: var(--fd-color-primary);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-.prose-roadmap :not(pre) > code,
-.prose-inline code {
-  background: var(--fd-color-surface-interactive);
-  border-radius: var(--fd-radius-xs);
-  padding: 1px 5px;
-}
-.prose-roadmap pre {
-  background: var(--fd-color-surface-interactive);
-  border-radius: var(--fd-radius-md);
-  padding: 0.75rem 0.875rem;
-  overflow: auto;
-  font-size: 13px;
-}
-.prose-roadmap blockquote {
-  margin: 0.75rem 0;
-  padding: 0.375rem 0.875rem;
-  border-left: 3px solid var(--fd-color-primary);
-  background: var(--fd-color-surface-interactive);
-  border-radius: 0 var(--fd-radius-md) var(--fd-radius-md) 0;
-}
-.prose-roadmap hr {
-  border: 0;
-  border-top: 1px solid var(--fd-color-border);
-  margin: 1.25rem 0;
-}
-.prose-roadmap .placeholder {
+.document-prose .placeholder {
   color: var(--fd-color-muted-foreground);
   font-style: italic;
 }
@@ -201,7 +118,7 @@
   stroke-width: 3;
 }
 .map-ring.stage-blocked {
-  stroke: var(--fd-primitive-color-lilac-400);
+  stroke: var(--fd-color-category-lilac-solid);
 }
 .map-ring.stage-cancelled {
   stroke-dasharray: 3 3;
@@ -213,7 +130,7 @@
   stroke-linecap: round;
 }
 .map-arc.stage-blocked {
-  stroke: var(--fd-primitive-color-lilac-400);
+  stroke: var(--fd-color-category-lilac-solid);
 }
 .map-link {
   fill: none;

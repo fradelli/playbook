@@ -45,7 +45,7 @@ The interactive roadmap viewer built in Kaizen (`KZ-E00-T10` and `KZ-E00-T11`) r
 | PB-E03-T13 | PB-E03-T12 | The maintainer can inspect task prerequisites and dependents without losing the operational context. |
 | PB-E03-T14 | PB-E03-T13 | Open viewers converge on valid local changes and explain stale data, disconnections, and required recovery actions. |
 | PB-E03-T15 | PB-E03-T12 | Color in the viewer marks only status, priority, focus, and project, and the header tabs show no scroll bar. |
-| PB-E03-T16 | DS-E02-T13 | The Blocked badge uses the lilac tone of the design system, with no classes painted by the viewer. |
+| PB-E03-T16 | DS-E02-T13 | The viewer runs on `@fradelli/ui@0.10.0` and takes the Blocked badge, glass tooltip, info button, and document prose from it. |
 | PB-E03-T17 | — | Readers browse guidance by purpose, read skills and agents, and copy skill prompts. |
 | PB-E03-T18 | — | The map shows which epics are done, under way and how far, or not started. |
 | PB-E03-T19 | — | Tooltips let the map and page behind them show through a glass background. |

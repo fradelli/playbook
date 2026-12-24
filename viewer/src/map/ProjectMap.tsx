@@ -9,7 +9,6 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@fradelli/ui/tooltip";
 import { memo, useCallback, useMemo, useState, type CSSProperties } from "react";
 import type { Epic, ProjectMap as MapData, Status } from "../data/types";
 import { PROJECT_COLOR, STATUS_LABEL } from "../lib/roadmap";
-import { GLASS_TOOLTIP } from "../components/pieces";
 
 const GUTTER = 148;
 const SLOT = 152;
@@ -37,11 +36,15 @@ const PALETTE_TOKEN: Record<ColorSwatchColor, string> = {
   orange: "var(--fd-color-category-orange-solid)",
   red: "var(--fd-color-category-red-solid)",
   pink: "var(--fd-color-category-pink-solid)",
-  lilac: "var(--fd-primitive-color-lilac-400)",
-  sage: "var(--fd-primitive-color-sage-400)",
-  peach: "var(--fd-primitive-color-peach-400)",
-  sky: "var(--fd-primitive-color-sky-400)",
-  rose: "var(--fd-primitive-color-rose-400)",
+  lilac: "var(--fd-color-category-lilac-solid)",
+  sage: "var(--fd-color-category-sage-solid)",
+  peach: "var(--fd-color-category-peach-solid)",
+  sky: "var(--fd-color-category-sky-solid)",
+  rose: "var(--fd-color-category-rose-solid)",
+  coral: "var(--fd-color-category-coral-solid)",
+  lime: "var(--fd-color-category-lime-solid)",
+  indigo: "var(--fd-color-category-indigo-solid)",
+  magenta: "var(--fd-color-category-magenta-solid)",
 };
 
 // How a station draws its epic. Done, blocked, and cancelled follow the epic status. Any other epic counts as under way
@@ -198,7 +201,7 @@ const Station = memo(function Station({ id, point, title, status, progress, colo
         </text>
         <TextLines lines={wrap(title.replaceAll("`", ""), 23, 2)} x={point.x} y={point.y + 43} className="map-title" />
       </TooltipTrigger>
-      <TooltipContent className={GLASS_TOOLTIP}>
+      <TooltipContent surface="glass">
         <span className="flex flex-col gap-0.5">
           {label.map((line) => (
             <span key={line}>{line}</span>

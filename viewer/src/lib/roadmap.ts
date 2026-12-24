@@ -32,13 +32,12 @@ export const PROJECT_COLOR: Record<string, ColorSwatchColor> = {
   portfolio: "peach",
 };
 
-// StatusBadge has no rose tone, so CANCELLED keeps the neutral one. It has no lilac tone either: BLOCKED starts from the
-// neutral tone and RoadmapStatus paints it with the lilac tokens (STATUS_BADGE_CLASS in components/pieces.tsx).
+// StatusBadge has no rose tone, so CANCELLED keeps the neutral one.
 export const STATUS_TONE: Record<Status, StatusBadgeTone> = {
   PLANNED: "neutral",
   READY: "info",
   IN_PROGRESS: "warning",
-  BLOCKED: "neutral",
+  BLOCKED: "lilac",
   DONE: "success",
   CANCELLED: "neutral",
 };

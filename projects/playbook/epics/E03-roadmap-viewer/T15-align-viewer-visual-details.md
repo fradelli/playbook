@@ -124,10 +124,10 @@ Done. PR #88 merged on 2026-12-03 (`c6efd62`, items 1 to 20) and PR #89 merged o
 | Map station focus | `focus-ring` token and the `fd-focus-managed` opt-out |
 | Task ID | `badge`, outline variant |
 | Status beside the ID, column headers, search results, status in sentences | `status-badge` |
-| Blocked status | Exception: `status-badge` painted with the lilac tokens in `STATUS_BADGE_CLASS` (`pieces.tsx`), because 0.9.0 has no lilac tone; DS-E02-T13 and PB-E03-T16 correct it |
+| Blocked status | `status-badge`, lilac tone since PB-E03-T16 |
 | P0 | `badge`, destructive variant |
 | Open ACTIVE.md | `button` (link variant) with the Lucide `FileText` icon |
 | Description tooltips | `tooltip` with a ghost icon button and the Lucide `Info` icon |
 | Waiting for notice | `alert`, default variant |
 
-No component is missing from 0.9.0; the lilac badge tone is the one recorded exception.
+No component is missing from 0.9.0. The lilac badge tone was the one recorded exception, and PB-E03-T16 removed it.

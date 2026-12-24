@@ -14,8 +14,8 @@ import { cn } from "@fradelli/ui/cn";
 import { ColorSwatch } from "@fradelli/ui/color-swatch";
 import { DistributionBar } from "@fradelli/ui/distribution-bar";
 import { Empty, EmptyDescription } from "@fradelli/ui/empty";
+import { InfoButton } from "@fradelli/ui/info-button";
 import { Item, ItemContent, ItemDescription, ItemTitle } from "@fradelli/ui/item";
-import { Info } from "@fradelli/ui/lucide-icons";
 import { Progress, ProgressLabel, ProgressValue } from "@fradelli/ui/progress";
 import { StatusBadge } from "@fradelli/ui/status-badge";
 import { ToggleGroup, ToggleGroupItem } from "@fradelli/ui/toggle-group";
@@ -36,16 +36,8 @@ export function Title({ text }: { text: string }) {
   );
 }
 
-// Exception: @fradelli/ui 0.9.0 has no lilac StatusBadge tone, so BLOCKED paints the neutral tone with the design
-// system lilac tokens, in the same pattern as the other tones: subtle background, border, and foreground text.
-// DS-E02-T13 adds the tone to the design system; PB-E03-T16 replaces this map with it.
-const STATUS_BADGE_CLASS: Partial<Record<Status, string>> = {
-  BLOCKED:
-    "border-[var(--fd-primitive-color-lilac-600)] bg-[color-mix(in_oklab,var(--fd-primitive-color-lilac-600)_22%,transparent)] text-foreground",
-};
-
 export function RoadmapStatus({ status }: { status: Status }) {
-  return <StatusBadge label={STATUS_LABEL[status] ?? status} tone={STATUS_TONE[status]} className={STATUS_BADGE_CLASS[status]} />;
+  return <StatusBadge label={STATUS_LABEL[status] ?? status} tone={STATUS_TONE[status]} />;
 }
 
 // P0 stands out as a red (destructive) badge; P1 to P3 show a quieter label. Finished tasks have no priority.
@@ -67,19 +59,6 @@ export function PriorityMark({ task, show = "all" }: { task: Task; show?: "all" 
   );
 }
 
-// Tooltips use a lighter glass than the design system's, so the map and the page behind them show through: the surface
-// token at 50% instead of the 80% of --fd-surface-glass-background, and a 4 px blur instead of the 12 px of
-// --fd-surface-glass-blur. The glass border and shadow tokens apply as they are. The popup and its arrow read one
-// --tooltip-background, which turns solid when the system or the page asks for less transparency, as fd-surface-glass
-// does. Tooltip has no surface option in @fradelli/ui 0.9.0, so this stays an exception until DS-E02-T13 adds one
-// (PB-E03-T19).
-export const GLASS_TOOLTIP = cn(
-  "[--tooltip-background:color-mix(in_srgb,var(--fd-color-surface)_50%,transparent)] bg-(--tooltip-background) ring-(--fd-surface-glass-border) shadow-(--fd-surface-glass-shadow) backdrop-blur-xs",
-  "*:data-side:bg-(--tooltip-background) *:data-side:fill-(--tooltip-background)",
-  "[@media(prefers-reduced-transparency:reduce)]:[--tooltip-background:var(--fd-color-surface-elevated)] [@media(prefers-reduced-transparency:reduce)]:backdrop-blur-none",
-  "[:root[data-fd-transparency=reduce]_&]:[--tooltip-background:var(--fd-color-surface-elevated)] [:root[data-fd-transparency=reduce]_&]:backdrop-blur-none",
-);
-
 // One Tooltip for every TaskChip inside it. Each chip is a trigger that passes its lines as the payload, so a page
 // with hundreds of chips, such as the matrix, mounts one tooltip instead of one per chip. App wraps every page in it.
 export function TaskTooltips({ children }: { children: ReactNode }) {
@@ -88,7 +67,7 @@ export function TaskTooltips({ children }: { children: ReactNode }) {
       {({ payload }) => (
         <>
           {children}
-          <TooltipContent className={GLASS_TOOLTIP}>
+          <TooltipContent surface="glass">
             <span className="flex flex-col gap-0.5">
               {((payload as string[] | undefined) ?? []).map((line) => (
                 <span key={line}>{line}</span>
@@ -187,25 +166,12 @@ export function ProgressBar({ value, label }: { value: number; label: string }) 
 
 export type Crumb = { label: ReactNode; href?: string };
 
-// A description kept off the page: an Info button after a title shows it in a Tooltip on pointer or keyboard focus.
-// The text is also linked to the button, so a screen reader announces it.
+// A description kept off the page: an info button after a title shows it in a glass tooltip.
 export function InfoTip({ label, text }: { label: string; text: ReactNode }) {
-  const id = useId();
   return (
-    <>
-      <Tooltip>
-        <TooltipTrigger render={<Button variant="ghost" size="icon-xs" aria-label={label} aria-describedby={id} />}>
-          <Info aria-hidden="true" />
-        </TooltipTrigger>
-        <TooltipContent className={cn("max-w-[min(20rem,calc(100vw-1rem))]", GLASS_TOOLTIP)}>
-          {/* One inline run, so a StatusBadge sits inside the sentence. */}
-          <span>{text}</span>
-        </TooltipContent>
-      </Tooltip>
-      <span id={id} className="sr-only">
-        {text}
-      </span>
-    </>
+    <InfoButton aria-label={label} surface="glass">
+      {text}
+    </InfoButton>
   );
 }
 
