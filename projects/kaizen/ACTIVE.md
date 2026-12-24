@@ -20,6 +20,7 @@
 
 ## Resumption and parallel work
 
+- 2026-12-24: KZ-E06-T39 done (Kaizen PR #141, `62a7f7c`; planning in playbook PR #153). Its migration `20261224010000_allow_untimed_mobility_completion` must be applied with `pnpm db:deploy` before this version is used.
 - 2026-12-24: KZ-E12-T29 done (Kaizen PR #140, `62dce42`; planning in playbook PR #152).
 - 2026-12-24: KZ-E11-T12 done (Kaizen PR #134, `03f0511`; planning in playbook PR #146). The IDs KZ-E11-T09 to KZ-E11-T11 stay reserved for the unpublished plan on `claude/KZ-E11-T09-plan-activity-editor`.
 - 2026-12-23: KZ-E17-T08, KZ-E17-T09, KZ-E07-T06, KZ-E07-T01, KZ-E07-T02, and KZ-E07-T03 done (Kaizen PRs #133 and #135 to #139, `cfc6e2d`; planning in playbook PR #145). KZ-E17-T07 stays open: its map is still a draft. The three migrations have not been applied to a real database.
