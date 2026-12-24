@@ -3,7 +3,7 @@ id: SU-E16-T03
 epic: SU-E16
 project: suna
 repository: fradelli/nextjs-suna-app
-depends_on: [SU-E00-T03, SU-E02-T01, SU-E16-T02]
+depends_on: [SU-E00-T03, SU-E16-T02]
 ---
 
 # Add the structure and message checks

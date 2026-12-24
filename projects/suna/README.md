@@ -18,7 +18,7 @@ Stack of the API: [the C# decision](../../docs/decisions/suna-csharp-api.md).
 | --- | --- | --- | --- |
 | SU-E00 | IN_PROGRESS | [Repository governance](epics/E00-repository-governance/README.md) | The Suna frontend takes tasks from the playbook and accepts Claude and Codex branches in CI |
 | SU-E01 | READY | [Progressive web app](epics/E01-progressive-web-app/README.md) | Suna installs, works offline as its offline map allows, and notifies players through push |
-| SU-E02 | READY | [Design system alignment](epics/E02-design-system-alignment/README.md) | The Suna frontend runs on the current design system and follows its icon rule |
+| SU-E02 | READY | [Design system alignment](epics/E02-design-system-alignment/README.md) | The Suna frontend uses the same design pattern as Kaizen |
 | SU-E03 | READY | [Domain and hosting](epics/E03-domain-and-hosting/README.md) | Suna answers at its own domain, with TLS, on Vercel |
 | SU-E04 | PLANNED | [C# API](epics/E04-csharp-api/README.md) | The frontend runs only on a C# API, and the NestJS API is retired |
 | SU-E05 | PLANNED | [Player profile](epics/E05-player-profile/README.md) | Every player has a complete profile with a level for their sport |
@@ -52,9 +52,11 @@ Stack of the API: [the C# decision](../../docs/decisions/suna-csharp-api.md).
 | SU-E01-T04 | PLANNED | P0 | [Add the service worker and the offline app shell](epics/E01-progressive-web-app/T04-add-service-worker.md) | SU-E01-T01, SU-E01-T03, PB-E02-T06 |
 | SU-E01-T05 | PLANNED | P0 | [Store push subscriptions and send notifications](epics/E01-progressive-web-app/T05-store-push-subscriptions.md) | SU-E01-T01, SU-E04-T03 |
 | SU-E01-T06 | PLANNED | P0 | [Subscribe to push notifications](epics/E01-progressive-web-app/T06-subscribe-to-push.md) | SU-E01-T04, SU-E01-T05 |
-| SU-E02-T01 | PLANNED | P1 | [Replace the Phosphor icons with Lucide](epics/E02-design-system-alignment/T01-replace-phosphor-with-lucide.md) | SU-E16-T02 |
-| SU-E02-T02 | PLANNED | P3 | [Verify the design system adoption outside Chromium](epics/E02-design-system-alignment/T02-verify-design-system-adoption.md) | SU-E02-T01 |
+| SU-E02-T01 | READY | P1 | [Use the fonts and the icons of Kaizen](epics/E02-design-system-alignment/T01-replace-phosphor-with-lucide.md) | — |
+| SU-E02-T02 | PLANNED | P3 | [Verify the design system adoption outside Chromium](epics/E02-design-system-alignment/T02-verify-design-system-adoption.md) | SU-E02-T05 |
 | SU-E02-T03 | READY | P1 | [Install `@fradelli/ui` 0.10.0 from public npm](epics/E02-design-system-alignment/T03-install-ui-0-10-0.md) | DS-E02-T19 |
+| SU-E02-T04 | PLANNED | P1 | [Use the page structure of Kaizen](epics/E02-design-system-alignment/T04-use-kaizen-page-structure.md) | SU-E02-T01 |
+| SU-E02-T05 | PLANNED | P1 | [Align the screens with Kaizen](epics/E02-design-system-alignment/T05-align-screens-with-kaizen.md) | SU-E02-T04 |
 | SU-E03-T01 | READY | P1 | [Connect the Suna domain to Vercel](epics/E03-domain-and-hosting/T01-connect-suna-domain.md) | Owner buys the Suna domain |
 | SU-E04-T01 | PLANNED | P0 | [Create the C# API repository foundation](epics/E04-csharp-api/T01-bootstrap-api-repository.md) | Owner creates the API repository |
 | SU-E04-T02 | PLANNED | P0 | [Serve the sports catalog from PostgreSQL](epics/E04-csharp-api/T02-serve-sports-catalog.md) | SU-E04-T01 |
@@ -81,8 +83,8 @@ Stack of the API: [the C# decision](../../docs/decisions/suna-csharp-api.md).
 | SU-E13-T01 | PLANNED | P2 | [Define the Academy plan rules and tasks](epics/E13-academy-plans/T01-define-rules-and-plan-tasks.md) | SU-E07-T01, SU-E12-T01 |
 | SU-E14-T01 | PLANNED | P2 | [Define the open match rules and tasks](epics/E14-open-matches/T01-define-rules-and-plan-tasks.md) | SU-E11-T01 |
 | SU-E15-T01 | PLANNED | P2 | [Plan the launch hardening](epics/E15-launch-hardening/T01-plan-launch-hardening.md) | SU-E10-T01, SU-E13-T01, SU-E14-T01 |
-| SU-E16-T01 | PLANNED | P1 | [Update the frontend libraries](epics/E16-frontend-foundation/T01-update-frontend-libraries.md) | SU-E02-T03 |
+| SU-E16-T01 | PLANNED | P1 | [Update the frontend libraries](epics/E16-frontend-foundation/T01-update-frontend-libraries.md) | SU-E02-T01, SU-E02-T03 |
 | SU-E16-T02 | PLANNED | P1 | [Move the frontend to pnpm](epics/E16-frontend-foundation/T02-move-to-pnpm.md) | SU-E16-T01 |
-| SU-E16-T03 | PLANNED | P1 | [Add the structure and message checks](epics/E16-frontend-foundation/T03-add-structure-and-message-checks.md) | SU-E00-T03, SU-E02-T01, SU-E16-T02 |
-| SU-E16-T04 | PLANNED | P1 | [Reorganize the auth feature in layers](epics/E16-frontend-foundation/T04-reorganize-auth-feature.md) | PB-E02-T02, SU-E16-T03 |
+| SU-E16-T03 | PLANNED | P1 | [Add the structure and message checks](epics/E16-frontend-foundation/T03-add-structure-and-message-checks.md) | SU-E00-T03, SU-E16-T02 |
+| SU-E16-T04 | PLANNED | P1 | [Reorganize the auth feature in layers](epics/E16-frontend-foundation/T04-reorganize-auth-feature.md) | PB-E02-T02, SU-E02-T05, SU-E16-T03 |
 | SU-E16-T05 | PLANNED | P1 | [Reorganize the remaining features](epics/E16-frontend-foundation/T05-reorganize-remaining-features.md) | SU-E16-T04 |

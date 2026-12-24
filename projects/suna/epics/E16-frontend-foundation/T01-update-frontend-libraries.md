@@ -3,7 +3,7 @@ id: SU-E16-T01
 epic: SU-E16
 project: suna
 repository: fradelli/nextjs-suna-app
-depends_on: [SU-E02-T03]
+depends_on: [SU-E02-T01, SU-E02-T03]
 ---
 
 # Update the frontend libraries

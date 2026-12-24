@@ -2,12 +2,17 @@
 
 ## Expected outcome
 
-The Suna frontend follows the rules of the shared design system that it does not follow yet.
+The Suna frontend uses the same design pattern as Kaizen: fonts, icons, control sizes, action colors, navigation, and page layout.
+
+## Decisions
+
+- 2026-12-24, owner: Suna follows exactly the design pattern of Kaizen, in everything. The Suna name, logo, and functions stay.
 
 ## Scope
 
 - `@fradelli/ui` `0.10.0`, installed from public npm.
-- Lucide icons in place of Phosphor.
+- The fonts and the Lucide icons of Kaizen, in place of Inter and Phosphor.
+- The page structure, the navigation, and the screens, after the Kaizen style guide.
 - The browser, screen reader, and performance checks that the adoption of `@fradelli/ui` left open.
 
 ## Out of scope
@@ -19,9 +24,11 @@ The Suna frontend follows the rules of the shared design system that it does not
 
 | Task | Depends on | Outcome |
 | --- | --- | --- |
-| [SU-E02-T01](T01-replace-phosphor-with-lucide.md) | SU-E16-T02 | Suna shows Lucide icons and no longer installs Phosphor |
-| [SU-E02-T02](T02-verify-design-system-adoption.md) | SU-E02-T01 | Safari, Firefox, a screen reader, and performance have recorded results |
+| [SU-E02-T01](T01-replace-phosphor-with-lucide.md) | — | Suna shows the fonts and the icons of Kaizen, and no longer installs Phosphor |
+| [SU-E02-T02](T02-verify-design-system-adoption.md) | SU-E02-T05 | Safari, Firefox, a screen reader, and performance have recorded results |
 | [SU-E02-T03](T03-install-ui-0-10-0.md) | DS-E02-T19 | Suna runs on `@fradelli/ui@0.10.0` without a registry token |
+| [SU-E02-T04](T04-use-kaizen-page-structure.md) | SU-E02-T01 | The header, the navigation, and the page width match Kaizen |
+| [SU-E02-T05](T05-align-screens-with-kaizen.md) | SU-E02-T04 | Every Suna screen uses the Kaizen patterns |
 
 Status lives only in the project `README.md`.
 
@@ -30,4 +37,5 @@ Status lives only in the project `README.md`.
 - [ ] Every task is `DONE`.
 - [ ] `fradelli/nextjs-suna-app` installs `@fradelli/ui` `0.10.0` without a registry token.
 - [ ] `fradelli/nextjs-suna-app` installs no Phosphor package.
+- [ ] The owner approved the Suna screens beside the Kaizen screens.
 - [ ] The checks of SU-E02-T02 have evidence, and each failure has a fix or a task.

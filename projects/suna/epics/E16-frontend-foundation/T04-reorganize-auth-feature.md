@@ -3,7 +3,7 @@ id: SU-E16-T04
 epic: SU-E16
 project: suna
 repository: fradelli/nextjs-suna-app
-depends_on: [PB-E02-T02, SU-E16-T03]
+depends_on: [PB-E02-T02, SU-E02-T05, SU-E16-T03]
 ---
 
 # Reorganize the auth feature in layers
