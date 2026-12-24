@@ -3,7 +3,7 @@ id: SU-E02-T02
 epic: SU-E02
 project: suna
 repository: fradelli/nextjs-suna-app
-depends_on: [SU-E02-T01]
+depends_on: [SU-E02-T05]
 ---
 
 # Verify the design system adoption outside Chromium
