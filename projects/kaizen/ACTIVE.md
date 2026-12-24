@@ -18,15 +18,10 @@
 - **Main input:** `fradelli/nextjs-kaizen-app: docs/plans/accounts/ACCOUNT-DATA-MAP.md` (draft, not pushed)
 - **Next action:** the owner approves or changes the map and decides on the draft tasks kept on the local playbook branch `claude/KZ-E17-T07-plan-account-data-tasks`.
 
-- **Task:** [KZ-E12-T29](epics/E12-code-health/T29-share-dialogs-messages-and-route-errors.md) — Share the confirmation dialog, action messages, and route error
-- **Status:** IN_PROGRESS
-- **Branch:** `claude/KZ-E12-T29-share-dialogs-and-messages`
-- **Main input:** `fradelli/nextjs-kaizen-app: docs/product/telas/guia-de-estilo.md`
-- **Next action:** the owner checks the dialogs in the local preview.
-
 ## Resumption and parallel work
 
 - 2026-12-24: KZ-E06-T39 done (Kaizen PR #141, `62a7f7c`; planning in playbook PR #153). Its migration `20261224010000_allow_untimed_mobility_completion` must be applied with `pnpm db:deploy` before this version is used.
+- 2026-12-24: KZ-E12-T29 done (Kaizen PR #140, `62dce42`; planning in playbook PR #152).
 - 2026-12-24: KZ-E11-T12 done (Kaizen PR #134, `03f0511`; planning in playbook PR #146). The IDs KZ-E11-T09 to KZ-E11-T11 stay reserved for the unpublished plan on `claude/KZ-E11-T09-plan-activity-editor`.
 - 2026-12-23: KZ-E17-T08, KZ-E17-T09, KZ-E07-T06, KZ-E07-T01, KZ-E07-T02, and KZ-E07-T03 done (Kaizen PRs #133 and #135 to #139, `cfc6e2d`; planning in playbook PR #145). KZ-E17-T07 stays open: its map is still a draft. The three migrations have not been applied to a real database.
 - 2026-12-23: KZ-E06-T38 done (Kaizen PR #132, `d91372e`; planning in playbook PR #143). KZ-E10-T09 also works on the schedule and training components, so its next batch starts from the updated `developer`.

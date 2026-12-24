@@ -44,10 +44,10 @@ Every confirmation, every one-sentence result of an action, and every page that 
 
 ## Subtasks
 
-- [ ] Add the shared components with tests.
-- [ ] Use them in the schedule, training, and nutrition, and remove the replaced ones.
-- [ ] Update the pattern table and the CHANGELOG.
-- [ ] Check the dialogs in a browser on phone and desktop widths and by keyboard.
+- [x] Add the shared components with tests.
+- [x] Use them in the schedule, training, and nutrition, and remove the replaced ones.
+- [x] Update the pattern table and the CHANGELOG.
+- [x] Check the dialogs in a browser on phone and desktop widths and by keyboard.
 
 ## Validation
 
@@ -56,9 +56,9 @@ Every confirmation, every one-sentence result of an action, and every page that 
 
 ## Acceptance criteria
 
-- [ ] No feature builds a confirmation from `DialogContent` itself.
-- [ ] No feature shows an action error as an unstyled paragraph.
-- [ ] `src/app/nutrition/error.tsx`, `src/app/workout/error.tsx`, `src/app/@workout/error.tsx`, and `src/app/global-error.tsx` show the same component.
+- [x] No feature builds a confirmation from `DialogContent` itself.
+- [x] No feature shows an action error as an unstyled paragraph.
+- [x] `src/app/nutrition/error.tsx`, `src/app/workout/error.tsx`, `src/app/@workout/error.tsx`, and `src/app/global-error.tsx` show the same component.
 
 ## Out of scope
 
@@ -68,4 +68,8 @@ Every confirmation, every one-sentence result of an action, and every page that 
 
 ## Result
 
-Not started.
+Done on 2026-12-24: [Kaizen PR #140](https://github.com/fradelli/nextjs-kaizen-app/pull/140), squash-merged into `developer` as `62dce42`; all seven CI checks passed on the merged head. Planning in playbook PR #152.
+
+- Checked in Chromium at phone and desktop widths, with focus and Escape: leaving the nutrition editor, starting and discarding a workout, deleting an activity, making a plan active, and the page error of nutrition and training. Moving and deleting a schedule block were checked by unit tests only.
+- An independent agent review asked for changes. The sentence for the first nutrition plan was restored. Its other main finding, a lost bottom position on phones, did not hold in the browser: `@fradelli/ui` places every dialog there.
+- Still open, with no task: the card of a nutrition plan without a name shows no title.
