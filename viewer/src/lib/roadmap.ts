@@ -22,7 +22,7 @@ export const STATUS_COLOR: Record<Status, ColorSwatchColor> = {
   CANCELLED: "rose",
 };
 
-// One palette color per project, apart from the status colors above and the primary yellow. A new project adds its
+// One palette color per project, apart from the status colors above. A new project adds its
 // color here; until then it shows the neutral swatch. Card backgrounds stay neutral: only the swatch carries the color.
 export const PROJECT_COLOR: Record<string, ColorSwatchColor> = {
   "design-system": "sky", // purple read as the lilac of BLOCKED
@@ -32,13 +32,12 @@ export const PROJECT_COLOR: Record<string, ColorSwatchColor> = {
   portfolio: "peach",
 };
 
-// StatusBadge has no rose tone, so CANCELLED keeps the neutral one. It has no lilac tone either: BLOCKED starts from the
-// neutral tone and RoadmapStatus paints it with the lilac tokens (STATUS_BADGE_CLASS in components/pieces.tsx).
+// StatusBadge has no rose tone, so CANCELLED keeps the neutral one.
 export const STATUS_TONE: Record<Status, StatusBadgeTone> = {
   PLANNED: "neutral",
   READY: "info",
   IN_PROGRESS: "warning",
-  BLOCKED: "neutral",
+  BLOCKED: "lilac",
   DONE: "success",
   CANCELLED: "neutral",
 };

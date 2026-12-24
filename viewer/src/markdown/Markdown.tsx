@@ -1,8 +1,9 @@
 // Renders the parsed Markdown as React elements. Tables use the design system Table and checklist marks
-// its read-only Checkbox; the rest is document prose, styled by .prose-roadmap in src/styles.css.
+// its read-only Checkbox; the rest is document prose, styled by the design system Prose.
 // Repository links become page routes; other repository files open in the editor.
 import { Checkbox } from "@fradelli/ui/checkbox";
 import { ExternalLink } from "@fradelli/ui/lucide-icons";
+import { Prose } from "@fradelli/ui/prose";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@fradelli/ui/table";
 import { Fragment, useMemo, type ReactNode } from "react";
 import { useRoadmapContext } from "../lib/context";
@@ -160,12 +161,12 @@ export function useMarkdown(source: string, fromPath: string) {
   const tools = useResolver(fromPath);
   return useMemo(() => {
     const document = parse(source.replace(/^\s*#\s.*\n?/, ""));
-    return { headings: document.headings, body: <div className="prose-roadmap">{blocks(document.blocks, tools)}</div> };
+    return { headings: document.headings, body: <Prose className="document-prose">{blocks(document.blocks, tools)}</Prose> };
   }, [source, tools]);
 }
 
 // One line of Markdown inside other text, such as the next action of an ACTIVE block.
 export function InlineMarkdown({ source, fromPath }: { source: string; fromPath: string }) {
   const tools = useResolver(fromPath);
-  return <span className="prose-inline">{inlines(parseInline(source.replace(/\s+/g, " ").trim()), tools)}</span>;
+  return <Prose inline>{inlines(parseInline(source.replace(/\s+/g, " ").trim()), tools)}</Prose>;
 }

@@ -124,4 +124,4 @@ Done on 2026-12-03 with [PR #84](https://github.com/fradelli/playbook/pull/84), 
 | Icons | `lucide-icons`, named imports only |
 | Map drawing | Approved exception: SVG, not a design system component |
 | Fradelli logo | Approved exception: image |
-| Document prose (headings, paragraphs, lists, quotes, code) | Approved exception: prose typography |
+| Document prose (headings, paragraphs, lists, quotes, code) | `prose` since PB-E03-T16; an approved exception before it |
