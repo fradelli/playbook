@@ -22,7 +22,7 @@ export const STATUS_COLOR: Record<Status, ColorSwatchColor> = {
   CANCELLED: "rose",
 };
 
-// One palette color per project, apart from the status colors above and the primary yellow. A new project adds its
+// One palette color per project, apart from the status colors above. A new project adds its
 // color here; until then it shows the neutral swatch. Card backgrounds stay neutral: only the swatch carries the color.
 export const PROJECT_COLOR: Record<string, ColorSwatchColor> = {
   "design-system": "sky", // purple read as the lilac of BLOCKED

@@ -1,6 +1,7 @@
 /* Roadmap viewer styles. Components, colors, and tokens come from @fradelli/ui; Tailwind CSS compiles its
    class names. This file adds only what the design system has no component for, which the maintainer
-   approved as exceptions in PB-E03-T08: the SVG drawing of the map, and two rules for documents. */
+   approved as exceptions in PB-E03-T08: the SVG drawings of the map and the task graph, and two rules for
+   documents. */
 @import "tailwindcss";
 @import "@fradelli/ui/styles.css";
 @source "../node_modules/@fradelli/ui/dist/components";
