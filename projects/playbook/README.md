@@ -36,7 +36,7 @@ Read [CLAUDE.md](../../CLAUDE.md) first, then [ACTIVE.md](ACTIVE.md).
 | PB-E01-T03 | DONE | — | [Create the Suna roadmap](epics/E01-project-migration/T03-create-suna-roadmap.md) | PB-E00-T03 |
 | PB-E01-T04 | DONE | — | [Define how project repositories use the playbook](epics/E01-project-migration/T04-define-repository-integration.md) | PB-E02-T04 |
 | PB-E02-T01 | DONE | — | [Inventory the Kaizen rules](epics/E02-shared-standards/T01-inventory-kaizen-rules.md) | PB-E00-T01 |
-| PB-E02-T02 | IN_PROGRESS | P2 | [Define the stack profiles](epics/E02-shared-standards/T02-define-stack-profiles.md) | PB-E02-T01 |
+| PB-E02-T02 | IN_PROGRESS | P1 | [Define the stack profiles](epics/E02-shared-standards/T02-define-stack-profiles.md) | PB-E02-T01 |
 | PB-E02-T03 | PLANNED | P2 | [Migrate the general standards](epics/E02-shared-standards/T03-migrate-general-standards.md) | PB-E02-T02 |
 | PB-E02-T04 | DONE | — | [Create the writing standard](epics/E02-shared-standards/T04-create-writing-standard.md) | PB-E00-T04 |
 | PB-E02-T05 | DONE | — | [Apply the writing standard to open tasks](epics/E02-shared-standards/T05-apply-writing-standard-to-open-tasks.md) | PB-E02-T04 |

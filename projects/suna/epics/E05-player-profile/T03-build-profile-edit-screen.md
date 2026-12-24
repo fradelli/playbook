@@ -32,8 +32,8 @@ A player changes their name, main sport, and level.
 
 ## Validation
 
-- `npm run lint`, `npm run typecheck`, and `npm test` pass.
-- `npm run test:e2e` covers a saved change and a refused change.
+- The lint, type, and test commands of `package.json` pass.
+- `pnpm test:e2e` covers a saved change and a refused change.
 
 ## Acceptance criteria
 

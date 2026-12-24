@@ -15,7 +15,7 @@ The NestJS repository says it is replaced, and nothing depends on it.
 
 ## Inputs
 
-- `openapi/suna-api.json` — the 11 operations to account for.
+- `openapi/suna-api.json` — the 11 product operations and the 2 health operations to account for.
 - `README.md` — where the notice goes.
 - `.github/workflows/` — deployments to stop.
 
@@ -27,7 +27,7 @@ The NestJS repository says it is replaced, and nothing depends on it.
 
 ## Subtasks
 
-- [ ] Compare the 11 operations.
+- [ ] Compare the 13 operations.
 - [ ] List the integrations and hosting resources that still exist.
 - [ ] Add the notice and remove the deployment workflows.
 

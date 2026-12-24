@@ -42,8 +42,8 @@ A person without a complete profile completes it before using the Player area.
 
 ## Validation
 
-- `npm run lint`, `npm run typecheck`, and `npm test` pass.
-- `npm run test:e2e` covers a new player, a returning player, and an API error.
+- The lint, type, and test commands of `package.json` pass.
+- `pnpm test:e2e` covers a new player, a returning player, and an API error.
 - No horizontal scroll at 390 and 320 px.
 
 ## Acceptance criteria

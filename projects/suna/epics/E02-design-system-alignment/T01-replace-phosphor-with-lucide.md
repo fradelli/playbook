@@ -3,7 +3,7 @@ id: SU-E02-T01
 epic: SU-E02
 project: suna
 repository: fradelli/nextjs-suna-app
-depends_on: []
+depends_on: [SU-E16-T02]
 ---
 
 # Replace the Phosphor icons with Lucide
@@ -21,6 +21,7 @@ The Suna frontend draws its icons with Lucide, as the design system asks.
 ## Decisions
 
 - 2026-11-29, maintainer: create this task with priority `P3`.
+- 2026-12-24, owner: do it as part of the frontend foundation, after the move to pnpm. The priority becomes `P1`.
 
 ## Inputs
 
@@ -31,7 +32,7 @@ The Suna frontend draws its icons with Lucide, as the design system asks.
 ## Deliverables
 
 - The files under `src/` that use Phosphor, with Lucide icons.
-- `package.json` and `package-lock.json` with `lucide-react` at the exact version that the design system pins, and without `@phosphor-icons/react`.
+- `package.json` and `pnpm-lock.yaml` with `lucide-react` at the exact version that the design system pins, and without `@phosphor-icons/react`.
 
 ## Subtasks
 
@@ -43,13 +44,13 @@ The Suna frontend draws its icons with Lucide, as the design system asks.
 ## Validation
 
 - The lint, type, test, and build commands of `package.json` pass.
-- `rg -n "phosphor" src package.json package-lock.json` finds nothing.
+- `rg -n "phosphor" src package.json pnpm-lock.yaml` finds nothing.
 - The pages that changed are inspected at 390 px and on desktop.
 
 ## Acceptance criteria
 
 - [ ] No file under `src/` imports a Phosphor icon.
-- [ ] `package.json` and `package-lock.json` have no Phosphor package.
+- [ ] `package.json` and `pnpm-lock.yaml` have no Phosphor package.
 - [ ] Every icon-only control still has an accessible name.
 
 ## Out of scope

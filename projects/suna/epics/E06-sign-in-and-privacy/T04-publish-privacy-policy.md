@@ -33,7 +33,7 @@ Anyone can read the privacy policy of the closed Beta before signing in.
 
 ## Validation
 
-- `npm run lint`, `npm run typecheck`, and `npm test` pass.
+- The lint, type, and test commands of `package.json` pass.
 - Open `/privacy` without a session at 390 px.
 
 ## Acceptance criteria

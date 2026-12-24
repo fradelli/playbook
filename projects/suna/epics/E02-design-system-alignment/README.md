@@ -19,7 +19,7 @@ The Suna frontend follows the rules of the shared design system that it does not
 
 | Task | Depends on | Outcome |
 | --- | --- | --- |
-| [SU-E02-T01](T01-replace-phosphor-with-lucide.md) | — | Suna shows Lucide icons and no longer installs Phosphor |
+| [SU-E02-T01](T01-replace-phosphor-with-lucide.md) | SU-E16-T02 | Suna shows Lucide icons and no longer installs Phosphor |
 | [SU-E02-T02](T02-verify-design-system-adoption.md) | SU-E02-T01 | Safari, Firefox, a screen reader, and performance have recorded results |
 | [SU-E02-T03](T03-install-ui-0-10-0.md) | DS-E02-T19 | Suna runs on `@fradelli/ui@0.10.0` without a registry token |
 

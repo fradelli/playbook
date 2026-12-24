@@ -3,7 +3,7 @@ id: SU-E00-T03
 epic: SU-E00
 project: suna
 repository: fradelli/nextjs-suna-app
-depends_on: [SU-E00-T01]
+depends_on: [SU-E00-T01, SU-E16-T02]
 ---
 
 # Add the pre-commit code gate
@@ -17,7 +17,7 @@ A commit in the Suna frontend repository is rejected when its code fails lint or
 - The repository has no active commit hook, checked on 2026-11-29. The local `core.hooksPath` points to a folder that no longer exists.
 - CI requires lint and the type check on pull requests to `developer`, but does not run `format:check`.
 - On the maintainer's Windows machine, `tsc` with a warm cache takes about 5 s.
-- SU-E00-T01 creates the `CLAUDE.md` that this task extends.
+- SU-E00-T01 created the `CLAUDE.md` that this task extends. SU-E16-T02 moves the repository to pnpm first.
 
 ## Decisions
 
@@ -25,6 +25,7 @@ A commit in the Suna frontend repository is rejected when its code fails lint or
 - 2026-11-30, maintainer: copy what works in that gate and fix its defects. Its hook is not installed after dependency installation, it lints the whole project, and its script can be checked out with CRLF.
 - 2026-11-30, maintainer: the Suna API has no gate for now, because its backend moves to C# later.
 - 2026-11-30, maintainer: priority `P1`.
+- 2026-12-24, owner: Suna uses pnpm, so the gate runs with pnpm, as in Kaizen.
 
 ## Inputs
 
@@ -50,16 +51,16 @@ A commit in the Suna frontend repository is rejected when its code fails lint or
   }
   ```
 
-- `.husky/pre-commit` that runs `npx --no-install lint-staged` and then `npm run typecheck`.
-- `.github/workflows/ci-pr.yml` with `npm run format:check` in the Quality job.
+- `.husky/pre-commit` that runs `pnpm exec lint-staged` and then `pnpm typecheck`.
+- `.github/workflows/ci-pr.yml` with `pnpm format:check` in the Quality job.
 - `CLAUDE.md` and `README.md` with the gate, its installation in each worktree, and the rule that forbids `git commit --no-verify`.
 
 ## Subtasks
 
-- [ ] Install the dependencies with `npm install -D husky lint-staged` and add the `prepare` script.
+- [ ] Install the dependencies with `pnpm add -D husky lint-staged` and add the `prepare` script.
 - [ ] Create `.lintstagedrc.json` and `.husky/pre-commit`, with the hook recorded as executable in Git.
 - [ ] Confirm that `husky` replaces the obsolete local `core.hooksPath`.
-- [ ] Run `npm run format:check` in the Quality job of `.github/workflows/ci-pr.yml`.
+- [ ] Run `pnpm format:check` in the Quality job of `.github/workflows/ci-pr.yml`.
 - [ ] Document the gate in `CLAUDE.md` and `README.md`.
 - [ ] Measure the hook time for one changed file, with and without the TypeScript cache.
 
@@ -78,7 +79,7 @@ A commit in the Suna frontend repository is rejected when its code fails lint or
 - [ ] On Windows, a commit with a TypeScript error is rejected.
 - [ ] A commit with only a formatting deviation succeeds and contains the formatted file.
 - [ ] ESLint and Prettier run only on staged files.
-- [ ] A new worktree has the hook active after `npm install`.
+- [ ] A new worktree has the hook active after `pnpm install`.
 
 ## Out of scope
 

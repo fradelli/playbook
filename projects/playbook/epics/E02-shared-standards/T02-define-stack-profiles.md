@@ -18,12 +18,15 @@ Describe each stack in `standards/profiles/`, so a project can declare one profi
 - 2026-11-29, maintainer: each profile keeps the layer folder names of its code. The direction of dependencies is a general rule.
 - 2026-11-29, maintainer: `next-fullstack.md` allows an internal route that only reads, for navigation on the client. Writes stay in Server Actions.
 - 2026-12-01, owner: the Suna API also moves to C#, later and with no task yet. `next-plus-api.md` holds the rules that do not depend on the API language, and marks every NestJS rule as transitional.
+- 2026-12-24, owner: a Next.js app with a separate API keeps the `domain`, `application`, `data`, and `ui` layers of Kaizen, and uses Orval, TanStack Query, and React Hook Form instead of Prisma and Server Actions. The priority becomes `P1`, because SU-E16-T04 waits for this task.
 
 ## Inputs
 
 - `standards/INVENTORY.md` — rows classified as profile, and "Conflicts".
 - `fradelli/nestjs-suna-api: docs/ai/architecture/backend-architecture-overview.md`, `module-pattern.md`, `controller-pattern.md`, `use-case-pattern.md`, `repository-pattern.md`, `external-integrations-pattern.md`, and `code-style-pattern.md` in the same folder — NestJS rules.
 - `fradelli/nestjs-suna-api: docs/ai/api/semantic-api-contracts.md`, `error-handling-foundation.md`, and `zod-swagger-foundation.md` in the same folder — API contract rules.
+- `fradelli/nextjs-kaizen-app: docs/architecture/TARGET-ARCHITECTURE.md` — the four layers.
+- `docs/decisions/api-contract-governance.md` and `docs/decisions/suna-csharp-api.md` — contract, error, and session rules.
 
 ## Deliverables
 
@@ -37,6 +40,7 @@ Describe each stack in `standards/profiles/`, so a project can declare one profi
 - [ ] Write each profile from the inventory rows.
 - [ ] Separate the NestJS rules from the rules that do not depend on the API language.
 - [ ] State which general rules each profile overrides, if any.
+- [ ] In `next-plus-api.md`, define where the generated client and the query hooks live, which data the server fetches, how queries are invalidated, and how an error `code` becomes a message.
 - [ ] Link each project to its profile.
 
 ## Validation
@@ -48,6 +52,7 @@ Describe each stack in `standards/profiles/`, so a project can declare one profi
 
 - [ ] Kaizen and Suna each declare one profile.
 - [ ] Every NestJS rule in `next-plus-api.md` is in a section marked as transitional.
+- [ ] `next-plus-api.md` names the only layer that may import the generated client.
 
 ## Out of scope
 
