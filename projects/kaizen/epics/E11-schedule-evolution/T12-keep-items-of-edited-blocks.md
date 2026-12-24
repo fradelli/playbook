@@ -43,10 +43,10 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer` (`d91372e`).
 
 ## Subtasks
 
-- [ ] Write the tests and see them fail without the fixes.
-- [ ] Read the list color of archived tasks.
-- [ ] Separate a move from a resize in the form and in the server.
-- [ ] Run the gates, check the scenarios in a browser, and get an independent review.
+- [x] Write the tests and see them fail without the fixes.
+- [x] Read the list color of archived tasks.
+- [x] Separate a move from a resize in the form and in the server.
+- [x] Run the gates, check the scenarios in a browser, and get an independent review.
 
 ## Validation
 
@@ -56,9 +56,9 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer` (`d91372e`).
 
 ## Acceptance criteria
 
-- [ ] A block with a past reservation of an archived task is deleted, and the reservation keeps its time and gets the color of the list.
-- [ ] Changing only the start of a block keeps a linked activity that fits it, without a dialog.
-- [ ] Changing both edges asks about the items, and the final interval decides which activities stay linked.
+- [x] A block with a past reservation of an archived task is deleted, and the reservation keeps its time and gets the color of the list.
+- [x] Changing only the start of a block keeps a linked activity that fits it, without a dialog.
+- [x] Changing both edges asks about the items, and the final interval decides which activities stay linked.
 
 ## Out of scope
 
@@ -69,4 +69,10 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer` (`d91372e`).
 
 ## Result
 
-Not started.
+Done on 2026-12-24: [Kaizen PR #134](https://github.com/fradelli/nextjs-kaizen-app/pull/134), squash-merged into `developer` as `03f0511`; all seven CI checks passed on the merged head `51a0743`, which includes the six pull requests merged into `developer` in the meantime. Planning in playbook PR #146.
+
+- Without the fixes, five of the first six integration tests and the two new form tests failed. The sixth covers a shift that already worked. A test of a linked activity edited in the form was added after the review and was not run without the fixes.
+- Three temporary scenarios passed in Chromium on the production build with PostgreSQL 18, at desktop size, before the last update from `developer`. Phone width was not checked.
+- An independent agent review approved the change, and a second one approved the adjustments made after it.
+- When a move keeps the times, an activity outside the final interval becomes independent. Some of these edits were refused before.
+- Still open, with no task: the past reservation of an archived task can be dragged to a future date, now also out of its block; and the keyboard gesture resizes a block with items when its duration changes, even after moving it.
