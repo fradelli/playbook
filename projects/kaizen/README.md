@@ -208,7 +208,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E12-T23 | CANCELLED | — | [Remediate the semver 6.3.1 audit advisory](epics/E12-code-health/T23-remediate-semver-advisory.md) | — |
 | KZ-E12-T24 | DONE | — | [Remediate the vite 8.2.4 audit advisory](epics/E12-code-health/T24-remediate-vite-advisory.md) | — |
 | KZ-E12-T27 | DONE | — | [Remediate the mysql2 3.24.4 audit advisory](epics/E12-code-health/T27-remediate-mysql2-advisory.md) | — |
-| KZ-E12-T29 | IN_PROGRESS | P2 | [Share the confirmation dialog, action messages, and route error](epics/E12-code-health/T29-share-dialogs-messages-and-route-errors.md) | — |
+| KZ-E12-T29 | DONE | — | [Share the confirmation dialog, action messages, and route error](epics/E12-code-health/T29-share-dialogs-messages-and-route-errors.md) | — |
 | KZ-E13-T01 | DONE | — | [Remove the background from the Kaizen browser icon](epics/E13-installable-web-app/T01-remove-icon-background.md) | Owner sends the Kaizen icon files with a transparent background |
 | KZ-E13-T02 | DONE | — | [Show an install hint on mobile](epics/E13-installable-web-app/T02-show-install-hint-on-mobile.md) | KZ-E13-T01 |
 | KZ-E14-T01 | DONE | — | [Map every Kaizen area for offline use](epics/E14-progressive-web-app/T01-map-offline-areas.md) | — |
