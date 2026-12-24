@@ -42,6 +42,7 @@ The day's workout, preparation, mobility, or rest can be viewed and recorded in 
 | KZ-E06-T36 | — | Corrections of completed workouts keep every change, and activities can start at midnight |
 | KZ-E06-T37 | KZ-E06-T30 | Training page with the workouts of the active plan |
 | KZ-E06-T38 | — | Training screens and editors keep their content after a failed save or read |
+| KZ-E06-T39 | — | Typed training data survives edits and failures, and every activity can be created and completed |
 
 Tasks KZ-E06-T06 to KZ-E06-T22 are a complementary round. None starts
 automatically or expands the KZ-E06-T05 gate without new prioritization. When
