@@ -18,6 +18,12 @@
 - **Main input:** `fradelli/nextjs-kaizen-app: docs/plans/accounts/ACCOUNT-DATA-MAP.md` (draft, not pushed)
 - **Next action:** the owner approves or changes the map and decides on the draft tasks kept on the local playbook branch `claude/KZ-E17-T07-plan-account-data-tasks`.
 
+- **Task:** [KZ-E12-T29](epics/E12-code-health/T29-share-dialogs-messages-and-route-errors.md) — Share the confirmation dialog, action messages, and route error
+- **Status:** IN_PROGRESS
+- **Branch:** `claude/KZ-E12-T29-share-dialogs-and-messages`
+- **Main input:** `fradelli/nextjs-kaizen-app: docs/product/telas/guia-de-estilo.md`
+- **Next action:** the owner checks the dialogs in the local preview.
+
 ## Resumption and parallel work
 
 - 2026-12-24: KZ-E11-T12 done (Kaizen PR #134, `03f0511`; planning in playbook PR #146). The IDs KZ-E11-T09 to KZ-E11-T11 stay reserved for the unpublished plan on `claude/KZ-E11-T09-plan-activity-editor`.
