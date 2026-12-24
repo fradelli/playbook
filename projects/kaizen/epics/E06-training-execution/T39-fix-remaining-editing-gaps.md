@@ -51,12 +51,12 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer` (`03f0511`).
 
 ## Subtasks
 
-- [ ] Write the tests and see them fail without the fixes.
-- [ ] Protect the draft and the typed values of the activity form.
-- [ ] Return from a workout to the previous page.
-- [ ] Complete a mobility activity without a session.
-- [ ] Create an activity from the schedule panel.
-- [ ] Run the gates, check the scenarios in a browser, and get an independent review.
+- [x] Write the tests and see them fail without the fixes.
+- [x] Protect the draft and the typed values of the activity form.
+- [x] Return from a workout to the previous page.
+- [x] Complete a mobility activity without a session.
+- [x] Create an activity from the schedule panel.
+- [x] Run the gates, check the scenarios in a browser, and get an independent review.
 
 ## Validation
 
@@ -66,11 +66,11 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer` (`03f0511`).
 
 ## Acceptance criteria
 
-- [ ] Editing an activity with a workout in progress in this browser is refused, the typed sets remain, and starting over them asks for confirmation.
-- [ ] After a failed save, the form is open with the typed values and offers to reload.
-- [ ] Back in a workout started from a plan returns to the plan.
-- [ ] A mobility activity without a session is completed from the grid and from the list.
-- [ ] An activity is created using only the keyboard.
+- [x] Editing an activity with a workout in progress in this browser is refused, the typed sets remain, and starting over them asks for confirmation.
+- [x] After a failed save, the form is open with the typed values and offers to reload.
+- [x] Back in a workout started from a plan returns to the plan.
+- [x] A mobility activity without a session is completed from the grid and from the list.
+- [x] An activity is created using only the keyboard.
 
 ## Out of scope
 
@@ -81,4 +81,11 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer` (`03f0511`).
 
 ## Result
 
-Not started.
+Done on 2026-12-24: [Kaizen PR #141](https://github.com/fradelli/nextjs-kaizen-app/pull/141), squash-merged into `developer` as `62a7f7c`; all seven CI checks passed on the merged head. Planning in playbook PR #153.
+
+- The migration `20261224010000_allow_untimed_mobility_completion` must be applied with `pnpm db:deploy` before this version is used. It ran only on disposable test databases, and its rollback was not run.
+- Regression tests for each fix failed before it and passed after it.
+- Six temporary scenarios passed in Chromium on the production build with PostgreSQL 18. Creating an activity was checked at desktop and phone widths, the others only at desktop width. The confirmation before starting over stored sets has only component tests.
+- The browser run found two defects of the day list, fixed here: an empty checkbox that was almost invisible, and a dialog lost when opened while the list loaded.
+- An independent agent review asked for changes, then approved the final behavior.
+- Still open, with no task: a mobility activity with a session cannot be stored, as described in Out of scope.
