@@ -20,6 +20,7 @@
 
 ## Resumption and parallel work
 
+- 2026-12-23: KZ-E17-T08, KZ-E17-T09, KZ-E07-T06, KZ-E07-T01, KZ-E07-T02, and KZ-E07-T03 done (Kaizen PRs #133 and #135 to #139, `cfc6e2d`; planning in playbook PR #145). KZ-E17-T07 stays open: its map is still a draft. The three migrations have not been applied to a real database.
 - 2026-12-23: KZ-E06-T38 done (Kaizen PR #132, `d91372e`; planning in playbook PR #143). KZ-E10-T09 also works on the schedule and training components, so its next batch starts from the updated `developer`.
 - 2026-12-22: KZ-E06-T37 done (Kaizen PR #131, `23b420e`; planning in playbook PR #142). The nutrition branches (KZ-E17-T08, KZ-E17-T09, KZ-E07-T06, KZ-E07-T01 to KZ-E07-T03) change some of the same files and need to update from `developer`.
 - 2026-12-22: KZ-E06-T36 done (Kaizen PR #129, `84cceee`; planning in playbook PR #130). KZ-E17-T08 changes the same training files and needs to update from `developer`.

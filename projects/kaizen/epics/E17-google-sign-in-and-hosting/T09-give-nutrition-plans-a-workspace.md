@@ -40,9 +40,9 @@ Make every nutrition plan, its content, and the active nutrition plan belong to 
 ## Subtasks
 
 - [ ] Confirm the owner's decision on the optional fields.
-- [ ] Write the migration, which stops when there is not exactly one workspace or when environments have different active plans.
-- [ ] Copy the content that exists only in `ImportBatch`.
-- [ ] Adapt the import, the integrity check, and the backup check.
+- [x] Write the migration, which stops when there is not exactly one workspace or when environments have different active plans.
+- [x] Copy the content that exists only in `ImportBatch`.
+- [x] Adapt the import, the integrity check, and the backup check.
 
 ## Validation
 
@@ -52,10 +52,10 @@ Make every nutrition plan, its content, and the active nutrition plan belong to 
 
 ## Acceptance criteria
 
-- [ ] Every nutrition plan row belongs to one workspace, and each workspace has at most one active nutrition plan.
-- [ ] The database rejects an assignment or a meal execution that points to a plan of another workspace.
-- [ ] Every assignment and meal execution stored before the migration keeps its plan content.
-- [ ] The content copied from `ImportBatch` equals its source.
+- [x] Every nutrition plan row belongs to one workspace, and each workspace has at most one active nutrition plan.
+- [x] The database rejects an assignment or a meal execution that points to a plan of another workspace.
+- [x] Every assignment and meal execution stored before the migration keeps its plan content.
+- [x] The content copied from `ImportBatch` equals its source.
 
 ## Out of scope
 
@@ -68,4 +68,9 @@ Keep `PlanActivation` and `ImportBatch` unchanged, so that the previous build ca
 
 ## Result
 
-Not started.
+Done on 2026-12-23: [Kaizen PR #135](https://github.com/fradelli/nextjs-kaizen-app/pull/135), squash-merged into `developer` as `912ff9b`; all CI checks passed on the merged head. Planning in playbook PR #145.
+
+- Integration tests apply the migration to a database with the imported plan, a daily assignment, and a meal execution, compare the IDs and links, and store a plan without energy range, modules, or professional status.
+- The optional fields follow the owner's decision of 2026-12-22 in KZ-E07-T06 that a plan can be saved with a name only; no separate confirmation is recorded, so that subtask stays open.
+- The migration has not been applied to a real database.
+- KZ-E17-T07, the account data map, is still open; this task was delivered from its draft.

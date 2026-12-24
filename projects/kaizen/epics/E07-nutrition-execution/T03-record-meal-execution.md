@@ -36,11 +36,11 @@ Present the options of the active plan and record the actual outcome of each mea
 ## Subtasks
 
 - [ ] Differentiate main item, complement, and alternative.
-- [ ] Preserve original quantities and units.
-- [ ] Avoid converting an alternative into a clinical equivalence.
-- [ ] Record `followed_plan`, `followed_different`, `skipped`, and comment.
-- [ ] Require a description for a different meal and clear incompatible fields.
-- [ ] Preserve the draft on error and detect concurrency.
+- [x] Preserve original quantities and units.
+- [x] Avoid converting an alternative into a clinical equivalence.
+- [x] Record `followed_plan`, `followed_different`, `skipped`, and comment.
+- [x] Require a description for a different meal and clear incompatible fields.
+- [x] Preserve the draft on error and detect concurrency.
 
 ## Validation
 
@@ -49,10 +49,16 @@ Present the options of the active plan and record the actual outcome of each mea
 
 ## Acceptance criteria
 
-- [ ] After a reload, the recorded status and comment of each meal are restored.
-- [ ] The recorded execution leaves the plan data unchanged and is not visible from another workspace.
-- [ ] `followed_different` without a description is rejected by the server.
+- [x] After a reload, the recorded status and comment of each meal are restored.
+- [x] The recorded execution leaves the plan data unchanged and is not visible from another workspace.
+- [x] `followed_different` without a description is rejected by the server.
 
 ## Result
 
-Not started.
+Done on 2026-12-23: [Kaizen PR #139](https://github.com/fradelli/nextjs-kaizen-app/pull/139), squash-merged into `developer` as `cfc6e2d`; all CI checks passed on the merged head. Planning in playbook PR #145.
+
+- The owner tested and approved the page with synthetic data on 2026-12-23.
+- The person does not choose the status or type a description. The server sets the status from the foods concluded and writes the description of a different meal from them; the database rejects `followed_different` without one.
+- The card tells plan foods, options, and extra foods apart. It has no separate mark for a complement, so that subtask stays open.
+- Recording offline is not delivered; it belongs to KZ-E14.
+- The migration has not been applied to a real database.

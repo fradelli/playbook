@@ -53,9 +53,9 @@ Let a person create a nutrition plan in the app, edit it, and choose the active 
 ## Subtasks
 
 - [x] Get the owner's approval of the screen design.
-- [ ] Add the rules and the use cases.
-- [ ] Add the editor, the empty state, and the activation.
-- [ ] Add messages, tests, and the CHANGELOG entry.
+- [x] Add the rules and the use cases.
+- [x] Add the editor, the empty state, and the activation.
+- [x] Add messages, tests, and the CHANGELOG entry.
 
 ## Validation
 
@@ -65,11 +65,11 @@ Let a person create a nutrition plan in the app, edit it, and choose the active 
 
 ## Acceptance criteria
 
-- [ ] A workspace without a plan can create, save, reopen, edit, and activate one.
-- [ ] A person can pick meals from the ready-made list and choose which ones belong to each day type.
-- [ ] A plan is visible and editable only in its workspace.
-- [ ] A meal recorded before an edit still shows what was planned at that time.
-- [ ] A plan without an energy range or times can be saved, and the app invents no value for them.
+- [x] A workspace without a plan can create, save, reopen, edit, and activate one.
+- [x] A person can pick meals from the ready-made list and choose which ones belong to each day type.
+- [x] A plan is visible and editable only in its workspace.
+- [x] A meal recorded before an edit still shows what was planned at that time.
+- [x] A plan without an energy range or times can be saved, and the app invents no value for them.
 
 ## Out of scope
 
@@ -78,4 +78,8 @@ Let a person create a nutrition plan in the app, edit it, and choose the active 
 
 ## Result
 
-Not started.
+Done on 2026-12-23: [Kaizen PR #136](https://github.com/fradelli/nextjs-kaizen-app/pull/136), squash-merged into `developer` as `dce6b6a`; all CI checks passed on the merged head. Planning in playbook PR #145.
+
+- The owner approved the screen design. The screens were checked in a browser with synthetic data, on phone and desktop widths and by keyboard.
+- A save that would leave the active plan without a day type, meal, and option is refused.
+- The migration has not been applied to a real database.

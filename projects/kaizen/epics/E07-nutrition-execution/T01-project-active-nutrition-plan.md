@@ -33,12 +33,12 @@ Create one server-side projection of the active nutrition plan and the operation
 
 ## Subtasks
 
-- [ ] Resolve the active nutrition plan of the workspace.
-- [ ] Resolve workspace, date, and day type without inferring a missing load.
-- [ ] Preserve order, units, and source text.
-- [ ] Represent alternatives without invented equivalences.
-- [ ] Combine the plan with the existing records of the same workspace.
-- [ ] Cover a missing plan and invalid references.
+- [x] Resolve the active nutrition plan of the workspace.
+- [x] Resolve workspace, date, and day type without inferring a missing load.
+- [x] Preserve order, units, and source text.
+- [x] Represent alternatives without invented equivalences.
+- [x] Combine the plan with the existing records of the same workspace.
+- [x] Cover a missing plan and invalid references.
 
 ## Validation
 
@@ -47,10 +47,12 @@ Create one server-side projection of the active nutrition plan and the operation
 
 ## Acceptance criteria
 
-- [ ] The DTO of one workspace contains no plan or record of another.
-- [ ] Meal order, units, and source text in the DTO equal the stored plan.
-- [ ] A workspace without a plan returns a defined empty result, and an invalid reference returns a defined error instead of a partial DTO.
+- [x] The DTO of one workspace contains no plan or record of another.
+- [x] Meal order, units, and source text in the DTO equal the stored plan.
+- [x] A workspace without a plan returns a defined empty result, and an invalid reference returns a defined error instead of a partial DTO.
 
 ## Result
 
-Not started.
+Done on 2026-12-23: [Kaizen PR #137](https://github.com/fradelli/nextjs-kaizen-app/pull/137), squash-merged into `developer` as `27d0405`; all CI checks passed on the merged head. Planning in playbook PR #145.
+
+- Integration tests cover a workspace without a plan, a missing day type, order and stored text per workspace, records of an earlier version, and an invalid reference.

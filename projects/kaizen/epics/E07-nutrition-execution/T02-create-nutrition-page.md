@@ -31,12 +31,12 @@ Show the structure of the date, allow choosing the day type, and navigate with g
 
 ## Subtasks
 
-- [ ] Show one card per meal, in the prescribed order.
-- [ ] Implement previous date, Today, and next date in `America/Sao_Paulo`.
-- [ ] Show times only when confirmed.
-- [ ] Ask for the day type when missing, without inventing a range or modules.
-- [ ] Indicate missing data without estimating it.
-- [ ] Implement empty and error states, including a workspace without a plan.
+- [x] Show one card per meal, in the prescribed order.
+- [x] Implement previous date, Today, and next date in `America/Sao_Paulo`.
+- [x] Show times only when confirmed.
+- [x] Ask for the day type when missing, without inventing a range or modules.
+- [x] Indicate missing data without estimating it.
+- [x] Implement empty and error states, including a workspace without a plan.
 
 ## Validation
 
@@ -45,10 +45,12 @@ Show the structure of the date, allow choosing the day type, and navigate with g
 
 ## Acceptance criteria
 
-- [ ] The page shows one card per meal, in the prescribed order, and shows a time only when it is confirmed.
-- [ ] A date without a day type shows a day-type choice and no range or modules.
-- [ ] Previous date, Today, and next date change the date in `America/Sao_Paulo`.
+- [x] The page shows one card per meal, in the prescribed order, and shows a time only when it is confirmed.
+- [x] A date without a day type shows a day-type choice and no range or modules.
+- [x] Previous date, Today, and next date change the date in `America/Sao_Paulo`.
 
 ## Result
 
-Not started.
+Done on 2026-12-23: [Kaizen PR #138](https://github.com/fradelli/nextjs-kaizen-app/pull/138), squash-merged into `developer` as `710b602`; all CI checks passed on the merged head. Planning in playbook PR #145.
+
+- The browser check was made together with KZ-E07-T03, which replaced the option arrows with sliding cards.

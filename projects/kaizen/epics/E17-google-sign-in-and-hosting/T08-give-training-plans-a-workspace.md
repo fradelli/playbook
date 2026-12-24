@@ -44,12 +44,12 @@ Make every training plan, its content, and the active plan belong to one workspa
 
 ## Subtasks
 
-- [ ] Write the migration, which stops when there is not exactly one workspace or when environments have different active plans.
-- [ ] Create the `TrainingPlan` row of each imported plan, and link the plan and workout names to it.
-- [ ] Replace the training use of `PlanActivation`.
-- [ ] Limit the reads and writes to the workspace.
-- [ ] Keep the protection of versions that records use without depending on `import_batch_id`.
-- [ ] Adapt the import, the integrity check, and the backup check.
+- [x] Write the migration, which stops when there is not exactly one workspace or when environments have different active plans.
+- [x] Create the `TrainingPlan` row of each imported plan, and link the plan and workout names to it.
+- [x] Replace the training use of `PlanActivation`.
+- [x] Limit the reads and writes to the workspace.
+- [x] Keep the protection of versions that records use without depending on `import_batch_id`.
+- [x] Adapt the import, the integrity check, and the backup check.
 
 ## Validation
 
@@ -59,10 +59,10 @@ Make every training plan, its content, and the active plan belong to one workspa
 
 ## Acceptance criteria
 
-- [ ] No workspace can list, open, edit, or activate the plan of another one.
-- [ ] Activating a plan in one workspace leaves the active plan and the calendar of the other unchanged.
-- [ ] Every workout recorded before the migration opens with the same plan content.
-- [ ] The database rejects a record that points to a plan of another workspace.
+- [x] No workspace can list, open, edit, or activate the plan of another one.
+- [x] Activating a plan in one workspace leaves the active plan and the calendar of the other unchanged.
+- [x] Every workout recorded before the migration opens with the same plan content.
+- [x] The database rejects a record that points to a plan of another workspace.
 
 ## Out of scope
 
@@ -76,4 +76,8 @@ Keep `PlanActivation` unchanged, so that the previous build can still read it. A
 
 ## Result
 
-Not started.
+Done on 2026-12-23: [Kaizen PR #133](https://github.com/fradelli/nextjs-kaizen-app/pull/133), squash-merged into `developer` as `ad2e14b`; all CI checks passed on the merged head. Planning in playbook PR #145.
+
+- Integration tests apply the migration to a database with imported plans, an app plan, and recorded workouts and compare the IDs and links; other tests use two workspaces.
+- The migration has not been applied to a real database.
+- KZ-E17-T07, the account data map, is still open; this task was delivered from its draft.
