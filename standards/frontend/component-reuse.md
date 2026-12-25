@@ -1,0 +1,54 @@
+# Component reuse
+
+The same action looks and works the same on every screen. Before writing or changing interface code, find what already does the job and use it.
+
+Apply this standard to every new screen, every new interface element, and every refactor of one. Two screens that solve the same problem differently are a defect, even when each works on its own.
+
+## Sibling screens
+
+Screens that do the same job for different subjects, such as the list of training plans and the list of nutrition plans, are one screen with two sets of data. They use the same page component and have the same layout, order, actions, and states. A difference stays only when the subject requires it or the owner decided it. When a sibling exists, a new screen starts from it, never from an empty file.
+
+## Search order
+
+Agents follow these steps through the [reuse-components workflow](../../docs/agents/workflows/reuse-components.md).
+
+
+Stop at the first step that answers the need.
+
+1. **The application.** Look for a screen with the same interaction, such as moving between dates, a list of cards, a row with an input, or an empty state. Start from the pattern table of the project, then search the code by component name, icon, and message.
+2. **The design system.** Read the public catalog of `@fradelli/ui`, including variants, tones, and sizes.
+3. **The official recipe.** When the design system lacks the component, follow the design system rules of the project to add it there.
+4. **New code.** Write a new component only when the first three steps fail, and record why.
+
+## Using what was found
+
+- Use the component as it is. Choose among its variants, tones, and sizes; do not restyle it on one screen.
+- When another feature owns it, extract the common part to the shared components folder and make both screens use it. Do not copy the code, and do not import from one feature into another.
+- An extraction keeps the look and behavior of the screen that already had the component, and its tests pass.
+- Follow the pattern in full: sizes, spacing, icon size, states, tooltips, keyboard shortcuts, and accessible names.
+- Controls of the same kind in one list have the same size and align in one column.
+- When the existing pattern does not fit, ask the owner before creating a second one. When the pattern itself should change, change it for every screen that uses it.
+
+## Evidence
+
+The change plan and the delivery report have one row per interface element:
+
+| Element | Existing component | Decision | Reason |
+| --- | --- | --- | --- |
+| Date navigation | `TrainingDateNavigation` | extracted to shared | — |
+| Options of a meal | none in the application or the design system | new | No screen slides between cards |
+
+`Decision` is `reused`, `extracted`, or `new`. `new` needs a reason and the places searched.
+
+## Pattern table of the project
+
+Each project keeps a table in its style guide with one row per need: what the person does, the component to use, and one screen that shows it. A delivery that extracts a component, or creates one that other screens can use, adds or updates its row in the same change.
+
+## Review
+
+A reviewer reports as a finding:
+
+- a sibling screen with a different layout or components without a reason;
+- a component, style, or interaction rebuilt when an equivalent exists;
+- a `new` element without a reason;
+- a shared component without its row in the pattern table.
