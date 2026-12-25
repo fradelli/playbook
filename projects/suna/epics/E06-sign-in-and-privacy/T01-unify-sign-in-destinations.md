@@ -10,7 +10,7 @@ depends_on: [SU-E04-T08]
 
 ## Objective
 
-Google and the magic link lead to the same destination after sign-in.
+Google and magic link sign-in use one destination resolver that the password flow can reuse.
 
 ## Inputs
 
@@ -27,7 +27,8 @@ Google and the magic link lead to the same destination after sign-in.
 
 - [ ] Resolve the requested address, then the last context, then the only context, then the choice or the no-context page.
 - [ ] Reject addresses outside Suna.
-- [ ] Use the function in both methods.
+- [ ] Call the resolver after Google and magic link sign-in, once the shared session and its contexts are available.
+- [ ] Keep the resolver independent of the sign-in method so [SU-E06-T08](T08-add-password-sign-in-to-web.md) can use it.
 
 ## Validation
 
@@ -36,7 +37,8 @@ Google and the magic link lead to the same destination after sign-in.
 
 ## Acceptance criteria
 
-- [ ] A magic link opened from a protected page returns to that page.
+- [ ] Google and magic link sign-in from the same protected page return to that page when the account can open it.
+- [ ] Both methods return to the same context choice or no-context page when there is no usable requested page.
 - [ ] An address outside Suna is ignored.
 - [ ] Refused access never says that a private item exists.
 

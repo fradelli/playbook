@@ -35,16 +35,18 @@ The Suna frontend uses only the C# API.
 - [ ] Adapt the error and session runtime.
 - [ ] Point the Contract job to the new repository.
 - [ ] Run the end-to-end tests against the preview API.
+- [ ] Compare the account and contexts reached by Google and magic link for one invited test address. Exercise cookie renewal after reload and sign-out with the preview web and API origins.
 
 ## Validation
 
-- `pnpm lint`, `pnpm typecheck`, and `pnpm test` pass.
-- `pnpm test:e2e` passes against the C# API.
+- `npm run lint`, `npm run typecheck`, and `npm test` pass.
+- `npm run test:e2e` passes against the C# API.
 - `git grep nestjs-suna-api` finds only history documents.
 
 ## Acceptance criteria
 
 - [ ] Magic link, Google, renewal, sign-out, and profile requests reach the C# API.
+- [ ] Google and magic link reach the same account, and both sessions survive reload and end on sign-out.
 - [ ] CI fails when the client differs from the contract.
 - [ ] No current file points to the NestJS API.
 

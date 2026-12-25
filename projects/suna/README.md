@@ -75,6 +75,11 @@ Stack of the API: [the C# decision](../../docs/decisions/suna-csharp-api.md).
 | SU-E06-T02 | PLANNED | P2 | [Test sign-in and the expired session end to end](epics/E06-sign-in-and-privacy/T02-test-sign-in-and-expired-session.md) | SU-E06-T01 |
 | SU-E06-T03 | PLANNED | P2 | [Configure Google and email for each environment](epics/E06-sign-in-and-privacy/T03-configure-auth-providers.md) | SU-E03-T01, SU-E04-T04, SU-E04-T07, Owner creates the Google and email provider credentials |
 | SU-E06-T04 | PLANNED | P2 | [Publish the privacy policy](epics/E06-sign-in-and-privacy/T04-publish-privacy-policy.md) | SU-E00-T01, Owner approves the policy wording |
+| SU-E06-T05 | PLANNED | P2 | [Decide the password sign-in rules](epics/E06-sign-in-and-privacy/T05-decide-password-sign-in.md) | Owner approves the password lifecycle and Beta rollout rules |
+| SU-E06-T06 | PLANNED | P2 | [Add password enrollment and sign-in to the API](epics/E06-sign-in-and-privacy/T06-add-password-enrollment-and-sign-in.md) | SU-E04-T04, SU-E06-T05 |
+| SU-E06-T07 | PLANNED | P2 | [Add password change and recovery to the API](epics/E06-sign-in-and-privacy/T07-add-password-change-and-recovery.md) | SU-E06-T06 |
+| SU-E06-T08 | PLANNED | P2 | [Add password sign-in and recovery to the web app](epics/E06-sign-in-and-privacy/T08-add-password-sign-in-to-web.md) | SU-E06-T01, SU-E06-T07 |
+| SU-E06-T09 | PLANNED | P2 | [Qualify the three sign-in methods for the Beta](epics/E06-sign-in-and-privacy/T09-qualify-authentication-for-beta.md) | SU-E06-T02, SU-E06-T03, SU-E06-T04, SU-E06-T08, Owner authorizes the password rollout |
 | SU-E07-T01 | PLANNED | P2 | [Define the Organization and Academy rules and tasks](epics/E07-organizations-and-academies/T01-define-rules-and-plan-tasks.md) | — |
 | SU-E08-T01 | PLANNED | P2 | [Define the court rules and tasks](epics/E08-courts/T01-define-rules-and-plan-tasks.md) | SU-E07-T01 |
 | SU-E09-T01 | PLANNED | P2 | [Define the availability rules and tasks](epics/E09-availability/T01-define-rules-and-plan-tasks.md) | SU-E08-T01 |
