@@ -31,7 +31,7 @@ Prepare the production database, variables, branch, and configuration without re
 - [ ] Create a database and secrets exclusive to production.
 - [ ] Connect the Next.js production deployment to the C# API from KZ-E08-T06 and confirm the paired origins and Google redirect address.
 - [ ] Keep the public-signup switch disabled for production setup.
-- [ ] Apply migrations and import in a controlled way.
+- [ ] Apply migrations and load the shared exercise library in a controlled way.
 - [ ] Run CI on the promoted SHA and require evidence from preview.
 - [ ] Use a pinned Vercel CLI and a prebuilt deploy.
 - [ ] Confirm the generated URL, logs, external backup, and operational limits.
