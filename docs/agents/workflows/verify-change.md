@@ -31,7 +31,7 @@ Each applicable gate passes and each criterion has supporting evidence for the c
 
 ## Output
 
-Write `.delivery/<task ID>/evidence.md` beginning with `Commit: <hash>`, following the [artifact contract](../delivery-pipeline.md#resuming-a-delivery). Include the gate table (`passed`, `failed`, or `not applicable`, with a reason), criterion table, planted-error proof or reason it does not apply, and unresolved items. Report whether Propose can start. Do not treat the file's existence as a passing verdict.
+Write `.delivery/<task ID>/evidence.md` beginning with `Commit: <hash>`, following the [artifact contract](../delivery-pipeline.md#resuming-a-delivery). Include the gate table (`passed`, `failed`, or `not applicable`, with a reason), criterion table, planted-error proof or reason it does not apply, and unresolved items. Report whether Review can start. Do not treat the file's existence as a passing verdict.
 
 ## Stop and ask
 

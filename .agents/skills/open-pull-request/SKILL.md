@@ -1,6 +1,6 @@
 ---
 name: open-pull-request
-description: Propose a verified change using the repository template and report CI at its head.
+description: Propose a verified and reviewed change using the repository template and report CI at its head.
 ---
 
 # open pull request

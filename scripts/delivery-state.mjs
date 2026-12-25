@@ -31,7 +31,7 @@ export const STAGE_NAMES = {
   "write-changelog": "Record",
 };
 
-// The stages between Plan the change and Propose, per change class.
+// The stages between Plan the change and Review, per change class.
 export const CLASS_STAGES = {
   feature: ["implement-change", "write-tests", "write-documentation", "write-changelog", "verify-change"],
   fix: ["write-tests", "implement-change", "write-documentation", "write-changelog", "verify-change"],
@@ -70,7 +70,7 @@ export function sameCommit(recorded, head) {
 export function parseArtifact(text) {
   const field = (name) => text.match(new RegExp(`^${name}:\\s*(\\S+)`, "mi"))?.[1] ?? null;
   const blocking = field("Blocking");
-  return { commit: field("Commit"), class: field("Class")?.toLowerCase() ?? null, blocking: blocking === null ? null : Number(blocking) };
+  return { commit: field("Commit"), class: field("Class")?.toLowerCase() ?? null, blocking: /^\d+$/.test(blocking ?? "") ? Number(blocking) : null };
 }
 
 // One line per finished class stage: "Implement: ...", "Test (contract fallback): ...".
@@ -109,6 +109,14 @@ export function findTask(playbook, id) {
     }
   }
   return null;
+}
+
+// The main checkout holds the uncommitted status, so every worktree reads the roadmap there. A task that exists only on
+// a planning branch is read in its own checkout.
+export function findPlaybook(checkout, id) {
+  const common = commonDir(checkout);
+  const main = common && dirname(common);
+  return main && findTask(main, id) ? main : checkout;
 }
 
 function readRoadmap(playbook, id) {
@@ -239,16 +247,21 @@ export function deriveStage({ task, branch, artifacts, pullRequest }) {
   if (task.status === "DONE" || task.status === "CANCELLED") return stage("none", `The task is ${task.status}.`);
   if (pullRequest?.state === "MERGED") return stage("finish-task", "The pull request is merged and the task is not DONE.");
 
+  const reviewStage = (head) => {
+    const { findings } = artifacts;
+    if (!findings.exists || !sameCommit(findings.commit, head)) return stage("review-pull-request", "The last commit has no findings report.");
+    if (findings.blocking === null) return stage("review-pull-request", "The findings report does not say how many findings block.");
+    if (findings.blocking > 0) return stage("implement-change", `The findings report has ${findings.blocking} blocking finding(s).`);
+    return null;
+  };
+
   if (pullRequest?.state === "OPEN") {
     const head = pullRequest.head ?? branch?.head;
     if (!artifacts.evidence?.exists || !sameCommit(artifacts.evidence.commit, head)) {
       return stage("verify-change", "The pull request has no evidence for its last commit.");
     }
-    const findings = artifacts.findings;
-    const current = findings.exists && sameCommit(findings.commit, head);
-    if (!current) return stage("review-pull-request", "The pull request has no findings report for its last commit.");
-    if (findings.blocking > 0) return stage("implement-change", `The findings report has ${findings.blocking} blocking finding(s).`);
-    if (findings.blocking === null) return stage("review-pull-request", "The findings report does not say how many findings block.");
+    const review = reviewStage(head);
+    if (review) return review;
     return stage("owner-merge", "The review has no blocking finding. The owner merges.");
   }
 
@@ -265,7 +278,9 @@ export function deriveStage({ task, branch, artifacts, pullRequest }) {
   if (!stages) return stage("plan-change", `The change plan has no known class (${plan.class ?? "missing"}).`);
 
   if (artifacts.evidence.exists && artifacts.evidence.current) {
-    const reason = pullRequest === "unknown" ? "The evidence is current. Check first whether a pull request exists." : "The evidence is current and there is no pull request.";
+    const review = reviewStage(branch.head);
+    if (review) return review;
+    const reason = pullRequest === "unknown" ? "The evidence and the review are current. Check first whether a pull request exists." : "The evidence and the review are current and there is no pull request.";
     return stage("open-pull-request", reason);
   }
   if (branch.commitsAhead === 0 && branch.uncommitted === 0) {
@@ -280,7 +295,8 @@ export function deriveStage({ task, branch, artifacts, pullRequest }) {
   return stage(missing, reason, { classStages: stages });
 }
 
-export function deliveryState(id, { playbook = PLAYBOOK_ROOT, repo, offline = false, pullRequest } = {}) {
+export function deliveryState(id, { playbook: checkout = PLAYBOOK_ROOT, repo, offline = false, pullRequest } = {}) {
+  const playbook = findPlaybook(checkout, id);
   const roadmap = readRoadmap(playbook, id);
   if (!roadmap) return { error: `${id}: no task file in ${playbook}` };
 
@@ -310,10 +326,12 @@ export function deliveryState(id, { playbook = PLAYBOOK_ROOT, repo, offline = fa
 
   const facts = { task: roadmap.task, branch, artifacts, pullRequest: pr };
   const next = deriveStage(facts);
-  const catalog = existsSync(join(playbook, CONTRACT)) ? readCatalog(read(join(playbook, CONTRACT))) : [];
+  // The workflows load from the checkout that runs the script, so their availability comes from it too.
+  const catalog = existsSync(join(checkout, CONTRACT)) ? readCatalog(read(join(checkout, CONTRACT))) : [];
   const skillState = catalog.find((entry) => entry.skill === next.skill)?.state ?? null;
 
   return {
+    playbook,
     ...roadmap,
     repository: { root, origin, matchesTask: matches, baseBranch, map },
     branch,

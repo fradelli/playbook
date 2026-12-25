@@ -1,10 +1,10 @@
 # Pull request review standard
 
-Applies to every review of a pull request in a Fradelli repository, by a person, Claude, or Codex. It defines the review order, the findings report, the severities, and repeated reviews. The review skill (PB-E05-T08) and the pull request skill (PB-E05-T07) follow it; the [pull request standard](pull-requests.md) covers how a pull request is written and merged.
+Applies to every review of a delivery branch or a pull request in a Fradelli repository, by a person, Claude, or Codex. It defines the review order, the findings report, the severities, and repeated reviews. The review skill (PB-E05-T08) and the pull request skill (PB-E05-T07) follow it; the [pull request standard](pull-requests.md) covers how a pull request is written and merged.
 
 ## Review order
 
-1. Read the task of the pull request, its acceptance criteria, the pull request body, and the repository map (`docs/agents/repository-map.json`) when the repository has one.
+1. Read the task of the change, its acceptance criteria, the pull request body when there is one, and the repository map (`docs/agents/repository-map.json`) when the repository has one.
 2. Run the repository checks before reading the diff: the gates of the map for the class of the change, or the commands in the repository instructions. Take the CI result of the reviewed commit when it exists.
 3. Record each check in the report with its command and result.
 4. Read the final diff: `git diff <base>...<head>`, three dots, against the base branch. Do not review commit by commit.
@@ -12,7 +12,7 @@ Applies to every review of a pull request in a Fradelli repository, by a person,
    - `rules`: the repository rules and these standards, including naming, responsibilities, and layer direction.
    - `criteria`: each acceptance criterion of the task is met by the diff, and the diff holds nothing outside the task.
    - `risk`: wrong behavior, security, stored data, compatibility, and the changes in "Changes that need a human look".
-6. Compare the pull request body with the final diff, as the [pull request standard](pull-requests.md#body) requires.
+6. Compare the pull request body, when there is one, with the final diff, as the [pull request standard](pull-requests.md#body) requires.
 7. Write the report in the format below.
 
 - Leave to the checks what a check decides: formatting, lint, types, tests, links, and whitespace. Do not repeat a check result as a finding.
@@ -118,9 +118,9 @@ A severity says what the finding does to the merge.
 
 ## Repeated review
 
-A review is repeated when a findings report exists for an earlier commit of the same pull request.
+A review is repeated when a findings report exists for an earlier commit of the same branch, with or without a pull request.
 
-- Review only what changed since the last reviewed commit: the difference between the pull request diff at that commit and at the new head, both against the base branch. Commits that came from the base branch through a merge are outside it.
+- Review only what changed since the last reviewed commit: the difference between the branch diff at that commit and at the new head, both against the base branch. Commits that came from the base branch through a merge are outside it.
 - Write `Scope: since <hash>` with the last reviewed commit.
 - Run every check again on the new head. A check result belongs to one commit.
 - Carry every earlier finding into the new report with its number, and set its state: `open` or `resolved`, or keep `deferred` or `waived`.

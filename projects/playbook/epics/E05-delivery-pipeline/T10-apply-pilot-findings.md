@@ -16,6 +16,10 @@ The skills include what the first real delivery showed to be missing, wrong, or 
 
 - KZ-E12-T22 is the pilot: a small code task with clear criteria, delivered through the pipeline.
 
+## Decisions
+
+- 2026-12-25, owner: Review runs before Propose, in every delivery.
+
 ## Inputs
 
 - `projects/kaizen/epics/E12-code-health/T22-close-layer-validator-gaps.md` — `Result` with the stage record.
