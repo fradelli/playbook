@@ -20,6 +20,7 @@
 
 ## Resumption and parallel work
 
+- 2026-12-24: KZ-E05-T10 done (Kaizen PR #143, `539c2e7`; planning in playbook PR #157). A migration that creates a table must also add a synthetic record to the backup check, or `Backup restore` fails.
 - 2026-12-24: KZ-E06-T39 done (Kaizen PR #141, `62a7f7c`; planning in playbook PR #153). Its migration `20261224010000_allow_untimed_mobility_completion` must be applied with `pnpm db:deploy` before this version is used.
 - 2026-12-24: KZ-E12-T29 done (Kaizen PR #140, `62dce42`; planning in playbook PR #152).
 - 2026-12-24: KZ-E11-T12 done (Kaizen PR #134, `03f0511`; planning in playbook PR #146). The IDs KZ-E11-T09 to KZ-E11-T11 stay reserved for the unpublished plan on `claude/KZ-E11-T09-plan-activity-editor`.

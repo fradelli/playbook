@@ -44,10 +44,10 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer` (`a9a7ebf`).
 
 ## Subtasks
 
-- [ ] Write the tests and see the check fail with the current synthetic records.
-- [ ] Read and compare every table.
-- [ ] Create synthetic records for the tables left out.
-- [ ] Run the gates and `pnpm db:recovery:check`, and get an independent review.
+- [x] Write the tests and see the check fail with the current synthetic records.
+- [x] Read and compare every table.
+- [x] Create synthetic records for the tables left out.
+- [x] Run the gates and `pnpm db:recovery:check`, and get an independent review.
 
 ## Validation
 
@@ -56,9 +56,9 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer` (`a9a7ebf`).
 
 ## Acceptance criteria
 
-- [ ] `pnpm db:recovery:check` passes with at least one row in every table of the database.
-- [ ] A lost row and a changed value in a table each make the comparison fail and name that table.
-- [ ] A table without rows in the source makes the check fail and names it.
+- [x] `pnpm db:recovery:check` passes with at least one row in every table of the database.
+- [x] A lost row and a changed value in a table each make the comparison fail and name that table.
+- [x] A table without rows in the source makes the check fail and names it.
 
 ## Out of scope
 
@@ -68,4 +68,10 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer` (`a9a7ebf`).
 
 ## Result
 
-Not started.
+Done on 2026-12-24: [Kaizen PR #143](https://github.com/fradelli/nextjs-kaizen-app/pull/143), squash-merged into `developer` as `539c2e7`; all seven CI checks passed on the merged head, including `Backup restore`. Planning in playbook PR #157.
+
+- The check compares 50 tables. With the previous synthetic records it failed and named 27 empty tables.
+- A new table fails the check until it has a synthetic record in `create-recovery-canary.ts`; the runbook explains it.
+- A lost row and a changed value were tested on the comparison with PostgreSQL, not by damaging a restored database in the full flow.
+- An independent agent review asked for changes, then approved the final version. It found that a table with a column named `content` would have had only that column compared; a test covers it.
+- Still open, with no task: when `pg_restore` ends early, the failure code can be `VALIDATION_FAILED` instead of `RESTORE_FAILED`.
