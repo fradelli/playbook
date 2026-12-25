@@ -27,7 +27,7 @@ Promote the validated version to production and close the personal MVP of Diet a
 ## Subtasks
 
 - [ ] Promote changes from `staging` to `master` through a PR.
-- [ ] Run the approved migrations and import.
+- [ ] Run the approved migrations and load the shared exercise library.
 - [ ] Verify the owner's account and existing workspace binding. Smoke-test enabled sign-in methods, a read, and a reversible mutation without opening public signup.
 - [ ] Record version, date, limitations, and next milestone.
 

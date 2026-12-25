@@ -15,7 +15,7 @@ People sign in to Kaizen at `appkaizen.com.br`, hosted on a VPS, through the C# 
 - 2026-12-10, owner: Kaizen keeps its current Next.js stack. Sign-in does not wait for the C# API of [KZ-E15](../E15-accounts-and-csharp-api/README.md); Suna migrates to C# first. Replaced on 2026-12-25 for sign-in.
 - 2026-12-10, owner: Google is the only sign-in method, and sign-up is open. Any Google account creates its own account and workspace. Replaced on 2026-12-25.
 - 2026-12-10, owner: Vercel hosts Kaizen for now. A VPS or AWS may replace it later, so the app must not depend on features that only Vercel offers. Replaced on 2026-12-20.
-- 2026-12-10, owner: the imported training and nutrition plans and the import from the repository files under `data/` stop existing. KZ-E17-T07 plans the removal, and a file import in the app replaces it later ([KZ-E09-T12](../E09-future-evolution/T12-import-plans-from-file.md), `P3`).
+- 2026-12-10, owner: the imported training and nutrition plans and the import from the repository files under `data/` stop existing. KZ-E17-T07 plans the removal, and [KZ-E12-T26](../E12-code-health/T26-remove-the-repository-plan-import.md) completes it. On 2026-12-22 the owner also cancelled the file import that would replace it ([KZ-E09-T12](../E09-future-evolution/T12-import-plans-from-file.md)): plans are never imported.
 - 2026-12-10, owner: every task of this epic is `P1`.
 - 2026-12-20, owner: a VPS hosts Kaizen, with Docker, automatic HTTPS, and DNS on Cloudflare. It replaces Vercel, and AWS is not used: no customer requires it and no high load is expected at launch. Review this if either changes.
 - 2026-12-20, owner: the Kaizen domain is `appkaizen.com.br`, bought on this date.
@@ -39,7 +39,7 @@ People sign in to Kaizen at `appkaizen.com.br`, hosted on a VPS, through the C# 
 - Workspaces shared by several accounts, and one account shared by Kaizen and Suna.
 - The Suna domain: [SU-E03-T01](../../../suna/epics/E03-domain-and-hosting/T01-connect-suna-domain.md).
 - The preview and production releases: [KZ-E08](../E08-personal-release/README.md).
-- Importing plans from an Excel or JSON file: [KZ-E09-T12](../E09-future-evolution/T12-import-plans-from-file.md).
+- Importing plans from a file, which the owner cancelled on 2026-12-22.
 
 ## Order
 

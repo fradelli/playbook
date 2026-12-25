@@ -17,13 +17,13 @@ Stop reading `data/plans` and the training activation in `data/active.json`, so 
 - Split from [KZ-E06-T29](T29-create-and-edit-training-plans.md) by owner decision of 2026-12-15. KZ-E06-T29 delivered the editable data model, the use cases, and `saveTrainingPlanAction` (Kaizen PR #124).
 - Owner decision of 2026-12-14: plans live in the database, and nothing is controlled by JSON; files no longer used are deleted.
 - The JSON sources reach `plan-definition-import`, `persisted-data-integrity` (parity with Git), `backup-restore-validation`, and `scripts/validate-data.mjs`.
-- Open owner decision, deferred from KZ-E06-T29: whether an empty database starts without plans or with a test seed.
+- Open owner decision, deferred from KZ-E06-T29: whether an empty database starts without plans or with a test seed. The draft account data map of KZ-E17-T07 recommends starting without plans.
 
 ## Inputs
 
 All paths are in `fradelli/nextjs-kaizen-app`, branch `developer`.
 
-- `data/plans/` and `data/active.json`.
+- `data/plans/`, `data/active.json`, `data/schedule.json`, `data/reviews/`, and the `sessions` and `reviewed_plan_paths` of `data/training-execution-metadata.json`.
 - `src/features/plan-definition-import/`, `src/features/persisted-data-integrity/`, and the backup restore validation.
 - `scripts/validate-data.mjs`.
 
@@ -59,7 +59,8 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer`.
 
 ## Out of scope
 
-- Nutrition plans and their activation.
+- Nutrition plans and the import tables: [KZ-E12-T26](../E12-code-health/T26-remove-the-repository-plan-import.md).
+- The exercise library: [KZ-E12-T25](../E12-code-health/T25-seed-the-exercise-library-without-import.md).
 
 ## Result
 

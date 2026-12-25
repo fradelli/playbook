@@ -8,6 +8,10 @@ depends_on: [KZ-E06-T16]
 
 # Design the external import of training plans
 
+## Cancellation on 2026-12-22
+
+The owner decided that training plans are never imported. People write them in the app. The ID is kept only for history.
+
 ## Objective
 
 Define a safe boundary for receiving a final approved plan as JSON from the frontend, ready to extend to an Excel template later, without exposing the Git snapshot, internal UUIDs, or nutrition dependencies to the client.

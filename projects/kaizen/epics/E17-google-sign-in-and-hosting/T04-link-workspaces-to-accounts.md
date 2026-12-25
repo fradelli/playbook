@@ -24,7 +24,7 @@ Resolve the workspace of an account on the server, give each new account an empt
 
 - A migration that links each workspace to one account.
 - A server-only resolver that returns the workspace of the signed-in account.
-- An empty workspace created on the first sign-in of a new account.
+- An empty workspace, with its system tags, created on the first sign-in of a new account.
 - A `CHANGELOG.md` entry.
 
 ## Subtasks

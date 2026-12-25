@@ -15,8 +15,7 @@ Show the version, origin, unknowns, and caveats of the nutrition content.
 ## Inputs
 
 - `docs/plans/nutrition/E07.md`: epic plan.
-- `data/nutrition/active.json`: active plan.
-- `data/nutrition/reviews/e02-t03-review-metadata.json`: review metadata.
+- `prisma/models/nutrition.prisma`: the version, dates, professional status, approval, use policy, and unknowns stored with the plan since KZ-E17-T09.
 - `docs/guides/NUTRITION.md`: nutrition guide.
 - `docs/migration/MIGRATION-MANIFEST.md`: origin of the migrated content.
 - `src/features/nutrition/`: feature code.
@@ -35,16 +34,17 @@ Show the version, origin, unknowns, and caveats of the nutrition content.
 - [ ] Identify date, version, and authorship when known.
 - [ ] Distinguish confirmed fact from documented interpretation.
 - [ ] Show guidance to seek professional assessment when applicable.
+- [ ] Show that a plan written by the person has no professional review.
 - [ ] Minimize the personal data presented.
 
 ## Validation
 
-- Compare each notice and metadata value shown with its source file.
+- Compare each notice and metadata value shown with the plan stored in the test database.
 
 ## Acceptance criteria
 
-- [ ] Every notice and metadata value shown (date, version, authorship) matches `data/nutrition/active.json` or the review metadata.
-- [ ] Content marked as interpretation or unknown in the sources is labeled as such and never shown as a confirmed prescription.
+- [ ] Every notice and metadata value shown (date, version, authorship) matches the plan stored in the workspace.
+- [ ] Content marked as interpretation or unknown in the stored plan is labeled as such and never shown as a confirmed prescription.
 
 ## Result
 
