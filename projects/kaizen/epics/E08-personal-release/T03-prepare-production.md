@@ -32,18 +32,18 @@ Prepare the production database, variables, branch, and configuration without re
 - [ ] Create the production Google OAuth client with the production redirect address.
 - [ ] Apply migrations and import in a controlled way.
 - [ ] Run CI on the promoted SHA and require evidence from preview.
-- [ ] Use a pinned Vercel CLI and a prebuilt deploy.
-- [ ] Confirm the generated URL, logs, external backup, and operational limits.
+- [ ] Deploy to the VPS a container image built in CI.
+- [ ] Confirm the production address, logs, external backup, and operational limits.
 
 ## Validation
 
-- Inspect the Vercel production settings and the pipeline variables without printing secret values.
+- Inspect the production settings on the VPS and the pipeline variables without printing secret values.
 
 ## Acceptance criteria
 
-- [ ] Vercel production is associated with `master`.
+- [ ] Production on the VPS is deployed only from `master`.
 - [ ] Production uses a database and secrets that no other environment uses.
-- [ ] The release checklist lists the generated URL, the external backup, and the CI and preview evidence required to promote.
+- [ ] The release checklist lists the production address, the external backup, and the CI and preview evidence required to promote.
 
 ## Result
 

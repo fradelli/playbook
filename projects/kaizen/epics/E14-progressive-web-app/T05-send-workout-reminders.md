@@ -14,7 +14,7 @@ Send a push notification before each planned workout to every device the user su
 
 ## Context
 
-- Unknown: where Kaizen runs in production, which [KZ-E08](../E08-personal-release/README.md) defines. The scheduler must run there, for example a Vercel Cron Job.
+- Kaizen runs on a VPS in production, by owner decision of 2026-12-20 ([KZ-E17](../E17-google-sign-in-and-hosting/README.md#decisions)). The scheduler must run there.
 - Unknown: how long before the workout the reminder goes out. The owner decides it when the task starts.
 
 ## Inputs

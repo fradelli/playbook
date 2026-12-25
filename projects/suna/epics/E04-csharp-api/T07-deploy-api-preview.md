@@ -13,15 +13,20 @@ external: [Owner creates the preview host resources and secrets]
 
 The C# API answers at a stable preview address, and a failed deployment can be undone.
 
+## Context
+
+- By owner decision, the API runs in a container on the VPS, not on Render.
+- Unknown: whether the preview database stays on Neon or moves to the VPS. The owner decides before this task starts.
+
 ## Inputs
 
 - `fradelli/playbook: docs/decisions/suna-csharp-api.md` — approved stack, replacement rules, and hosting.
-- `fradelli/nestjs-suna-api: docs/ai/ci-cd/render-free-deployment.md`, `.github/workflows/cd-preview.yml`, and `.github/workflows/rollback-preview.yml` — the current preview flow.
+- `fradelli/nestjs-suna-api: docs/ai/ci-cd/render-free-deployment.md`, `.github/workflows/cd-preview.yml`, and `.github/workflows/rollback-preview.yml` — the Render flow of the NestJS API, as a reference for the migration, smoke, and rollback steps.
 - `fradelli/nextjs-suna-app: docs/frontend/sandicts-deployment-environments.md` — origins and callback addresses.
 
 ## Deliverables
 
-- A deploy workflow with a migration step, a smoke test, and a rollback workflow.
+- A workflow that deploys the API container to the VPS, with a migration step, a smoke test, and a rollback workflow.
 - `docs/operations/preview.md` with the variables by name, the backup, and the restore steps.
 
 ## Subtasks

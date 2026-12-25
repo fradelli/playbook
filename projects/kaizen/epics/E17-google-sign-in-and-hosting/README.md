@@ -2,26 +2,29 @@
 
 ## Expected outcome
 
-Anyone with a Google account signs in to Kaizen at its own domain, hosted on Vercel, and reaches only their own workspace.
+Anyone with a Google account signs in to Kaizen at `appkaizen.com.br`, hosted on a VPS, and reaches only their own workspace.
 
 ## Context
 
 - Kaizen has no authentication. Every read and write uses the fixed workspace that `src/lib/security/workspace.ts` resolves.
 - `fradelli/nextjs-kaizen-app: docs/decisions/DATABASE-AND-ORM.md` already chooses Neon for preview and production.
-- [KZ-E08](../E08-personal-release/README.md) publishes the preview and production on Vercel. This epic gives it the domain and the sign-in it needs.
+- [KZ-E08](../E08-personal-release/README.md) publishes the preview and production on the VPS. This epic gives it the domain and the sign-in it needs.
 
 ## Decisions
 
 - 2026-12-10, owner: Kaizen keeps its current Next.js stack. Sign-in does not wait for the C# API of [KZ-E15](../E15-accounts-and-csharp-api/README.md); Suna migrates to C# first.
 - 2026-12-10, owner: Google is the only sign-in method, and sign-up is open. Any Google account creates its own account and workspace.
-- 2026-12-10, owner: Vercel hosts Kaizen for now. A VPS or AWS may replace it later, so the app must not depend on features that only Vercel offers.
+- 2026-12-10, owner: Vercel hosts Kaizen for now. A VPS or AWS may replace it later, so the app must not depend on features that only Vercel offers. Replaced on 2026-12-20.
 - 2026-12-10, owner: the imported training and nutrition plans and the import from the repository files under `data/` stop existing. KZ-E17-T07 plans the removal, and a file import in the app replaces it later ([KZ-E09-T12](../E09-future-evolution/T12-import-plans-from-file.md), `P3`).
 - 2026-12-10, owner: every task of this epic is `P1`.
+- 2026-12-20, owner: a VPS hosts Kaizen, with Docker, automatic HTTPS, and DNS on Cloudflare. It replaces Vercel, and AWS is not used: no customer requires it and no high load is expected at launch. Review this if either changes.
+- 2026-12-20, owner: the Kaizen domain is `appkaizen.com.br`, bought on this date.
+- 2026-12-25, owner: the VPS is bought and its configuration is not finished. Everything moves to it.
 
 ## Scope
 
 - The decision on the sign-in library, the sessions, and the hosting constraints.
-- The Kaizen domain, its DNS, and its Vercel project.
+- The Kaizen domain, its DNS, and its HTTPS entry on the VPS.
 - A map of which tables and data sources belong to each account, and the tasks to fix the ones that do not.
 - Google sign-in, sign-out, and sessions in the web app.
 - Workspaces owned by accounts, with the existing records kept by the owner's account.
@@ -42,7 +45,7 @@ Anyone with a Google account signs in to Kaizen at its own domain, hosted on Ver
 | Task | Depends on | Outcome |
 | --- | --- | --- |
 | [KZ-E17-T01](T01-decide-sign-in-and-hosting.md) | — | The sign-in library, the sessions, and the hosting constraints are approved |
-| [KZ-E17-T02](T02-connect-kaizen-domain.md) | KZ-E17-T01, Owner buys the Kaizen domain | The Kaizen domain points to its Vercel project with TLS |
+| [KZ-E17-T02](T02-connect-kaizen-domain.md) | KZ-E17-T01 | The Kaizen domain points to the VPS with TLS |
 | [KZ-E17-T03](T03-add-google-sign-in.md) | KZ-E17-T01, Owner creates the local Google OAuth client | People sign in with Google and sign out of the web app |
 | [KZ-E17-T04](T04-link-workspaces-to-accounts.md) | KZ-E17-T03, KZ-E17-T07 | Each account resolves its own workspace |
 | [KZ-E17-T05](T05-require-session-for-workspace-data.md) | KZ-E17-T03, KZ-E17-T04 | No workspace data is reachable without a session |

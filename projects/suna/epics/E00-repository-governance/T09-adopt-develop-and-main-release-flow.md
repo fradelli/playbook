@@ -17,6 +17,7 @@ The Suna frontend uses `develop` for the preview environment and `main` for prod
 - The long-lived branches are `developer`, `staging`, and `master`, checked on 2026-12-25. The default branch is `master`.
 - `staging` and `master` hold only promotion merge commits that `developer` does not have. Neither one has a file change of its own.
 - GitHub Actions deploys through the Vercel CLI: a push to `staging` deploys the preview, and a push to `master` deploys production. The Vercel Git integration is off.
+- [SU-E03-T01](../E03-domain-and-hosting/T01-connect-suna-domain.md) moves these deployments to the VPS. If it finishes first, apply the branch names to its workflows and skip the Vercel subtask.
 - The GitHub environment `preview` accepts only `staging`, and `Production` accepts only `master`. One ruleset protects each long-lived branch by its exact name.
 - After this task, each merge into `develop` deploys the preview. Today, that needs a promotion to `staging`.
 - The C# API already uses `develop` and `main`.
@@ -76,7 +77,7 @@ The Suna frontend uses `develop` for the preview environment and `main` for prod
 
 ## Risks
 
-- SU-E16-T02 changes the same workflows and documents. Finish one task before the other starts.
+- SU-E16-T02 and SU-E03-T01 change the same workflows. Finish one task before another starts.
 - Local clones and worktrees keep the old names. Tell the other sessions before the rename.
 
 ## Rollback

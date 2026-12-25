@@ -21,7 +21,8 @@ Approve how Kaizen signs people in with Google, keeps their sessions, and stays 
 ## Decisions
 
 - 2026-12-10, owner: Google is the only sign-in method, and any Google account may sign up.
-- 2026-12-10, owner: Vercel hosts Kaizen for now; a VPS or AWS may replace it later.
+- 2026-12-10, owner: Vercel hosts Kaizen for now; a VPS or AWS may replace it later. Replaced on 2026-12-20.
+- 2026-12-20, owner: a VPS hosts Kaizen, and the domain is `appkaizen.com.br`. KZ-E17-T02 updates the approved decision document.
 
 ## Inputs
 

@@ -3,6 +3,11 @@
 ## Expected outcome
 Application validated locally, in preview, and in production, with Google sign-in, one workspace per account, minimal observability, and rollback.
 
+## Context
+
+- 2026-12-20, owner: a VPS hosts Kaizen instead of Vercel. On 2026-12-25, the owner confirmed that everything moves to it. The decisions are in [KZ-E17](../E17-google-sign-in-and-hosting/README.md#decisions).
+- Unknown: whether the preview and production databases stay on Neon or move to the VPS. `docs/decisions/DATABASE-AND-ORM.md` still chooses Neon. The owner decides before KZ-E08-T01 starts, and KZ-E08-T04 follows that choice.
+
 ## Order
 | Task    | Depends on       | Outcome                                                          |
 | ------- | ---------------- | ------------------------------------------------------------------ |
