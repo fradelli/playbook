@@ -36,7 +36,7 @@ Agents that implement or refactor an interface use the components the applicatio
 - [x] Write the standard.
 - [x] Link it from the three workflows and the checklist.
 - [x] Create the `reuse-components` skill and call it from Fradelli, the plan, and the implementation.
-- [ ] Use it in a real delivery.
+- [x] Use it in a real delivery.
 
 ## Validation
 
@@ -49,8 +49,8 @@ Agents that implement or refactor an interface use the components the applicatio
 - [x] Fradelli runs `reuse-components` before any interface code, and a plan without its table is incomplete.
 - [x] The standard says where to look, in which order, and when a new component is allowed.
 - [x] A reviewer has explicit grounds to report a rebuilt component.
-- [ ] One real delivery records the evidence table.
+- [x] One real delivery records the evidence table.
 
 ## Result
 
-In progress.
+Done on 2026-12-25: [PR #160](https://github.com/fradelli/playbook/pull/160), squash-merged as `4c628dd`. The first delivery with the evidence table is [Kaizen PR #144](https://github.com/fradelli/nextjs-kaizen-app/pull/144). An independent agent review approved it.

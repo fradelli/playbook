@@ -73,7 +73,7 @@ The lists of training plans and of nutrition plans are the same page with differ
 
 ## Result
 
-In progress: implemented and checked locally, not published.
+Done on 2026-12-25: [Kaizen PR #144](https://github.com/fradelli/nextjs-kaizen-app/pull/144), squash-merged into `developer` as `6c57c5d`; all seven CI checks passed on the merged head. Planning in playbook PR #159. An independent agent review approved it.
 
 - In Chromium at 375 px and 1280 px, the switch, the search, "Novo plano", the first card, and its "⋯" button have the same coordinates on both screens.
 - The browser tests of the schedule pass with the native select (14 of 14).
