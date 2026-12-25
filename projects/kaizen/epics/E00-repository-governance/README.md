@@ -54,6 +54,7 @@ Public repository with governed branches, documentation, content publication, an
 | [KZ-E00-T28](T28-update-local-playbook-path.md) | — | Kaizen resolves the playbook clone from the grouped local workspace |
 | [KZ-E00-T29](T29-publish-kaizen-business-rules.md) | PB-E00-T03, Owner approves the Kaizen rules review | Approved Kaizen business rules live in `projects/kaizen/business-rules/` |
 | [KZ-E00-T30](T30-link-kaizen-to-business-rules.md) | KZ-E00-T29 | Kaizen links to the live rules and pins the revision it implements |
+| [KZ-E00-T31](T31-require-lint-and-structure-gates-for-tooling.md) | — | A `tooling` delivery runs the lint and the structure check before its pull request |
 
 Status lives only in the project `README.md`.
 
