@@ -205,7 +205,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E12-T19 | PLANNED | P2 | [Decide whether the foundations showcase route ships to production](epics/E12-code-health/T19-decide-foundations-route-exposure.md) | — |
 | KZ-E12-T20 | PLANNED | P2 | [Split the oversized training UI components](epics/E12-code-health/T20-split-oversized-training-components.md) | KZ-E12-T13 |
 | KZ-E12-T21 | PLANNED | P2 | [Triage the open dependency updates and plan the major upgrades](epics/E12-code-health/T21-triage-dependency-updates.md) | KZ-E12-T01 |
-| KZ-E12-T22 | PLANNED | P2 | [Close the gaps in the layer boundary validator](epics/E12-code-health/T22-close-layer-validator-gaps.md) | KZ-E00-T27, PB-E05-T03, PB-E05-T05, PB-E05-T06, PB-E05-T07, PB-E05-T08 |
+| KZ-E12-T22 | DONE | — | [Close the gaps in the layer boundary validator](epics/E12-code-health/T22-close-layer-validator-gaps.md) | KZ-E00-T27, PB-E05-T03, PB-E05-T05, PB-E05-T06, PB-E05-T07, PB-E05-T08 |
 | KZ-E12-T23 | CANCELLED | — | [Remediate the semver 6.3.1 audit advisory](epics/E12-code-health/T23-remediate-semver-advisory.md) | — |
 | KZ-E12-T24 | DONE | — | [Remediate the vite 8.2.4 audit advisory](epics/E12-code-health/T24-remediate-vite-advisory.md) | — |
 | KZ-E12-T27 | DONE | — | [Remediate the mysql2 3.24.4 audit advisory](epics/E12-code-health/T27-remediate-mysql2-advisory.md) | — |
