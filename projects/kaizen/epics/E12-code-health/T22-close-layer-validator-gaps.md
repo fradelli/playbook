@@ -25,12 +25,13 @@ Checked on 2026-12-01 against `developer` (`eeb0bbf`), with one fixture per case
 - 2026-12-01, owner: private material seen elsewhere is a source of ideas only. The code is written from scratch.
 - 2026-12-01, owner: priority `P2`.
 - 2026-12-01, owner: this task is the pilot of the [delivery pipeline](../../../playbook/epics/E05-delivery-pipeline/README.md).
+- 2026-12-25, owner: `ui` may import `domain`, which holds only pure rules. The table "Dependências permitidas" changes and the code does not. On `6c57c5d`, `ui` had 41 runtime and 23 type-only imports of `domain` that the table did not list.
 
 ## Inputs
 
 - `scripts/validate-layer-boundaries.mjs` — current rules.
 - `scripts/validate-layer-boundaries.test.mjs` — current fixtures.
-- `docs/architecture/TARGET-ARCHITECTURE.md` — sections "Domínio" and "Dependências permitidas".
+- `docs/architecture/TARGET-ARCHITECTURE.md` — sections "Stack escolhida", "Domínio", and "Dependências permitidas".
 - `package.json` — scripts `structure:check` and `test:ci-scripts`, and the installed TypeScript version.
 
 ## Deliverables
@@ -38,6 +39,7 @@ Checked on 2026-12-01 against `developer` (`eeb0bbf`), with one fixture per case
 - `scripts/validate-layer-boundaries.mjs` reading imports, exports, and `import()` calls with the TypeScript parser.
 - Rules for packages and `process.env` in `domain`, for `application` importing `ui`, and for runtime import cycles.
 - A list of known violations that fails when an entry no longer matches, if the new rules find any.
+- The table "Dependências permitidas" with `ui` importing `domain`, and `application` and `data` using Zod at the input boundary, which "Stack escolhida" already allows.
 - `scripts/validate-layer-boundaries.test.mjs` with one rejected and one accepted fixture for each new rule.
 
 ## Subtasks
