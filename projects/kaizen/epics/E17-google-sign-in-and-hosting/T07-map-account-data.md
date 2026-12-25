@@ -22,7 +22,7 @@ Classify every table and data source as owned by a workspace, shared by every ac
 
 ## Decisions
 
-- 2026-12-10, owner: the imported training and nutrition plans stop existing, and so does the import from the repository files under `data/`. A file import in the app replaces it later: KZ-E09-T12, `P3`.
+- 2026-12-10, owner: the imported training and nutrition plans stop existing, and so does the import from the repository files under `data/`. The file import planned to replace it, KZ-E09-T12, was cancelled by the owner on 2026-12-22: plans are never imported.
 
 ## Inputs
 
@@ -66,7 +66,7 @@ Classify every table and data source as owned by a workspace, shared by every ac
 ## Out of scope
 
 - Schema changes and code: KZ-E17-T04, KZ-E17-T05, and the tasks this map creates.
-- The file import: KZ-E09-T12.
+- A file import, which the owner cancelled on 2026-12-22.
 
 ## Result
 

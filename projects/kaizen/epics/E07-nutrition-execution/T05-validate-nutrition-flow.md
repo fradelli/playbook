@@ -29,7 +29,7 @@ Validate the complete flow of viewing and recording nutrition before release.
 - [ ] Test day type, meals, choices, alternative, comment, and empty states.
 - [ ] Validate basic accessibility and mobile navigation.
 - [ ] Confirm units, unknowns, and provenance.
-- [ ] Confirm public access in the fixed workspace, write error, and concurrency.
+- [ ] Confirm that two workspaces do not reach each other's plan and records, and confirm write error and concurrency.
 - [ ] Record known limitations.
 
 ## Validation
@@ -39,7 +39,7 @@ Validate the complete flow of viewing and recording nutrition before release.
 
 ## Acceptance criteria
 
-- [ ] Automated tests cover day type, meals, choices, alternative, comment, empty states, write error, and concurrency, and all pass.
+- [ ] Automated tests cover day type, meals, choices, alternative, comment, empty states, two workspaces, write error, and concurrency, and all pass.
 - [ ] Every item of the manual checklist is marked as passed or listed as a known limitation.
 
 ## Result

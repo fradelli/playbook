@@ -8,6 +8,10 @@ depends_on: [KZ-E06-T29, KZ-E17-T07]
 
 # Import a training or nutrition plan from a file
 
+## Cancellation on 2026-12-22
+
+The owner decided that training and nutrition plans are never imported. People write them in the app. The ID is kept only for history.
+
 ## Objective
 
 Let a person upload an Excel or JSON file, review and edit the plan it produces, and save it to their own workspace.

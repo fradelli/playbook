@@ -123,7 +123,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E06-T18 | PLANNED | P2 | [Guide the execution of combined blocks](epics/E06-training-execution/T18-guide-combined-exercise-blocks.md) | KZ-E06-T16 |
 | KZ-E06-T19 | DONE | — | [Autofill the planned end of the workout](epics/E06-training-execution/T19-autofill-planned-workout-end.md) | KZ-E06-T12 |
 | KZ-E06-T20 | CANCELLED | — | [Remove specific workout from the add options](epics/E06-training-execution/T20-simplify-activity-type-options.md) | KZ-E06-T12 |
-| KZ-E06-T21 | PLANNED | P2 | [Design the external import of training plans](epics/E06-training-execution/T21-design-external-training-plan-import.md) | KZ-E06-T16 |
+| KZ-E06-T21 | CANCELLED | — | [Design the external import of training plans](epics/E06-training-execution/T21-design-external-training-plan-import.md) | KZ-E06-T16 |
 | KZ-E06-T22 | DONE | — | [Allow organizing the future schedule without starting workouts](epics/E06-training-execution/T22-allow-future-agenda-editing.md) | KZ-E06-T12 |
 | KZ-E06-T23 | DONE | — | [Record footvolley and external activities retrospectively](epics/E06-training-execution/T23-record-external-activities-retrospectively.md) | KZ-E06-T12, KZ-E06-T27 |
 | KZ-E06-T24 | DONE | — | [Choose a warm-up and reschedule activities that have not started](epics/E06-training-execution/T24-select-preparation-and-reschedule-activities.md) | KZ-E06-T12, KZ-E06-T19 |
@@ -137,6 +137,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E06-T32 | DONE | — | [Add the "⋯" menus to plan and workout cards](epics/E06-training-execution/T32-add-plan-card-menus.md) | KZ-E06-T29 |
 | KZ-E06-T33 | PLANNED | P1 | [Follow the per-set prescription in the workout screen](epics/E06-training-execution/T33-follow-per-set-prescription-in-workouts.md) | KZ-E06-T29 |
 | KZ-E06-T34 | PLANNED | P1 | [Keep training plans only in the database](epics/E06-training-execution/T34-keep-training-plans-only-in-database.md) | KZ-E06-T29, KZ-E06-T31 |
+| KZ-E06-T35 | PLANNED | P2 | [Edit the weekly schedule of a training plan](epics/E06-training-execution/T35-edit-the-weekly-schedule-of-a-plan.md) | KZ-E06-T31, KZ-E17-T08 |
 | KZ-E06-T36 | DONE | — | [Fix corrections of completed workouts and activities at midnight](epics/E06-training-execution/T36-fix-training-records.md) | — |
 | KZ-E06-T37 | DONE | — | [Add the training page with the workouts of the active plan](epics/E06-training-execution/T37-add-the-training-page.md) | KZ-E06-T30 |
 | KZ-E06-T38 | DONE | — | [Keep training screens and editors after a failure](epics/E06-training-execution/T38-keep-training-screens-after-a-failure.md) | — |
@@ -147,6 +148,8 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E07-T04 | PLANNED | P2 | [Show safety and provenance](epics/E07-nutrition-execution/T04-show-nutrition-safety.md) | KZ-E07-T03 |
 | KZ-E07-T05 | PLANNED | P2 | [Validate the nutrition flow](epics/E07-nutrition-execution/T05-validate-nutrition-flow.md) | KZ-E07-T04 |
 | KZ-E07-T06 | DONE | — | [Create and edit nutrition plans](epics/E07-nutrition-execution/T06-create-and-edit-nutrition-plans.md) | KZ-E17-T09 |
+| KZ-E07-T07 | PLANNED | P2 | [Add the food composition table](epics/E07-nutrition-execution/T07-add-the-food-composition-table.md) | KZ-E05-T05 |
+| KZ-E07-T08 | PLANNED | P2 | [Choose foods from the table in the nutrition plan](epics/E07-nutrition-execution/T08-choose-foods-from-the-table-in-the-plan.md) | KZ-E07-T06, KZ-E07-T07 |
 | KZ-E08-T01 | PLANNED | P2 | [Publish preview](epics/E08-personal-release/T01-deploy-preview.md) | KZ-E06-T05, KZ-E07-T05, KZ-E17-T02, KZ-E17-T05 |
 | KZ-E08-T02 | PLANNED | P2 | [Validate access control](epics/E08-personal-release/T02-protect-access.md) | KZ-E08-T01 |
 | KZ-E08-T03 | PLANNED | P2 | [Prepare production](epics/E08-personal-release/T03-prepare-production.md) | KZ-E08-T02, KZ-E05-T05 |
@@ -164,7 +167,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E09-T09 | DONE | — | [Internationalize the current interface in Portuguese and English](epics/E09-future-evolution/T09-localize-current-interface.md) | — |
 | KZ-E09-T10 | PLANNED | P3 | [Explore gamification and friend challenges](epics/E09-future-evolution/T10-explore-gamification-and-friend-challenges.md) | KZ-E08-T05 |
 | KZ-E09-T11 | PLANNED | P1 | [Show the product in English, Portuguese, and Spanish](epics/E09-future-evolution/T11-add-spanish-product-copy.md) | — |
-| KZ-E09-T12 | PLANNED | P3 | [Import a training or nutrition plan from a file](epics/E09-future-evolution/T12-import-plans-from-file.md) | KZ-E06-T29, KZ-E17-T07 |
+| KZ-E09-T12 | CANCELLED | — | [Import a training or nutrition plan from a file](epics/E09-future-evolution/T12-import-plans-from-file.md) | KZ-E06-T29, KZ-E17-T07 |
 | KZ-E10-T01 | DONE | — | [Integrate the portfolio visual language into Kaizen](epics/E10-portfolio-visual-alignment/T01-implement-portfolio-visual-alignment.md) | KZ-E06-T25 |
 | KZ-E10-T02 | DONE | — | [Player and activity record in a modal](epics/E10-portfolio-visual-alignment/T02-activity-player-and-completion-modal.md) | KZ-E10-T01 |
 | KZ-E10-T03 | DONE | — | [Fix navigation and standardize dialog actions](epics/E10-portfolio-visual-alignment/T03-dialog-actions.md) | KZ-E10-T02 |
@@ -209,6 +212,8 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E12-T22 | DONE | — | [Close the gaps in the layer boundary validator](epics/E12-code-health/T22-close-layer-validator-gaps.md) | KZ-E00-T27, PB-E05-T03, PB-E05-T05, PB-E05-T06, PB-E05-T07, PB-E05-T08 |
 | KZ-E12-T23 | CANCELLED | — | [Remediate the semver 6.3.1 audit advisory](epics/E12-code-health/T23-remediate-semver-advisory.md) | — |
 | KZ-E12-T24 | DONE | — | [Remediate the vite 8.2.4 audit advisory](epics/E12-code-health/T24-remediate-vite-advisory.md) | — |
+| KZ-E12-T25 | PLANNED | P2 | [Load the exercise library as a shared seed](epics/E12-code-health/T25-seed-the-exercise-library-without-import.md) | KZ-E06-T34 |
+| KZ-E12-T26 | PLANNED | P2 | [Remove the repository plan import and its tables](epics/E12-code-health/T26-remove-the-repository-plan-import.md) | KZ-E06-T34, KZ-E07-T06, KZ-E12-T25, KZ-E17-T09 |
 | KZ-E12-T27 | DONE | — | [Remediate the mysql2 3.24.4 audit advisory](epics/E12-code-health/T27-remediate-mysql2-advisory.md) | — |
 | KZ-E12-T29 | DONE | — | [Share the confirmation dialog, action messages, and route error](epics/E12-code-health/T29-share-dialogs-messages-and-route-errors.md) | — |
 | KZ-E12-T30 | DONE | — | [Share the plan list between training and nutrition](epics/E12-code-health/T30-share-the-plan-list.md) | KZ-E12-T29 |

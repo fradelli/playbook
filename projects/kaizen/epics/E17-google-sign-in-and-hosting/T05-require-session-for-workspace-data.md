@@ -18,9 +18,11 @@ Make every read and write of workspace data use the workspace of the signed-in a
 - `docs/decisions/PUBLIC-SINGLE-WORKSPACE-MODE.md` — decision to replace.
 - `src/lib/security/workspace.ts` and `src/lib/env/server.ts` — fixed workspace.
 - `src/app/workout/training-actions.ts` and `src/app/workout/schedule-actions.ts` — Server Actions.
+- `src/app/plans/training-plan-actions.ts`, `src/app/plans/training-start-actions.ts`, `src/app/plans/nutrition/nutrition-plan-actions.ts`, and `src/app/nutrition/nutrition-day-actions.ts` — plan and nutrition Server Actions.
 - `src/app/workout/calendar-day/route.ts` — Route Handler.
 - `src/features/training/data/training-queries.ts` and `src/features/training/data/query-training-calendar.ts` — workout reads.
 - `src/features/schedule/data/query-calendar-page.ts` and `src/features/schedule/data/query-schedule-day.ts` — schedule reads.
+- `src/features/nutrition/data/nutrition-day-queries.ts` and `src/features/nutrition/data/nutrition-plan-queries.ts` — nutrition reads.
 
 ## Deliverables
 

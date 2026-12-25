@@ -26,7 +26,7 @@ The day's workout, preparation, mobility, or rest can be viewed and recorded in 
 | KZ-E06-T18 | KZ-E06-T16    | Guided execution of the combined blocks                  |
 | KZ-E06-T19 | KZ-E06-T12    | Planned end calculated from the session duration         |
 | KZ-E06-T20 | KZ-E06-T12    | Canceled; Specific workout remains available             |
-| KZ-E06-T21 | KZ-E06-T16    | External import contract designed                        |
+| KZ-E06-T21 | KZ-E06-T16    | Canceled; training plans are never imported              |
 | KZ-E06-T22 | KZ-E06-T12    | Editable future schedule without early execution         |
 | KZ-E06-T23 | KZ-E06-T12, KZ-E06-T27 | Retrospective recording of external activities under review |
 | KZ-E06-T24 | KZ-E06-T12, KZ-E06-T19 | Selectable warm-up and safe rescheduling |
@@ -39,6 +39,7 @@ The day's workout, preparation, mobility, or rest can be viewed and recorded in 
 | KZ-E06-T32 | KZ-E06-T29 | "⋯" menus to delete workouts and plans, link warm-ups, and activate plans |
 | KZ-E06-T33 | KZ-E06-T29 | Workout screen and history follow the per-set prescription |
 | KZ-E06-T34 | KZ-E06-T29, KZ-E06-T31 | Training plans read only from the database |
+| KZ-E06-T35 | KZ-E06-T31, KZ-E17-T08 | Weekly schedule of a plan edited in the app |
 | KZ-E06-T36 | — | Corrections of completed workouts keep every change, and activities can start at midnight |
 | KZ-E06-T37 | KZ-E06-T30 | Training page with the workouts of the active plan |
 | KZ-E06-T38 | — | Training screens and editors keep their content after a failed save or read |
@@ -78,16 +79,15 @@ workout from it. KZ-E06-T29 then adds creating and editing plans. Both are `P1`.
    delivered separately. KZ-E06-T12 depends on the gaps identified in T11.
 5. KZ-E06-T13 can be reevaluated if the controlled reset removes the immediate need
    to reconcile old future activities; it is not canceled.
-6. KZ-E06-T21 starts after the manual import of the new schedule is validated. It first
-   stabilizes the JSON contract and the preview; Excel reuses that contract in a
-   later step, without creating another persistence path.
+6. KZ-E06-T21 is canceled since 2026-12-22: people write training plans in the app and
+   never import them.
 
 The new plan contains combined blocks: KZ-E06-T16 preserves their structure and shows
 A/B subtitles with manual navigation. The guided flow remains deferred in KZ-E06-T18,
 with a new review before implementing. KZ-E06-T04 and KZ-E06-T05 remain necessary to close the epic.
 
 ## Out of scope
-- Free editing of canonical plans by the app before KZ-E06-T21.
+- Importing training plans, by the owner's decision of 2026-12-22.
 - Automatic recommendation based on pain, fatigue, or diagnosis.
 
 ## Closing criteria
