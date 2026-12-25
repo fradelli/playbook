@@ -16,6 +16,7 @@ Replace the arrow on each card with a "⋯" menu that deletes workouts, links or
 
 - Split from [KZ-E06-T29](T29-create-and-edit-training-plans.md) by owner decision of 2026-12-15. KZ-E06-T29 delivered the editable data model, the use cases, and `saveTrainingPlanAction` (Kaizen PR #124).
 - Owner decision of 2026-12-14: the menu is built only from design system components and icons.
+- KZ-E12-T30 gives training and nutrition the same plan card, with "Tornar ativo" working and "Excluir" unavailable. Deleting a plan arrives here for both lists, in the shared `PlanList`.
 
 ## Inputs
 
