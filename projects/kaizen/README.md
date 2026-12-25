@@ -215,6 +215,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E12-T25 | PLANNED | P2 | [Load the exercise library as a shared seed](epics/E12-code-health/T25-seed-the-exercise-library-without-import.md) | KZ-E06-T34 |
 | KZ-E12-T26 | PLANNED | P2 | [Remove the repository plan import and its tables](epics/E12-code-health/T26-remove-the-repository-plan-import.md) | KZ-E06-T34, KZ-E07-T06, KZ-E12-T25, KZ-E17-T09 |
 | KZ-E12-T27 | DONE | — | [Remediate the mysql2 3.24.4 audit advisory](epics/E12-code-health/T27-remediate-mysql2-advisory.md) | — |
+| KZ-E12-T28 | PLANNED | P2 | [Make each loading screen look like its page](epics/E12-code-health/T28-match-loading-screens-to-pages.md) | DS-E02-T21 |
 | KZ-E12-T29 | DONE | — | [Share the confirmation dialog, action messages, and route error](epics/E12-code-health/T29-share-dialogs-messages-and-route-errors.md) | — |
 | KZ-E12-T30 | DONE | — | [Share the plan list between training and nutrition](epics/E12-code-health/T30-share-the-plan-list.md) | KZ-E12-T29 |
 | KZ-E13-T01 | DONE | — | [Remove the background from the Kaizen browser icon](epics/E13-installable-web-app/T01-remove-icon-background.md) | Owner sends the Kaizen icon files with a transparent background |

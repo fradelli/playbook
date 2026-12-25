@@ -47,6 +47,7 @@ Application code aligned with the target architecture, with boundaries, validati
 | [KZ-E12-T25](T25-seed-the-exercise-library-without-import.md) | KZ-E06-T34 | One shared exercise library, independent of the plan import |
 | [KZ-E12-T26](T26-remove-the-repository-plan-import.md) | KZ-E06-T34, KZ-E07-T06, KZ-E12-T25, KZ-E17-T09 | No plan import from repository files and no table that only served it |
 | [KZ-E12-T27](T27-remediate-mysql2-advisory.md) | — | The dependency audit passes on `developer` without the mysql2 3.24.4 advisory |
+| [KZ-E12-T28](T28-match-loading-screens-to-pages.md) | DS-E02-T21 | Each loading screen has the shape of its page |
 | [KZ-E12-T29](T29-share-dialogs-messages-and-route-errors.md) | — | Confirmations, action messages, and page errors look and work the same in every feature |
 | [KZ-E12-T30](T30-share-the-plan-list.md) | KZ-E12-T29 | The lists of training and nutrition plans are the same page with different data |
 

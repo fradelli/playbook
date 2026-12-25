@@ -66,6 +66,7 @@ Imported on 2026-11-23 by [PB-E01-T01](../playbook/epics/E01-project-migration/T
 | DS-E02-T18 | READY | P3 | [Add a caption type token and an interactive Card state](epics/E02-component-quality/T18-add-caption-token-and-interactive-card.md) | — |
 | DS-E02-T19 | DONE | — | [Use the light neutral for the primary color and the focus ring](epics/E02-component-quality/T19-use-neutral-focus-and-primary.md) | — |
 | DS-E02-T20 | DONE | — | [Complete the category palette and add four colors](epics/E02-component-quality/T20-complete-category-palette.md) | — |
+| DS-E02-T21 | DONE | — | [Give components their own loading skeleton](epics/E02-component-quality/T21-add-component-skeletons.md) | — |
 | DS-E03-T01 | READY | P2 | [Record the Mira-only component decision](epics/E03-mira-adoption/T01-record-mira-only-adr.md) | — |
 | DS-E03-T02 | PLANNED | P2 | [Add shadcn token aliases and recipe configuration](epics/E03-mira-adoption/T02-add-shadcn-token-aliases.md) | DS-E03-T01 |
 | DS-E03-T03 | PLANNED | P2 | [Migrate overlays to Base UI Mira](epics/E03-mira-adoption/T03-migrate-overlays-to-mira.md) | DS-E03-T01, DS-E03-T02 |
