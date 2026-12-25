@@ -46,6 +46,7 @@ Application code aligned with the target architecture, with boundaries, validati
 | [KZ-E12-T24](T24-remediate-vite-advisory.md) | — | The dependency audit passes on `developer` without the vite 8.2.4 advisory |
 | [KZ-E12-T27](T27-remediate-mysql2-advisory.md) | — | The dependency audit passes on `developer` without the mysql2 3.24.4 advisory |
 | [KZ-E12-T29](T29-share-dialogs-messages-and-route-errors.md) | — | Confirmations, action messages, and page errors look and work the same in every feature |
+| [KZ-E12-T30](T30-share-the-plan-list.md) | KZ-E12-T29 | The lists of training and nutrition plans are the same page with different data |
 
 Status lives only in the project `README.md`.
 
