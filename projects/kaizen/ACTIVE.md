@@ -20,6 +20,7 @@
 
 ## Resumption and parallel work
 
+- 2026-12-25: KZ-E00-T31 done (Kaizen PR #147, `f7ac104`); a `tooling` change runs `pnpm lint` and `pnpm structure:check` before its pull request.
 - 2026-12-25: KZ-E06-T32 done (Kaizen PR #146, `1fb5944`; planning in playbook PR #165). Its migration `20261225010000_hide_deleted_plans` must be applied with `pnpm db:deploy` before this version is used.
 - 2026-12-25: KZ-E12-T22 done (Kaizen PR #145, `cadc63a`; planning in playbook PR #161). `pnpm structure:check` rejects every import between layers that the architecture table does not list; `ui` may import `domain`.
 - 2026-12-25: KZ-E12-T30 done (Kaizen PR #144, `6c57c5d`; planning in playbook PR #159). Both plan lists use the shared `PlanList`; KZ-E06-T32 adds deleting to it.

@@ -33,10 +33,10 @@ The skills include what the first real delivery showed to be missing, wrong, or 
 
 ## Subtasks
 
-- [ ] Compare each stage with its contract.
-- [ ] Classify each finding: fix now, new task, or keep.
-- [ ] Remove steps that changed no result.
-- [ ] Correct the skills.
+- [x] Compare each stage with its contract.
+- [x] Classify each finding: fix now, new task, or keep.
+- [x] Remove steps that changed no result.
+- [x] Correct the skills.
 
 ## Validation
 
@@ -45,10 +45,17 @@ The skills include what the first real delivery showed to be missing, wrong, or 
 
 ## Acceptance criteria
 
-- [ ] The pilot document has a row for each stage.
-- [ ] Each finding has a decision.
-- [ ] The owner approved the pipeline for other repositories.
+- [x] The pilot document has a row for each stage.
+- [x] Each finding has a decision.
+- [x] The owner approved the pipeline for other repositories.
 
 ## Result
 
-Not started.
+Done on 2026-12-25 with [PR #164](https://github.com/fradelli/playbook/pull/164), merged as `488c5c0`.
+
+- The [pilot record](../../../../docs/decisions/delivery-pipeline-pilot.md) has 13 stage rows and 11 findings, each with a decision.
+- `npm test` (210 tests), `skill:check`, `roadmap:check`, and `git diff --check` passed on `c1dbc27`, the merged head.
+- An independent agent review asked for changes on `90d64bd` and approved `c1dbc27`.
+- The delivery ran Test, Verify, Review, and Propose in the corrected order.
+- The owner approved the pipeline for the other repositories on 2026-12-25. The `feature`, `fix`, and `refactor` classes have not run through it yet.
+- Finding 9 is planned as KZ-E00-T31, with `P2` by owner decision.

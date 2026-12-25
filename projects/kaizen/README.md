@@ -67,7 +67,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E00-T28 | READY | P1 | [Update the local playbook path](epics/E00-repository-governance/T28-update-local-playbook-path.md) | — |
 | KZ-E00-T29 | PLANNED | P1 | [Publish the approved Kaizen business rules in the playbook](epics/E00-repository-governance/T29-publish-kaizen-business-rules.md) | PB-E00-T03, Owner approves the Kaizen rules review |
 | KZ-E00-T30 | PLANNED | P1 | [Link Kaizen to the playbook business rules](epics/E00-repository-governance/T30-link-kaizen-to-business-rules.md) | KZ-E00-T29 |
-| KZ-E00-T31 | PLANNED | P2 | [Require the lint and structure gates for tooling changes](epics/E00-repository-governance/T31-require-lint-and-structure-gates-for-tooling.md) | — |
+| KZ-E00-T31 | DONE | — | [Require the lint and structure gates for tooling changes](epics/E00-repository-governance/T31-require-lint-and-structure-gates-for-tooling.md) | — |
 | KZ-E01-T01 | DONE | — | [Freeze source snapshot](epics/E01-training-data-migration/T01-freeze-source-snapshot.md) | KZ-E00-T05 |
 | KZ-E01-T02 | DONE | — | [Migrate canonical training data](epics/E01-training-data-migration/T02-migrate-canonical-training-data.md) | KZ-E01-T01 |
 | KZ-E01-T03 | DONE | — | [Migrate training history](epics/E01-training-data-migration/T03-migrate-training-history.md) | KZ-E01-T02 |

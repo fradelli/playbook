@@ -34,8 +34,8 @@ A delivery that changes only scripts runs the lint and the structure check befor
 
 ## Subtasks
 
-- [ ] Add the two gates.
-- [ ] Run each gate of the `tooling` class on the current code.
+- [x] Add the two gates.
+- [x] Run each gate of the `tooling` class on the current code.
 
 ## Validation
 
@@ -44,8 +44,8 @@ A delivery that changes only scripts runs the lint and the structure check befor
 
 ## Acceptance criteria
 
-- [ ] The map lists `pnpm lint` and `pnpm structure:check` for `tooling`.
-- [ ] The map passes the skill check of the playbook.
+- [x] The map lists `pnpm lint` and `pnpm structure:check` for `tooling`.
+- [x] The map passes the skill check of the playbook.
 
 ## Out of scope
 
@@ -55,4 +55,8 @@ A delivery that changes only scripts runs the lint and the structure check befor
 
 ## Result
 
-Not started.
+Done on 2026-12-25 with [Kaizen PR #147](https://github.com/fradelli/nextjs-kaizen-app/pull/147), squash-merged into `developer` as `f7ac104`.
+
+- The map lists `pnpm lint` and `pnpm structure:check` for `tooling`, and it passes the skill check of the playbook.
+- Every gate of the class passed on the current code, and an independent agent review approved the change with no findings before the pull request opened.
+- All seven CI checks passed on the merged head. `Governance` failed first with an HTTP 503 from GitHub while it read the playbook index, and passed when only that job ran again.
