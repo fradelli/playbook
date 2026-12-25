@@ -15,25 +15,25 @@ Promote the validated version to production and close the personal MVP of Diet a
 ## Inputs
 
 - `docs/plans/release/E08.md`: epic plan.
-- `docs/decisions/GOOGLE-SIGN-IN-AND-HOSTING.md`: Google sign-in and open sign-up.
+- `docs/decisions/CSHARP-API-AND-AUTHENTICATION.md`: production Auth cutover, owner binding, and signup gates.
 - `.github/PULL_REQUEST_TEMPLATE/release-promotion.md`: promotion PR template.
 - Runbook and evidence approved in KZ-E08-T04.
 
 ## Deliverables
 
-- Production available at the generated URL, with access by invitation.
+- Production available to the verified owner at the approved URL, with public signup disabled until [KZ-E15-T14](../E15-accounts-and-csharp-api/T14-enable-verified-public-signup.md).
 - Release record with version, date, limitations, and next milestone.
 
 ## Subtasks
 
 - [ ] Promote changes from `staging` to `master` through a PR.
 - [ ] Run the approved migrations and import.
-- [ ] Run a sign-in, read, and mutation smoke test with a test Google account.
+- [ ] Verify the owner's account and existing workspace binding. Smoke-test enabled sign-in methods, a read, and a reversible mutation without opening public signup.
 - [ ] Record version, date, limitations, and next milestone.
 
 ## Validation
 
-- Read and mutate workout and nutrition data with a test Google account at the production URL.
+- Read and mutate authorized workout and nutrition data at the production URL. Check that another unregistered email cannot create an account.
 
 ## Acceptance criteria
 

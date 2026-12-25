@@ -14,10 +14,10 @@ Resolve the workspace of an account on the server, give each new account an empt
 
 ## Inputs
 
-- `docs/decisions/GOOGLE-SIGN-IN-AND-HOSTING.md` — how the owner's account is recognized, from KZ-E17-T01.
+- `docs/decisions/CSHARP-API-AND-AUTHENTICATION.md` — stable account ID and verified owner binding, from KZ-E15-T01.
 - `docs/plans/accounts/ACCOUNT-DATA-MAP.md` — what a new account starts with, from KZ-E17-T07.
 - `docs/decisions/PUBLIC-SINGLE-WORKSPACE-MODE.md` — the fixed workspace that exists today.
-- `prisma/schema.prisma` and `prisma/migrations/` — workspace and account tables.
+- `prisma/models/platform.prisma` and `prisma/migrations/` — Prisma-owned workspace and membership data.
 - `src/lib/security/workspace.ts` and `src/lib/env/server.ts` — fixed workspace resolution.
 
 ## Deliverables
@@ -29,9 +29,9 @@ Resolve the workspace of an account on the server, give each new account an empt
 
 ## Subtasks
 
-- [ ] Add the link between workspace and account, with an index.
-- [ ] Assign the existing workspace to the owner's account, as KZ-E17-T01 defines.
-- [ ] Create the workspace of a new account on its first sign-in, once.
+- [ ] Add the link between workspace and the stable C# account ID, with uniqueness constraints. Keep membership and workspace writes in Next.js during this phase.
+- [ ] Bind the existing workspace to the verified owner explicitly. Use the approved trusted owner identity, preserve record and workspace IDs, and keep this operation idempotent.
+- [ ] Provision an empty workspace for each other verified account once. Make the first protected request retry safely if account creation succeeded and workspace creation failed.
 - [ ] Add the resolver without changing the callers yet.
 - [ ] Test the migration on a copy of the current data.
 
@@ -45,7 +45,7 @@ Resolve the workspace of an account on the server, give each new account an empt
 
 - [ ] After the migration, every workspace belongs to exactly one account.
 - [ ] The owner's account resolves the workspace that holds the records created before this task.
-- [ ] Two sign-ins of the same new account create one workspace.
+- [ ] Concurrent requests and different linked methods for one account resolve one workspace. A failed provisioning request grants no access to existing data.
 
 ## Out of scope
 
@@ -53,7 +53,7 @@ Resolve the workspace of an account on the server, give each new account an empt
 
 ## Rollback
 
-Deploy the previous build. The new column is unused by it, so the migration does not need to be reverted.
+Keep the additive membership schema. Restore an access-controlled build or close protected routes until the resolver is available.
 
 ## Result
 

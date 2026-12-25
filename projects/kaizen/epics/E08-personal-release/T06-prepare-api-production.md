@@ -15,7 +15,7 @@ Prepare the production environment of the C# API without releasing the MVP.
 ## Inputs
 
 - `fradelli/nextjs-kaizen-app: docs/decisions/CSHARP-API-AND-AUTHENTICATION.md` — hosting and secrets.
-- `docs/operations/` — deploy and rollback procedure from KZ-E15-T08.
+- `docs/operations/auth-deploy.md` — deploy and rollback procedure from KZ-E15-T08.
 - `.github/workflows/` — preview deploy to extend.
 - The evidence of KZ-E08-T02.
 
@@ -27,6 +27,7 @@ Prepare the production environment of the C# API without releasing the MVP.
 
 - [ ] Create the production database role, signing keys, and email and Google credentials.
 - [ ] Restrict the accepted origin to the Kaizen production address.
+- [ ] Keep public signup off. Verify that the first verified owner can be provisioned through the approved operator procedure and that the configured method flags match the web deployment.
 - [ ] Apply migrations before the deploy.
 - [ ] Deploy only a commit approved in preview.
 - [ ] Back up the API schema and restore it once.
@@ -42,6 +43,7 @@ Prepare the production environment of the C# API without releasing the MVP.
 - [ ] Production uses a database role, signing keys, and credentials that no other environment uses.
 - [ ] The deploy refuses a commit without preview evidence.
 - [ ] The checklist records a restored backup and a rollback.
+- [ ] The production API is ready before the web app points to it, with separate credentials and a closed public-signup gate.
 
 ## Out of scope
 

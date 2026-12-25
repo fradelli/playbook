@@ -10,7 +10,7 @@ depends_on: [KZ-E08-T03]
 
 ## Objective
 
-Prove minimal monitoring, backup, restore, and return to the previous version.
+Prove monitoring, backup, restore, and a rollback that preserves workspace access controls.
 
 ## Inputs
 
@@ -27,7 +27,7 @@ Prove minimal monitoring, backup, restore, and return to the previous version.
 
 - [ ] Define minimal health and failure signals.
 - [ ] Test external backup and restore in an isolated Neon branch.
-- [ ] Simulate an application rollback.
+- [ ] Simulate a coordinated web and Auth API rollback to a compatible pair that retains workspace authorization. Close protected access while restoring service when no such pair exists.
 - [ ] Record owners and the recovery sequence.
 
 ## Validation
@@ -38,7 +38,7 @@ Prove minimal monitoring, backup, restore, and return to the previous version.
 
 - [ ] The runbook lists the health and failure signals, the owners, and the recovery sequence.
 - [ ] Evidence shows a backup restored in an isolated Neon branch.
-- [ ] Evidence shows an application rollback to the previous version.
+- [ ] Evidence shows that rollback restores service or closes protected access, and two-account isolation holds after recovery.
 
 ## Result
 
