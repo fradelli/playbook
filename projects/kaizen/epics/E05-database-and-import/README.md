@@ -15,6 +15,7 @@ Database chosen, versioned migrations, idempotent import, and a fixed server-onl
 | KZ-E05-T07 | KZ-E05-T04          | Code semantics and boundaries verified         |
 
 | KZ-E05-T08 | KZ-E05-T02 | Audit with no vulnerabilities and compatibility validated |
+| KZ-E05-T10 | — | The backup check compares every table |
 
 ## Out of scope
 - Domains after P0.
