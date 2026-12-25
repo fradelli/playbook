@@ -29,6 +29,7 @@ The Suna frontend uses the same design pattern as Kaizen: fonts, icons, control 
 | [SU-E02-T03](T03-install-ui-0-10-0.md) | DS-E02-T19 | Suna runs on `@fradelli/ui@0.10.0` without a registry token |
 | [SU-E02-T04](T04-use-kaizen-page-structure.md) | SU-E02-T01 | The header, the navigation, and the page width match Kaizen |
 | [SU-E02-T05](T05-align-screens-with-kaizen.md) | SU-E02-T04 | Every Suna screen uses the Kaizen patterns |
+| [SU-E02-T06](T06-remove-development-block-from-home.md) | — | The public home shows only content for the people who use Suna |
 
 Status lives only in the project `README.md`.
 

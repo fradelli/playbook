@@ -57,6 +57,7 @@ Stack of the API: [the C# decision](../../docs/decisions/suna-csharp-api.md).
 | SU-E02-T03 | READY | P1 | [Install `@fradelli/ui` 0.10.0 from public npm](epics/E02-design-system-alignment/T03-install-ui-0-10-0.md) | DS-E02-T19 |
 | SU-E02-T04 | PLANNED | P1 | [Use the page structure of Kaizen](epics/E02-design-system-alignment/T04-use-kaizen-page-structure.md) | SU-E02-T01 |
 | SU-E02-T05 | PLANNED | P1 | [Align the screens with Kaizen](epics/E02-design-system-alignment/T05-align-screens-with-kaizen.md) | SU-E02-T04 |
+| SU-E02-T06 | READY | P1 | [Remove the development block from the public home](epics/E02-design-system-alignment/T06-remove-development-block-from-home.md) | — |
 | SU-E03-T01 | READY | P1 | [Connect the Suna domain to Vercel](epics/E03-domain-and-hosting/T01-connect-suna-domain.md) | Owner buys the Suna domain |
 | SU-E04-T01 | PLANNED | P0 | [Create the C# API repository foundation](epics/E04-csharp-api/T01-bootstrap-api-repository.md) | Owner creates the API repository |
 | SU-E04-T02 | PLANNED | P0 | [Serve the sports catalog from PostgreSQL](epics/E04-csharp-api/T02-serve-sports-catalog.md) | SU-E04-T01 |
