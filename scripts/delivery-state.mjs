@@ -70,7 +70,7 @@ export function sameCommit(recorded, head) {
 export function parseArtifact(text) {
   const field = (name) => text.match(new RegExp(`^${name}:\\s*(\\S+)`, "mi"))?.[1] ?? null;
   const blocking = field("Blocking");
-  return { commit: field("Commit"), class: field("Class")?.toLowerCase() ?? null, blocking: blocking === null ? null : Number(blocking) };
+  return { commit: field("Commit"), class: field("Class")?.toLowerCase() ?? null, blocking: /^\d+$/.test(blocking ?? "") ? Number(blocking) : null };
 }
 
 // One line per finished class stage: "Implement: ...", "Test (contract fallback): ...".
@@ -295,7 +295,8 @@ export function deriveStage({ task, branch, artifacts, pullRequest }) {
   return stage(missing, reason, { classStages: stages });
 }
 
-export function deliveryState(id, { playbook = findPlaybook(PLAYBOOK_ROOT, id), repo, offline = false, pullRequest } = {}) {
+export function deliveryState(id, { playbook: checkout = PLAYBOOK_ROOT, repo, offline = false, pullRequest } = {}) {
+  const playbook = findPlaybook(checkout, id);
   const roadmap = readRoadmap(playbook, id);
   if (!roadmap) return { error: `${id}: no task file in ${playbook}` };
 
@@ -325,7 +326,8 @@ export function deliveryState(id, { playbook = findPlaybook(PLAYBOOK_ROOT, id), 
 
   const facts = { task: roadmap.task, branch, artifacts, pullRequest: pr };
   const next = deriveStage(facts);
-  const catalog = existsSync(join(playbook, CONTRACT)) ? readCatalog(read(join(playbook, CONTRACT))) : [];
+  // The workflows load from the checkout that runs the script, so their availability comes from it too.
+  const catalog = existsSync(join(checkout, CONTRACT)) ? readCatalog(read(join(checkout, CONTRACT))) : [];
   const skillState = catalog.find((entry) => entry.skill === next.skill)?.state ?? null;
 
   return {

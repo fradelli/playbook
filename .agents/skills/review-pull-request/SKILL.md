@@ -1,6 +1,6 @@
 ---
 name: review-pull-request
-description: Review a pull request independently against repository rules, task acceptance criteria, and risk. Produce actionable findings or update a prior review for the current head.
+description: Review a verified branch or a pull request independently against repository rules, task acceptance criteria, and risk. Produce actionable findings or update a prior review for the current head.
 ---
 
 # Review a pull request

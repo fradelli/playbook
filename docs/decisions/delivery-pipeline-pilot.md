@@ -16,13 +16,13 @@ Records what the first real delivery showed about the [delivery pipeline contrac
 | Start | Worktree and green baseline before any edit. The task was still `PLANNED` when the branch was created | No: finding 2 |
 | Plan the change | One row per criterion. Listed the only known violation before the code changed | Yes |
 | Implement | One script. Ran again after each review | Yes |
-| Test | 21 tests, then 42, then 50. The first set left five rules without a test | No: finding 3 |
+| Test | 21 new tests, then 42, then 50 (53 with the 3 earlier ones). The first set left five rules without a test | No: finding 3 |
 | Document | The architecture table and the text about the check | Yes |
 | Record | One changelog entry | Yes |
 | Verify | Every gate passed on a commit that still had two blocking defects. The planted errors covered the four cases of the task, not each rule | Yes, but finding 3 |
 | Propose | Ran after Review. All seven CI checks passed on the first run | No: finding 4 |
 | Review | Two rounds in an independent context. The author wrote the report line for the last commit, which the reviewer had not read | No: findings 4 and 5 |
-| Finish | The record went through a pull request instead of the main checkout, and the worktree was not removed | No: finding 7 |
+| Finish | The record went through a pull request instead of the main checkout, and the worktree was not removed | No: findings 7 and 8 |
 
 ## Numbers
 
@@ -41,9 +41,10 @@ Records what the first real delivery showed about the [delivery pipeline contrac
 | 5 | The author could move the findings report to a commit that nobody reviewed, and an amended commit forced a full review again | Fix now | [review-pull-request](../agents/workflows/review-pull-request.md), [Resuming a delivery](../agents/delivery-pipeline.md#resuming-a-delivery) |
 | 6 | `delivery-state.mjs` read the status from the worktree it ran in, where a started task was still `PLANNED` | Fix now: it reads the main checkout | `scripts/delivery-state.mjs` |
 | 7 | The closing record used a pull request and one more question to the owner. The rules already keep it in the main checkout | Fix now: `finish-task` says so where it is needed | [finish-task](../agents/workflows/finish-task.md) |
-| 8 | The Kaizen map has no `structure:check` or `lint` gate for `tooling`, so a change to the validator itself did not have to run it | New task in Kaizen, proposed to the owner | `fradelli/nextjs-kaizen-app: docs/agents/repository-map.json` |
-| 9 | The native `fradelli` agent was not registered in the session, which started outside a repository. A generic agent read its definition | Keep: the workflow already defines this fallback | [fradelli](../agents/workflows/fradelli.md) |
-| 10 | The session read every stage workflow before it started | Keep: the workflow already says to read only the current one | [fradelli](../agents/workflows/fradelli.md) |
+| 8 | The worktree of the pilot stayed after the closing record | Keep: `finish-task` already requires its removal. PB-E05-T10 removes it | [finish-task](../agents/workflows/finish-task.md) |
+| 9 | The Kaizen map has no `structure:check` or `lint` gate for `tooling`, so a change to the validator itself did not have to run it | New task in Kaizen, proposed to the owner | `fradelli/nextjs-kaizen-app: docs/agents/repository-map.json` |
+| 10 | The native `fradelli` agent was not registered in the session, which started outside a repository. A generic agent read its definition | Keep: the workflow already defines this fallback | [fradelli](../agents/workflows/fradelli.md) |
+| 11 | The session read every stage workflow before it started | Keep: the workflow already says to read only the current one | [fradelli](../agents/workflows/fradelli.md) |
 
 No stage was removed: each one that ran produced a file, a check, or a correction that is in the final change.
 

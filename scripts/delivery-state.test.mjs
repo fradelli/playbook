@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterEach, beforeEach, describe, test } from "node:test";
@@ -177,6 +177,7 @@ describe("artifact and Git parsing", () => {
 
   test("parseArtifact reads the header lines", () => {
     assert.deepEqual(parseArtifact("# Findings\n\nCommit: abc1234\nBlocking: 3\n"), { commit: "abc1234", class: null, blocking: 3 });
+    for (const count of ["none", "-1", "1.5"]) assert.equal(parseArtifact(`Commit: abc1234\nBlocking: ${count}\n`).blocking, null);
     assert.deepEqual(parseArtifact("Commit: abc1234\nClass: Tooling\n"), { commit: "abc1234", class: "tooling", blocking: null });
   });
 
@@ -386,6 +387,27 @@ describe("deliveryState reads a fixture playbook and repository", () => {
     same(findPlaybook(worktree, "PB-E01-T03"), worktree);
     same(findPlaybook(playbook, "PB-E01-T01"), playbook);
     same(findPlaybook(repo, "PB-E01-T01"), repo);
+  });
+
+  test("a worktree reads the uncommitted status of the main checkout and its own skill catalog", () => {
+    const contract = "docs/agents/delivery-pipeline.md";
+    const catalog = (state) => readFileSync(join(playbook, contract), "utf8").replace(/^(\| `plan-change` \|.*\| )available( \|.*)$/m, `$1${state}$2`);
+    setStatus("PLANNED");
+    git(playbook, "init", "-q", "-b", "main");
+    git(playbook, "add", ".");
+    git(playbook, "commit", "-q", "-m", "roadmap");
+    const checkout = join(root, "skill-change");
+    git(playbook, "worktree", "add", "-q", "-b", "claude/PB-E01-T04-change-skill", checkout, "main");
+    write(checkout, { [contract]: catalog("planned") });
+    setStatus("IN_PROGRESS", true);
+    const delivery = join(root, "worktree");
+    git(repo, "worktree", "add", "-q", "-b", "claude/PB-E01-T01-build-thing", delivery, "main");
+    write(delivery, { ".delivery/PB-E01-T01/baseline.md": `Commit: ${git(delivery, "rev-parse", "HEAD")}\n` });
+    const state = deliveryState("PB-E01-T01", { playbook: checkout, repo, offline: true });
+    assert.equal(state.task.status, "IN_PROGRESS");
+    assert.equal(realpathSync.native(state.playbook), realpathSync.native(playbook));
+    assert.equal(state.stage.skill, "plan-change");
+    assert.equal(state.stage.skillState, "planned");
   });
 
   test("an unknown task returns an error", () => {

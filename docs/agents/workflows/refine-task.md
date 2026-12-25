@@ -22,7 +22,7 @@ The selected task and its exact Inputs, project ACTIVE, the [definition of ready
 2. Classify each gap as fact to investigate, owner decision, or missing/open dependency. Name its source, affected criterion, and the file or decision that would close it.
 3. Investigate factual gaps. For ambiguous domain behavior, use `define-rules`; for choices between valid outcomes, use `clarify-decisions`. When the task adds or tightens a check or a rule, measure what the repository does today against it, and record each conflict as existing code to fix, a known exception, or an owner decision about the rule. Keep independent investigation moving while an answer is pending.
 4. Draft bounded corrections to Inputs, rules, criteria, or dependencies through `update-roadmap`. Reuse already approved decisions. A changed scope or dependency needs the owner's decision; do not silently redesign the task.
-5. Report readiness separately from canonical status. A passing readiness audit does not authorize priority changes or promotion to READY. After the owner's promotion, let Fradelli re-read state and select Start.
+5. Report readiness separately from canonical status. A passing readiness audit does not authorize priority changes or promotion to READY. A request to start the named task already [promotes it](../delivery-pipeline.md#owner-decisions) once the audit passes; do not ask again. After the owner's promotion, let Fradelli re-read state and select Start.
 
 ## Done when
 
@@ -34,7 +34,7 @@ A gap report with columns: readiness item, evidence, result, gap class, resoluti
 
 ## Stop and ask
 
-Product choices, new dependencies, shared-file overlap that cannot be separated, priority, or promotion to READY. Do not ask the owner to research facts the agent can inspect.
+Product choices, new dependencies, shared-file overlap that cannot be separated, priority, or a promotion to READY that the owner has not given. Do not ask the owner to research facts the agent can inspect.
 
 ## Standards
 
