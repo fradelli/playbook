@@ -134,7 +134,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E06-T29 | DONE | — | [Create and edit training plans](epics/E06-training-execution/T29-create-and-edit-training-plans.md) | KZ-E06-T28 |
 | KZ-E06-T30 | DONE | — | [Redesign the plans list, plan page, and workout page and choose the active plan in the app](epics/E06-training-execution/T30-redesign-plans-list.md) | KZ-E06-T28 |
 | KZ-E06-T31 | PLANNED | P1 | [Add the training plan editor](epics/E06-training-execution/T31-add-training-plan-editor.md) | KZ-E06-T29 |
-| KZ-E06-T32 | READY | P1 | [Add the "⋯" menus to plan and workout cards](epics/E06-training-execution/T32-add-plan-card-menus.md) | KZ-E06-T29 |
+| KZ-E06-T32 | DONE | — | [Add the "⋯" menus to plan and workout cards](epics/E06-training-execution/T32-add-plan-card-menus.md) | KZ-E06-T29 |
 | KZ-E06-T33 | PLANNED | P1 | [Follow the per-set prescription in the workout screen](epics/E06-training-execution/T33-follow-per-set-prescription-in-workouts.md) | KZ-E06-T29 |
 | KZ-E06-T34 | PLANNED | P1 | [Keep training plans only in the database](epics/E06-training-execution/T34-keep-training-plans-only-in-database.md) | KZ-E06-T29, KZ-E06-T31 |
 | KZ-E06-T36 | DONE | — | [Fix corrections of completed workouts and activities at midnight](epics/E06-training-execution/T36-fix-training-records.md) | — |

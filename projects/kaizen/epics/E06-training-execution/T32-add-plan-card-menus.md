@@ -74,7 +74,7 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer`.
 
 ## Result
 
-In progress: implemented and checked locally, not published.
+Done on 2026-12-25: [Kaizen PR #146](https://github.com/fradelli/nextjs-kaizen-app/pull/146), squash-merged into `developer` as `1fb5944`; all seven CI checks passed on the merged head. Planning in playbook PR #165. An independent agent review approved it.
 
 - Unit tests 1054 of 1054, integration tests 172 of 172 on a disposable database, and the build pass.
 - Checked in Chromium at 375 px and 1280 px: deleting from both lists, the notice of the active plan, deleting a workout, linking a warm-up, and the return of focus in the lists.
