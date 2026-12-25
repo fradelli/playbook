@@ -23,6 +23,13 @@ do-not-read-when:
 
 ## Status
 
+Replaced as the hosting target on 2026-12-20: the owner chose a VPS, and Suna
+moves to `appsuna.com.br`. On 2026-12-25, the owner confirmed that everything
+moves to the VPS. See
+[SU-E03](../../projects/suna/epics/E03-domain-and-hosting/README.md). The text
+below describes the Vercel setup that stays in place until SU-E03-T01 is done.
+Do not use it to configure a new environment.
+
 Accepted and configured for the MVP under KAN-64 and KAN-29.
 
 Ownership of `sandicts.com` and `sandicts.com.br` is confirmed. Vercel domain

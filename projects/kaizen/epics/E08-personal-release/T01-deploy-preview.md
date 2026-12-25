@@ -10,7 +10,7 @@ depends_on: [KZ-E06-T05, KZ-E07-T05, KZ-E15-T08, KZ-E17-T02, KZ-E17-T05]
 
 ## Objective
 
-Publish a verifiable preview on the Vercel project and domain of KZ-E17-T02 without promoting production.
+Publish a verifiable preview on the VPS, at the preview address of KZ-E17-T02, without promoting production.
 
 ## Inputs
 
@@ -27,7 +27,7 @@ Publish a verifiable preview on the Vercel project and domain of KZ-E17-T02 with
 
 ## Deliverables
 
-- Vercel project, preview variables, and a working deploy.
+- Preview container on the VPS, preview variables, and a working deploy.
 - Documented promotion and failure diagnosis.
 
 ## Subtasks
@@ -35,7 +35,7 @@ Publish a verifiable preview on the Vercel project and domain of KZ-E17-T02 with
 - [ ] Configure a database and secrets exclusive to preview.
 - [ ] Associate `staging` with the stable preview.
 - [ ] Run CI on the promoted SHA and confirm the immutable checkout.
-- [ ] Use a pinned Vercel CLI, a prebuilt build, and a single deploy run at a time.
+- [ ] Deploy to the VPS a container image built in CI, with a single deploy run at a time.
 - [ ] Apply compatible migrations before the deploy.
 - [ ] Configure the Next.js preview to use the C# preview API. Verify the approved hosts, Google callback, SMTP and session cookies with the deploy runbook from KZ-E15-T08.
 - [ ] Run a sign-in, read, and mutation smoke test with synthetic data using Google, magic link, and password.

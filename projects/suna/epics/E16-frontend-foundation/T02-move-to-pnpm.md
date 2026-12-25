@@ -20,7 +20,7 @@ The Suna frontend installs, runs, tests, and deploys with pnpm, as Kaizen does.
 
 - `package.json` and `package-lock.json` — `packageManager`, `engines`, overrides, and scripts that call `npm`.
 - `.npmrc` — registry settings.
-- `.github/workflows/` — CI and both Vercel deployments.
+- `.github/workflows/` — CI and both deployments, on Vercel until SU-E03-T01 moves them to the VPS.
 - `docs/agents/repository-map.json`, `README.md`, and `docs/ai/` — documented commands.
 - `fradelli/nextjs-kaizen-app: package.json`, `pnpm-workspace.yaml`, `.npmrc`, and `.github/workflows/` — the pnpm version, install rules, and CI setup to reuse.
 
@@ -40,7 +40,7 @@ The Suna frontend installs, runs, tests, and deploys with pnpm, as Kaizen does.
 ## Validation
 
 - A clean clone installs with `pnpm install --frozen-lockfile`.
-- Every CI job passes, and the Vercel preview builds.
+- Every CI job passes, and the preview deployment builds.
 - `npm run skill:check -- <this checkout>` passes in the playbook clone.
 
 ## Acceptance criteria

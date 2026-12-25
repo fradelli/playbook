@@ -16,7 +16,7 @@ SU-E15 has the tasks that prove the MVP is ready for real people.
 
 - `docs/product/sandicts-mvp-scope.md` — the critical path.
 - `projects/suna/business-rules/README.md` — the rules that need a negative or concurrency test.
-- `docs/decisions/suna-csharp-api.md` — hosting that still has no decision.
+- `docs/decisions/suna-csharp-api.md` — the VPS that hosts the API, and the database hosting that still has no decision.
 
 ## Deliverables
 
@@ -24,7 +24,7 @@ SU-E15 has the tasks that prove the MVP is ready for real people.
 
 ## Subtasks
 
-- [ ] Decide the production hosting of the API with the owner.
+- [ ] Decide with the owner whether the production database stays on Neon or moves to the VPS.
 - [ ] Create the tasks, one repository each.
 - [ ] Ask the owner for the priority of each task.
 
@@ -35,7 +35,7 @@ SU-E15 has the tasks that prove the MVP is ready for real people.
 ## Acceptance criteria
 
 - [ ] Each item of the deliverable has a task or a recorded reason to leave it out.
-- [ ] The production hosting decision has a date.
+- [ ] The production database hosting decision has a date.
 
 ## Out of scope
 

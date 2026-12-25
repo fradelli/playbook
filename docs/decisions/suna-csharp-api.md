@@ -25,8 +25,10 @@ Why and how a C# API replaces the Suna NestJS API. For anyone who plans or build
 
 ## Hosting
 
-- Preview: Render with Docker, and Neon for PostgreSQL. The frontend stays on [Vercel](frontend-deployment-target.md).
-- Production: not decided. [SU-E15-T01](../../projects/suna/epics/E15-launch-hardening/T01-plan-launch-hardening.md) brings the decision to the owner.
+- 2026-12-20, owner: a VPS hosts Suna, with Docker, automatic HTTPS, and DNS on Cloudflare. [SU-E03](../../projects/suna/epics/E03-domain-and-hosting/README.md) holds this decision and the frontend move.
+- 2026-12-22, owner: the preview runs on Render with Docker, with Neon for PostgreSQL, and the frontend stays on Vercel. Replaced for the API and the frontend on 2026-12-25; the database part is open again.
+- 2026-12-25, owner: the VPS is bought and its configuration is not finished. Everything moves to it, so it hosts the API in preview and production.
+- Unknown: whether the preview and production databases stay on Neon or move to the VPS. The owner decides before [SU-E04-T07](../../projects/suna/epics/E04-csharp-api/T07-deploy-api-preview.md) starts for the preview, and in [SU-E15-T01](../../projects/suna/epics/E15-launch-hardening/T01-plan-launch-hardening.md) for production.
 
 ## Business rules
 
