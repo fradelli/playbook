@@ -33,15 +33,15 @@ Paths written as code are relative to the playbook root, unless another reposito
 | Document | `write-documentation` | The code diff | Documents | Each changed fact is updated in the document that owns it | Ask when no document owns the fact |
 | Record | `write-changelog` | The final diff against the base branch, without uncommitted work | A changelog entry or a Changeset | The entry exists, or the reason for having none is written | Ask when the SemVer impact is not clear |
 | Verify | `verify-change` | The change plan, carried out on the branch | An evidence table | Each gate and each criterion has evidence for the current commit | Return to `implement-change`. Stop after two rounds without progress |
-| Propose | `open-pull-request` | The evidence table | A pull request | The body follows the template, and CI has a result | Return to `verify-change` when CI fails |
-| Review | `review-pull-request` | The pull request | A findings report | No open finding blocks the merge | Return to `implement-change`. Stop after two rounds without progress |
+| Review | `review-pull-request` | The evidence table | A findings report | No open finding blocks the merge | Return to `implement-change`. Stop after two rounds without progress |
+| Propose | `open-pull-request` | The findings report | A pull request | The body follows the template, and CI has a result | Return to `verify-change` when CI fails |
 | Finish | `finish-task` | The merged pull request | The task `Result` | Only proven items are checked, and the worktree is removed | Leave the task open and record what is missing |
 
-The owner merges between Review and Finish.
+The owner merges between Propose and Finish. A commit pushed after Propose returns to Verify and to Review.
 
 ## Change classes
 
-`plan-change` classifies the change. The class decides the stages between Plan the change and Propose, and every class ends with Verify.
+`plan-change` classifies the change. The class decides the stages between Plan the change and Review, and every class ends with Verify.
 
 | Class | Use it when | Stages, in order |
 | --- | --- | --- |
@@ -217,7 +217,9 @@ There is no status file. Status stays in the roadmap, and `fradelli` finds the s
 | A delivery branch and no change plan | Plan the change |
 | A change plan and a class stage without its line in `stage-outputs.md` | The first such stage of the class |
 | The planned diff and no evidence for the current commit | Verify |
-| Evidence for the current commit and no pull request | Propose |
+| Evidence for the current commit, no findings report for it, and no pull request | Review |
+| Evidence and a report without blocking findings for the current commit, and no pull request | Propose |
+| A findings report for the current commit with blocking findings | Implement |
 | An open pull request without evidence for its last commit | Verify |
 | An open pull request with evidence and without a findings report for its last commit | Review |
 | An open pull request and a report without blocking findings | None: the owner merges |
@@ -235,9 +237,10 @@ The baseline, the change plan, the evidence, the findings, and the stage outputs
 | Findings | `findings.md` | `Commit: <hash>`, `Blocking: <count>` |
 | Stage outputs | `stage-outputs.md` | None; one line per finished class stage: `Implement:`, `Test:`, `Document:`, or `Record:`, then its output or the reason it has none |
 
-`node scripts/delivery-state.mjs <task ID> --repo <repository root>` reads the roadmap, Git, these artifacts, and the pull request, and prints the stage as JSON. It writes nothing, and it reports `unknown` for what it cannot read, such as the pull request without `gh`.
+`node scripts/delivery-state.mjs <task ID> --repo <repository root>` reads the roadmap, Git, these artifacts, and the pull request, and prints the stage as JSON. It reads the roadmap of the main checkout of the playbook, which holds the uncommitted status, from any worktree; a task file that exists only on a branch is read in the checkout that runs the script. `playbook` in the output says which one. It writes nothing, and it reports `unknown` for what it cannot read, such as the pull request without `gh`.
 
 - Each artifact names the commit it describes. Evidence or findings for another commit are stale, and their stage runs again. The baseline and the change plan describe where the delivery started: the reader reports them current while their commit is the head or one of its ancestors, and it does not route on that. The change plan stays valid until the plan itself changes, so after a rebase drops its commit, update its `Commit:` line instead of planning again.
+- The findings report names the commit that the reviewer read. The author never moves that line to a later commit: a commit made after the review, even for a minor finding, is reviewed again.
 - An artifact is missing on another machine or in a cloud session. Run its stage again.
 - Never put a secret or personal data in an artifact.
 
@@ -254,11 +257,11 @@ The pipeline stops and asks before any of these:
 | A new dependency, or a paid or external service | Plan the change |
 | A change to a path in `humanReview` that the task does not name | Plan the change, Implement |
 | Continuing with a gate that already fails in the baseline | Start |
-| Posting a review on GitHub | Review |
+| Posting a review on GitHub | Review, Propose |
 | A change to a skill, or a new skill | Finish |
-| Merge, release, publication, and deletion of data | After Review |
+| Merge, release, publication, and deletion of data | After Propose |
 
-Starting a delivery authorizes the status edits, the task branch, its commits, its push, and its pull request. Choosing the fast track also authorizes the planning branch and its pull request, and the `READY` entry with `P1` unless the owner names another level. Neither authorizes anything else in the table. Group the questions, and give each one a proposal.
+Starting a delivery authorizes the status edits, the task branch, its commits, its push, and its pull request. Choosing the fast track also authorizes the planning branch and its pull request, and the `READY` entry with `P1` unless the owner names another level. A request to start a named `PLANNED` task promotes it to `READY`, when its dependencies are `DONE` and the definition of ready holds. None of these authorizes anything else in the table. Group the questions, and give each one a proposal.
 
 ## Skill feedback
 

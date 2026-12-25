@@ -4,7 +4,7 @@ Applies to every review of a pull request in a Fradelli repository, by a person,
 
 ## Review order
 
-1. Read the task of the pull request, its acceptance criteria, the pull request body, and the repository map (`docs/agents/repository-map.json`) when the repository has one.
+1. Read the task of the pull request, its acceptance criteria, the pull request body when there is one, and the repository map (`docs/agents/repository-map.json`) when the repository has one.
 2. Run the repository checks before reading the diff: the gates of the map for the class of the change, or the commands in the repository instructions. Take the CI result of the reviewed commit when it exists.
 3. Record each check in the report with its command and result.
 4. Read the final diff: `git diff <base>...<head>`, three dots, against the base branch. Do not review commit by commit.
@@ -12,7 +12,7 @@ Applies to every review of a pull request in a Fradelli repository, by a person,
    - `rules`: the repository rules and these standards, including naming, responsibilities, and layer direction.
    - `criteria`: each acceptance criterion of the task is met by the diff, and the diff holds nothing outside the task.
    - `risk`: wrong behavior, security, stored data, compatibility, and the changes in "Changes that need a human look".
-6. Compare the pull request body with the final diff, as the [pull request standard](pull-requests.md#body) requires.
+6. Compare the pull request body, when there is one, with the final diff, as the [pull request standard](pull-requests.md#body) requires.
 7. Write the report in the format below.
 
 - Leave to the checks what a check decides: formatting, lint, types, tests, links, and whitespace. Do not repeat a check result as a finding.

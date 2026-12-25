@@ -7,6 +7,7 @@ Use this checklist when planning or refining a task. Structural validation alone
 | Outcome | One bounded, observable result in one repository; decomposition for separate repositories or independently deliverable outcomes |
 | Inputs | Exact existing paths and relevant sections checked in the named repository; unknown or unavailable evidence explicitly reported |
 | Rules | Relevant behavior, terms, permissions and failure cases defined; contradictions resolved by an authoritative decision |
+| Current state | For a new or tighter check or rule: the existing code measured against it, with a decision for each conflict; otherwise a stated reason it does not apply |
 | Acceptance | Observable criteria and a feasible check for each; no criterion depends on an unmade product decision |
 | Dependencies | Existing task IDs and matching tables; every start prerequisite DONE before READY; external start conditions resolved |
 | Shared files | Active branches and planned change surfaces checked for overlap; a coordination action for any conflict |

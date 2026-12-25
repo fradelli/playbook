@@ -29,7 +29,7 @@ The owner approved these five decisions on 2026-12-01.
 | Choice | Reason |
 | --- | --- |
 | The changelog comes before Verify | The evidence covers every file of the pull request |
-| Review comes after the pull request | The reviewer sees the CI result and the text that the owner will read |
+| Review comes after the pull request (reversed on 2026-12-25, below) | The reviewer sees the CI result and the text that the owner will read |
 | A `fix` writes its test first | The test shows the defect before the correction hides it |
 | One map for each repository | The stages stay the same when commands, branches, or stacks change |
 | Two rounds without progress stop the loops | A third attempt with the same information seldom ends differently, and the owner can add information |
@@ -68,9 +68,15 @@ The owner approved these changes on 2026-12-02, in PB-E05-T09.
 | The Kaizen pilot also waits for the stage skills | A pilot with only the orchestrator would not test the skills it exists to correct |
 | The orchestrator is named `fradelli`, the Fradelli agent, instead of `deliver-task`, and its workflow is `docs/agents/workflows/fradelli.md` | The owner asked for an agent name. `playbook` is taken by a user skill for other projects, and the skill check requires the workflow file to carry the skill name |
 
+The owner approved this change on 2026-12-25, in PB-E05-T10.
+
+| Change | Reason |
+| --- | --- |
+| Review comes before Propose | The owner asked for it in each delivery before the pilot and in the pilot. The pull request opens with its corrections already made. In exchange, the reviewer sees neither the CI result nor the pull request body |
+
 ## Limits
 
-- The contract was checked on paper. KZ-E12-T22 is the first real delivery, and PB-E05-T10 applies its findings.
+- KZ-E12-T22 was the first real delivery. [Its record](delivery-pipeline-pilot.md) lists what it corrected.
 - The same process does not make two agents reason alike. The contract compares outputs and evidence.
 - Discovery of `fradelli` in a new Claude session and in a new Codex session is checked when each repository adopts it.
 - Whether the sandbox of an agent can write `.delivery/` and read the playbook clone depends on the permissions of its session.
