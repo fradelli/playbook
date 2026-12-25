@@ -20,6 +20,7 @@
 
 ## Resumption and parallel work
 
+- 2026-12-25: KZ-E12-T22 done (Kaizen PR #145, `cadc63a`; planning in playbook PR #161). `pnpm structure:check` rejects every import between layers that the architecture table does not list; `ui` may import `domain`.
 - 2026-12-25: KZ-E12-T30 done (Kaizen PR #144, `6c57c5d`; planning in playbook PR #159). Both plan lists use the shared `PlanList`; KZ-E06-T32 adds deleting to it.
 - 2026-12-24: KZ-E05-T10 done (Kaizen PR #143, `539c2e7`; planning in playbook PR #157). A migration that creates a table must also add a synthetic record to the backup check, or `Backup restore` fails.
 - 2026-12-24: KZ-E06-T39 done (Kaizen PR #141, `62a7f7c`; planning in playbook PR #153). Its migration `20261224010000_allow_untimed_mobility_completion` must be applied with `pnpm db:deploy` before this version is used.
