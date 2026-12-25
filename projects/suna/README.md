@@ -46,6 +46,7 @@ Stack of the API: [the C# decision](../../docs/decisions/suna-csharp-api.md).
 | SU-E00-T06 | DONE | — | [Link the Suna frontend to the playbook business rules](epics/E00-repository-governance/T06-link-frontend-to-business-rules.md) | PB-E00-T03, SU-E00-T01 |
 | SU-E00-T07 | DONE | — | [Translate the frontend documents to English](epics/E00-repository-governance/T07-translate-frontend-documents.md) | SU-E00-T01 |
 | SU-E00-T08 | DONE | — | [Remediate the postcss-selector-parser advisory](epics/E00-repository-governance/T08-remediate-selector-parser-advisory.md) | SU-E00-T01 |
+| SU-E00-T09 | PLANNED | P1 | [Adopt the develop and main release flow](epics/E00-repository-governance/T09-adopt-develop-and-main-release-flow.md) | PB-E02-T07 |
 | SU-E01-T01 | READY | P0 | [Map every Suna area for offline use](epics/E01-progressive-web-app/T01-map-offline-areas.md) | — |
 | SU-E01-T02 | PLANNED | P0 | [Plan the Suna offline work from the map](epics/E01-progressive-web-app/T02-plan-offline-work.md) | SU-E01-T01 |
 | SU-E01-T03 | READY | P0 | [Make Suna installable](epics/E01-progressive-web-app/T03-make-suna-installable.md) | — |

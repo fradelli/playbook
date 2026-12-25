@@ -199,7 +199,7 @@ A section that mixes classes has one row per part. A project-only target names t
 | C-07 | Error contract | Typed action result, error category, and request ID | HTTP envelope with `code` and `requestId` | General: stable code and request ID; the form is a profile rule |
 | C-08 | Authentication | None, by decision, with a fixed workspace | Accounts, sessions, and Google sign-in | Server-side ownership is shared; authentication is project-only |
 | C-09 | Generated code | Prisma Client is not committed | Orval output and the OpenAPI artifact are committed | One rule: commit generated code only when it is a contract between repositories; never edit it |
-| C-10 | Branches and promotion | `developer`, `staging`, `master` | Both Suna repositories run CI on `developer` and `staging` | `standards/general/branches-and-releases.md` applies; KZ-E00-T23 covers Kaizen; no Suna task for now |
+| C-10 | Branches and promotion | `developer`, `staging`, `master` | Both Suna repositories run CI on `developer` and `staging` | `standards/general/branches-and-releases.md` applies; KZ-E00-T23 covers Kaizen, and SU-E00-T09 covers the Suna frontend |
 | C-11 | Icons | Lucide | `@phosphor-icons/react` | Lucide, as the design system asks; SU-E02-T01 covers Suna |
 | C-12 | Background surface | About `#191919` in the guide | Design system token `--fd-color-background` is `#0b0b0c` at `v0.7.0` | Tokens win; remove values from the guide |
 | C-13 | Documentation folders and header | Folder by type and a three-field header | `docs/ai` and `docs/frontend`; front matter in the shared documents | The Kaizen form for every project: folder by type and the three-field header. Suna adapts when it resumes; historical documents are not rewritten |

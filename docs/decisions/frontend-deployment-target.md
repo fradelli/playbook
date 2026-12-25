@@ -35,6 +35,12 @@ KAN-30.
 
 Use Vercel for the Sandicts Next.js frontend.
 
+On 2026-12-25, the owner decided to deploy the preview from `develop` and
+production from `main`, without `staging`. The branch names in this document
+stay valid until
+[SU-E00-T09](../../projects/suna/epics/E00-repository-governance/T09-adopt-develop-and-main-release-flow.md)
+is done.
+
 Use three runtime tiers:
 
 - local development
