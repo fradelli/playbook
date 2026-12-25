@@ -3,7 +3,7 @@ id: KZ-E08-T03
 epic: KZ-E08
 project: kaizen
 repository: fradelli/nextjs-kaizen-app
-depends_on: [KZ-E08-T02, KZ-E05-T05]
+depends_on: [KZ-E08-T02, KZ-E08-T06, KZ-E05-T05]
 ---
 
 # Prepare production
@@ -29,7 +29,8 @@ Prepare the production database, variables, branch, and configuration without re
 
 - [ ] Associate `master` with production.
 - [ ] Create a database and secrets exclusive to production.
-- [ ] Create the production Google OAuth client with the production redirect address.
+- [ ] Connect the Next.js production deployment to the C# API from KZ-E08-T06 and confirm the paired origins and Google redirect address.
+- [ ] Keep the public-signup switch disabled for production setup.
 - [ ] Apply migrations and import in a controlled way.
 - [ ] Run CI on the promoted SHA and require evidence from preview.
 - [ ] Use a pinned Vercel CLI and a prebuilt deploy.

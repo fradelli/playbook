@@ -10,88 +10,52 @@ depends_on: []
 
 ## Objective
 
-Approve one architecture for the Kaizen C# API and its sign-in, starting from the owner's prior architecture.
-
-## Context
-
-- The owner sent the prior architecture on 2026-12-01: C# backends in private repositories. A read-only review produced the table in `Inputs`.
-- None of them accesses a database or manages accounts and sessions. Persistence and migrations have no reference there.
-- Those repositories are private. The decision document describes patterns and copies no code, name, or address from them.
-- `docs/architecture/TARGET-ARCHITECTURE.md` rejects a separate backend, an internal REST API, and authentication.
-- Suna keeps the access token in browser memory. Kaizen pages and Server Actions run on the server and cannot read it there.
-- Suna prevents duplicate renewals only inside one tab. Two tabs that renew together can revoke the session as a reused token.
+Record how the Kaizen web app uses its new C# API for authentication and how product modules move into that API later.
 
 ## Decisions
 
-- 2026-11-30, owner: the prior architecture is the starting point.
-- 2026-11-30, owner: one C# API with authentication as its first module.
-- 2026-12-01, owner: one deployable API, with no separate backend for frontend and no microservices.
-- 2026-12-01, owner: the direction of the table in `Inputs` is approved as the proposal to detail. The final architecture still needs approval.
+- The owner chooses the Suna C# API as the technology and architecture reference. Kaizen uses .NET 10 LTS, ASP.NET Core controllers, EF Core 10 with Npgsql and PostgreSQL, and a modular monolith.
+- The first sign-in release uses the C# API. Next.js consumes it from the beginning and continues to run the current product use cases during the transition.
+- The owner approves open signup using Google, magic link, or email and password after email verification. Each proof leads to one Kaizen account and one workspace.
+- Kaizen uses one deployable API. The API starts with Auth. Nutrition, schedule, and workouts move in separate work under [KZ-E16](../E16-backend-migration/README.md).
 
 ## Inputs
 
-- The prior architecture, reviewed on 2026-12-01:
-
-  | Topic | Prior architecture | Proposal for Kaizen |
-  | --- | --- | --- |
-  | Request flow | Thin controller, command, validator, handler | Keep |
-  | Code organization | One folder per use case; interfaces in the domain, implementations in the infrastructure | Keep, grouped by module |
-  | Quality tools | Central package versions, CSharpier, Git hooks, xUnit, HTTP tests | Keep |
-  | Endpoint documents | One page per endpoint with test scenarios | Reduce to OpenAPI and the main decisions |
-  | Base framework | Packages that are not public | Replace with ASP.NET Core |
-  | Mediator and mapper | Library for each | Remove: direct handlers and manual mapping |
-  | Dependency injection | Third-party container with static access | Replace with the ASP.NET Core container |
-  | Configuration | Static settings object | Replace with typed options validated at startup |
-  | Domain | Depends on web, OpenAPI, and token packages | Isolate from them |
-  | Errors | Exceptions that carry an HTTP status | Replace with typed results and `ProblemDetails` |
-  | Authorization | Custom filter | Replace with ASP.NET Core authorization, required by default |
-  | Persistence | None | Define |
-
-- `docs/architecture/TARGET-ARCHITECTURE.md` — sections "Forma do sistema", "Next.js", "Segurança", and "Alternativas rejeitadas no P0".
-- `docs/decisions/PUBLIC-SINGLE-WORKSPACE-MODE.md` — section "Preparação para autenticação futura".
-- `docs/decisions/PRIVACY-AND-OPERATIONS.md` — section "Classificação do acesso".
-- `docs/decisions/DATABASE-AND-ORM.md` — Neon and Prisma decisions.
-- `fradelli/nestjs-suna-api: docs/ai/architecture/authentication-session-pattern.md` — sign-in and session rules to reuse.
-- `fradelli/nestjs-suna-api: openapi/suna-api.json` — the `/auth` contract to reuse.
+- `fradelli/playbook: docs/decisions/suna-csharp-api.md` — approved Suna stack and deployment boundaries.
+- `fradelli/dotnet-suna-api: docs/architecture.md`, `docs/persistence.md`, and `docs/authentication.md` — layer references, migration, HTTP contract, and concurrent refresh behavior.
+- `docs/architecture/TARGET-ARCHITECTURE.md` and `docs/decisions/DATABASE-AND-ORM.md` — current Next.js data access and PostgreSQL ownership.
+- `docs/decisions/GOOGLE-SIGN-IN-AND-HOSTING.md` — prior library choice, original session policy, server-side Google flow, owner binding, and release gates.
+- `docs/decisions/PRIVACY-AND-OPERATIONS.md` and `docs/decisions/PUBLIC-SINGLE-WORKSPACE-MODE.md` — public-signup conditions, cookie policy, and ownership of existing data.
+- [Google OpenID Connect](https://developers.google.com/identity/openid-connect/openid-connect), [OWASP Authentication](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html), [OWASP Password Storage](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html), and [OWASP Forgot Password](https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html) — implementation guidance.
 
 ## Deliverables
 
-- `docs/decisions/CSHARP-API-AND-AUTHENTICATION.md`, approved by the owner.
-- `docs/architecture/TARGET-ARCHITECTURE.md` with the new system shape.
+- `docs/decisions/CSHARP-API-AND-AUTHENTICATION.md` with the layer and schema boundaries, browser and server session contract, signup and linking policy, provider choices, and rollout gates.
+- Updates to `docs/architecture/TARGET-ARCHITECTURE.md` and `docs/decisions/GOOGLE-SIGN-IN-AND-HOSTING.md` that identify the current architecture and which earlier authentication decisions it replaces.
 
 ## Subtasks
 
-- [ ] Confirm each row of the prior architecture as kept, changed, or removed, with the reason.
-- [ ] Decide the repository name, .NET version, data access, and format check. Proposal: `fradelli/dotnet-kaizen-api`, .NET 10, ASP.NET Core, EF Core, and CSharpier.
-- [ ] Decide the projects and their dependencies. Proposal: `Api` (endpoints, sessions, errors, OpenAPI), `Domain` (rules and use cases by module), and `Infrastructure` (EF Core, email, Google), with `Domain` depending on neither of the others.
-- [ ] Decide the module boundaries and transactions across modules. Proposal: `Accounts`, `Nutrition`, `Schedule`, and `Workouts` in one database, each the owner of its tables, with the same model for reads and writes.
-- [ ] Decide the tests. Proposal: unit tests for rules, and HTTP tests on a real PostgreSQL.
-- [ ] Check the license of every proposed package.
-- [ ] Decide database ownership. Proposal: the API owns an `auth` schema in the Kaizen PostgreSQL, Prisma keeps its schema, and each table has one writer.
-- [ ] Decide where the browser keeps the session. Proposal: `HttpOnly` cookies on the Kaizen domain, with Next.js forwarding `/auth/*` to the API.
-- [ ] Decide how Next.js verifies access tokens, and for how long a revoked session may still be accepted. Proposal: the API signs with a private key and Next.js verifies with the public key, for up to 15 minutes.
-- [ ] Decide how simultaneous renewals keep the session. Proposal: a short tolerance after each rotation.
-- [ ] Decide the sign-in methods, which pages stay public, and how a new account gets a workspace.
-- [ ] Compare API hosting options by cost and cold start.
-- [ ] Update `docs/architecture/TARGET-ARCHITECTURE.md`.
+- [ ] Define `Kaizen.Domain` for entities and rules, `Kaizen.Application` for use cases and ports, `Kaizen.Infrastructure` for EF Core, email and Google adapters, and `Kaizen.Api` for controllers, composition and OpenAPI. Follow Suna's dependency direction and direct controller-to-use-case calls.
+- [ ] Confirm the repository name `fradelli/dotnet-kaizen-api`. Define one EF Core context, migrations applied in a deployment step, generated OpenAPI, Problem Details with `code` and `requestId`, and xUnit, WebApplicationFactory and Testcontainers validation.
+- [ ] Assign C# ownership of authentication tables and Prisma ownership of current workspace and product tables. Define separate migration histories and least-privilege roles. Specify the stable account ID Next.js uses to bind the workspace without dual writes.
+- [ ] Define a single server-side session contract for pages, Server Actions and Route Handlers, with API-owned revocation, browser-readable states without secrets, and host-only HttpOnly cookies. Review Kaizen's 30-day idle and 90-day absolute proposal against the Suna refresh pattern. Record expiry, rotation, concurrent refresh behavior, CSRF, and what an unavailable API means for protected requests.
+- [ ] Keep the Google authorization-code redirect on the server. Define verified-email normalization, Google identity by provider subject, account linking with fresh proof of the existing account, and conflict handling for mismatched identities and changed email addresses.
+- [ ] Define separate magic-link, password-setup and reset proof purposes. Record link lifetime and throttling, password policy and approved adaptive hasher, change/reset session revocation, and safe defaults. Use OWASP guidance to select and benchmark the parameters before implementation.
+- [ ] Keep the public-signup switch distinct from sign-in for existing accounts. Record provider and origin setup, privacy policy, deletion, export, and abuse-control evidence required before production signup opens.
+- [ ] Run a read-only inventory for any existing account or session state before cutover. Record how stable account and workspace IDs are preserved if a deployment already has accounts. Legacy workspace ownership requires an explicit owner binding.
 
 ## Validation
 
-- Inspect the decision document: every "Decide" subtask has one answer and a reason.
-- The documentation checks of the Kaizen CI pass.
+- Walk through first signup by each method, linking two methods, an identity conflict, two simultaneous signups, password reset, cross-account access, owner workspace binding, and an unavailable auth API.
+- Verify the proposed architecture against the Suna reference and check each changed Kaizen decision for an explicit replacement or retained requirement.
+- Run the Kaizen documentation checks.
 
 ## Acceptance criteria
 
-- [ ] The owner approved `docs/decisions/CSHARP-API-AND-AUTHENTICATION.md`.
-- [ ] The document marks every row of the prior architecture as kept, changed, or removed.
-- [ ] The document states which project and module may depend on which.
-- [ ] The document names one owner for each database schema and for each session cookie.
-- [ ] `docs/architecture/TARGET-ARCHITECTURE.md` no longer rejects the approved backend or authentication.
-
-## Out of scope
-
-- Application code.
-- The order in which workouts, the schedule, and nutrition move: KZ-E16-T01.
+- [ ] The approved decision identifies the four projects, their dependencies, the Auth module, and one migration and writer owner for each schema and current data boundary.
+- [ ] The session contract works for browser navigation and server-side code, and revoked or unverifiable sessions cannot reach workspace data.
+- [ ] The rules define verification, linking, account creation and failure behavior for all three methods and retain the privacy and abuse gates for public production signup.
+- [ ] The owner binding preserves existing data, and account identity can support later modules without moving product data in this epic.
 
 ## Result
 
