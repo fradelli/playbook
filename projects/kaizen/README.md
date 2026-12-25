@@ -210,6 +210,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E12-T23 | CANCELLED | — | [Remediate the semver 6.3.1 audit advisory](epics/E12-code-health/T23-remediate-semver-advisory.md) | — |
 | KZ-E12-T24 | DONE | — | [Remediate the vite 8.2.4 audit advisory](epics/E12-code-health/T24-remediate-vite-advisory.md) | — |
 | KZ-E12-T27 | DONE | — | [Remediate the mysql2 3.24.4 audit advisory](epics/E12-code-health/T27-remediate-mysql2-advisory.md) | — |
+| KZ-E12-T28 | PLANNED | P2 | [Make each loading screen look like its page](epics/E12-code-health/T28-match-loading-screens-to-pages.md) | DS-E02-T21 |
 | KZ-E12-T29 | DONE | — | [Share the confirmation dialog, action messages, and route error](epics/E12-code-health/T29-share-dialogs-messages-and-route-errors.md) | — |
 | KZ-E12-T30 | DONE | — | [Share the plan list between training and nutrition](epics/E12-code-health/T30-share-the-plan-list.md) | KZ-E12-T29 |
 | KZ-E13-T01 | DONE | — | [Remove the background from the Kaizen browser icon](epics/E13-installable-web-app/T01-remove-icon-background.md) | Owner sends the Kaizen icon files with a transparent background |
