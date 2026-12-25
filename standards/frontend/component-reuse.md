@@ -12,11 +12,10 @@ Screens that do the same job for different subjects, such as the list of trainin
 
 Agents follow these steps through the [reuse-components workflow](../../docs/agents/workflows/reuse-components.md).
 
-
 Stop at the first step that answers the need.
 
 1. **The application.** Look for a screen with the same interaction, such as moving between dates, a list of cards, a row with an input, or an empty state. Start from the pattern table of the project, then search the code by component name, icon, and message.
-2. **The design system.** Read the public catalog of `@fradelli/ui`, including variants, tones, and sizes.
+2. **The design system.** Read the public catalog of the design system of the project (`@fradelli/ui` today), including variants, tones, and sizes.
 3. **The official recipe.** When the design system lacks the component, follow the design system rules of the project to add it there.
 4. **New code.** Write a new component only when the first three steps fail, and record why.
 
