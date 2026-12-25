@@ -19,7 +19,7 @@ Stack of the API: [the C# decision](../../docs/decisions/suna-csharp-api.md).
 | SU-E00 | IN_PROGRESS | [Repository governance](epics/E00-repository-governance/README.md) | The Suna frontend takes tasks from the playbook and accepts Claude and Codex branches in CI |
 | SU-E01 | READY | [Progressive web app](epics/E01-progressive-web-app/README.md) | Suna installs, works offline as its offline map allows, and notifies players through push |
 | SU-E02 | IN_PROGRESS | [Design system alignment](epics/E02-design-system-alignment/README.md) | The Suna frontend uses the same design pattern as Kaizen |
-| SU-E03 | READY | [Domain and hosting](epics/E03-domain-and-hosting/README.md) | Suna answers at its own domain, with TLS, on Vercel |
+| SU-E03 | READY | [Domain and hosting](epics/E03-domain-and-hosting/README.md) | Suna answers at `appsuna.com.br`, with TLS, on a VPS |
 | SU-E04 | IN_PROGRESS | [C# API](epics/E04-csharp-api/README.md) | The frontend runs only on a C# API, and the NestJS API is retired |
 | SU-E05 | PLANNED | [Player profile](epics/E05-player-profile/README.md) | Every player has a complete profile with a level for their sport |
 | SU-E06 | PLANNED | [Sign-in and privacy](epics/E06-sign-in-and-privacy/README.md) | Every sign-in method works on the Suna domain, and the privacy policy is public |
@@ -59,7 +59,7 @@ Stack of the API: [the C# decision](../../docs/decisions/suna-csharp-api.md).
 | SU-E02-T04 | DONE | — | [Use the page structure of Kaizen](epics/E02-design-system-alignment/T04-use-kaizen-page-structure.md) | SU-E02-T01 |
 | SU-E02-T05 | DONE | — | [Align the screens with Kaizen](epics/E02-design-system-alignment/T05-align-screens-with-kaizen.md) | SU-E02-T04 |
 | SU-E02-T06 | DONE | — | [Remove the development block from the public home](epics/E02-design-system-alignment/T06-remove-development-block-from-home.md) | — |
-| SU-E03-T01 | READY | P1 | [Connect the Suna domain to Vercel](epics/E03-domain-and-hosting/T01-connect-suna-domain.md) | Owner buys the Suna domain |
+| SU-E03-T01 | READY | P1 | [Connect the Suna domain to the VPS](epics/E03-domain-and-hosting/T01-connect-suna-domain.md) | — |
 | SU-E04-T01 | DONE | — | [Create the C# API repository foundation](epics/E04-csharp-api/T01-bootstrap-api-repository.md) | Owner creates the API repository |
 | SU-E04-T02 | DONE | — | [Serve the sports catalog from PostgreSQL](epics/E04-csharp-api/T02-serve-sports-catalog.md) | SU-E04-T01 |
 | SU-E04-T03 | DONE | — | [Sign in with a magic link and keep sessions](epics/E04-csharp-api/T03-implement-magic-link-and-sessions.md) | SU-E04-T02 |

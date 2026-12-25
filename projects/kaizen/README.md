@@ -246,7 +246,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E15-T14 | PLANNED | P2 | [Enable verified public signup](epics/E15-accounts-and-csharp-api/T14-enable-verified-public-signup.md) | KZ-E08-T05, KZ-E15-T13, KZ-E17-T06, Owner authorizes activation of public signup |
 | KZ-E16-T01 | PLANNED | P3 | [Plan the backend migration by area](epics/E16-backend-migration/T01-plan-migration-by-area.md) | KZ-E15-T01 |
 | KZ-E17-T01 | IN_PROGRESS | P1 | [Decide the sign-in library and the hosting constraints](epics/E17-google-sign-in-and-hosting/T01-decide-sign-in-and-hosting.md) | — |
-| KZ-E17-T02 | PLANNED | P1 | [Connect the Kaizen domain to Vercel](epics/E17-google-sign-in-and-hosting/T02-connect-kaizen-domain.md) | KZ-E17-T01, Owner buys the Kaizen domain |
+| KZ-E17-T02 | PLANNED | P1 | [Connect the Kaizen domain to the VPS](epics/E17-google-sign-in-and-hosting/T02-connect-kaizen-domain.md) | KZ-E17-T01 |
 | KZ-E17-T03 | PLANNED | P1 | [Connect the web app to Kaizen API authentication](epics/E17-google-sign-in-and-hosting/T03-add-google-sign-in.md) | KZ-E15-T11, KZ-E17-T01 |
 | KZ-E17-T04 | PLANNED | P1 | [Link workspaces to accounts](epics/E17-google-sign-in-and-hosting/T04-link-workspaces-to-accounts.md) | KZ-E17-T03, KZ-E17-T07 |
 | KZ-E17-T05 | PLANNED | P1 | [Require a session for workspace data](epics/E17-google-sign-in-and-hosting/T05-require-session-for-workspace-data.md) | KZ-E17-T03, KZ-E17-T04 |
