@@ -49,7 +49,8 @@ A delivery that changes only scripts runs the lint and the structure check befor
 
 ## Out of scope
 
-- The gates of the other classes, which already run both checks through `pnpm run ci`.
+- The gates of `feature`, `fix`, and `refactor`, which already run both checks through `pnpm run ci`, and of `documentation`, which changes no code.
+- `pnpm i18n:check`, which the `tooling` class does not require either. It stays a known gap: the owner approved only the lint and the structure check.
 - The local and remote CI differences: KZ-E00-T20.
 
 ## Result
