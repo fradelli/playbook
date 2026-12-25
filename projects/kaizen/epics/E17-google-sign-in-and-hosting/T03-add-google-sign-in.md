@@ -3,20 +3,19 @@ id: KZ-E17-T03
 epic: KZ-E17
 project: kaizen
 repository: fradelli/nextjs-kaizen-app
-depends_on: [KZ-E17-T01]
-external: [Owner creates the local Google OAuth client]
+depends_on: [KZ-E15-T11, KZ-E17-T01]
 ---
 
-# Add Google sign-in to the web app
+# Connect the web app to Kaizen API authentication
 
 ## Objective
 
-Let anyone with a Google account sign in, stay signed in, and sign out of the Kaizen web app.
+Let people sign up and sign in with Google, magic link, or email and password through the C# API.
 
 ## Inputs
 
-- `docs/decisions/GOOGLE-SIGN-IN-AND-HOSTING.md` — library, sessions, cookies, and abuse limits from KZ-E17-T01.
-- `prisma/schema.prisma` and `prisma/migrations/` — where the account and session tables go.
+- `docs/decisions/CSHARP-API-AND-AUTHENTICATION.md` — approved C# session boundary, signup policy, and origins from KZ-E15-T01.
+- `fradelli/dotnet-kaizen-api: openapi/kaizen-api.json` — Auth contract from KZ-E15-T03, KZ-E15-T04, KZ-E15-T10, and KZ-E15-T11.
 - `fradelli/nextjs-suna-app: src/features/auth/sign-in/` — sign-in screens to use as reference.
 - `fradelli/nextjs-suna-app: src/lib/routes/safe-return-to.ts` — safe return address.
 - `src/lib/security/request-origin.ts` — origin check.
@@ -26,42 +25,38 @@ Let anyone with a Google account sign in, stay signed in, and sign out of the Ka
 
 ## Expected behavior
 
-- The person chooses Google and returns to the page they wanted.
-- A first sign-in creates the account.
-- The person signs out of this device.
-- A failed or cancelled Google sign-in shows a message and a way to try again.
+- The person chooses Google, receives a magic link, or submits a password. Each method uses the same server-side session reader and internal return-path policy.
+- The UI handles signup availability, pending email confirmation, expired or used links, existing-account linking, recovery, and provider cancellation in English and Brazilian Portuguese.
+- A signed-in person can change a password and sign out. Unavailable, expired, or revoked sessions block protected requests and offer a way back to sign-in.
 
 ## Deliverables
 
-- The account and session tables, with their migration.
-- The sign-in page and the account entry, in Portuguese and English.
-- A server-only session reader.
-- The Google variables in `.env.example`, with no value.
-- `docs/operations/GOOGLE-OAUTH.md` with the redirect addresses for each environment.
+- The generated API client, server-only session adapter, and same-origin auth routes or forwarding defined by the decision.
+- Google, magic-link and password forms, callbacks, setup, change, recovery, account entry, and sign-out in both locales.
+- `.env.example` with configuration keys and `docs/operations/GOOGLE-OAUTH.md` with the redirect addresses and credential owners for each environment.
+- Integration fixtures and browser scenarios for the three methods and the signup and password switches.
 - A `CHANGELOG.md` entry.
 
 ## Subtasks
 
-- [ ] Add the library chosen in KZ-E17-T01 and its tables.
-- [ ] Check the issuer, audience, expiration, and verified email of the Google identity.
-- [ ] Create the account on the first sign-in.
-- [ ] Apply the abuse limits of KZ-E17-T01.
-- [ ] Build the sign-in page, the account entry, and sign-out.
-- [ ] Accept only return addresses inside Kaizen.
-- [ ] Document the Google client setup for local, preview, and production.
+- [ ] Generate the client from the C# contract and validate drift in CI. Keep account creation and session verification in the C# API.
+- [ ] Implement the server-only reader for pages, Server Actions, and Route Handlers. Preserve the API's cookie and origin checks. Accept only internal return paths.
+- [ ] Use an OIDC redirect for Google. Use purpose-bound email callbacks with no referrer, no shared cache, and no analytics or third-party scripts on the callback.
+- [ ] Build localized credential forms with labels, password-manager autocomplete, visible pending and retry states, and neutral errors. Keep callbacks and credentials out of persistent browser storage and offline write queues.
+- [ ] Wire sign-out and reset to clear local session data. Coordinate cache, draft, and queue handling with KZ-E17-T06.
+- [ ] Document local, preview, and production callback setup and test feature-off and provider-unavailable behavior.
 
 ## Validation
 
-- Tests cover a missing, expired, and altered session, an unverified Google email, and an external return address.
-- A local browser test signs in with Google, reloads, opens a second tab, and signs out.
-- Browser storage holds no session token.
+- Integration tests cover missing, expired, and revoked sessions, unsafe return paths, invalid links, neutral errors, and deterministic Google cancellation.
+- Browser checks with the local API and test inbox cover signup through each method, credential recovery, reload, a second tab, sign-out, mobile controls, and offline retries. KZ-E08-T02 runs the real preview cases.
 - `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:integration`, and `pnpm build` pass.
 
 ## Acceptance criteria
 
-- [ ] A person with a Google account signs in and returns to the page they wanted.
-- [ ] A Google account without a verified email gets no session.
-- [ ] JavaScript in the page cannot read the session token.
+- [ ] All three methods lead to the same session and safe destination for the same linked account.
+- [ ] An unverified signup cannot open a session and the interface supports a fresh verification or recovery request.
+- [ ] JavaScript cannot read session cookies, and the server rejects missing, expired, and revoked sessions.
 - [ ] After sign-out, the previous session cookie opens no session.
 - [ ] A return address outside Kaizen is refused.
 
