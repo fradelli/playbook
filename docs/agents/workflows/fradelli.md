@@ -38,6 +38,7 @@ Read the selected row of [Stages](../delivery-pipeline.md#stages) and its entry 
 | Approved brief without a task | `plan-task` |
 | Task readiness has gaps | `refine-task` |
 | Delivery branch, artifacts, or PR | The state reader's stage, after checking its prerequisites |
+| A screen or interface element is created or altered | `reuse-components` inside `plan-change`, before any interface code |
 | Observed skill friction or requested retrospective | `review-delivery` |
 
 Helpers return to the calling stage; they do not promote roadmap status. Investigate factual uncertainty directly before asking product questions. For multiple assigned tasks, respect dependencies, owner priority and shared-file conflicts; execute sequentially unless independent work is explicitly delegated.

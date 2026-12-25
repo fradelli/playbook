@@ -45,6 +45,7 @@ Kaizen holds the most recent rules (design, architecture, documentation, pull re
 | PB-E02-T13 | — | Business rules of every product live in `projects/<project>/business-rules/` of the playbook |
 | PB-E02-T14 | — | Every business rule follows one template, and `roadmap:check` enforces it |
 | PB-E02-T15 | — | The workspace root holds only the project folders, and a finished task leaves no temporary files |
+| PB-E02-T16 | — | `standards/frontend/component-reuse.md` and the `reuse-components` skill make every delivery look for an existing component before creating one |
 
 Status lives only in the project `README.md`.
 

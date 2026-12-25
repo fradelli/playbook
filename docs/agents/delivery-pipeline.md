@@ -75,6 +75,7 @@ A skill is `available` when its workflow and both entry points exist and pass th
 | `map-repository` | Describe a repository to the pipeline | The repository map | available | PB-E05-T04 |
 | `start-task` | Open a delivery | The baseline | available | PB-E05-T04 |
 | `plan-change` | Link criteria to files and checks | The change plan | available | PB-E05-T05 |
+| `reuse-components` | Find the ready components before interface code | The component evidence table | available | PB-E02-T16 |
 | `implement-change` | Carry out the plan, or hand it to the stack skill | Code with no stack skill | available | PB-E05-T05 |
 | `write-tests` | Prove behavior | Tests | available | PB-E05-T06 |
 | `write-documentation` | Keep documents true | Documents | available | PB-E05-T06 |
@@ -103,12 +104,13 @@ Families are navigation in this catalog, not extra discovery directories or mand
 | Task preparation | `plan-task`, `refine-task` | Approved scope needs tasks, or a task has readiness gaps |
 | Backend analysis | `map-backend-feature`, `plan-backend-migration` | A bounded backend feature needs investigation or a migration proposal |
 | Delivery setup | `map-repository`, `start-task`, `plan-change` | A ready task enters delivery |
+| Interface | `reuse-components` | A change creates or alters a screen or an interface element |
 | Execution | `implement-change`, `write-tests`, `write-documentation`, `write-changelog` | The change class calls for its output |
 | Verification and closure | `verify-change`, `open-pull-request`, `review-pull-request`, `finish-task` | Evidence, PR, review, or merged work needs the next step |
 | Maintenance | `update-roadmap`, `review-delivery` | Roadmap edits or observed process friction need attention |
 | Stack work | `build-interface`, `change-component`, `bootstrap-csharp-api`, `create-endpoint`, `add-integration`, `add-logging`, `change-database` | The repository map matches the change type |
 
-Catalog availability remains authoritative. A family does not make its planned skills available. `clarify-decisions` and `define-rules` are conditional helpers inside briefing/refinement or a later stage with a newly discovered gap. They return evidence to that stage instead of adding mandatory interviews to every task.
+Catalog availability remains authoritative. A family does not make its planned skills available. `reuse-components` is a helper of `plan-change` and `implement-change`, and it is required when interface code changes. `clarify-decisions` and `define-rules` are conditional helpers inside briefing/refinement or a later stage with a newly discovered gap. They return evidence to that stage instead of adding mandatory interviews to every task.
 
 
 ## Skill template
