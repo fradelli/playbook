@@ -101,7 +101,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E05-T06 | CANCELLED | — | [Implement personal access](epics/E05-database-and-import/T06-implement-personal-access.md) | KZ-E05-T05 |
 | KZ-E05-T07 | DONE | — | [Refine code semantics and boundaries](epics/E05-database-and-import/T07-refine-code-semantics.md) | KZ-E05-T04 |
 | KZ-E05-T08 | DONE | — | [Fix dependency vulnerabilities](epics/E05-database-and-import/T08-remediate-dependency-vulnerabilities.md) | KZ-E05-T02 |
-| KZ-E05-T10 | READY | P1 | [Compare every table in the backup check](epics/E05-database-and-import/T10-check-every-table-of-the-backup.md) | — |
+| KZ-E05-T10 | DONE | — | [Compare every table in the backup check](epics/E05-database-and-import/T10-check-every-table-of-the-backup.md) | — |
 | KZ-E06-T01 | DONE | — | [Project the day's workout and execution](epics/E06-training-execution/T01-project-active-training-plan.md) | KZ-E05-T05 |
 | KZ-E06-T02 | DONE | — | [Create the daily workout page](epics/E06-training-execution/T02-create-daily-training-page.md) | KZ-E04-T04, KZ-E06-T01 |
 | KZ-E06-T03 | DONE | — | [Record preparation, sets, and comments](epics/E06-training-execution/T03-record-training-execution.md) | KZ-E06-T02 |
