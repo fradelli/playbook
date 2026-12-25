@@ -32,6 +32,7 @@ Stack of the API: [the C# decision](../../docs/decisions/suna-csharp-api.md).
 | SU-E13 | PLANNED | [Academy plans](epics/E13-academy-plans/README.md) | An Academy grants plans to players and controls their use |
 | SU-E14 | PLANNED | [Open matches](epics/E14-open-matches/README.md) | A player creates a match, fills it, shares it, and closes it |
 | SU-E15 | PLANNED | [Launch hardening](epics/E15-launch-hardening/README.md) | The complete MVP is proven safe, accessible, and operable |
+| SU-E16 | PLANNED | [Frontend foundation](epics/E16-frontend-foundation/README.md) | The frontend has current libraries and the architecture and tools of Kaizen, adapted to a separate API |
 
 ## Tasks
 
@@ -39,7 +40,7 @@ Stack of the API: [the C# decision](../../docs/decisions/suna-csharp-api.md).
 | --- | --- | --- | --- | --- |
 | SU-E00-T01 | DONE | — | [Connect the Suna frontend to the playbook](epics/E00-repository-governance/T01-connect-frontend-to-playbook.md) | PB-E02-T08 |
 | SU-E00-T02 | CANCELLED | — | [Connect the Suna API to the playbook](epics/E00-repository-governance/T02-connect-api-to-playbook.md) | PB-E02-T08 |
-| SU-E00-T03 | PLANNED | P1 | [Add the pre-commit code gate](epics/E00-repository-governance/T03-add-pre-commit-gate.md) | SU-E00-T01 |
+| SU-E00-T03 | PLANNED | P1 | [Add the pre-commit code gate](epics/E00-repository-governance/T03-add-pre-commit-gate.md) | SU-E00-T01, SU-E16-T02 |
 | SU-E00-T04 | DONE | — | [Add the repository map and the delivery entry points](epics/E00-repository-governance/T04-add-repository-map-and-delivery-entry-points.md) | SU-E00-T01 |
 | SU-E00-T05 | CANCELLED | — | [Link the Suna API to the playbook business rules](epics/E00-repository-governance/T05-link-api-to-business-rules.md) | PB-E00-T03, SU-E00-T02 |
 | SU-E00-T06 | DONE | — | [Link the Suna frontend to the playbook business rules](epics/E00-repository-governance/T06-link-frontend-to-business-rules.md) | PB-E00-T03, SU-E00-T01 |
@@ -64,7 +65,7 @@ Stack of the API: [the C# decision](../../docs/decisions/suna-csharp-api.md).
 | SU-E04-T05 | PLANNED | P1 | [Serve the player profile](epics/E04-csharp-api/T05-manage-player-profile.md) | SU-E04-T03 |
 | SU-E04-T06 | PLANNED | P1 | [Link the C# API to the business rules](epics/E04-csharp-api/T06-link-api-to-business-rules.md) | PB-E00-T03, SU-E04-T01 |
 | SU-E04-T07 | PLANNED | P1 | [Deploy the C# API to preview](epics/E04-csharp-api/T07-deploy-api-preview.md) | SU-E04-T03, Owner creates the preview host resources and secrets |
-| SU-E04-T08 | PLANNED | P1 | [Move the frontend to the C# API](epics/E04-csharp-api/T08-move-frontend-to-api.md) | SU-E00-T01, SU-E04-T04, SU-E04-T05, SU-E04-T07 |
+| SU-E04-T08 | PLANNED | P1 | [Move the frontend to the C# API](epics/E04-csharp-api/T08-move-frontend-to-api.md) | SU-E00-T01, SU-E04-T04, SU-E04-T05, SU-E04-T07, SU-E16-T04 |
 | SU-E04-T09 | PLANNED | P2 | [Retire the NestJS API](epics/E04-csharp-api/T09-retire-nestjs-api.md) | SU-E04-T08, Owner archives the repository and removes its hosting resources |
 | SU-E05-T01 | PLANNED | P2 | [Add level scales and saved levels per sport](epics/E05-player-profile/T01-add-level-scales.md) | SU-E04-T05 |
 | SU-E05-T02 | PLANNED | P2 | [Build the player profile onboarding](epics/E05-player-profile/T02-build-profile-onboarding.md) | SU-E04-T08, SU-E05-T01 |
@@ -82,3 +83,8 @@ Stack of the API: [the C# decision](../../docs/decisions/suna-csharp-api.md).
 | SU-E13-T01 | PLANNED | P2 | [Define the Academy plan rules and tasks](epics/E13-academy-plans/T01-define-rules-and-plan-tasks.md) | SU-E07-T01, SU-E12-T01 |
 | SU-E14-T01 | PLANNED | P2 | [Define the open match rules and tasks](epics/E14-open-matches/T01-define-rules-and-plan-tasks.md) | SU-E11-T01 |
 | SU-E15-T01 | PLANNED | P2 | [Plan the launch hardening](epics/E15-launch-hardening/T01-plan-launch-hardening.md) | SU-E10-T01, SU-E13-T01, SU-E14-T01 |
+| SU-E16-T01 | PLANNED | P1 | [Update the frontend libraries](epics/E16-frontend-foundation/T01-update-frontend-libraries.md) | SU-E02-T01, SU-E02-T03 |
+| SU-E16-T02 | PLANNED | P1 | [Move the frontend to pnpm](epics/E16-frontend-foundation/T02-move-to-pnpm.md) | SU-E16-T01 |
+| SU-E16-T03 | PLANNED | P1 | [Add the structure and message checks](epics/E16-frontend-foundation/T03-add-structure-and-message-checks.md) | SU-E00-T03, SU-E16-T02 |
+| SU-E16-T04 | PLANNED | P1 | [Reorganize the auth feature in layers](epics/E16-frontend-foundation/T04-reorganize-auth-feature.md) | PB-E02-T02, SU-E02-T05, SU-E16-T03 |
+| SU-E16-T05 | PLANNED | P1 | [Reorganize the remaining features](epics/E16-frontend-foundation/T05-reorganize-remaining-features.md) | SU-E16-T04 |

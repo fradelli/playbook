@@ -34,7 +34,7 @@ The Suna frontend runs only on a C# API, and the NestJS API is retired as a refe
 | [SU-E04-T05](T05-manage-player-profile.md) | SU-E04-T03 | The profile operations work in the C# API |
 | [SU-E04-T06](T06-link-api-to-business-rules.md) | PB-E00-T03, SU-E04-T01 | The API links to the live rules and pins its revision |
 | [SU-E04-T07](T07-deploy-api-preview.md) | SU-E04-T03, Owner creates the preview host resources and secrets | The API answers at a stable preview address |
-| [SU-E04-T08](T08-move-frontend-to-api.md) | SU-E00-T01, SU-E04-T04, SU-E04-T05, SU-E04-T07 | The frontend uses only the C# API |
+| [SU-E04-T08](T08-move-frontend-to-api.md) | SU-E00-T01, SU-E04-T04, SU-E04-T05, SU-E04-T07, SU-E16-T04 | The frontend uses only the C# API |
 | [SU-E04-T09](T09-retire-nestjs-api.md) | SU-E04-T08, Owner archives the repository and removes its hosting resources | The NestJS API is an archived reference |
 
 Status lives only in the project `README.md`.

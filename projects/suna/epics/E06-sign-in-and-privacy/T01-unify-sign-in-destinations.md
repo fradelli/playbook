@@ -32,7 +32,7 @@ Google and the magic link lead to the same destination after sign-in.
 ## Validation
 
 - Unit tests cover each step of the order and an external address.
-- `npm run lint`, `npm run typecheck`, and `npm test` pass.
+- The lint, type, and test commands of `package.json` pass.
 
 ## Acceptance criteria
 

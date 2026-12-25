@@ -29,7 +29,7 @@ Browser tests prove the magic link and the expired session.
 
 ## Validation
 
-- `npm run test:e2e` passes three times in a row.
+- `pnpm test:e2e` passes three times in a row.
 
 ## Acceptance criteria
 

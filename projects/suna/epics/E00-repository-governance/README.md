@@ -31,7 +31,7 @@ The Suna frontend takes tasks from the playbook, guides Claude and Codex to it, 
 | --- | --- | --- |
 | [SU-E00-T01](T01-connect-frontend-to-playbook.md) | PB-E02-T08 | The frontend points to the playbook and accepts `SU-` work |
 | [SU-E00-T02](T02-connect-api-to-playbook.md) | PB-E02-T08 | The API points to the playbook and accepts `SU-` work |
-| [SU-E00-T03](T03-add-pre-commit-gate.md) | SU-E00-T01 | Frontend commits with lint or type errors are rejected locally |
+| [SU-E00-T03](T03-add-pre-commit-gate.md) | SU-E00-T01, SU-E16-T02 | Frontend commits with lint or type errors are rejected locally |
 | [SU-E00-T04](T04-add-repository-map-and-delivery-entry-points.md) | SU-E00-T01 | Sessions in this repository reach the shared delivery pipeline |
 | [SU-E00-T05](T05-link-api-to-business-rules.md) | PB-E00-T03, SU-E00-T02 | The API links to the live rules and pins the revision it implements |
 | [SU-E00-T06](T06-link-frontend-to-business-rules.md) | PB-E00-T03, SU-E00-T01 | The frontend links to the live rules |
