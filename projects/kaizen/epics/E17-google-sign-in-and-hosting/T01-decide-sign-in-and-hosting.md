@@ -21,7 +21,7 @@ Approve how Kaizen signs people in with Google, keeps their sessions, and stays 
 
 ## Decisions
 
-- 2026-12-10, owner: Google is the only sign-in method, and any Google account may sign up.
+- 2026-12-10, owner: Google is the only sign-in method, and any Google account may sign up. Replaced on 2026-12-25 by the decisions of [KZ-E15](../E15-accounts-and-csharp-api/README.md#decisions).
 - 2026-12-10, owner: Vercel hosts Kaizen for now; a VPS or AWS may replace it later.
 
 ## Inputs

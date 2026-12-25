@@ -14,9 +14,9 @@ Record how the Kaizen web app uses its new C# API for authentication and how pro
 
 ## Decisions
 
-- The owner chooses the Suna C# API as the technology and architecture reference. Kaizen uses .NET 10 LTS, ASP.NET Core controllers, EF Core 10 with Npgsql and PostgreSQL, and a modular monolith.
-- The first sign-in release uses the C# API. Next.js consumes it from the beginning and continues to run the current product use cases during the transition.
-- The owner approves open signup using Google, magic link, or email and password after email verification. Each proof leads to one Kaizen account and one workspace.
+- Proposed, for the owner to approve with this task: the Suna C# API is the technology and architecture reference. Kaizen uses .NET 10 LTS, ASP.NET Core controllers, EF Core 10 with Npgsql and PostgreSQL, and a modular monolith.
+- 2026-12-25, owner: the first sign-in release uses the C# API. Next.js consumes it from the beginning and continues to run the current product use cases during the transition.
+- 2026-12-25, owner: signup is open using Google, magic link, or email and password after email verification, once the owner authorizes its activation. Each proof leads to one Kaizen account and one workspace.
 - Kaizen uses one deployable API. The API starts with Auth. Nutrition, schedule, and workouts move in separate work under [KZ-E16](../E16-backend-migration/README.md).
 
 ## Inputs

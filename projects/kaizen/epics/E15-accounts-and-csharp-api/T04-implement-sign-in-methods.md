@@ -4,6 +4,7 @@ epic: KZ-E15
 project: kaizen
 repository: fradelli/dotnet-kaizen-api
 depends_on: [KZ-E15-T03]
+external: [Owner creates the local Google OAuth client]
 ---
 
 # Implement magic link and Google sign-in

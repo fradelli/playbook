@@ -12,12 +12,12 @@ People sign in to Kaizen at its own domain through the C# API and reach only the
 
 ## Decisions
 
-- 2026-12-10, owner: Kaizen keeps its current Next.js stack. Sign-in does not wait for the C# API of [KZ-E15](../E15-accounts-and-csharp-api/README.md); Suna migrates to C# first.
-- 2026-12-10, owner: Google is the only sign-in method, and sign-up is open. Any Google account creates its own account and workspace.
+- 2026-12-10, owner: Kaizen keeps its current Next.js stack. Sign-in does not wait for the C# API of [KZ-E15](../E15-accounts-and-csharp-api/README.md); Suna migrates to C# first. Replaced on 2026-12-25 for sign-in.
+- 2026-12-10, owner: Google is the only sign-in method, and sign-up is open. Any Google account creates its own account and workspace. Replaced on 2026-12-25.
 - 2026-12-10, owner: Vercel hosts Kaizen for now. A VPS or AWS may replace it later, so the app must not depend on features that only Vercel offers.
 - 2026-12-10, owner: the imported training and nutrition plans and the import from the repository files under `data/` stop existing. KZ-E17-T07 plans the removal, and a file import in the app replaces it later ([KZ-E09-T12](../E09-future-evolution/T12-import-plans-from-file.md), `P3`).
 - 2026-12-10, owner: every task of this epic is `P1`.
-- Current owner decision: [KZ-E15](../E15-accounts-and-csharp-api/README.md) owns sign-in from the first release. Next.js consumes Google, magic link and email/password from C#. This replaces Google-only authentication in Next.js.
+- 2026-12-25, owner: [KZ-E15](../E15-accounts-and-csharp-api/README.md) owns sign-in from the first release. Next.js consumes Google, magic link and email/password from C#. This replaces Google-only authentication in Next.js.
 
 ## Scope
 
@@ -44,7 +44,7 @@ People sign in to Kaizen at its own domain through the C# API and reach only the
 | --- | --- | --- |
 | [KZ-E17-T01](T01-decide-sign-in-and-hosting.md) | — | The sign-in library, the sessions, and the hosting constraints are approved |
 | [KZ-E17-T02](T02-connect-kaizen-domain.md) | KZ-E17-T01, Owner buys the Kaizen domain | The Kaizen domain points to the approved web host with TLS |
-| [KZ-E17-T03](T03-add-google-sign-in.md) | KZ-E15-T11, KZ-E17-T01, Owner creates the local Google OAuth client | People sign in to the web app through the C# API |
+| [KZ-E17-T03](T03-add-google-sign-in.md) | KZ-E15-T11, KZ-E17-T01 | People sign in to the web app through the C# API |
 | [KZ-E17-T04](T04-link-workspaces-to-accounts.md) | KZ-E17-T03, KZ-E17-T07 | Each account resolves its own workspace |
 | [KZ-E17-T05](T05-require-session-for-workspace-data.md) | KZ-E17-T03, KZ-E17-T04 | No workspace data is reachable without a session |
 | [KZ-E17-T06](T06-add-accounts-to-offline-map.md) | KZ-E15-T01, KZ-E17-T01 | The offline map states what happens to device data per account and session |

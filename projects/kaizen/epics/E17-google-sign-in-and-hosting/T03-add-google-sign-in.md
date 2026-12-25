@@ -4,7 +4,6 @@ epic: KZ-E17
 project: kaizen
 repository: fradelli/nextjs-kaizen-app
 depends_on: [KZ-E15-T11, KZ-E17-T01]
-external: [Owner creates the local Google OAuth client]
 ---
 
 # Connect the web app to Kaizen API authentication

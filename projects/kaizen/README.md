@@ -228,7 +228,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E15-T01 | READY | P1 | [Define the C# API architecture](epics/E15-accounts-and-csharp-api/T01-define-csharp-api-architecture.md) | — |
 | KZ-E15-T02 | PLANNED | P1 | [Create the C# API repository](epics/E15-accounts-and-csharp-api/T02-create-csharp-api-repository.md) | KZ-E15-T01, Owner creates the API repository |
 | KZ-E15-T03 | PLANNED | P1 | [Implement accounts and sessions](epics/E15-accounts-and-csharp-api/T03-implement-accounts-and-sessions.md) | KZ-E15-T02 |
-| KZ-E15-T04 | PLANNED | P1 | [Implement magic link and Google sign-in](epics/E15-accounts-and-csharp-api/T04-implement-sign-in-methods.md) | KZ-E15-T03 |
+| KZ-E15-T04 | PLANNED | P1 | [Implement magic link and Google sign-in](epics/E15-accounts-and-csharp-api/T04-implement-sign-in-methods.md) | KZ-E15-T03, Owner creates the local Google OAuth client |
 | KZ-E15-T05 | CANCELLED | — | [Link workspaces to accounts](epics/E15-accounts-and-csharp-api/T05-link-workspaces-to-accounts.md) | KZ-E15-T01 |
 | KZ-E15-T06 | CANCELLED | — | [Add sign-in to the web app](epics/E15-accounts-and-csharp-api/T06-add-sign-in-to-web-app.md) | KZ-E15-T04 |
 | KZ-E15-T07 | CANCELLED | — | [Require a session for workspace data](epics/E15-accounts-and-csharp-api/T07-require-session-for-workspace-data.md) | KZ-E15-T05, KZ-E15-T06 |
@@ -242,7 +242,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E16-T01 | PLANNED | P3 | [Plan the backend migration by area](epics/E16-backend-migration/T01-plan-migration-by-area.md) | KZ-E15-T01 |
 | KZ-E17-T01 | IN_PROGRESS | P1 | [Decide the sign-in library and the hosting constraints](epics/E17-google-sign-in-and-hosting/T01-decide-sign-in-and-hosting.md) | — |
 | KZ-E17-T02 | PLANNED | P1 | [Connect the Kaizen domain to Vercel](epics/E17-google-sign-in-and-hosting/T02-connect-kaizen-domain.md) | KZ-E17-T01, Owner buys the Kaizen domain |
-| KZ-E17-T03 | PLANNED | P1 | [Connect the web app to Kaizen API authentication](epics/E17-google-sign-in-and-hosting/T03-add-google-sign-in.md) | KZ-E15-T11, KZ-E17-T01, Owner creates the local Google OAuth client |
+| KZ-E17-T03 | PLANNED | P1 | [Connect the web app to Kaizen API authentication](epics/E17-google-sign-in-and-hosting/T03-add-google-sign-in.md) | KZ-E15-T11, KZ-E17-T01 |
 | KZ-E17-T04 | PLANNED | P1 | [Link workspaces to accounts](epics/E17-google-sign-in-and-hosting/T04-link-workspaces-to-accounts.md) | KZ-E17-T03, KZ-E17-T07 |
 | KZ-E17-T05 | PLANNED | P1 | [Require a session for workspace data](epics/E17-google-sign-in-and-hosting/T05-require-session-for-workspace-data.md) | KZ-E17-T03, KZ-E17-T04 |
 | KZ-E17-T06 | PLANNED | P1 | [Add accounts and sessions to the offline map](epics/E17-google-sign-in-and-hosting/T06-add-accounts-to-offline-map.md) | KZ-E15-T01, KZ-E17-T01 |

@@ -15,17 +15,18 @@ The Kaizen C# API owns accounts and sessions from the first sign-in release, and
 - 2026-11-30, owner: the C# API is the definitive Kaizen API, and authentication is its first module. No service exists only for authentication.
 - 2026-12-01, owner: one deployable API, with no separate backend for frontend and no microservices.
 - 2026-11-30, owner: every task of this epic is `P1`. Replaced on 2026-12-10.
-- 2026-12-10, owner: Kaizen keeps its current Next.js stack for now, and Suna is the first product to migrate to C#. Every open task of this epic moves to `P3`.
-- 2026-12-10, owner: Kaizen gets Google sign-in in the Next.js app through [KZ-E17](../E17-google-sign-in-and-hosting/README.md). KZ-E15-T05, KZ-E15-T06, KZ-E15-T07, and KZ-E15-T09 are cancelled and replaced by KZ-E17-T04, KZ-E17-T03, KZ-E17-T05, and KZ-E17-T06.
-- Current owner decision: start sign-in in C# and connect Next.js to it. This replaces the earlier Next.js-only sign-in stage. KZ-E17 retains the web integration, workspace access and offline work.
-- Current owner decision: use the Suna C# API's stack and four-layer modular monolith. Use open signup with Google, magic link, and email/password after verified email proof and the approved production gates.
-- Current owner decision: initial authentication is `P1`. Preview, production, and the privacy and activation gates for public signup are `P2`. The later module migration in KZ-E16 stays `P3`.
+- 2026-12-10, owner: Kaizen keeps its current Next.js stack for now, and Suna is the first product to migrate to C#. Every open task of this epic moves to `P3`. Replaced on 2026-12-25 for sign-in and for the priorities; the product modules stay in Next.js until KZ-E16.
+- 2026-12-10, owner: Kaizen gets Google sign-in in the Next.js app through [KZ-E17](../E17-google-sign-in-and-hosting/README.md). KZ-E15-T05, KZ-E15-T06, KZ-E15-T07, and KZ-E15-T09 are cancelled and replaced by KZ-E17-T04, KZ-E17-T03, KZ-E17-T05, and KZ-E17-T06. Replaced on 2026-12-25 for where sign-in runs; the cancelled tasks stay cancelled.
+- 2026-12-25, owner: sign-in runs in the C# API from the first release, and Next.js connects to it. KZ-E17 retains the web integration, workspace access and offline work.
+- 2026-12-25, owner: people sign in with Google, a magic link, or email and password. Signup is open after email verification, and only after the owner authorizes its activation.
+- The stack and the four-layer modular monolith of the Suna C# API are the proposed reference. The owner approves them with the KZ-E15-T01 decision.
+- 2026-12-25, owner: initial authentication is `P1`. Preview, production, and the privacy and activation gates for public signup are `P2`. The later module migration in KZ-E16 stays `P3`.
 
 ## Scope
 
 - The architecture decision and Auth-only foundation. Future product modules run in the same API.
 - The API repository, its CI, and its preview deployment.
-- Accounts, shared sessions, verified signup, Google, magic link, password setup and recovery, and Auth account data operations.
+- Accounts, one session contract for the three sign-in methods, verified signup, Google, magic link, password setup and recovery, and Auth account data operations.
 - Production signup qualification and safe rollback, coordinated with the web and hosting work in KZ-E17 and KZ-E08.
 
 ## Out of scope
@@ -47,7 +48,7 @@ Use the Fradelli delivery catalog. [Bootstrap a C# API](../../../../docs/agents/
 | [KZ-E15-T01](T01-define-csharp-api-architecture.md) | — | The C# API architecture and the sign-in design are approved |
 | [KZ-E15-T02](T02-create-csharp-api-repository.md) | KZ-E15-T01, Owner creates the API repository | The API builds, tests, and runs locally |
 | [KZ-E15-T03](T03-implement-accounts-and-sessions.md) | KZ-E15-T02 | The API creates, renews, and revokes sessions |
-| [KZ-E15-T04](T04-implement-sign-in-methods.md) | KZ-E15-T03 | Verified people sign up and sign in with Google or a magic link |
+| [KZ-E15-T04](T04-implement-sign-in-methods.md) | KZ-E15-T03, Owner creates the local Google OAuth client | Verified people sign up and sign in with Google or a magic link |
 | [KZ-E15-T05](T05-link-workspaces-to-accounts.md) | KZ-E15-T01 | Each account resolves its own workspace |
 | [KZ-E15-T06](T06-add-sign-in-to-web-app.md) | KZ-E15-T04 | People sign in and out of the Kaizen web app |
 | [KZ-E15-T07](T07-require-session-for-workspace-data.md) | KZ-E15-T05, KZ-E15-T06 | No workspace data is reachable without a session |
