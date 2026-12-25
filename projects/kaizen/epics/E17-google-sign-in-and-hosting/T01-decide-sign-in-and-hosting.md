@@ -15,12 +15,13 @@ Approve how Kaizen signs people in with Google, keeps their sessions, and stays 
 ## Context
 
 - Kaizen runs on Next.js with Prisma and Neon. It has no accounts, and `docs/decisions/PUBLIC-SINGLE-WORKSPACE-MODE.md` records the fixed workspace.
-- `docs/decisions/CSHARP-API-AND-AUTHENTICATION.md` puts sign-in in a C# API. That API is deferred, so this decision replaces it for now.
+- The earlier hosting decision selected a temporary Next.js sign-in implementation while the C# API was deferred.
 - Sign-up is open, so the decision must limit abuse without an invitation list.
+- The Google-only Next.js authentication choice records the earlier plan. [KZ-E15-T01](../E15-accounts-and-csharp-api/T01-define-csharp-api-architecture.md) records the C#-first decision. This task retains its hosting evidence and open checkpoint.
 
 ## Decisions
 
-- 2026-12-10, owner: Google is the only sign-in method, and any Google account may sign up.
+- 2026-12-10, owner: Google is the only sign-in method, and any Google account may sign up. Replaced on 2026-12-25 by the decisions of [KZ-E15](../E15-accounts-and-csharp-api/README.md#decisions).
 - 2026-12-10, owner: Vercel hosts Kaizen for now; a VPS or AWS may replace it later. Replaced on 2026-12-20.
 - 2026-12-20, owner: a VPS hosts Kaizen, and the domain is `appkaizen.com.br`. KZ-E17-T02 updates the approved decision document.
 
