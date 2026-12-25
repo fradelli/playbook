@@ -6,9 +6,16 @@
 - **Main input:** `standards/INVENTORY.md`
 - **Next action:** Reconcile the inventory with the Kaizen and Suna architecture sources and draft both stack profiles.
 
+- **Task:** [PB-E05-T10](epics/E05-delivery-pipeline/T10-apply-pilot-findings.md) — Apply the findings of the pilot delivery
+- **Status:** IN_PROGRESS
+- **Branch:** `claude/PB-E05-T10-apply-pilot-findings`
+- **Main input:** `docs/agents/delivery-pipeline.md`
+- **Next action:** write the pilot document and correct the affected skills and `scripts/delivery-state.mjs`.
+
 ## Resumption and parallel work
 
 - 2026-12-25: PB-E02-T16 done (PR #160, `4c628dd`); `reuse-components` runs before any interface code, and the first delivery with its table is Kaizen PR #144.
+- 2026-12-24: PB-E03-T16 done (PR #151, `6716c9d`); the viewer uses `@fradelli/ui@0.10.0` from public npm.
 - 2026-12-22: PB-E01 is done; SU-E00-T01 merged ([PR #90](https://github.com/fradelli/nextjs-suna-app/pull/90), `1c83ca7`) and points the Suna frontend to the playbook.
 - 2026-12-22: PB-E01-T03 done (PRs #133 and #136, `9942d3d`); `projects/suna/` holds epics SU-E04 to SU-E15. Every PB-E01 task is done; the epic stays open until SU-E00-T01 points the Suna frontend to the playbook.
 - 2026-12-21: PB-E01-T03 promoted by the owner and started on Claude on `claude/PB-E01-T03-create-suna-roadmap`; PB-E01 moves to IN_PROGRESS.

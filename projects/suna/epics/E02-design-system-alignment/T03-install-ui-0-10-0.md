@@ -43,11 +43,11 @@ Suna runs on the exact `@fradelli/ui@0.10.0` from public npm, without a registry
 
 ## Subtasks
 
-- [ ] Capture the reachable screens on `0.5.0`.
-- [ ] Install `0.10.0` with an exact version from public npm.
-- [ ] Remove the registry token from the workflows.
-- [ ] Correct types, tests, and local classes that depended on the old recipes.
-- [ ] Capture the same screens on `0.10.0` and compare them.
+- [x] Capture the reachable screens on `0.5.0`.
+- [x] Install `0.10.0` with an exact version from public npm.
+- [x] Remove the registry token from the workflows.
+- [x] Correct types, tests, and local classes that depended on the old recipes.
+- [x] Capture the same screens on `0.10.0` and compare them.
 
 ## Validation
 
@@ -57,10 +57,10 @@ Suna runs on the exact `@fradelli/ui@0.10.0` from public npm, without a registry
 
 ## Acceptance criteria
 
-- [ ] `package.json` pins `@fradelli/ui` to `0.10.0`, without a range, and `package-lock.json` resolves it from `registry.npmjs.org`.
-- [ ] The pull request CI installs the packages without a registry token and passes.
-- [ ] The compared screens have no horizontal page scroll and no new console error at 1280, 390, and 320 px.
-- [ ] The pull request lists the visual differences for the owner to review.
+- [x] `package.json` pins `@fradelli/ui` to `0.10.0`, without a range, and `package-lock.json` resolves it from `registry.npmjs.org`.
+- [x] The pull request CI installs the packages without a registry token and passes.
+- [x] The compared screens have no horizontal page scroll and no new console error at 1280, 390, and 320 px.
+- [x] The pull request lists the visual differences for the owner to review.
 
 ## Out of scope
 
@@ -71,4 +71,9 @@ Suna runs on the exact `@fradelli/ui@0.10.0` from public npm, without a registry
 
 ## Result
 
-Not started.
+Done on 2026-12-24 with [Suna PR #95](https://github.com/fradelli/nextjs-suna-app/pull/95), merged into `developer` as `57826cf`.
+
+- The six CI checks passed without a registry token. Locally, 277 unit tests and 32 end-to-end tests passed.
+- 77 views were compared at 1280, 390, and 320 px, with a mocked sign-in: no horizontal page scroll and no new console error. An older overflow of the sign-in page was fixed and has a test.
+- The Vercel deployments without the token run for the first time on the next promotion to `staging`.
+- `opens the dirty-form exit confirmation with the safe action first` failed once in CI and passed on the rerun. It also failed on older branches; the cause is not proven.

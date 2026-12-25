@@ -15,7 +15,7 @@ Imported on 2026-11-23 by [PB-E01-T01](../playbook/epics/E01-project-migration/T
 | ID | Status | Epic | Outcome |
 | --- | --- | --- | --- |
 | DS-E00 | READY | [Repository governance](epics/E00-repository-governance/README.md) | Roadmap, Claude contract, current documentation, and reliable gates |
-| DS-E01 | READY | [Package contract](epics/E01-package-contract/README.md) | Real peers, derived checks, generated theme, and coverage |
+| DS-E01 | IN_PROGRESS | [Package contract](epics/E01-package-contract/README.md) | Real peers, derived checks, generated theme, and coverage |
 | DS-E02 | READY | [Component quality](epics/E02-component-quality/README.md) | Accessible, consistent, and cataloged components |
 | DS-E03 | READY | [Mira adoption](epics/E03-mira-adoption/README.md) | Every component follows a Mira recipe or a recorded exception |
 | DS-E04 | READY | [Consumer release](epics/E04-consumer-release/README.md) | One published version adopted by every consumer |
@@ -45,7 +45,7 @@ Imported on 2026-11-23 by [PB-E01-T01](../playbook/epics/E01-project-migration/T
 | DS-E01-T05 | PLANNED | P3 | [Plan the development dependency major upgrades](epics/E01-package-contract/T05-plan-development-dependency-upgrades.md) | DS-E00-T09 |
 | DS-E01-T06 | DONE | — | [Publish the package for installation without a token](epics/E01-package-contract/T06-install-without-token.md) | — |
 | DS-E01-T07 | DONE | — | [Make the public npm release rerunnable](epics/E01-package-contract/T07-make-public-npm-release-rerunnable.md) | — |
-| DS-E01-T08 | READY | P1 | [Publish to public npm without a stored token](epics/E01-package-contract/T08-publish-to-npm-without-token.md) | — |
+| DS-E01-T08 | IN_PROGRESS | P1 | [Publish to public npm without a stored token](epics/E01-package-contract/T08-publish-to-npm-without-token.md) | — |
 | DS-E02-T01 | DONE | — | [Fix the menu shortcut highlight](epics/E02-component-quality/T01-fix-menu-shortcut-highlight.md) | — |
 | DS-E02-T02 | DONE | — | [Require accessible close labels](epics/E02-component-quality/T02-require-accessible-close-labels.md) | — |
 | DS-E02-T03 | READY | P2 | [Resolve the dark variant and CSS layers](epics/E02-component-quality/T03-resolve-dark-variant-and-css-layers.md) | — |

@@ -32,8 +32,8 @@ The public home of Suna shows only content for the people who use the product.
 
 ## Subtasks
 
-- [ ] Remove the section and the code that only it uses.
-- [ ] Remove its messages.
+- [x] Remove the section and the code that only it uses.
+- [x] Remove its messages.
 
 ## Validation
 
@@ -42,8 +42,8 @@ The public home of Suna shows only content for the people who use the product.
 
 ## Acceptance criteria
 
-- [ ] The public home shows the title, the description, and the three destinations, and nothing about the development of the app.
-- [ ] No message, style, or constant of the section remains.
+- [x] The public home shows the title, the description, and the three destinations, and nothing about the development of the app.
+- [x] No message, style, or constant of the section remains.
 
 ## Out of scope
 
@@ -51,4 +51,9 @@ The public home of Suna shows only content for the people who use the product.
 
 ## Result
 
-Not started.
+Done on 2026-12-25 with [Suna PR #99](https://github.com/fradelli/nextjs-suna-app/pull/99), merged into `developer` as `90f13b5`.
+
+- The section, its styles, its constants, and its messages were removed.
+- The card test of `e2e/visual-system.spec.ts` now expects three cards on the home.
+- The six CI checks passed. Locally, 275 unit tests and 32 end-to-end tests passed; the card test passed after its count changed.
+- Browser at 1280, 390, and 320 px: no horizontal page scroll. Safari, Firefox, and screen readers were not tested.

@@ -16,6 +16,7 @@ An invited person signs in with a magic link, and the API creates, renews, and r
 
 - 2026-12-21, owner: SU-BR-006 keeps the closed Beta to invited emails. It replaces the open sign-up of the earlier architecture review.
 - 2026-12-24, owner: a failed email delivery gives the same answer to every email. The NestJS API answers 503 only to invited emails, which reveals the invitation.
+- 2026-12-25, owner: a refresh token replaced less than 30 seconds ago still renews the session, so two open tabs stay signed in. After 30 seconds, reuse revokes the session.
 
 ## Inputs
 
@@ -36,11 +37,11 @@ An invited person signs in with a magic link, and the API creates, renews, and r
 
 ## Subtasks
 
-- [ ] Ask the owner what two renewals at the same time return: NestJS revokes the session, which can sign out a person with two tabs open.
-- [ ] Record the session and cookie parameters.
-- [ ] Add the tables and the use cases.
-- [ ] Add the endpoints, the rate limits, and the invitation check.
-- [ ] Port each NestJS authentication test case, or record why it changes.
+- [x] Ask the owner what two renewals at the same time return: NestJS revokes the session, which can sign out a person with two tabs open.
+- [x] Record the session and cookie parameters.
+- [x] Add the tables and the use cases.
+- [x] Add the endpoints, the rate limits, and the invitation check.
+- [x] Port each NestJS authentication test case, or record why it changes.
 
 ## Validation
 
@@ -50,10 +51,10 @@ An invited person signs in with a magic link, and the API creates, renews, and r
 
 ## Acceptance criteria
 
-- [ ] A magic link works once and for 15 minutes.
-- [ ] An email that is not invited gets the same answer as an invited one and receives no link, also when the email delivery fails.
-- [ ] A reused refresh token revokes its session.
-- [ ] A session ends after 14 idle days or 30 days in total.
+- [x] A magic link works once and for 15 minutes.
+- [x] An email that is not invited gets the same answer as an invited one and receives no link, also when the email delivery fails.
+- [x] A refresh token reused more than 30 seconds after its replacement revokes its session.
+- [x] A session ends after 14 idle days or 30 days in total.
 
 ## Out of scope
 
@@ -62,4 +63,12 @@ An invited person signs in with a magic link, and the API creates, renews, and r
 
 ## Result
 
-Not started.
+Done on 2026-12-25 with [API PR #3](https://github.com/fradelli/dotnet-suna-api/pull/3), merged into `develop` as `3003a63`.
+
+- The seven CI checks passed. Two independent reviews of the last commit found nothing open.
+- 110 tests pass, 68 of them integration tests with a disposable PostgreSQL. Removing the row locks, the 30-second limit, or the log protection makes a test fail.
+- The container image signed in end to end with a real PostgreSQL and a local SMTP inbox. The logs had no email address.
+- Orval 8.22.0 generated the six operations from the contract.
+- `docs/authentication.md` of the API lists what changed from the NestJS API.
+- Delivery by an SMTP server with TLS and credentials was not tested.
+- A task that blocks accounts must revisit `SessionStore.FindAccountAsync`: a renewal checks a copy of the account that was read before the lock.

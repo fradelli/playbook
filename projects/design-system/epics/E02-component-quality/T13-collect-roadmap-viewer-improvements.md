@@ -63,7 +63,7 @@ Gather in one place the design system improvements that the roadmap viewer revea
 - [x] Add the help button component.
 - [x] Add the document typography component.
 - [ ] Record the maintainer decision on the two open candidates.
-- [ ] Publish the new version and record it in `Result`, so PB-E03-T16 can adopt it.
+- [x] Publish the new version and record it in `Result`, so PB-E03-T16 can adopt it.
 
 ## Validation
 
@@ -77,7 +77,7 @@ Gather in one place the design system improvements that the roadmap viewer revea
 - [x] `Tooltip` has a `solid` or `glass` surface, and glass turns solid under both reduced transparency settings.
 - [x] The help button and the document typography component have public exports, stories, and tests.
 - [ ] Every candidate has a recorded decision, and every accepted one is published.
-- [ ] A published `@fradelli/ui` version contains the lilac tone.
+- [x] A published `@fradelli/ui` version contains the lilac tone.
 
 ## Out of scope
 
@@ -86,11 +86,12 @@ Gather in one place the design system improvements that the roadmap viewer revea
 
 ## Result
 
-Partly delivered on 2026-12-22: [design system PR #44](https://github.com/fradelli/design-system/pull/44), merged into `main` as `da7ece1`. Not published.
+Partly delivered on 2026-12-22: [design system PR #44](https://github.com/fradelli/design-system/pull/44), merged into `main` as `da7ece1`. Published in `0.10.0` on 2026-12-24.
 
 - `Badge` variant and `StatusBadge` tone `lilac`, from the `color.category.lilac` tokens.
 - `TooltipContent` prop `surface`, `solid` (default) or `glass`. Chromium computed 50% and a 4 px blur for glass, and an opaque background without blur under both reduced transparency settings.
 - `InfoButton` in `@fradelli/ui/info-button` (the viewer's `InfoTip`). It also opens on press, so the text is reachable by touch.
 - `Prose` in `@fradelli/ui/prose` (the viewer's `.prose-roadmap` and `.prose-inline`).
 - 59 unit tests and 11 stories passed locally; no horizontal scroll at 390 and 320 px. `npm run ci` passed on the pull request and on `main`.
-- Open: the release (version PR #42), which PB-E03-T16 waits for, and the maintainer decision on the rose Cancelled tone and the urgent P0 variant.
+- 2026-12-22, review before the release: [design system PR #45](https://github.com/fradelli/design-system/pull/45), merged as `21d1db9`, corrects the first block of `Prose`, the spacing of Accordion and `FieldError` inside it, the migration text of the neutral primary, and the lockfile version. `InfoButton` stays `solid` by default; the viewer passes `surface="glass"`.
+- Open: the maintainer decision on the rose Cancelled tone and the urgent P0 variant.

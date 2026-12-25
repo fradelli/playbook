@@ -36,9 +36,9 @@ The header, the navigation, and the page width of Suna match Kaizen on desktop a
 
 ## Subtasks
 
-- [ ] Build the header and the navigation after Kaizen.
-- [ ] Keep the account menu, the context switcher, and the Organization areas reachable.
-- [ ] Add the page layout and the page header.
+- [x] Build the header and the navigation after Kaizen.
+- [x] Keep the account menu, the context switcher, and the Organization areas reachable.
+- [x] Add the page layout and the page header.
 
 ## Validation
 
@@ -47,9 +47,9 @@ The header, the navigation, and the page width of Suna match Kaizen on desktop a
 
 ## Acceptance criteria
 
-- [ ] The header, the navigation, and the page width have the sizes and positions of Kaizen.
-- [ ] Every destination stays reachable by keyboard and has an accessible name.
-- [ ] No page scrolls horizontally.
+- [x] The header, the navigation, and the page width have the sizes and positions of Kaizen.
+- [x] Every destination stays reachable by keyboard and has an accessible name.
+- [x] No page scrolls horizontally.
 
 ## Out of scope
 
@@ -58,4 +58,8 @@ The header, the navigation, and the page width of Suna match Kaizen on desktop a
 
 ## Result
 
-Not started.
+Done on 2026-12-25 with [Suna PR #97](https://github.com/fradelli/nextjs-suna-app/pull/97), merged into `developer` as `aa87118`. The owner approved the screenshots before the merge.
+
+- The side bar and the Organization drawer were removed. One header has the icon links, and phones use a bottom bar.
+- The six CI checks passed. Locally, 275 unit tests and 32 end-to-end tests passed.
+- Safari, Firefox, and screen readers were not tested.

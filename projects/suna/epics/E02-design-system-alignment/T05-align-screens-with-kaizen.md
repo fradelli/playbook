@@ -35,10 +35,10 @@ Every Suna screen uses the page, card, form, and action patterns of Kaizen.
 
 ## Subtasks
 
-- [ ] Align home, sign-in, and the magic link page.
-- [ ] Align the profile onboarding.
-- [ ] Align the player and Organization areas.
-- [ ] Use the action tones of the design system.
+- [x] Align home, sign-in, and the magic link page.
+- [x] Align the profile onboarding.
+- [x] Align the player and Organization areas.
+- [x] Use the action tones of the design system.
 
 ## Validation
 
@@ -47,8 +47,8 @@ Every Suna screen uses the page, card, form, and action patterns of Kaizen.
 
 ## Acceptance criteria
 
-- [ ] No screen has a type size, control size, or action color that differs from the Kaizen pattern of the same kind.
-- [ ] The owner approved the screenshots.
+- [x] No screen has a type size, control size, or action color that differs from the Kaizen pattern of the same kind.
+- [x] The owner approved the screenshots.
 
 ## Out of scope
 
@@ -57,4 +57,9 @@ Every Suna screen uses the page, card, form, and action patterns of Kaizen.
 
 ## Result
 
-Not started.
+Done on 2026-12-25 with [Suna PR #98](https://github.com/fradelli/nextjs-suna-app/pull/98), merged into `developer` as `86fb4a0`. The owner approved the screenshots before the merge.
+
+- Home, sign-in, the magic link page, and the profile onboarding use the Kaizen patterns. The player and Organization areas already used the Kaizen placeholder since PR #97.
+- The Google button is 32 px, the closest size that its script offers. The real button was not checked, because the tests mock the script.
+- The first CI run failed in the exit dialog test, which did not wait for the dialog. The test was fixed, and then the six CI checks passed. Locally, 275 unit tests and 32 end-to-end tests passed.
+- Safari, Firefox, and screen readers were not tested. SU-E02-T02 covers them.

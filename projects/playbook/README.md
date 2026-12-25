@@ -66,7 +66,7 @@ Read [CLAUDE.md](../../CLAUDE.md) first, then [ACTIVE.md](ACTIVE.md).
 | PB-E03-T13 | DONE | — | [Add the task dependency graph](epics/E03-roadmap-viewer/T13-add-task-dependency-graph.md) | PB-E03-T12 |
 | PB-E03-T14 | PLANNED | P1 | [Complete live snapshot recovery and verification](epics/E03-roadmap-viewer/T14-verify-live-operational-updates.md) | PB-E03-T13 |
 | PB-E03-T15 | DONE | — | [Align the viewer visual details with the design system](epics/E03-roadmap-viewer/T15-align-viewer-visual-details.md) | PB-E03-T12 |
-| PB-E03-T16 | PLANNED | P3 | [Use the design system lilac tone for the Blocked badge](epics/E03-roadmap-viewer/T16-use-design-system-lilac-badge.md) | DS-E02-T13 |
+| PB-E03-T16 | DONE | — | [Use the design system lilac tone for the Blocked badge](epics/E03-roadmap-viewer/T16-use-design-system-lilac-badge.md) | DS-E02-T13 |
 | PB-E03-T17 | DONE | — | [Organize the document library](epics/E03-roadmap-viewer/T17-organize-document-library.md) | — |
 | PB-E03-T18 | DONE | — | [Show epic progress on the map](epics/E03-roadmap-viewer/T18-show-epic-progress-on-map.md) | — |
 | PB-E03-T19 | DONE | — | [Use a glass background for the viewer tooltips](epics/E03-roadmap-viewer/T19-use-glass-tooltip.md) | — |
@@ -82,7 +82,7 @@ Read [CLAUDE.md](../../CLAUDE.md) first, then [ACTIVE.md](ACTIVE.md).
 | PB-E05-T07 | DONE | — | [Create the skills that write the changelog and open the pull request](epics/E05-delivery-pipeline/T07-create-changelog-and-pull-request-skills.md) | PB-E05-T04, PB-E02-T09 |
 | PB-E05-T08 | DONE | — | [Create the pull request review skill](epics/E05-delivery-pipeline/T08-create-review-skill.md) | PB-E05-T02, PB-E02-T09 |
 | PB-E05-T09 | DONE | — | [Create the delivery orchestrator](epics/E05-delivery-pipeline/T09-create-delivery-orchestrator.md) | PB-E05-T02 |
-| PB-E05-T10 | PLANNED | P2 | [Apply the findings of the pilot delivery](epics/E05-delivery-pipeline/T10-apply-pilot-findings.md) | KZ-E12-T22 |
+| PB-E05-T10 | IN_PROGRESS | P2 | [Apply the findings of the pilot delivery](epics/E05-delivery-pipeline/T10-apply-pilot-findings.md) | KZ-E12-T22 |
 | PB-E05-T11 | PLANNED | P2 | [Create the frontend and design system skills](epics/E05-delivery-pipeline/T11-create-frontend-skills.md) | PB-E05-T06, PB-E05-T10, PB-E02-T03 |
 | PB-E05-T12 | PLANNED | P3 | [Create the C# API standard](epics/E05-delivery-pipeline/T12-create-csharp-api-standard.md) | PB-E02-T03, SU-E04-T02 |
 | PB-E05-T13 | PLANNED | P3 | [Create the C# API skills](epics/E05-delivery-pipeline/T13-create-csharp-skills.md) | PB-E05-T06, PB-E05-T10, PB-E05-T12, SU-E04-T02 |

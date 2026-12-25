@@ -18,9 +18,9 @@ Stack of the API: [the C# decision](../../docs/decisions/suna-csharp-api.md).
 | --- | --- | --- | --- |
 | SU-E00 | IN_PROGRESS | [Repository governance](epics/E00-repository-governance/README.md) | The Suna frontend takes tasks from the playbook and accepts Claude and Codex branches in CI |
 | SU-E01 | READY | [Progressive web app](epics/E01-progressive-web-app/README.md) | Suna installs, works offline as its offline map allows, and notifies players through push |
-| SU-E02 | READY | [Design system alignment](epics/E02-design-system-alignment/README.md) | The Suna frontend uses the same design pattern as Kaizen |
+| SU-E02 | IN_PROGRESS | [Design system alignment](epics/E02-design-system-alignment/README.md) | The Suna frontend uses the same design pattern as Kaizen |
 | SU-E03 | READY | [Domain and hosting](epics/E03-domain-and-hosting/README.md) | Suna answers at its own domain, with TLS, on Vercel |
-| SU-E04 | PLANNED | [C# API](epics/E04-csharp-api/README.md) | The frontend runs only on a C# API, and the NestJS API is retired |
+| SU-E04 | IN_PROGRESS | [C# API](epics/E04-csharp-api/README.md) | The frontend runs only on a C# API, and the NestJS API is retired |
 | SU-E05 | PLANNED | [Player profile](epics/E05-player-profile/README.md) | Every player has a complete profile with a level for their sport |
 | SU-E06 | PLANNED | [Sign-in and privacy](epics/E06-sign-in-and-privacy/README.md) | Every sign-in method works on the Suna domain, and the privacy policy is public |
 | SU-E07 | PLANNED | [Organizations and Academies](epics/E07-organizations-and-academies/README.md) | People open and manage Organizations and Academies, each isolated from the others |
@@ -52,17 +52,17 @@ Stack of the API: [the C# decision](../../docs/decisions/suna-csharp-api.md).
 | SU-E01-T04 | PLANNED | P0 | [Add the service worker and the offline app shell](epics/E01-progressive-web-app/T04-add-service-worker.md) | SU-E01-T01, SU-E01-T03, PB-E02-T06 |
 | SU-E01-T05 | PLANNED | P0 | [Store push subscriptions and send notifications](epics/E01-progressive-web-app/T05-store-push-subscriptions.md) | SU-E01-T01, SU-E04-T03 |
 | SU-E01-T06 | PLANNED | P0 | [Subscribe to push notifications](epics/E01-progressive-web-app/T06-subscribe-to-push.md) | SU-E01-T04, SU-E01-T05 |
-| SU-E02-T01 | READY | P1 | [Use the fonts and the icons of Kaizen](epics/E02-design-system-alignment/T01-replace-phosphor-with-lucide.md) | — |
+| SU-E02-T01 | DONE | — | [Use the fonts and the icons of Kaizen](epics/E02-design-system-alignment/T01-replace-phosphor-with-lucide.md) | — |
 | SU-E02-T02 | PLANNED | P3 | [Verify the design system adoption outside Chromium](epics/E02-design-system-alignment/T02-verify-design-system-adoption.md) | SU-E02-T05 |
-| SU-E02-T03 | READY | P1 | [Install `@fradelli/ui` 0.10.0 from public npm](epics/E02-design-system-alignment/T03-install-ui-0-10-0.md) | DS-E02-T19 |
-| SU-E02-T04 | PLANNED | P1 | [Use the page structure of Kaizen](epics/E02-design-system-alignment/T04-use-kaizen-page-structure.md) | SU-E02-T01 |
-| SU-E02-T05 | PLANNED | P1 | [Align the screens with Kaizen](epics/E02-design-system-alignment/T05-align-screens-with-kaizen.md) | SU-E02-T04 |
-| SU-E02-T06 | READY | P1 | [Remove the development block from the public home](epics/E02-design-system-alignment/T06-remove-development-block-from-home.md) | — |
+| SU-E02-T03 | DONE | — | [Install `@fradelli/ui` 0.10.0 from public npm](epics/E02-design-system-alignment/T03-install-ui-0-10-0.md) | DS-E02-T19 |
+| SU-E02-T04 | DONE | — | [Use the page structure of Kaizen](epics/E02-design-system-alignment/T04-use-kaizen-page-structure.md) | SU-E02-T01 |
+| SU-E02-T05 | DONE | — | [Align the screens with Kaizen](epics/E02-design-system-alignment/T05-align-screens-with-kaizen.md) | SU-E02-T04 |
+| SU-E02-T06 | DONE | — | [Remove the development block from the public home](epics/E02-design-system-alignment/T06-remove-development-block-from-home.md) | — |
 | SU-E03-T01 | READY | P1 | [Connect the Suna domain to Vercel](epics/E03-domain-and-hosting/T01-connect-suna-domain.md) | Owner buys the Suna domain |
-| SU-E04-T01 | PLANNED | P0 | [Create the C# API repository foundation](epics/E04-csharp-api/T01-bootstrap-api-repository.md) | Owner creates the API repository |
-| SU-E04-T02 | PLANNED | P0 | [Serve the sports catalog from PostgreSQL](epics/E04-csharp-api/T02-serve-sports-catalog.md) | SU-E04-T01 |
-| SU-E04-T03 | PLANNED | P0 | [Sign in with a magic link and keep sessions](epics/E04-csharp-api/T03-implement-magic-link-and-sessions.md) | SU-E04-T02 |
-| SU-E04-T04 | PLANNED | P1 | [Sign in with Google](epics/E04-csharp-api/T04-implement-google-sign-in.md) | SU-E04-T03 |
+| SU-E04-T01 | DONE | — | [Create the C# API repository foundation](epics/E04-csharp-api/T01-bootstrap-api-repository.md) | Owner creates the API repository |
+| SU-E04-T02 | DONE | — | [Serve the sports catalog from PostgreSQL](epics/E04-csharp-api/T02-serve-sports-catalog.md) | SU-E04-T01 |
+| SU-E04-T03 | DONE | — | [Sign in with a magic link and keep sessions](epics/E04-csharp-api/T03-implement-magic-link-and-sessions.md) | SU-E04-T02 |
+| SU-E04-T04 | IN_PROGRESS | P1 | [Sign in with Google](epics/E04-csharp-api/T04-implement-google-sign-in.md) | SU-E04-T03 |
 | SU-E04-T05 | PLANNED | P1 | [Serve the player profile](epics/E04-csharp-api/T05-manage-player-profile.md) | SU-E04-T03 |
 | SU-E04-T06 | PLANNED | P1 | [Link the C# API to the business rules](epics/E04-csharp-api/T06-link-api-to-business-rules.md) | PB-E00-T03, SU-E04-T01 |
 | SU-E04-T07 | PLANNED | P1 | [Deploy the C# API to preview](epics/E04-csharp-api/T07-deploy-api-preview.md) | SU-E04-T03, Owner creates the preview host resources and secrets |

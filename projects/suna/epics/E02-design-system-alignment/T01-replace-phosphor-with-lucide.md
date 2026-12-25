@@ -42,11 +42,11 @@ The Suna frontend uses IBM Plex Sans, Figtree, and Lucide, as Kaizen does.
 
 ## Subtasks
 
-- [ ] Replace Inter with the fonts of Kaizen.
-- [ ] List every Phosphor icon in use with its Lucide equivalent, and ask the maintainer about each one without an equivalent.
-- [ ] Replace the icons, including filled variants.
-- [ ] Keep the accessible name of each icon-only control.
-- [ ] Remove the Phosphor dependency.
+- [x] Replace Inter with the fonts of Kaizen.
+- [x] List every Phosphor icon in use with its Lucide equivalent, and ask the maintainer about each one without an equivalent.
+- [x] Replace the icons, including filled variants.
+- [x] Keep the accessible name of each icon-only control.
+- [x] Remove the Phosphor dependency.
 
 ## Validation
 
@@ -56,10 +56,10 @@ The Suna frontend uses IBM Plex Sans, Figtree, and Lucide, as Kaizen does.
 
 ## Acceptance criteria
 
-- [ ] Text uses IBM Plex Sans and titles use Figtree. Roboto stays only in the wordmark.
-- [ ] No file under `src/` imports a Phosphor icon.
+- [x] Text uses IBM Plex Sans and titles use Figtree. Roboto stays only in the wordmark.
+- [x] No file under `src/` imports a Phosphor icon.
 - [ ] `package.json` and `package-lock.json` have no Phosphor package.
-- [ ] Every icon-only control still has an accessible name.
+- [x] Every icon-only control still has an accessible name.
 
 ## Out of scope
 
@@ -68,4 +68,9 @@ The Suna frontend uses IBM Plex Sans, Figtree, and Lucide, as Kaizen does.
 
 ## Result
 
-Not started.
+Done on 2026-12-24 with [Suna PR #96](https://github.com/fradelli/nextjs-suna-app/pull/96), merged into `developer` as `8ae0b05`. The owner approved the screenshots before the merge.
+
+- Every Phosphor icon had a Lucide equivalent. The residue check of the repository now rejects Phosphor and Inter.
+- The six CI checks passed. Locally, 277 unit tests and 32 end-to-end tests passed.
+- One criterion is not met: `package-lock.json` still has `@phosphor-icons/react`, because `@fradelli/ui` 0.10.0 depends on it. Suna no longer uses it; removing it needs a design system change.
+- Safari, Firefox, and screen readers were not tested.

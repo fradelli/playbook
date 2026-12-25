@@ -4,10 +4,17 @@
 - **Status:** BLOCKED
 - **Branch:** none; PR #44 is merged
 - **Main input:** `Decisions` and `Result` of the task
-- **Next action:** The maintainer merges version PR #42, which publishes 0.10.0, and decides the rose Cancelled tone and the urgent P0 variant. Then record the version and close the task.
+- **Next action:** `0.10.0` is on public npm since 2026-12-24. The maintainer decides the rose Cancelled tone and the urgent P0 variant; then close the task.
+
+- **Task:** [DS-E01-T08](epics/E01-package-contract/T08-publish-to-npm-without-token.md)
+- **Status:** IN_PROGRESS
+- **Branch:** none; PR #52 is merged
+- **Main input:** `Result` of the task
+- **Next action:** The owner deletes the `NPM_PUBLIC_PUBLISH_TOKEN` secret and revokes the old token on npm; then close the task.
 
 ## Resumption and parallel work
 
+- 2026-12-24: DS-E01-T08 published `0.10.0` on public npm without a stored token (PR #52, `82cc053`). It stays open until the owner removes the old token.
 - 2026-12-22: DS-E02-T13 delivered the four accepted items (PR #44, `da7ece1`): lilac badge, glass Tooltip surface, `InfoButton`, and `Prose`. It is BLOCKED on the release and on two open decisions.
 - 2026-12-22: DS-E02-T20 and DS-E02-T04 done (PR #43, `b1b5ed1`; playbook PR #135). Seventeen category colors share six shades; coral, lime, indigo, and magenta have no role yet.
 - 2026-12-21: DS-E02-T19 done (PR #41, `3f2054a`; playbook PR #131). Primary and focus ring use the light neutral; the Accordion focus outline is drawn inward. Version PR #42 waits for the maintainer.

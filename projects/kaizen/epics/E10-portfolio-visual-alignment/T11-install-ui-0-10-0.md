@@ -37,9 +37,9 @@ Kaizen runs on the exact `@fradelli/ui@0.10.0` from public npm, and the schedule
 
 ## Subtasks
 
-- [ ] Install `0.10.0` with an exact version.
-- [ ] Move the drop preview and the side strip to a neutral token.
-- [ ] Check the schedule and the workout in the browser.
+- [x] Install `0.10.0` with an exact version.
+- [x] Move the drop preview and the side strip to a neutral token.
+- [x] Check the schedule and the workout in the browser.
 
 ## Validation
 
@@ -49,8 +49,8 @@ Kaizen runs on the exact `@fradelli/ui@0.10.0` from public npm, and the schedule
 
 ## Acceptance criteria
 
-- [ ] `package.json` pins `@fradelli/ui` to `0.10.0`, without a range.
-- [ ] No Kaizen style uses the focus ring token to show anything other than focus.
+- [x] `package.json` pins `@fradelli/ui` to `0.10.0`, without a range.
+- [x] No Kaizen style uses the focus ring token to show anything other than focus.
 
 ## Out of scope
 
@@ -59,4 +59,9 @@ Kaizen runs on the exact `@fradelli/ui@0.10.0` from public npm, and the schedule
 
 ## Result
 
-Not started.
+Done on 2026-12-24 with [Kaizen PR #142](https://github.com/fradelli/nextjs-kaizen-app/pull/142), merged into `developer` as `a9a7ebf`.
+
+- The seven CI checks passed. Locally, 1002 unit, 165 integration, and 14 schedule browser tests passed.
+- The owner allowed `minimumReleaseAgeExclude` for this exact version, because it was less than 24 hours old. Remove it with the next update.
+- Browser at 1280 and 390 px: the schedule and the workout. The drop preview was checked at 1440 px only, and the side strip has no screenshot.
+- One schedule browser run failed at the start of a keyboard drag and the later runs passed. The cause is not proven.

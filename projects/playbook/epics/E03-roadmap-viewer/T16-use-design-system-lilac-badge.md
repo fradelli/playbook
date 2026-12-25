@@ -43,10 +43,10 @@ The viewer runs on `@fradelli/ui@0.10.0`, and the pieces it made by hand come fr
 
 ## Subtasks
 
-- [ ] Update `@fradelli/ui` in `viewer` to `0.10.0`.
-- [ ] Use the lilac tone for Blocked and delete `STATUS_BADGE_CLASS`.
-- [ ] Replace the glass tooltip classes, the info button, and the document styles.
-- [ ] Update the component tables of PB-E03-T08 and PB-E03-T15.
+- [x] Update `@fradelli/ui` in `viewer` to `0.10.0`.
+- [x] Use the lilac tone for Blocked and delete `STATUS_BADGE_CLASS`.
+- [x] Replace the glass tooltip classes, the info button, and the document styles.
+- [x] Update the component tables of PB-E03-T08 and PB-E03-T15.
 
 ## Validation
 
@@ -56,9 +56,9 @@ The viewer runs on `@fradelli/ui@0.10.0`, and the pieces it made by hand come fr
 
 ## Acceptance criteria
 
-- [ ] The Blocked badge uses the design system lilac tone with no viewer classes.
-- [ ] The tooltips, the info button, and the document prose use the design system, with no copy of their styles in the viewer.
-- [ ] The component tables of PB-E03-T08 and PB-E03-T15 no longer list the replaced exceptions.
+- [x] The Blocked badge uses the design system lilac tone with no viewer classes.
+- [x] The tooltips, the info button, and the document prose use the design system, with no copy of their styles in the viewer.
+- [x] The component tables of PB-E03-T08 and PB-E03-T15 no longer list the replaced exceptions.
 
 ## Out of scope
 
@@ -66,4 +66,9 @@ The viewer runs on `@fradelli/ui@0.10.0`, and the pieces it made by hand come fr
 
 ## Result
 
-Not started.
+Done on 2026-12-24 with [PR #151](https://github.com/fradelli/playbook/pull/151), merged as `6716c9d`.
+
+- The viewer runs on `@fradelli/ui@0.10.0` from public npm. The Blocked badge, the glass tooltips, the info button, and the document prose come from the design system. Two viewer rules for documents remain: the anchor offset and the text of a missing record.
+- 207 tests, typecheck, build, `roadmap:check`, and `skill:check` passed.
+- Browser at 1280, 390, and 320 px: no horizontal page scroll and no console error on Home, Matrix, Kanban, and task pages; the Blocked badge has 13.33:1 contrast. The map and the dependency graph were checked at 1280 and 390 px.
+- DS-E02-T13 stays open only for two owner decisions that this task does not use; its lilac tone is published.

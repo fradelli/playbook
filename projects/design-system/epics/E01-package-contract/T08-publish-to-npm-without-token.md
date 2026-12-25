@@ -37,8 +37,8 @@ The `Release` workflow publishes `@fradelli/ui` to public npm through npm Truste
 
 ## Subtasks
 
-- [ ] Change the job, the guard, the tests, and the runbook.
-- [ ] Publish `0.10.0` with the new job.
+- [x] Change the job, the guard, the tests, and the runbook.
+- [x] Publish `0.10.0` with the new job.
 - [ ] Owner: delete the `NPM_PUBLIC_PUBLISH_TOKEN` secret and revoke the old token on npm.
 
 ## Validation
@@ -48,7 +48,7 @@ The `Release` workflow publishes `@fradelli/ui` to public npm through npm Truste
 
 ## Acceptance criteria
 
-- [ ] `0.10.0` is on public npm, published by a run without a stored token.
+- [x] `0.10.0` is on public npm, published by a run without a stored token.
 - [ ] The repository has no npm token.
 
 ## Out of scope
@@ -58,4 +58,8 @@ The `Release` workflow publishes `@fradelli/ui` to public npm through npm Truste
 
 ## Result
 
-Not started.
+Published on 2026-12-24; the task waits for the owner to remove the old token.
+
+- [Design system PR #52](https://github.com/fradelli/design-system/pull/52), merged as `82cc053`: the `public-npm` job uses the OIDC identity of the run.
+- [Release run 51645373788](https://github.com/fradelli/design-system/actions/runs/51645373788): the first attempt failed with `E404`, because the trusted publisher connection had not been saved on npm. After the owner saved it, the second attempt published `0.10.0` with provenance and passed the anonymous install check.
+- Open: the `NPM_PUBLIC_PUBLISH_TOKEN` secret still exists in the repository.

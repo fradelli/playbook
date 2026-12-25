@@ -42,12 +42,12 @@ Deliver a C# API that builds, tests, and runs locally with the approved projects
 
 ## Subtasks
 
-- [ ] Record the module layout and the result and error model in `docs/architecture.md`.
-- [ ] Create the solution and the references between projects.
-- [ ] Add configuration, logs, errors, CORS, rate limits, and health.
-- [ ] Generate the OpenAPI file and check it in CI.
-- [ ] Add CI: format, build, tests, OpenAPI drift, dependency audit, and Governance.
-- [ ] Run Orval against the new file in a disposable frontend checkout, without a frontend commit.
+- [x] Record the module layout and the result and error model in `docs/architecture.md`.
+- [x] Create the solution and the references between projects.
+- [x] Add configuration, logs, errors, CORS, rate limits, and health.
+- [x] Generate the OpenAPI file and check it in CI.
+- [x] Add CI: format, build, tests, OpenAPI drift, dependency audit, and Governance.
+- [x] Run Orval against the new file in a disposable frontend checkout, without a frontend commit.
 
 ## Validation
 
@@ -58,10 +58,10 @@ Deliver a C# API that builds, tests, and runs locally with the approved projects
 
 ## Acceptance criteria
 
-- [ ] CI passes on the first `claude/SU-` or `codex/SU-` pull request.
-- [ ] `Suna.Domain` references no web, OpenAPI, or database package.
-- [ ] Each error response is Problem Details with `code` and `requestId`.
-- [ ] Orval generates a client from `openapi/suna-api.json`.
+- [x] CI passes on the first `claude/SU-` or `codex/SU-` pull request.
+- [x] `Suna.Domain` references no web, OpenAPI, or database package.
+- [x] Each error response is Problem Details with `code` and `requestId`.
+- [x] Orval generates a client from `openapi/suna-api.json`.
 
 ## Out of scope
 
@@ -69,4 +69,10 @@ Deliver a C# API that builds, tests, and runs locally with the approved projects
 
 ## Result
 
-Not started.
+Done on 2026-12-24 with [API PR #1](https://github.com/fradelli/dotnet-suna-api/pull/1), merged into `develop` as `fabf31e`.
+
+- The seven CI checks passed. Locally, 45 tests passed on Windows and in the .NET SDK container, one of them with a real PostgreSQL.
+- Orval 8.22.0 generated a client from `openapi/suna-api.json` in a disposable frontend copy.
+- The container image started, reached PostgreSQL, and stopped with the variable name when the configuration was missing.
+- Readiness answers 503 with Problem Details, where the NestJS API answered `{"status":"unavailable"}`.
+- Contract drift was proven locally in SU-E04-T02: the CI command returned an error while the OpenAPI file was out of date. No pull request has failed for this reason yet.
