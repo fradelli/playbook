@@ -51,6 +51,7 @@ Read [CLAUDE.md](../../CLAUDE.md) first, then [ACTIVE.md](ACTIVE.md).
 | PB-E02-T14 | READY | P1 | [Define the business rule format and check it](epics/E02-shared-standards/T14-define-business-rule-format.md) | — |
 | PB-E02-T15 | READY | P1 | [Keep local files in the project folders](epics/E02-shared-standards/T15-keep-local-files-in-project-folders.md) | — |
 | PB-E02-T16 | DONE | — | [Create the component reuse standard and skill](epics/E02-shared-standards/T16-create-component-reuse-standard.md) | — |
+| PB-E02-T17 | READY | P1 | [Add the Kaizen API to the integration standard](epics/E02-shared-standards/T17-add-kaizen-api-to-integration-standard.md) | — |
 | PB-E03-T01 | DONE | — | [Move the roadmap viewer](epics/E03-roadmap-viewer/T01-move-roadmap-viewer.md) | PB-E01-T01, PB-E01-T02 |
 | PB-E03-T02 | DONE | — | [Apply the Fradelli logo to the roadmap viewer](epics/E03-roadmap-viewer/T02-apply-fradelli-logo.md) | PB-E03-T01 |
 | PB-E03-T03 | DONE | — | [Add the project map view to the roadmap viewer](epics/E03-roadmap-viewer/T03-add-project-map-view.md) | PB-E03-T01 |
