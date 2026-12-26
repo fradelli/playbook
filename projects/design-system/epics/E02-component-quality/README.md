@@ -49,6 +49,7 @@ Existing components are accessible, consistent, and fully cataloged before and d
 | [DS-E02-T19](T19-use-neutral-focus-and-primary.md) | — | Primary and focus ring in the light neutral, with a per-component ring color and a visible Accordion focus |
 | [DS-E02-T20](T20-complete-category-palette.md) | — | Seventeen category colors with the same six shades |
 | [DS-E02-T21](T21-add-component-skeletons.md) | — | Loading skeletons with the same shape as their components |
+| [DS-E02-T22](T22-add-decorative-vivid-shade.md) | — | A decorative vivid shade for every category color, kept out of components |
 
 Status lives only in the project `README.md`.
 
