@@ -42,6 +42,7 @@ contract from the migration, without creating an immediate second round.
 
 - Metrics, trends, and interactive history.
 - Routine, habits, tasks, composite schedule, notifications, and integrations; domain and calendar remain in Kaizen.
+- Google and Outlook calendars, with participants, conference, location, links, availability, visibility, and reminders. Sign-in comes first; KZ-E11-T09 prepares the panel and the data.
 - Assisted editing, administration, and multiple users.
 
 ## Out of scope for now

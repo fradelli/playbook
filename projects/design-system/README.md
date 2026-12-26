@@ -69,6 +69,7 @@ Imported on 2026-11-23 by [PB-E01-T01](../playbook/epics/E01-project-migration/T
 | DS-E02-T21 | DONE | — | [Give components their own loading skeleton](epics/E02-component-quality/T21-add-component-skeletons.md) | — |
 | DS-E02-T22 | DONE | — | [Add a decorative vivid shade to every category color](epics/E02-component-quality/T22-add-decorative-vivid-shade.md) | — |
 | DS-E02-T23 | DONE | — | [Fix the race in the Select stories that reopen the listbox](epics/E02-component-quality/T23-fix-select-reopen-race.md) | — |
+| DS-E02-T24 | PLANNED | P1 | [Add a ghost variant to the text fields](epics/E02-component-quality/T24-add-ghost-fields.md) | — |
 | DS-E03-T01 | READY | P2 | [Record the Mira-only component decision](epics/E03-mira-adoption/T01-record-mira-only-adr.md) | — |
 | DS-E03-T02 | PLANNED | P2 | [Add shadcn token aliases and recipe configuration](epics/E03-mira-adoption/T02-add-shadcn-token-aliases.md) | DS-E03-T01 |
 | DS-E03-T03 | PLANNED | P2 | [Migrate overlays to Base UI Mira](epics/E03-mira-adoption/T03-migrate-overlays-to-mira.md) | DS-E03-T01, DS-E03-T02 |
