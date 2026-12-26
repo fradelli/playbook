@@ -31,9 +31,9 @@ On 2026-12-26, the session that delivers KZ-E15-T02 asked for this change to be 
 
 ## Subtasks
 
-- [ ] Add the row to the repository table.
-- [ ] Add the checkout to the workspace tree.
-- [ ] Name the repository in the `kz/` row of the workspace table.
+- [x] Add the row to the repository table.
+- [x] Add the checkout to the workspace tree.
+- [x] Name the repository in the `kz/` row of the workspace table.
 
 ## Validation
 
@@ -43,9 +43,9 @@ On 2026-12-26, the session that delivers KZ-E15-T02 asked for this change to be 
 
 ## Acceptance criteria
 
-- [ ] The repository table lists `fradelli/dotnet-kaizen-api` with `kaizen`, `KZ`, and `../../pb/playbook`.
-- [ ] The workspace tree shows `dotnet-kaizen-api/` under `kz/`.
-- [ ] The `kz/` row of the workspace table names both Kaizen repositories.
+- [x] The repository table lists `fradelli/dotnet-kaizen-api` with `kaizen`, `KZ`, and `../../pb/playbook`.
+- [x] The workspace tree shows `dotnet-kaizen-api/` under `kz/`.
+- [x] The `kz/` row of the workspace table names both Kaizen repositories.
 
 ## Out of scope
 
@@ -53,4 +53,8 @@ On 2026-12-26, the session that delivers KZ-E15-T02 asked for this change to be 
 
 ## Result
 
-Not started.
+Delivered in [PR #176](https://github.com/fradelli/playbook/pull/176), merged as `b809c0a` on 2026-12-26. CI passed: Roadmap check and Viewer build.
+
+- `standards/general/playbook-integration.md` lists `fradelli/dotnet-kaizen-api` in the repository table, the workspace tree, and the `kz/` row.
+- Before the merge, `roadmap:check`, `skill:check`, `npm test` (210), and `git diff --check` passed. The row matches the Playbook section of the API `CLAUDE.md`, and `../../pb/playbook` resolves from `kz/dotnet-kaizen-api`.
+- No independent review ran; the authoring session did the review.
