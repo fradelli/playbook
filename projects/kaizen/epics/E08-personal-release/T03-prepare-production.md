@@ -35,11 +35,13 @@ Prepare the Next.js production environment and connect it to the prepared C# API
 - [ ] Apply only Prisma migrations and load the shared exercise library. Verify Auth and Prisma roles are confined to their own tables.
 - [ ] Run CI on the promoted SHA and require evidence from preview.
 - [ ] Deploy to the VPS a container image built in CI.
+- [ ] Compare the deployed web sign-in options with the API method flags recorded by KZ-E08-T06. Confirm each enabled method reaches the API and disabled methods are absent from the web entry points.
 - [ ] Confirm the production address, logs, external backup, and operational limits.
 
 ## Validation
 
 - Inspect the production settings on the VPS and the pipeline variables without printing secret values.
+- Verify the deployed web and API method settings agree before the web release serves users.
 
 ## Acceptance criteria
 

@@ -55,7 +55,7 @@ Keep writes made without a connection on the device and send them when the app i
 
 - [ ] Create the queue in the device store, with a stable `operationId` per write.
 - [ ] Create the Route Handler with the same origin, workspace, input, and revision checks as the Server Actions.
-- [ ] Revalidate the online session before replay. Use the server-resolved workspace and hold writes when the signed-in account differs from the account that queued them.
+- [ ] Revalidate the online session before replay. Use the server-resolved workspace and apply the account-change behavior specified by KZ-E17-T06 before enabling device queue replay.
 - [ ] Send one write at a time when the app opens, when it returns to the screen, and on the `online` event.
 - [ ] Prevent two open tabs from sending the same queue at once.
 - [ ] Build the notices and the choice between trying again and discarding.
@@ -65,7 +65,7 @@ Keep writes made without a connection on the device and send them when the app i
 
 - Unit tests cover order, replay, rejection, a network failure during sending, two tabs, and a device that cannot store.
 - Integration tests show that the Route Handler rejects another origin, an unknown write kind, and an ownership field from the client.
-- Integration tests prove that a write queued for one account is held after another account signs in.
+- Integration tests prove that changing accounts follows the approved KZ-E17-T06 behavior and sends no write to a workspace owned by another account.
 - A write queued with one build is accepted after a deploy of the next build.
 - `pnpm lint`, `pnpm typecheck`, and `pnpm test` pass.
 

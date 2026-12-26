@@ -1,7 +1,7 @@
 # KZ-E08 — Personal release
 
 ## Expected outcome
-Application validated locally, in preview, and in production, with C# authentication, one workspace per account, observability, and rollback.
+Application validated locally, in preview, and in production, with C# authentication, one workspace per account, minimal observability, and rollback.
 
 ## Context
 
