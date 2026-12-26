@@ -18,10 +18,10 @@ Kaizen shows the approved Aurora sphere, name, and icons everywhere the old sun 
 - The CSS of the header logo paints a yellow disc, a moving light, and a halo over the image. Over the Aurora sphere, they would hide its gradient, and the light moves in an 11-second cycle.
 - The header writes "kaizen" in Figtree 600. The approved guide asks for 800.
 - `src/app/manifest.webmanifest` already lists the three icon paths of the kit with the right purposes.
-- Proposal, waiting for the owner: the sphere stays still and without a halo; on hover and keyboard focus of the header link, a soft halo made from the sphere's own image appears, following the section "Motion" of the guide.
 
 ## Decisions
 
+- 2026-12-26, owner: show the new Aurora logo without added shadow, glow, halo, or light effects in any state, including hover and keyboard focus. Retain a visible focus indicator on the link.
 - 2026-12-26, owner: the Aurora kit in `fradelli/playbook: brands/kaizen/` is the approved brand. The logo and its explanation belong to the project; shared colors and fonts belong to the design system.
 - 2026-12-26, plan: the kit replaces the icons of [KZ-E13-T01](../E13-installable-web-app/T01-remove-icon-background.md), including its sizes and its `#000000` icon background. Tab icons stay transparent and home screen icons stay opaque.
 - 2026-12-26, plan: the header keeps the name as text, with the proportions of the horizontal lockup.
@@ -46,12 +46,12 @@ Kaizen shows the approved Aurora sphere, name, and icons everywhere the old sun 
 - `KaizenLogo` with the Aurora sphere and without the yellow disc, the moving light, and the colors of the old sun.
 - The header name in Figtree 800.
 - The install hint with the new symbol.
-- `src/app/globals.css` without the `data-kaizen-solar-layer` exemption, or with it renamed if the approved halo needs it.
+- `src/app/globals.css` without the `data-kaizen-solar-layer` exemption.
 - A `CHANGELOG.md` entry.
 
 ## Subtasks
 
-- [ ] Record the owner's answer about the halo in Decisions before starting.
+- [x] Record the owner's decision about logo effects.
 - [ ] Copy the kit files and compare their SHA-256 with the playbook.
 - [ ] Replace the header symbol and its layers, and keep at least 25% of the sphere diameter between the sphere and the name.
 - [ ] Change the name to weight 800 and update the install hint.
@@ -72,7 +72,7 @@ Kaizen shows the approved Aurora sphere, name, and icons everywhere the old sun 
 - [ ] The header, the install hint, and the browser tab show the Aurora sphere, and no file in `src/` or `public/` shows or names the old sun.
 - [ ] The seven image files in Deliverables are byte-identical to the kit files.
 - [ ] The header name has the computed font Figtree with weight 800.
-- [ ] No layer covers, moves, scales, or rotates the sphere, and no logo animation runs with reduced motion.
+- [ ] The sphere remains still with no added shadow, glow, halo, or light effect at rest, on hover, and on keyboard focus. The link retains a visible focus indicator.
 - [ ] The owner approved the header, the tab icon, and the home screen icons.
 
 ## Out of scope
