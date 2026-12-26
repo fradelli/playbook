@@ -179,6 +179,44 @@ MVP dependency:
 - evolve the MVP `AcademyPlan`, `AcademyPlanAccess`, `AcademyPlanUsage`, and
   manual Payment records without changing historical purchases.
 
+### Trial Class Booking Reference
+
+Reference supplied by the user on 2026-11-03 for future Academy work:
+new students should be able to schedule a trial class. This is a product
+reference, not an approved API contract or a change to MVP scope.
+
+Observed flow:
+
+1. Student details form before checkout, reported by the user. The form was
+   not included in the screenshots; its fields and validation are unknown.
+2. Trial class summary with student identification, venue and price.
+3. Scheduled time summary with date, start/end time, coach, available spots
+   and occupied/total capacity. The screenshots do not show how the time
+   was selected.
+4. Pix payment screen with payment summary, QR code area, copy-and-paste
+   code, copy action, expiration countdown and waiting-for-payment feedback.
+5. Payment confirmation screen with receipt, payment method, total and
+   payment date/time. Booking confirmation itself is not shown separately.
+
+The example shows R$ 25,00, a one-hour class and four available spots out
+of eight. These are illustrative values, not fixed Academy rules. The QR
+code image is not rendered in the supplied screenshot; this is not intended
+product behavior. Personal details and payment codes are not reproduced here.
+
+Decisions to resolve before implementation:
+
+- required student details and whether an existing Player account is needed
+- how students discover and select classes, coaches and available times
+- whether trial classes can be free or paid, and who sets the price
+- when a spot is held, hold duration, and handling concurrent bookings
+- relationship between payment confirmation and booking confirmation
+- expired payments, late payment confirmation, cancellation, rescheduling,
+  refunds and no-shows
+- trial eligibility, repeat trials and conversion to an Academy plan
+
+Keep this flow distinct from MVP manual Academy plan sales and usage.
+Automated Pix confirmation depends on the future payment integration.
+
 ## V2 Payments And Monetization
 
 V2 scope:
