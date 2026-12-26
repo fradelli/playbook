@@ -40,9 +40,9 @@ Give each of the 17 category colors a `vivid` shade for gradients and illustrati
 
 ## Subtasks
 
-- [ ] Add the primitives, the semantic tokens, and the theme names, and regenerate the CSS.
-- [ ] Update the story and the token tests.
-- [ ] Record the ADR, the README section, and the Changeset.
+- [x] Add the primitives, the semantic tokens, and the theme names, and regenerate the CSS.
+- [x] Update the story and the token tests.
+- [x] Record the ADR, the README section, and the Changeset.
 
 ## Validation
 
@@ -53,10 +53,10 @@ Give each of the 17 category colors a `vivid` shade for gradients and illustrati
 
 ## Acceptance criteria
 
-- [ ] Each of the 17 colors has `--fd-color-category-<name>-vivid` and the Tailwind CSS theme name `category-<name>-vivid`.
-- [ ] Every token value published in `0.10.0` is unchanged.
-- [ ] No file under `src/components/` or `src/lib/` references a `vivid` token.
-- [ ] ADR 0010 states where `vivid` is allowed and where it is not.
+- [x] Each of the 17 colors has `--fd-color-category-<name>-vivid` and the Tailwind CSS theme name `category-<name>-vivid`.
+- [x] Every token value published in `0.10.0` is unchanged.
+- [x] No file under `src/components/` or `src/lib/` references a `vivid` token.
+- [x] ADR 0010 states where `vivid` is allowed and where it is not.
 
 ## Out of scope
 
@@ -65,4 +65,10 @@ Give each of the 17 category colors a `vivid` shade for gradients and illustrati
 
 ## Result
 
-Not started.
+Done on 2026-12-26: [design system PR #53](https://github.com/fradelli/design-system/pull/53), merged into `main` as `cb83dd0`; planning in playbook PR #179 (`fda3e73`).
+
+- Published as `0.11.0` on GitHub Packages and public npm (version PR #54, `7e47326`; [Release run](https://github.com/fradelli/design-system/actions/runs/51981280673), with the anonymous install check).
+- The published CSS of `0.11.0` against `0.10.0` gained 38 tokens and changed or removed none. The 17 colors have the `vivid` token and theme name, and no published JavaScript file references it.
+- ADR 0010 records the allowed and forbidden uses.
+- 170 unit tests and 127 Storybook tests passed locally, and `npm run ci` passed in GitHub CI.
+- Open point: the `Select` story `Inside Dialog` failed once in the CI of PR #54 and passed on rerun. The same story failed in Release runs on 2026-12-03 and 2026-12-23. [DS-E02-T23](T23-fix-select-reopen-race.md) fixed the story.

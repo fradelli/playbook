@@ -14,6 +14,8 @@
 
 ## Resumption and parallel work
 
+- 2026-12-26: DS-E02-T23 done (PR #55, `3b0d860`; playbook PR #180). The Select stories wait for the Select to reopen, so `Inside Dialog` no longer fails at random.
+- 2026-12-26: DS-E02-T22 done (PR #53, `cb83dd0`; playbook PR #179) and published as `0.11.0`. The 17 category colors have a decorative `vivid` shade that components do not use.
 - 2026-12-24: DS-E01-T08 published `0.10.0` on public npm without a stored token (PR #52, `82cc053`). It stays open until the owner removes the old token.
 - 2026-12-22: DS-E02-T13 delivered the four accepted items (PR #44, `da7ece1`): lilac badge, glass Tooltip surface, `InfoButton`, and `Prose`. It is BLOCKED on the release and on two open decisions.
 - 2026-12-22: DS-E02-T20 and DS-E02-T04 done (PR #43, `b1b5ed1`; playbook PR #135). Seventeen category colors share six shades; coral, lime, indigo, and magenta have no role yet.

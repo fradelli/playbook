@@ -235,7 +235,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E15-T01 | DONE | — | [Define the C# API architecture](epics/E15-accounts-and-csharp-api/T01-define-csharp-api-architecture.md) | — |
 | KZ-E15-T02 | DONE | — | [Create the C# API repository](epics/E15-accounts-and-csharp-api/T02-create-csharp-api-repository.md) | KZ-E15-T01, Owner creates the API repository |
 | KZ-E15-T03 | DONE | — | [Implement accounts and sessions](epics/E15-accounts-and-csharp-api/T03-implement-accounts-and-sessions.md) | KZ-E15-T02 |
-| KZ-E15-T04 | PLANNED | P1 | [Implement magic link and Google sign-in](epics/E15-accounts-and-csharp-api/T04-implement-sign-in-methods.md) | KZ-E15-T03, Owner creates the local Google OAuth client |
+| KZ-E15-T04 | IN_PROGRESS | P1 | [Implement magic link and Google sign-in](epics/E15-accounts-and-csharp-api/T04-implement-sign-in-methods.md) | KZ-E15-T03, Owner creates the local Google OAuth client |
 | KZ-E15-T05 | CANCELLED | — | [Link workspaces to accounts](epics/E15-accounts-and-csharp-api/T05-link-workspaces-to-accounts.md) | KZ-E15-T01 |
 | KZ-E15-T06 | CANCELLED | — | [Add sign-in to the web app](epics/E15-accounts-and-csharp-api/T06-add-sign-in-to-web-app.md) | KZ-E15-T04 |
 | KZ-E15-T07 | CANCELLED | — | [Require a session for workspace data](epics/E15-accounts-and-csharp-api/T07-require-session-for-workspace-data.md) | KZ-E15-T05, KZ-E15-T06 |

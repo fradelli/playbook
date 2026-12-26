@@ -32,8 +32,8 @@ Make the `Select` stories that reopen the listbox pass or fail for the same reas
 
 ## Subtasks
 
-- [ ] Add the wait to `KeyboardAndEscape` and `InsideDialog`.
-- [ ] Run the Select stories five times in a row.
+- [x] Add the wait to `KeyboardAndEscape` and `InsideDialog`.
+- [x] Run the Select stories five times in a row.
 
 ## Validation
 
@@ -42,9 +42,9 @@ Make the `Select` stories that reopen the listbox pass or fail for the same reas
 
 ## Acceptance criteria
 
-- [ ] After a story reopens the Select, it presses Escape only when the trigger has `aria-expanded="true"`.
-- [ ] The Select stories pass five times in a row.
-- [ ] No file under `src/components/` changes.
+- [x] After a story reopens the Select, it presses Escape only when the trigger has `aria-expanded="true"`.
+- [x] The Select stories pass five times in a row.
+- [x] No file under `src/components/` changes.
 
 ## Out of scope
 
@@ -53,4 +53,8 @@ Make the `Select` stories that reopen the listbox pass or fail for the same reas
 
 ## Result
 
-Not started.
+Done on 2026-12-26: [design system PR #55](https://github.com/fradelli/design-system/pull/55), merged into `main` as `3b0d860`; planning in playbook PR #180 (`56fb81f`).
+
+- `KeyboardAndEscape` and `InsideDialog` wait for `aria-expanded="true"` on the trigger after they reopen the Select. Only `src/stories/components/select/select.stories.tsx` changed.
+- The Select stories passed five times in a row and all 127 Storybook tests passed locally. `npm run ci` passed in GitHub CI at `a0f4daa`.
+- No release: stories are not in the package.

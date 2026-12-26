@@ -32,7 +32,7 @@ Let people create or access a Kaizen account with a Google identity or magic lin
 
 - [ ] Use a supported OIDC library for server-side authorization-code flow with PKCE, state and nonce. Verify issuer, audience, signature, expiry and verified email. Use `sub` as Google identity.
 - [ ] For a new address where Google does not establish current mailbox control, require Kaizen's own email proof. For a matching existing account, require the approved linking proof before attaching a new Google subject.
-- [ ] Acknowledge every well-formed magic-link request uniformly. Queue delivery before checking account eligibility. Bind the link to a purpose and trusted Kaizen origin. Store a digest, expire and replace pending links, and consume each link once through POST.
+- [x] Acknowledge every well-formed magic-link request uniformly. Queue delivery before checking account eligibility. Bind the link to a purpose and trusted Kaizen origin. Store a digest, expire and replace pending links, and consume each link once through POST.
 - [ ] Make account creation and identity linking idempotent under concurrent requests. Route both methods through KZ-E15-T03 and share registration limits by address, normalized email, and global volume across all methods.
 - [ ] Check the signup switch when issuing signup challenges and again when creating an account. Keep permitted sign-in for existing accounts available when signup is disabled.
 - [ ] Provision the first owner with the approved operator flow, binding the expected Google subject after successful provider verification. Record sanitized evidence and hand the stable account ID to workspace binding in KZ-E17-T04.
@@ -47,8 +47,8 @@ Let people create or access a Kaizen account with a Google identity or magic lin
 
 - [ ] With signup enabled, Google and magic link can each create an account after verification. The same person reaches the same account through both methods after the required linking proof.
 - [ ] Without verified mailbox ownership, an enrollment creates no account. With signup disabled, new account creation is refused and permitted existing sessions remain usable.
-- [ ] A magic link opened by a `GET` request is not consumed.
-- [ ] A repeated or concurrent consume produces at most one session.
+- [x] A magic link opened by a `GET` request is not consumed.
+- [x] A repeated or concurrent consume produces at most one session.
 - [ ] Request responses and throttling reveal no account existence, and logs contain no email addresses, provider tokens, or challenges.
 
 ## Out of scope
@@ -58,4 +58,10 @@ Let people create or access a Kaizen account with a Google identity or magic lin
 
 ## Result
 
-Not started.
+In progress. The first of two pull requests is merged: `fradelli/dotnet-kaizen-api` PR #3, `dc5f1ea`.
+
+- Delivered the magic link, email by SMTP, the shared limits, and the signup switch. The contract is in its `docs/authentication.md`.
+- The seven CI jobs passed on the merged head `d123ace`. Locally, 29 unit and 84 integration tests passed, and the real flow worked with the local inbox.
+- Requests wait in memory, so a crash loses them. A failed delivery is not repeated.
+- Not tested: a real email provider, and the rejection of a token of another purpose, because only one purpose exists. No independent review ran.
+- Remaining: Google, identity linking, and the first owner.

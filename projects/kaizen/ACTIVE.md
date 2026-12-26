@@ -12,8 +12,16 @@
 - **Main input:** `fradelli/nextjs-kaizen-app: docs/product/telas/guia-de-estilo.md`
 - **Next action:** after KZ-E06-T29 and KZ-E11-T04 merge, promote the deep-imported training components and share the session section; then reconcile the schedule CSS Modules with the Card recipe.
 
+- **Task:** [KZ-E15-T04](epics/E15-accounts-and-csharp-api/T04-implement-sign-in-methods.md) — Implement magic link and Google sign-in
+- **Status:** IN_PROGRESS
+- **Branch:** none yet for the second pull request
+- **Main input:** `fradelli/nextjs-kaizen-app: docs/decisions/CSHARP-API-AND-AUTHENTICATION.md`, section "Accounts and sign-in methods"
+- **Next action:** add Google and the first owner in a second pull request, whose real check needs the local Google OAuth client from the owner.
+
 ## Resumption and parallel work
 
+- 2026-12-26: the magic link part of KZ-E15-T04 is merged (dotnet-kaizen-api PR #3, `dc5f1ea`). The task stays open.
+- 2026-12-26: the owner started KZ-E15-T04 from the magic link, before the local Google OAuth client exists.
 - 2026-12-26: KZ-E15-T03 done (dotnet-kaizen-api PR #2, `82692c5`). KZ-E15-T04 still needs the local Google OAuth client from the owner.
 - 2026-12-26: the owner started KZ-E15-T03 from `develop` (`42e2ee1`).
 - 2026-12-26: KZ-E15-T02 done (dotnet-kaizen-api PR #1, `42e2ee1`). KZ-E15-T03 has no open dependency and stays PLANNED until the owner promotes it.
