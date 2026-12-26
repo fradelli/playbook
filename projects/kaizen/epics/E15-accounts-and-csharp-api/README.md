@@ -20,6 +20,7 @@ The Kaizen C# API owns accounts and sessions from the first sign-in release, and
 - 2026-12-25, owner: sign-in runs in the C# API from the first release, and Next.js connects to it. KZ-E17 retains the web integration, workspace access and offline work.
 - 2026-12-25, owner: people sign in with Google, a magic link, or email and password. Signup is open after email verification, and only after the owner authorizes its activation.
 - 2026-12-25, owner: use the Suna C# API stack and four-layer modular monolith as the baseline. KZ-E15-T01 records Kaizen's implementation details.
+- 2026-12-26, owner: the session is one opaque token in a cookie, checked by the API on each request, instead of the Suna access and refresh tokens. The API uses the Next.js PostgreSQL database with its own schema and role. The owner approved the remaining proposals of KZ-E15-T01 on the same day.
 - 2026-12-25, owner: initial authentication is `P1`. Preview, production, and the privacy and activation gates for public signup are `P2`. The later module migration in KZ-E16 stays `P3`.
 
 ## Scope
@@ -47,7 +48,7 @@ Use the Fradelli delivery catalog. [Bootstrap a C# API](../../../../docs/agents/
 | --- | --- | --- |
 | [KZ-E15-T01](T01-define-csharp-api-architecture.md) | — | The C# API architecture and the sign-in design are approved |
 | [KZ-E15-T02](T02-create-csharp-api-repository.md) | KZ-E15-T01, Owner creates the API repository | The API builds, tests, and runs locally |
-| [KZ-E15-T03](T03-implement-accounts-and-sessions.md) | KZ-E15-T02 | The API creates, renews, and revokes sessions |
+| [KZ-E15-T03](T03-implement-accounts-and-sessions.md) | KZ-E15-T02 | The API creates, checks, extends, and revokes sessions |
 | [KZ-E15-T04](T04-implement-sign-in-methods.md) | KZ-E15-T03, Owner creates the local Google OAuth client | Verified people sign up and sign in with Google or a magic link |
 | [KZ-E15-T05](T05-link-workspaces-to-accounts.md) | KZ-E15-T01 | Each account resolves its own workspace |
 | [KZ-E15-T06](T06-add-sign-in-to-web-app.md) | KZ-E15-T04 | People sign in and out of the Kaizen web app |
@@ -65,6 +66,6 @@ Status lives only in the project `README.md`.
 ## Closing criteria
 
 - [ ] Every task that is not `CANCELLED` is `DONE`.
-- [ ] The C# API creates, renews, and revokes Kaizen sessions.
+- [ ] The C# API creates, checks, extends, and revokes Kaizen sessions.
 - [ ] All three methods use the same C# session contract and preserve the verified owner's current workspace.
 - [ ] Public signup opens only after preview and privacy checks pass and the owner authorizes activation.

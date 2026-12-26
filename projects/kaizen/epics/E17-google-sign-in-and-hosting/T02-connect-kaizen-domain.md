@@ -43,6 +43,7 @@ Make `appkaizen.com.br` resolve, with TLS, to the VPS for production and the sta
 - [ ] Point the domain's name servers at the registrar to Cloudflare.
 - [ ] Create the DNS records in Cloudflare for production and the stable preview.
 - [ ] Configure the HTTPS proxy of the VPS for both addresses, with automatic certificates.
+- [ ] Make the proxy overwrite the `X-Forwarded-*` headers. If Cloudflare proxies the traffic, trust only its address ranges, so that the sign-in limits see the address of each person.
 - [ ] Redirect the alternative host names to the canonical address.
 - [ ] Record the DNS records, the renewal date, and the move procedure.
 

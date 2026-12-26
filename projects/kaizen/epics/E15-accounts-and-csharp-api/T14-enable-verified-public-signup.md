@@ -25,9 +25,9 @@ Enable open signup through all three methods after preview and production gates 
 
 ## Subtasks
 
-- [ ] Use the owner-authorized protected preview procedure to qualify Google, magic link, and email/password registration with synthetic accounts. Link the methods under one verified account, check recovery and refresh, and prove that another account receives an empty workspace.
+- [ ] Use the owner-authorized protected preview procedure to qualify Google, magic link, and email/password registration with synthetic accounts. Link the methods under one verified account, check recovery and session expiry, and prove that another account receives an empty workspace.
 - [ ] Prove that the global signup switch stops new accounts while existing accounts can sign in. Rehearse disabling the password method with Google and magic link still available.
-- [ ] Check sender DNS, redirect origins, browser refresh and sign-out, privacy evidence, export and deletion, and cache and queue isolation for a shared device.
+- [ ] Check sender DNS, redirect origins, page reload and sign-out, privacy evidence, export and deletion, and cache and queue isolation for a shared device.
 - [ ] Verify alerts for signup volume, throttling, failed sign-in and email delivery. Use aggregated counts without account identifiers.
 - [ ] Verify that the approved API and web releases with export, deletion, and the privacy notice are deployed while signup is closed. Record the versions, owner authorization, and activation window, then run the synthetic smoke and record the result.
 

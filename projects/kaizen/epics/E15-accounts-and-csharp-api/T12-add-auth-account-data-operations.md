@@ -37,7 +37,7 @@ The C# API supports authorized account data export and deletion for its Auth sch
 ## Acceptance criteria
 
 - [ ] Auth data can be exported for the verified account through the approved interface, with credentials and challenge secrets excluded.
-- [ ] Disabling a verified account blocks sign-in and renewal, and finalization removes the Auth data designated for deletion.
+- [ ] Disabling a verified account blocks sign-in and ends its open sessions, and finalization removes the Auth data designated for deletion.
 - [ ] API integration tests prove that a pending or mismatched handoff leaves deletion incomplete and that retry after matching confirmation converges on the same result.
 
 ## Result

@@ -40,7 +40,7 @@ Prove in preview that only a signed-in account reaches its own workspace data.
 
 ## Validation
 
-- Run the read and mutation smoke test against the preview URL without a session and with two accounts, and inspect the persisted workspaces. Record real Google and SMTP, renewal after reload, and the boundaries between the two workspaces.
+- Run the read and mutation smoke test against the preview URL without a session and with two accounts, and inspect the persisted workspaces. Record real Google and SMTP, the session after a reload, and the boundaries between the two workspaces.
 
 ## Acceptance criteria
 
@@ -48,7 +48,7 @@ Prove in preview that only a signed-in account reaches its own workspace data.
 - [ ] A request without a session reads and changes no workspace data.
 - [ ] Responses from the preview URL carry private-cache, noindex, and security headers.
 - [ ] No response, log, or error from the preview exposes credentials, `DO_NOT_PUBLISH` sources, or data from other environments.
-- [ ] After sign-out, the previous refresh cookie creates no session.
+- [ ] After sign-out, the previous session cookie opens no session.
 
 ## Result
 

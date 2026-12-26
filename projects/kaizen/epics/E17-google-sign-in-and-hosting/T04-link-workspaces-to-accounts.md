@@ -30,7 +30,8 @@ Resolve the workspace of an account on the server, give each new account an empt
 ## Subtasks
 
 - [ ] Add the link between workspace and the stable C# account ID, with uniqueness constraints. Keep membership and workspace writes in Next.js during this phase.
-- [ ] Bind the existing workspace to the verified owner explicitly. Use the approved trusted owner identity, preserve record and workspace IDs, and keep this operation idempotent.
+- [ ] Before the cutover, confirm with a read-only query that the target database has no account table outside `auth` and exactly one workspace. Stop if it does not.
+- [ ] Bind the existing workspace to the verified owner explicitly, before the web app provisions workspaces, so that the owner never receives an empty one. Use the approved trusted owner identity, preserve record and workspace IDs, and keep this operation idempotent.
 - [ ] Provision an empty workspace for each other verified account once. Make the first protected request retry safely if account creation succeeded and workspace creation failed.
 - [ ] Add the resolver without changing the callers yet.
 - [ ] Test the migration on a copy of the current data.
