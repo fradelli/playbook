@@ -27,7 +27,7 @@ The Suna frontend installs, runs, tests, and deploys with pnpm, as Kaizen does.
 ## Deliverables
 
 - `pnpm-lock.yaml` and `pnpm-workspace.yaml`, with the overrides that Suna itself needs and the reason for each one.
-- `package.json` with `packageManager` set to the pnpm version of Kaizen, and `.npmrc` with `engine-strict`, `save-exact`, and `strict-peer-dependencies`.
+- `package.json` with `packageManager` set to the pnpm version of Kaizen, and `pnpm-workspace.yaml` with `engineStrict`, `saveExact`, and `strictPeerDependencies`, because pnpm 11 ignores these rules in `.npmrc`.
 - Workflows, scripts, documents, and the repository map that call pnpm.
 
 ## Subtasks
