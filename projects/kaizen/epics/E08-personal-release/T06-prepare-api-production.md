@@ -27,7 +27,7 @@ Prepare the production environment of the C# API without releasing the MVP.
 ## Subtasks
 
 - [ ] Provision or verify the production PostgreSQL before applying Auth migrations. If shared, hand the database coordinates to KZ-E08-T03 for Prisma setup. If separate, record which Prisma database the web task provisions.
-- [ ] Create the production Auth roles and signing keys. Configure Google and email through the production secret store and record the provider settings without secret values.
+- [ ] Create the production Auth roles, the rate-limit secret, and the persistent keys that protect the Google sign-in state. Configure Google and email through the production secret store and record the provider settings without secret values.
 - [ ] Restrict the accepted origin to the Kaizen production address.
 - [ ] Keep public signup off. Verify the operator procedure for provisioning the verified owner and record the method flags for KZ-E08-T03 to check with the deployed web app.
 - [ ] Apply only Auth migrations before the deploy and verify the Auth roles cannot write outside their schema.
@@ -42,7 +42,7 @@ Prepare the production environment of the C# API without releasing the MVP.
 
 ## Acceptance criteria
 
-- [ ] Production uses a database role, signing keys, and credentials that no other environment uses.
+- [ ] Production uses database roles, keys, and credentials that no other environment uses.
 - [ ] The deploy refuses a commit without preview evidence.
 - [ ] The checklist records a restored backup and a rollback.
 - [ ] The production API is ready before the web app points to it, with separate credentials and a closed public-signup gate.

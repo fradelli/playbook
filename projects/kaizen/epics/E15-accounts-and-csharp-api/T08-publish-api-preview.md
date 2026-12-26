@@ -24,7 +24,7 @@ Publish the C# API at a stable preview address with repeatable deploy and rollba
 ## Deliverables
 
 - A container image and a deploy workflow for the approved hosting.
-- Isolated preview PostgreSQL infrastructure, an Auth schema and role, and Google, email and signing credentials in the host secret store.
+- Isolated preview PostgreSQL infrastructure, an Auth schema and role, and Google, email and rate-limit secrets in the host secret store. The keys that protect the Google sign-in state persist across restarts.
 - `docs/operations/auth-deploy.md` as the source for provider origins, Google redirect URIs, credential owners, sender DNS, flags, deployment, telemetry, and rollback. KZ-E08-T06 adds production values other than secrets.
 
 ## Subtasks
@@ -42,7 +42,7 @@ Publish the C# API at a stable preview address with repeatable deploy and rollba
 ## Validation
 
 - The health endpoints answer at the preview address.
-- Direct API checks cover the Google callback, SMTP and challenge consumption, password enrollment and recovery, and session renewal independently of the web preview.
+- Direct API checks cover the Google callback, SMTP and challenge consumption, password enrollment and recovery, and session check and revocation independently of the web preview.
 - Inspect role grants and confirm the API roles cannot write outside Auth. KZ-E08-T01 repeats the check against actual Prisma tables.
 - `git grep` finds no secret value.
 

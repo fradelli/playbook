@@ -37,7 +37,7 @@ People can verify their mailbox, set a password, and sign in to the same Kaizen 
 
 - Run `dotnet test --solution Kaizen.slnx` against PostgreSQL with local mail capture. Cover signup, existing accounts, refusal cases, retry, expiry, cross-purpose token rejection, and both switches.
 - Race password setup against Google and magic-link signup and against another setup confirmation. Check that a single account and credential persist.
-- Compare the session cookies, expiry, refresh and sign-out behavior across methods. Verify the updated OpenAPI contract and benchmark the approved password settings on the target host.
+- Compare the session cookies, expiry and sign-out behavior across methods. Verify the updated OpenAPI contract and benchmark the approved password settings on the target host.
 
 ## Acceptance criteria
 
