@@ -1,13 +1,17 @@
 # Active task
 
-- **Task:** [SU-E04-T04](epics/E04-csharp-api/T04-implement-google-sign-in.md)
-- **Status:** IN_PROGRESS
-- **Branch:** `claude/SU-E04-T04-sign-in-with-google`
-- **Main input:** `Inputs` of the task, and `docs/authentication.md` of the API
-- **Next action:** Build `POST /auth/google/sign-in` and open the pull request into `develop`.
+- **Task:** No task selected
+- **Status:** —
+- **Main input:** —
+- **Next action:** Start [SU-E01-T01](epics/E01-progressive-web-app/T01-map-offline-areas.md).
 
 ## Resumption and parallel work
 
+- 2026-12-25: SU-E16-T02 done ([Suna PR #102](https://github.com/fradelli/nextjs-suna-app/pull/102), `63fa7da`); SU-E00-T03 has no open dependency.
+- 2026-12-25: SU-E00-T09 done ([Suna PR #101](https://github.com/fradelli/nextjs-suna-app/pull/101), `ebed4f6`); the frontend releases from `develop` to `main`.
+- 2026-12-25: SU-E16-T01 done ([Suna PR #100](https://github.com/fradelli/nextjs-suna-app/pull/100), `b7f0049`). SU-E00-T09 is planned with P1 (playbook PR #169, `d8a4d2f`) and started on Claude.
+- 2026-12-25: SU-E04-T05 done ([API PR #5](https://github.com/fradelli/dotnet-suna-api/pull/5), `1f1df9e`); SU-E16-T01 started on Claude.
+- 2026-12-25: SU-E04-T04 done ([API PR #4](https://github.com/fradelli/dotnet-suna-api/pull/4), `1815cf6`); SU-E04-T05 started on Claude.
 - 2026-12-25: SU-E04-T03 done ([API PR #3](https://github.com/fradelli/dotnet-suna-api/pull/3), `3003a63`); SU-E04-T04 started on Claude.
 - 2026-12-25: SU-E04-T02 done ([API PR #2](https://github.com/fradelli/dotnet-suna-api/pull/2), `ea2e691`); SU-E04-T03 started on Claude.
 - 2026-12-24: SU-E04-T01 done ([API PR #1](https://github.com/fradelli/dotnet-suna-api/pull/1), `fabf31e`); SU-E04-T02 started on Claude. SU-E16 is planned (playbook PR #155, `964a6ae`).

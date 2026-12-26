@@ -41,13 +41,13 @@ Classify every table and data source as owned by a workspace, shared by every ac
 
 ## Subtasks
 
-- [ ] List every Prisma model and every `data/` source with its current owner.
-- [ ] Check that every child table of a workspace table reaches it through a composite key with `workspace_id`.
-- [ ] Plan the removal of the imported plans, `ImportBatch`, `PlanActivation`, and the imports from `data/`.
-- [ ] Plan where the owner's current training and nutrition plans and their history move, so that no workout or meal record is lost.
-- [ ] Define what a new account sees on its first sign-in: schedule, workouts, plans, nutrition, and catalog.
-- [ ] List the queries, imports, and checks that assume a single workspace.
-- [ ] Plan the migrations and the order, and add the roadmap tasks.
+- [x] List every Prisma model and every `data/` source with its current owner.
+- [x] Check that every child table of a workspace table reaches it through a composite key with `workspace_id`.
+- [x] Plan the removal of the imported plans, `ImportBatch`, `PlanActivation`, and the imports from `data/`.
+- [x] Plan where the owner's current training and nutrition plans and their history move, so that no workout or meal record is lost.
+- [x] Define what a new account sees on its first sign-in: schedule, workouts, plans, nutrition, and catalog.
+- [x] List the queries, imports, and checks that assume a single workspace.
+- [x] Plan the migrations and the order, and add the roadmap tasks.
 
 ## Validation
 
@@ -57,11 +57,11 @@ Classify every table and data source as owned by a workspace, shared by every ac
 
 ## Acceptance criteria
 
-- [ ] Every Prisma model and every `data/` source has one row with its owner and the change needed.
-- [ ] The map states what a new account starts with in the schedule, workouts, plans, nutrition, and catalog.
-- [ ] Every table without `workspace_id` is marked as shared on purpose, removed with the repository import, or has a planned change.
-- [ ] Every planned change has a roadmap task.
-- [ ] The owner's approval is recorded with its date.
+- [x] Every Prisma model and every `data/` source has one row with its owner and the change needed.
+- [x] The map states what a new account starts with in the schedule, workouts, plans, nutrition, and catalog.
+- [x] Every table without `workspace_id` is marked as shared on purpose, removed with the repository import, or has a planned change.
+- [x] Every planned change has a roadmap task.
+- [x] The owner's approval is recorded with its date.
 
 ## Out of scope
 
@@ -70,4 +70,9 @@ Classify every table and data source as owned by a workspace, shared by every ac
 
 ## Result
 
-Not started.
+Done on 2026-12-25.
+
+- Delivery: [Kaizen PR #148](https://github.com/fradelli/nextjs-kaizen-app/pull/148), merged as `6d60d8e`, publishes `docs/plans/accounts/ACCOUNT-DATA-MAP.md`. All seven CI jobs passed on its head `a9306a6`.
+- Validation on `6d60d8e`: all 49 Prisma models and all 18 files under `data/` have a row, and every file under `src/` and `scripts/` that matches the workspace search is listed in the map.
+- Tasks for the planned changes: KZ-E17-T08, KZ-E17-T09, and KZ-E07-T06 are done. KZ-E17-T04, KZ-E17-T05, and KZ-E06-T34 were already planned. [Playbook PR #172](https://github.com/fradelli/playbook/pull/172) (`aae8f5b`) added KZ-E06-T35, KZ-E07-T07, KZ-E07-T08, KZ-E12-T25, and KZ-E12-T26.
+- Owner approval: 2026-12-21, recorded in the map. Five tables created later follow the approved rule. The map lists the decisions that are still open; they belong to the planned tasks.

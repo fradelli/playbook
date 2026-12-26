@@ -28,13 +28,13 @@ Create, check, extend, and revoke account sessions in the C# API.
 
 ## Subtasks
 
-- [ ] Create the tables and migration. Use stable account IDs and unique normalized verified email and provider subject bindings. Keep account data independent of workspace tables.
-- [ ] Create a random opaque token at each sign-in, and store only its SHA-256 hash.
-- [ ] Apply the 30-day idle and 90-day total limits. Extend the idle limit when the session is checked, writing at most once every 24 hours.
-- [ ] Recheck account and session state inside the write transaction. Reject blocked accounts and ensure concurrent revocation wins over a stale login or idle extension.
-- [ ] Apply the approved cookie and request-origin contract. Provide the session check that the Next.js reader calls, `GET /auth/me`.
-- [ ] Add the endpoints, their limits, and their OpenAPI.
-- [ ] Adapt the Suna tests to Kaizen's lifetimes and prove the revoked-session result through the same contract the web app consumes.
+- [x] Create the tables and migration. Use stable account IDs and unique normalized verified email and provider subject bindings. Keep account data independent of workspace tables.
+- [x] Create a random opaque token at each sign-in, and store only its SHA-256 hash.
+- [x] Apply the 30-day idle and 90-day total limits. Extend the idle limit when the session is checked, writing at most once every 24 hours.
+- [x] Recheck account and session state inside the write transaction. Reject blocked accounts and ensure concurrent revocation wins over a stale login or idle extension.
+- [x] Apply the approved cookie and request-origin contract. Provide the session check that the Next.js reader calls, `GET /auth/me`.
+- [x] Add the endpoints, their limits, and their OpenAPI.
+- [x] Adapt the Suna tests to Kaizen's lifetimes and prove the revoked-session result through the same contract the web app consumes.
 
 ## Validation
 
@@ -44,11 +44,11 @@ Create, check, extend, and revoke account sessions in the C# API.
 
 ## Acceptance criteria
 
-- [ ] A session ends after 30 days without use, and 90 days after sign-in even with use.
-- [ ] Two simultaneous checks of one session both succeed, and write the idle extension at most once in 24 hours.
-- [ ] A revoked session stays revoked when a check races with the revocation.
-- [ ] Pages and actions can verify a session through the API, and stale credentials fail after revocation.
-- [ ] The database stores no raw session token.
+- [x] A session ends after 30 days without use, and 90 days after sign-in even with use.
+- [x] Two simultaneous checks of one session both succeed, and write the idle extension at most once in 24 hours.
+- [x] A revoked session stays revoked when a check races with the revocation.
+- [x] Pages and actions can verify a session through the API, and stale credentials fail after revocation.
+- [x] The database stores no raw session token.
 
 ## Out of scope
 
@@ -56,4 +56,9 @@ Create, check, extend, and revoke account sessions in the C# API.
 
 ## Result
 
-Not started.
+- Delivered accounts, provider identities, sessions, `GET /auth/me`, `POST /auth/sign-out`, and `POST /auth/sign-out-all` in `fradelli/dotnet-kaizen-api` (PR #2, `82692c5`). The contract is in its `docs/authentication.md`.
+- The seven CI jobs passed on the merged head `4d0efc1`. Locally, 29 unit and 52 integration tests passed, and three defects planted in the race handling made the matching tests fail.
+- The three operations have no request limit, because the approved decision lists none for them. The limits of the sign-in methods arrive with KZ-E15-T04.
+- The idle limit counts from the last extension, so a session can end up to 24 hours before 30 days without use.
+- Open: ended sessions stay in the table, and this task removes none.
+- No sign-in method exists yet, so nobody can open a session. No independent review ran.

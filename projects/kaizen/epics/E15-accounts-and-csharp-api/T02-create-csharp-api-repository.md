@@ -36,13 +36,13 @@ Deliver an API that builds, tests, and runs locally with the approved layers and
 
 ## Subtasks
 
-- [ ] Confirm the owner-created destination and inventory its files. Use `bootstrap-csharp-api` and check local ports so Kaizen and Suna can run independently.
-- [ ] Create the solution and the layers. Add an architecture test that enforces their references.
-- [ ] Validate the configuration at startup.
-- [ ] Add logs, errors, and health endpoints.
-- [ ] Add the database and first migration. Give the API a role limited to its schema and run migrations through a command outside API startup.
-- [ ] Generate the OpenAPI file.
-- [ ] Add CI with format, build, unit tests, integration tests, migration check, OpenAPI check, dependency audit, and task ID check.
+- [x] Confirm the owner-created destination and inventory its files. Use `bootstrap-csharp-api` and check local ports so Kaizen and Suna can run independently.
+- [x] Create the solution and the layers. Add an architecture test that enforces their references.
+- [x] Validate the configuration at startup.
+- [x] Add logs, errors, and health endpoints.
+- [x] Add the database and first migration. Give the API a role limited to its schema and run migrations through a command outside API startup.
+- [x] Generate the OpenAPI file.
+- [x] Add CI with format, build, unit tests, integration tests, migration check, OpenAPI check, dependency audit, and task ID check.
 
 ## Validation
 
@@ -52,11 +52,11 @@ Deliver an API that builds, tests, and runs locally with the approved layers and
 
 ## Acceptance criteria
 
-- [ ] CI passes on a pull request with a `KZ-` task ID and fails without one.
-- [ ] The live health endpoint answers `200`, and the ready endpoint answers `503` without the database.
-- [ ] CI fails when the OpenAPI file differs from the code.
-- [ ] The bootstrap migration applies with the API role and that role cannot change a Prisma-owned table.
-- [ ] No secret value is versioned.
+- [x] CI passes on a pull request with a `KZ-` task ID and fails without one.
+- [x] The live health endpoint answers `200`, and the ready endpoint answers `503` without the database.
+- [x] CI fails when the OpenAPI file differs from the code.
+- [x] The bootstrap migration applies with the API role and that role cannot change a Prisma-owned table.
+- [x] No secret value is versioned.
 
 ## Out of scope
 
@@ -64,4 +64,9 @@ Deliver an API that builds, tests, and runs locally with the approved layers and
 
 ## Result
 
-Not started.
+- Delivered the foundation in `fradelli/dotnet-kaizen-api` (PR #1, `42e2ee1`), from the Suna foundation at `ea2e691`. The repository has `develop` (default) and `main`; `main` has only the starting commit.
+- The seven CI jobs passed on the merged head `97e37ae`. Locally, 14 unit and 26 integration tests passed, and a live run answered 503 on the ready endpoint with PostgreSQL stopped.
+- Two CI refusals were checked locally and not on GitHub: a pull request without a task ID, and an OpenAPI file that differs from the code.
+- `database/setup-roles.sql` creates the migration and runtime roles. It was tested only with a superuser, so the hosting task must check it on the target database.
+- Open: one local integration run failed 1 of 26 tests and its output was not kept. The 13 local runs after it and the CI run passed; the cause is unknown.
+- No independent review ran.

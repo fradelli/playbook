@@ -32,10 +32,10 @@ The Suna frontend installs, runs, tests, and deploys with pnpm, as Kaizen does.
 
 ## Subtasks
 
-- [ ] Import the lockfile with `pnpm import` and compare the resolved versions.
-- [ ] Rebuild the overrides from `pnpm audit`, without copying the list of Kaizen.
-- [ ] Declare each package that the code imports without listing it.
-- [ ] Change the workflows, the scripts, and the documents.
+- [x] Import the lockfile with `pnpm import` and compare the resolved versions.
+- [x] Rebuild the overrides from `pnpm audit`, without copying the list of Kaizen.
+- [x] Declare each package that the code imports without listing it.
+- [x] Change the workflows, the scripts, and the documents.
 
 ## Validation
 
@@ -45,9 +45,9 @@ The Suna frontend installs, runs, tests, and deploys with pnpm, as Kaizen does.
 
 ## Acceptance criteria
 
-- [ ] The repository has `pnpm-lock.yaml` and no `package-lock.json`.
-- [ ] No workflow or script runs `npm ci`, `npm install`, or `npm run`.
-- [ ] The direct dependencies keep the versions of SU-E16-T01.
+- [x] The repository has `pnpm-lock.yaml` and no `package-lock.json`.
+- [x] No workflow or script runs `npm ci`, `npm install`, or `npm run`.
+- [x] The direct dependencies keep the versions of SU-E16-T01.
 
 ## Rollback
 
@@ -55,4 +55,10 @@ The Suna frontend installs, runs, tests, and deploys with pnpm, as Kaizen does.
 
 ## Result
 
-Not started.
+Done on 2026-12-25 with [Suna PR #102](https://github.com/fradelli/nextjs-suna-app/pull/102), merged into `develop` as `63fa7da`.
+
+- The frontend uses pnpm 11.25.0. The audit reports no vulnerability, so Suna needs no override.
+- `pnpm-workspace.yaml` also sets `minimumReleaseAge` to 24 hours. Without the explicit value, pnpm adds its own exceptions during a common install.
+- The owner accepted `@tanstack/react-query` 5.108.9 instead of 5.108.10, which was less than 24 hours old. The other direct dependencies keep their versions, and `postcss` is now declared.
+- The six CI checks, 275 unit tests, and 32 local end-to-end tests passed. An independent review found no code defect, and its two minor findings were corrected before the merge.
+- The preview was deployed with pnpm, and its home, sign-in, and discovery pages open. Production did not change.

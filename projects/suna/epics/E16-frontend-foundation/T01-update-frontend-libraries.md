@@ -40,10 +40,10 @@ Every library of the Suna frontend is at its newest stable version that the rest
 
 ## Subtasks
 
-- [ ] Read the changelog of each major update: `@hookform/resolvers`, `vitest`, `@testing-library/jest-dom`, `jsdom`, and `globals`.
-- [ ] Update Next.js, React, and their types, then the remaining runtime libraries.
-- [ ] Update the test and lint tools, with `@next/eslint-plugin-next` at the version of Next.js.
-- [ ] Remove each override and patch that the audit no longer needs.
+- [x] Read the changelog of each major update: `@hookform/resolvers`, `vitest`, `@testing-library/jest-dom`, `jsdom`, and `globals`.
+- [x] Update Next.js, React, and their types, then the remaining runtime libraries.
+- [x] Update the test and lint tools, with `@next/eslint-plugin-next` at the version of Next.js.
+- [x] Remove each override and patch that the audit no longer needs.
 
 ## Validation
 
@@ -53,10 +53,10 @@ Every library of the Suna frontend is at its newest stable version that the rest
 
 ## Acceptance criteria
 
-- [ ] `next` and `@next/eslint-plugin-next` have the same version.
-- [ ] Every dependency in `package.json` has an exact version.
-- [ ] `npm outdated` lists only the versions that the tech decisions document explains.
-- [ ] The dependency audit in CI passes.
+- [x] `next` and `@next/eslint-plugin-next` have the same version.
+- [x] Every dependency in `package.json` has an exact version.
+- [x] `npm outdated` lists only the versions that the tech decisions document explains.
+- [x] The dependency audit in CI passes.
 
 ## Out of scope
 
@@ -65,4 +65,12 @@ Every library of the Suna frontend is at its newest stable version that the rest
 
 ## Result
 
-Not started.
+Done on 2026-12-25 with [Suna PR #100](https://github.com/fradelli/nextjs-suna-app/pull/100), merged into `developer` as `b7f0049`.
+
+- The six CI checks passed, and an independent review of the final commit found nothing open.
+- The audit passes without any override, so all overrides, the `minimatch` patch, and `@eslint/compat` are gone.
+- Next.js and its lint plugin are at 16.5.3, and React is at 19.3.1. `@fontsource/roboto` stays at 5, because version 6 has no `.woff` file.
+- `experimental.agentUpgrade` is off in `next.config.ts`. Next.js 16.5 enables it by default and adds upgrade instructions for agents to `AGENTS.md`.
+- Home and sign-in are pixel-identical to the previous versions at 1280, 390, and 320 px. The player shell opened with a mocked session, without a real API.
+- A focus race in the onboarding prototype test failed two of three CI runs. The test now waits for the first focus of the page.
+- Open: on the local development server, 31 of 32 end-to-end tests pass. `app-shell.spec.ts:3` times out in the full run, as it did before this task. It passes alone and against the production build. CI does not run these tests.

@@ -29,7 +29,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E12 | READY | [Technical code health](epics/E12-code-health/README.md) | Code aligned with the architecture after the technical audit |
 | KZ-E13 | DONE | [Installable web app](epics/E13-installable-web-app/README.md) | Transparent browser icon and a mobile hint to add Kaizen to the home screen |
 | KZ-E14 | IN_PROGRESS | [Progressive web app](epics/E14-progressive-web-app/README.md) | Installed Kaizen works offline as its offline map allows and sends workout reminders |
-| KZ-E15 | READY | [Accounts and C# API](epics/E15-accounts-and-csharp-api/README.md) | The C# API owns the first authentication release and verified signup |
+| KZ-E15 | IN_PROGRESS | [Accounts and C# API](epics/E15-accounts-and-csharp-api/README.md) | The C# API owns the first authentication release and verified signup |
 | KZ-E16 | PLANNED | [Backend migration to C#](epics/E16-backend-migration/README.md) | Every area reads and writes through the C# API |
 | KZ-E17 | IN_PROGRESS | [Web sign-in and hosting](epics/E17-google-sign-in-and-hosting/README.md) | The web app consumes C# sessions and limits access to the person's workspace |
 
@@ -218,7 +218,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E12-T28 | PLANNED | P2 | [Make each loading screen look like its page](epics/E12-code-health/T28-match-loading-screens-to-pages.md) | DS-E02-T21 |
 | KZ-E12-T29 | DONE | — | [Share the confirmation dialog, action messages, and route error](epics/E12-code-health/T29-share-dialogs-messages-and-route-errors.md) | — |
 | KZ-E12-T30 | DONE | — | [Share the plan list between training and nutrition](epics/E12-code-health/T30-share-the-plan-list.md) | KZ-E12-T29 |
-| KZ-E12-T31 | READY | P1 | [Rename plans to programs in the interface](epics/E12-code-health/T31-rename-plans-to-programs.md) | KZ-E12-T30 |
+| KZ-E12-T31 | DONE | — | [Rename plans to programs in the interface](epics/E12-code-health/T31-rename-plans-to-programs.md) | KZ-E12-T30 |
 | KZ-E13-T01 | DONE | — | [Remove the background from the Kaizen browser icon](epics/E13-installable-web-app/T01-remove-icon-background.md) | Owner sends the Kaizen icon files with a transparent background |
 | KZ-E13-T02 | DONE | — | [Show an install hint on mobile](epics/E13-installable-web-app/T02-show-install-hint-on-mobile.md) | KZ-E13-T01 |
 | KZ-E14-T01 | DONE | — | [Map every Kaizen area for offline use](epics/E14-progressive-web-app/T01-map-offline-areas.md) | — |
@@ -232,9 +232,9 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E14-T09 | PLANNED | P3 | [Finish workouts offline](epics/E14-progressive-web-app/T09-finish-workouts-offline.md) | KZ-E14-T03, KZ-E14-T07, KZ-E14-T08 |
 | KZ-E14-T10 | PLANNED | P3 | [Create and check tasks offline](epics/E14-progressive-web-app/T10-create-and-check-tasks-offline.md) | KZ-E14-T03, KZ-E14-T06, KZ-E14-T08 |
 | KZ-E14-T11 | PLANNED | P3 | [Disable online-only writes without a connection](epics/E14-progressive-web-app/T11-disable-online-only-writes.md) | KZ-E14-T03, KZ-E14-T06, KZ-E14-T07 |
-| KZ-E15-T01 | READY | P1 | [Define the C# API architecture](epics/E15-accounts-and-csharp-api/T01-define-csharp-api-architecture.md) | — |
-| KZ-E15-T02 | PLANNED | P1 | [Create the C# API repository](epics/E15-accounts-and-csharp-api/T02-create-csharp-api-repository.md) | KZ-E15-T01, Owner creates the API repository |
-| KZ-E15-T03 | PLANNED | P1 | [Implement accounts and sessions](epics/E15-accounts-and-csharp-api/T03-implement-accounts-and-sessions.md) | KZ-E15-T02 |
+| KZ-E15-T01 | DONE | — | [Define the C# API architecture](epics/E15-accounts-and-csharp-api/T01-define-csharp-api-architecture.md) | — |
+| KZ-E15-T02 | DONE | — | [Create the C# API repository](epics/E15-accounts-and-csharp-api/T02-create-csharp-api-repository.md) | KZ-E15-T01, Owner creates the API repository |
+| KZ-E15-T03 | DONE | — | [Implement accounts and sessions](epics/E15-accounts-and-csharp-api/T03-implement-accounts-and-sessions.md) | KZ-E15-T02 |
 | KZ-E15-T04 | PLANNED | P1 | [Implement magic link and Google sign-in](epics/E15-accounts-and-csharp-api/T04-implement-sign-in-methods.md) | KZ-E15-T03, Owner creates the local Google OAuth client |
 | KZ-E15-T05 | CANCELLED | — | [Link workspaces to accounts](epics/E15-accounts-and-csharp-api/T05-link-workspaces-to-accounts.md) | KZ-E15-T01 |
 | KZ-E15-T06 | CANCELLED | — | [Add sign-in to the web app](epics/E15-accounts-and-csharp-api/T06-add-sign-in-to-web-app.md) | KZ-E15-T04 |
@@ -253,7 +253,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E17-T04 | PLANNED | P1 | [Link workspaces to accounts](epics/E17-google-sign-in-and-hosting/T04-link-workspaces-to-accounts.md) | KZ-E17-T03, KZ-E17-T07 |
 | KZ-E17-T05 | PLANNED | P1 | [Require a session for workspace data](epics/E17-google-sign-in-and-hosting/T05-require-session-for-workspace-data.md) | KZ-E17-T03, KZ-E17-T04 |
 | KZ-E17-T06 | PLANNED | P1 | [Add accounts and sessions to the offline map](epics/E17-google-sign-in-and-hosting/T06-add-accounts-to-offline-map.md) | KZ-E15-T01 |
-| KZ-E17-T07 | IN_PROGRESS | P1 | [Map which data belongs to each account](epics/E17-google-sign-in-and-hosting/T07-map-account-data.md) | — |
+| KZ-E17-T07 | DONE | — | [Map which data belongs to each account](epics/E17-google-sign-in-and-hosting/T07-map-account-data.md) | — |
 | KZ-E17-T08 | DONE | — | [Give training plans and the active plan a workspace](epics/E17-google-sign-in-and-hosting/T08-give-training-plans-a-workspace.md) | KZ-E17-T07 |
 | KZ-E17-T09 | DONE | — | [Give nutrition plans and the active plan a workspace](epics/E17-google-sign-in-and-hosting/T09-give-nutrition-plans-a-workspace.md) | KZ-E17-T07 |
 

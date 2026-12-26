@@ -39,9 +39,9 @@ Kaizen calls a training or nutrition plan "Programa" ("Program" in English) in e
 
 ## Subtasks
 
-- [ ] Rename the texts in both languages.
-- [ ] Move the routes and update the links.
-- [ ] Update the tests, the documents, and the CHANGELOG.
+- [x] Rename the texts in both languages.
+- [x] Move the routes and update the links.
+- [x] Update the tests, the documents, and the CHANGELOG.
 
 ## Validation
 
@@ -52,9 +52,9 @@ Kaizen calls a training or nutrition plan "Programa" ("Program" in English) in e
 
 ## Acceptance criteria
 
-- [ ] No text of the interface uses "plano" or "plan", in Portuguese or in English.
-- [ ] `/programs` and its pages work, and nothing links to `/plans`.
-- [ ] No table, migration, or stored value changes.
+- [x] No text of the interface uses "plano" or "plan", in Portuguese or in English.
+- [x] `/programs` and its pages work, and nothing links to `/plans`.
+- [x] No table, migration, or stored value changes.
 
 ## Out of scope
 
@@ -63,4 +63,9 @@ Kaizen calls a training or nutrition plan "Programa" ("Program" in English) in e
 
 ## Result
 
-Not started.
+Done on 2026-12-26: [Kaizen PR #150](https://github.com/fradelli/nextjs-kaizen-app/pull/150), squash-merged into `developer` as `82d9d80`; all seven CI checks passed on the merged head. Planning in playbook PR #174.
+
+- 1054 unit, 172 integration, and 14 schedule browser tests passed locally.
+- Ten pages in Portuguese show no "plano" and no link to `/plans`, which answers 404.
+- No independent review was done.
+- KZ-E06-T31 still quotes "Criar plano" and `/plans/new`; update it before it starts.

@@ -12,14 +12,16 @@
 - **Main input:** `fradelli/nextjs-kaizen-app: docs/product/telas/guia-de-estilo.md`
 - **Next action:** after KZ-E06-T29 and KZ-E11-T04 merge, promote the deep-imported training components and share the session section; then reconcile the schedule CSS Modules with the Card recipe.
 
-- **Task:** [KZ-E17-T07](epics/E17-google-sign-in-and-hosting/T07-map-account-data.md) — Map which data belongs to each account
-- **Status:** IN_PROGRESS
-- **Branch:** `claude/KZ-E17-T07-map-account-data`
-- **Main input:** `fradelli/nextjs-kaizen-app: docs/plans/accounts/ACCOUNT-DATA-MAP.md` (draft, not pushed)
-- **Next action:** the owner approves or changes the map and decides on the draft tasks kept on the local playbook branch `claude/KZ-E17-T07-plan-account-data-tasks`.
-
 ## Resumption and parallel work
 
+- 2026-12-26: KZ-E15-T03 done (dotnet-kaizen-api PR #2, `82692c5`). KZ-E15-T04 still needs the local Google OAuth client from the owner.
+- 2026-12-26: the owner started KZ-E15-T03 from `develop` (`42e2ee1`).
+- 2026-12-26: KZ-E15-T02 done (dotnet-kaizen-api PR #1, `42e2ee1`). KZ-E15-T03 has no open dependency and stays PLANNED until the owner promotes it.
+- 2026-12-26: the owner started KZ-E15-T02. `fradelli/dotnet-kaizen-api` has `develop` (default) and `main`, with one starting commit.
+- 2026-12-26: KZ-E15-T01 done (Kaizen PR #149, `ecbb632`; tasks aligned in playbook PR #175, `c52731a`). `fradelli/dotnet-kaizen-api` exists and is empty, so KZ-E15-T02 has no open dependency and stays PLANNED until the owner promotes it. KZ-E17-T06 and KZ-E16-T01 have no open dependency either.
+- 2026-12-26: KZ-E12-T31 done (Kaizen PR #150, `82d9d80`; planning in playbook PR #174). The interface says "Programa" and uses `/programs`; KZ-E06-T31 still quotes the old texts and address.
+- 2026-12-26: KZ-E15-T01 started on `claude/KZ-E15-T01-define-csharp-api-architecture` from `origin/developer` (`6d60d8e`); the documentation and whitespace baseline passed.
+- 2026-12-25: KZ-E17-T07 done (Kaizen PR #148, `6d60d8e`; planning in playbook PR #172). KZ-E17-T04 still waits for KZ-E17-T03.
 - 2026-12-25: KZ-E00-T31 done (Kaizen PR #147, `f7ac104`); a `tooling` change runs `pnpm lint` and `pnpm structure:check` before its pull request.
 - 2026-12-25: KZ-E06-T32 done (Kaizen PR #146, `1fb5944`; planning in playbook PR #165). Its migration `20261225010000_hide_deleted_plans` must be applied with `pnpm db:deploy` before this version is used.
 - 2026-12-25: KZ-E12-T22 done (Kaizen PR #145, `cadc63a`; planning in playbook PR #161). `pnpm structure:check` rejects every import between layers that the architecture table does not list; `ui` may import `domain`.

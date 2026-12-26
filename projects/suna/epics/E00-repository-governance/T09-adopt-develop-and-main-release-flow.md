@@ -44,14 +44,14 @@ The Suna frontend uses `develop` for the preview environment and `main` for prod
 
 ## Subtasks
 
-- [ ] Compare the three branches again, and stop if `staging` or `master` has a file change that `developer` lacks.
-- [ ] Record the current rulesets, environment rules, and branch commits in the pull request, for the rollback.
-- [ ] Rename `developer` to `develop` and `master` to `main`, and set `develop` as the default branch.
-- [ ] Point the rulesets and the environment rules to the new names.
-- [ ] Update the workflows, so that `main` accepts promotions from `develop` and hotfix branches, and `develop` accepts `main` after a release.
-- [ ] Update the templates, the documents, and the repository map.
-- [ ] Check that the preview domain in Vercel is not tied to `staging`. Ask the owner to change it if it is.
-- [ ] Check that open pull requests target `develop`, then delete `staging`.
+- [x] Compare the three branches again, and stop if `staging` or `master` has a file change that `developer` lacks.
+- [x] Record the current rulesets, environment rules, and branch commits in the pull request, for the rollback.
+- [x] Rename `developer` to `develop` and `master` to `main`, and set `develop` as the default branch.
+- [x] Point the rulesets and the environment rules to the new names.
+- [x] Update the workflows, so that `main` accepts promotions from `develop` and hotfix branches, and `develop` accepts `main` after a release.
+- [x] Update the templates, the documents, and the repository map.
+- [x] Check that the preview domain in Vercel is not tied to `staging`. Ask the owner to change it if it is.
+- [x] Check that open pull requests target `develop`, then delete `staging`.
 
 ## Validation
 
@@ -63,11 +63,11 @@ The Suna frontend uses `develop` for the preview environment and `main` for prod
 
 ## Acceptance criteria
 
-- [ ] The default branch is `develop`, and `main` holds the commit that `master` had.
-- [ ] `developer`, `staging`, and `master` no longer exist on GitHub.
-- [ ] `develop` and `main` change only through pull requests with the required checks.
-- [ ] CI passes on a pull request to `develop`.
-- [ ] A merge into `develop` deploys the preview.
+- [x] The default branch is `develop`, and `main` holds the commit that `master` had.
+- [x] `developer`, `staging`, and `master` no longer exist on GitHub.
+- [x] `develop` and `main` change only through pull requests with the required checks.
+- [x] CI passes on a pull request to `develop`.
+- [x] A merge into `develop` deploys the preview.
 
 ## Out of scope
 
@@ -86,4 +86,12 @@ The Suna frontend uses `develop` for the preview environment and `main` for prod
 
 ## Result
 
-Not started.
+Done on 2026-12-25 with [Suna PR #101](https://github.com/fradelli/nextjs-suna-app/pull/101), merged into `develop` as `ebed4f6`.
+
+- `developer` became `develop`, the default branch, and `master` became `main` at the same commit, `92d5d69`. `staging`, at `7bfa2e5`, was fully contained in `main` and was deleted with its ruleset.
+- The rulesets of `develop` and `main` kept the same rules. The preview environment accepts only `develop`, and production accepts only `main`.
+- The six CI checks passed. An independent review found two gaps in the release documents, both corrected before the merge. The governance rule accepted or rejected 21 cases as expected.
+- The merge deployed the preview from `develop`, and `preview.sandicts.com.br` moved to the new deployment, so the domain is not tied to `staging`. Production did not change.
+- The preview cannot sign anyone in: `api.preview.sandicts.com.br` does not exist until SU-E04-T07.
+- After each release, `main` returns to `develop` with a merge commit, which the ruleset of `develop` refuses. The owner allows it at that moment.
+- A hotfix gets no CI until the first promotion takes the new workflows to `main`.
