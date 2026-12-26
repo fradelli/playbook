@@ -21,6 +21,7 @@ Suna shows the approved symbol, name, browser icons, and social image everywhere
 
 ## Decisions
 
+- 2026-12-26, owner: show the new Suna logo without added shadow, glow, halo, or light effects in any state, including hover and keyboard focus. Retain a visible focus indicator on links.
 - 2026-12-26, owner: the kit in `fradelli/playbook: brands/suna/` is the approved brand. The logo and its explanation belong to the project; shared colors and fonts belong to the design system.
 - 2026-12-26, plan: the header writes the name as text in Figtree 800 with the proportions of the horizontal lockup, so the name stays sharp and needs no second image.
 - 2026-12-26, plan: `suna-og-1200x630.png` replaces the generated social image. The eyebrow and title inside the image go away; the page title and description stay in the metadata.
@@ -86,6 +87,7 @@ Documents that describe the old logo, in this repository:
 
 ## Acceptance criteria
 
+- [ ] The new logo has no added shadow, glow, halo, or light effect at rest, on hover, or on keyboard focus. Logo links retain a visible focus indicator.
 - [ ] The header, the browser tab, and the social image show the gold, green, orange, and purple grains of the kit, and no screen or prototype shows the earlier colors.
 - [ ] `icon.png`, `apple-icon.png`, `favicon.ico`, the social images, and `public/brand/suna-symbol.png` are byte-identical to the kit files.
 - [ ] The header name has the computed font Figtree with weight 800, and the repository installs no Roboto package or file.
