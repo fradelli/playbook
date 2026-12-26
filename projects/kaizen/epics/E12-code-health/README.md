@@ -50,6 +50,7 @@ Application code aligned with the target architecture, with boundaries, validati
 | [KZ-E12-T28](T28-match-loading-screens-to-pages.md) | DS-E02-T21 | Each loading screen has the shape of its page |
 | [KZ-E12-T29](T29-share-dialogs-messages-and-route-errors.md) | — | Confirmations, action messages, and page errors look and work the same in every feature |
 | [KZ-E12-T30](T30-share-the-plan-list.md) | KZ-E12-T29 | The lists of training and nutrition plans are the same page with different data |
+| [KZ-E12-T31](T31-rename-plans-to-programs.md) | KZ-E12-T30 | The interface says "Programa", and "Plano" is free for paid subscriptions |
 
 Status lives only in the project `README.md`.
 
