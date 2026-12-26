@@ -1,0 +1,26 @@
+name: fradelli-board
+
+services:
+  postgres:
+    image: postgres:18.6-alpine
+    ports:
+      # 5432 to 5436 belong to the Kaizen and Suna projects.
+      - "127.0.0.1:5437:5432"
+    environment:
+      POSTGRES_DB: board
+      POSTGRES_USER: board_admin
+      POSTGRES_PASSWORD: admin-local-only
+      BOARD_MIGRATION_PASSWORD: migration-local-only
+      BOARD_RUNTIME_PASSWORD: runtime-local-only
+    volumes:
+      - postgres-data:/var/lib/postgresql
+      - ./api/database/setup-roles.sql:/docker-entrypoint-initdb.d/setup-roles.sql:ro
+    healthcheck:
+      # Over TCP, because the server that runs the setup file listens only on the socket.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U board_admin -d board"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  postgres-data:

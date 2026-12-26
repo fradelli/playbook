@@ -40,7 +40,7 @@ Nothing is synchronized in both directions. Until the move in PB-E06-T16, Markdo
 | Home | Home | My work, active work, blocked work, and what can start next |
 | Board | Kanban | Columns by status; move a task by dragging or from a menu |
 | Backlog | Projects, Matrix | Filtered list; create and order epics, stories, and tasks |
-| Item | Task, Epic, Graph | Text, criteria, dependencies, comments, and history of one item |
+| Item | Task, Epic, Graph | Text, criteria, dependencies, comments, and history of one item, and a button that copies the prompt of a task |
 | Project | Project, Map | Summary, epics with progress, brand kit, and design system |
 | Documents | Documents | Repository documents, read-only |
 | Administration | — | Accounts, projects, and tokens; administrators only |

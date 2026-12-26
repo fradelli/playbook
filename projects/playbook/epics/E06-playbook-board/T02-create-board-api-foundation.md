@@ -10,7 +10,7 @@ depends_on: [PB-E06-T01]
 
 ## Objective
 
-The board has a C# API that starts, reports its health, and applies its migrations with one command.
+The board has a C# API that starts, reports its health, and applies its database migrations with one command.
 
 ## Inputs
 
@@ -30,7 +30,7 @@ The board has a C# API that starts, reports its health, and applies its migratio
 - [ ] Create the solution with pinned packages.
 - [ ] Add Problem Details errors, request IDs, logs without personal data, and the origin check.
 - [ ] Add the liveness and readiness checks.
-- [ ] Add the `migrate` command, with separate migration and runtime roles.
+- [ ] Add the `migrate` command, with separate database roles for migrations and for the running API.
 - [ ] Commit the generated OpenAPI contract, and make CI fail when it is out of date.
 
 ## Validation

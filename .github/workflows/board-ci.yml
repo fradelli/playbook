@@ -1,0 +1,78 @@
+name: Board
+
+on:
+  pull_request:
+    paths: ["board/**", ".github/workflows/board-ci.yml"]
+  push:
+    branches: [main]
+    paths: ["board/**", ".github/workflows/board-ci.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: board-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  DOTNET_NOLOGO: "1"
+
+defaults:
+  run:
+    working-directory: board/api
+
+jobs:
+  build:
+    name: Board build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: board/api/global.json
+      - name: Restore, and fail on a known vulnerability
+        run: dotnet restore Board.slnx --locked-mode -p:FailOnAdvisory=true
+      - run: dotnet format Board.slnx --no-restore --verify-no-changes
+      - run: dotnet build Board.slnx --no-restore
+      - name: Generate the contract
+        run: dotnet run --project src/Board.Api --no-build --no-launch-profile -- generate-openapi ../../openapi/board-api.json
+      - name: Fail when the committed contract is out of date
+        run: git diff --exit-code -- openapi/
+
+  test:
+    name: Board tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [Board.UnitTests, Board.IntegrationTests]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: board/api/global.json
+      - run: dotnet test --project tests/${{ matrix.project }}
+
+  migrations:
+    name: Board migrations
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ASPNETCORE_ENVIRONMENT: Development
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: board/api/global.json
+      - run: docker compose --file ../compose.yaml up --detach --wait
+      - run: dotnet build src/Board.Api
+      - name: Migrate an empty database, twice
+        run: |
+          dotnet run --project src/Board.Api --no-build -- migrate
+          dotnet run --project src/Board.Api --no-build -- migrate
+      - run: dotnet tool restore
+      - name: Fail when the model has a change without a migration
+        run: dotnet ef migrations has-pending-model-changes --no-build --project src/Board.Infrastructure --startup-project src/Board.Api
