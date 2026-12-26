@@ -21,6 +21,7 @@ Give each of the 17 category colors a `vivid` shade for gradients and illustrati
 
 - 2026-12-26, owner: `vivid` is only decorative. Text, controls, status, and component states do not use it.
 - 2026-12-26, owner: record the rule, show the shade in Storybook, create this task, and open the pull request.
+- 2026-12-26, owner: merge when CI is green and publish the version. SemVer minor.
 
 ## Inputs
 
@@ -60,7 +61,7 @@ Give each of the 17 category colors a `vivid` shade for gradients and illustrati
 ## Out of scope
 
 - A use of `vivid` in a component or an application.
-- A package release.
+- The upgrade of Kaizen, Suna, and the other consumers.
 
 ## Result
 
