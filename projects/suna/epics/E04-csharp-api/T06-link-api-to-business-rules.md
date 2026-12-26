@@ -24,8 +24,8 @@ The API README links to the live Suna business rules and pins the revision the A
 
 ## Subtasks
 
-- [ ] Choose the merged playbook commit whose rules match the API.
-- [ ] Add both links and the test rule.
+- [x] Choose the merged playbook commit whose rules match the API.
+- [x] Add both links and the test rule.
 
 ## Validation
 
@@ -33,9 +33,13 @@ The API README links to the live Suna business rules and pins the revision the A
 
 ## Acceptance criteria
 
-- [ ] `README.md` links to the live index and to the same file at a full SHA.
-- [ ] `CLAUDE.md` says how a test cites a rule.
+- [x] `README.md` links to the live index and to the same file at a full SHA.
+- [x] `CLAUDE.md` says how a test cites a rule.
 
 ## Result
 
-Not started.
+Done on 2026-12-26 with [API PR #7](https://github.com/fradelli/dotnet-suna-api/pull/7), merged into `develop` as `0f18ab8`.
+
+- The seven CI checks passed. Both links answer, and the pinned commit `1cf5a24` is on `main` of the playbook. It is the only commit that changes the rules.
+- `CLAUDE.md` asks for the rule ID in a comment right above the test.
+- SU-BR-075 counts characters, and the API counts UTF-16 units, so an emoji counts as two. The owner decides whether to change it.

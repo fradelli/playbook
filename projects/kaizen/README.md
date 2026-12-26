@@ -179,6 +179,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E10-T09 | IN_PROGRESS | P1 | [Complete the adoption of the Mira design system](epics/E10-portfolio-visual-alignment/T09-complete-mira-adoption.md) | KZ-E10-T08 |
 | KZ-E10-T10 | DONE | — | [Install `@fradelli/ui` 0.9.0 from public npm](epics/E10-portfolio-visual-alignment/T10-install-published-ui-release.md) | DS-E04-T03 |
 | KZ-E10-T11 | DONE | — | [Install `@fradelli/ui` 0.10.0](epics/E10-portfolio-visual-alignment/T11-install-ui-0-10-0.md) | DS-E02-T19 |
+| KZ-E10-T12 | PLANNED | P2 | [Replace the Kaizen logo with the approved kit](epics/E10-portfolio-visual-alignment/T12-adopt-approved-brand-kit.md) | — |
 | KZ-E11-T01 | DONE | — | [Validate the integrated schedule base](epics/E11-schedule-evolution/T01-validate-integrated-schedule.md) | — |
 | KZ-E11-T02 | DONE | — | [Validate the selection and drag-and-drop POC](epics/E11-schedule-evolution/T02-prototype-calendar-interactions.md) | KZ-E11-T01 |
 | KZ-E11-T03 | DONE | — | [Integrate the approved gestures with persistence](epics/E11-schedule-evolution/T03-persist-calendar-interactions.md) | KZ-E11-T02 |
@@ -187,6 +188,9 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E11-T06 | PLANNED | P3 | [Define the schedule interaction extensions](epics/E11-schedule-evolution/T06-define-calendar-extension-rules.md) | — |
 | KZ-E11-T07 | PLANNED | P3 | [Detail recurrence and time records](epics/E11-schedule-evolution/T07-plan-recurrence-and-time-records.md) | — |
 | KZ-E11-T08 | PLANNED | P3 | [Define overlap presentation and the grouper](epics/E11-schedule-evolution/T08-define-overlap-presentation.md) | — |
+| KZ-E11-T09 | PLANNED | P1 | [Rebuild the activity editor with automatic saving](epics/E11-schedule-evolution/T09-rebuild-activity-editor.md) | KZ-E11-T03, DS-E02-T24 |
+| KZ-E11-T10 | PLANNED | P2 | [Repeat common activities](epics/E11-schedule-evolution/T10-repeat-activities.md) | KZ-E11-T09 |
+| KZ-E11-T11 | PLANNED | P3 | [Copy, cut, and duplicate activities](epics/E11-schedule-evolution/T11-copy-and-duplicate-activities.md) | KZ-E11-T10 |
 | KZ-E11-T12 | DONE | — | [Keep the items of an edited or deleted schedule block](epics/E11-schedule-evolution/T12-keep-items-of-edited-blocks.md) | — |
 | KZ-E12-T01 | DONE | — | [Sanitize dependencies and overrides](epics/E12-code-health/T01-sanitize-dependencies-and-overrides.md) | KZ-E00-T13 |
 | KZ-E12-T02 | DONE | — | [Apply security headers and error and loading pages](epics/E12-code-health/T02-add-security-headers-and-route-states.md) | — |

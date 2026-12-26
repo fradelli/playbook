@@ -14,9 +14,9 @@
 
 - **Task:** [KZ-E15-T04](epics/E15-accounts-and-csharp-api/T04-implement-sign-in-methods.md) — Implement magic link and Google sign-in
 - **Status:** IN_PROGRESS
-- **Branch:** none yet for the second pull request
+- **Branch:** `claude/KZ-E15-T04-sign-in-with-google`
 - **Main input:** `fradelli/nextjs-kaizen-app: docs/decisions/CSHARP-API-AND-AUTHENTICATION.md`, section "Accounts and sign-in methods"
-- **Next action:** add Google and the first owner in a second pull request, whose real check needs the local Google OAuth client from the owner.
+- **Next action:** the owner reviews and merges dotnet-kaizen-api PR #4, with Google and the first owner, whose real check needs the local Google OAuth client from the owner.
 
 ## Resumption and parallel work
 
@@ -38,7 +38,7 @@
 - 2026-12-24: KZ-E10-T11 done (Kaizen PR #142, `a9a7ebf`); Kaizen uses `@fradelli/ui@0.10.0`.
 - 2026-12-24: KZ-E06-T39 done (Kaizen PR #141, `62a7f7c`; planning in playbook PR #153). Its migration `20261224010000_allow_untimed_mobility_completion` must be applied with `pnpm db:deploy` before this version is used.
 - 2026-12-24: KZ-E12-T29 done (Kaizen PR #140, `62dce42`; planning in playbook PR #152).
-- 2026-12-24: KZ-E11-T12 done (Kaizen PR #134, `03f0511`; planning in playbook PR #146). The IDs KZ-E11-T09 to KZ-E11-T11 stay reserved for the unpublished plan on `claude/KZ-E11-T09-plan-activity-editor`.
+- 2026-12-24: KZ-E11-T12 done (Kaizen PR #134, `03f0511`; planning in playbook PR #146). KZ-E11-T09 to KZ-E11-T11 were planned later, in playbook PR #185 (`38c0215`).
 - 2026-12-23: KZ-E17-T08, KZ-E17-T09, KZ-E07-T06, KZ-E07-T01, KZ-E07-T02, and KZ-E07-T03 done (Kaizen PRs #133 and #135 to #139, `cfc6e2d`; planning in playbook PR #145). KZ-E17-T07 stays open: its map is still a draft. The three migrations have not been applied to a real database.
 - 2026-12-23: KZ-E06-T38 done (Kaizen PR #132, `d91372e`; planning in playbook PR #143). KZ-E10-T09 also works on the schedule and training components, so its next batch starts from the updated `developer`.
 - 2026-12-22: KZ-E06-T37 done (Kaizen PR #131, `23b420e`; planning in playbook PR #142). The nutrition branches (KZ-E17-T08, KZ-E17-T09, KZ-E07-T06, KZ-E07-T01 to KZ-E07-T03) change some of the same files and need to update from `developer`.
@@ -75,7 +75,7 @@
 - 2026-12-04: KZ-E06-T27 done (Kaizen PR #107, `94302c7`); its manual journey also closed KZ-E06-T23.
 - 2026-12-04: KZ-E06-T27 planned with P1 (playbook PR #94): a completion checkbox replaces the record button and the execution window loses its lower limit. KZ-E06-T23 depends on it and waits for its manual journey. The owner promoted KZ-E06-T27 to READY on 2026-12-04, and it started the same day.
 - 2026-12-03: KZ-E12-T02 done (PR #105, `51043af`); KZ-E12-T12 is READY.
-- 2026-12-03: KZ-E06-T23 manual journey failed: a timed practice without a warm-up has no record action in the schedule grid (see its `Result`). The fix waits for a task; the unpublished plan for KZ-E11-T09 to KZ-E11-T11 is kept on the local branch `claude/KZ-E11-T09-plan-activity-editor`.
+- 2026-12-03: KZ-E06-T23 manual journey failed: a timed practice without a warm-up has no record action in the schedule grid (see its `Result`). The fix waits for a task; the plan for KZ-E11-T09 to KZ-E11-T11 was published on 2026-12-26 in playbook PR #185 (`38c0215`).
 - 2026-12-03: KZ-E12-T02 made READY and started by owner decision, in parallel with other work.
 - 2026-12-03: KZ-E13-T02 is the next P0 candidate. Before it starts, the owner decides the test surface (there is no deployed HTTPS site until KZ-E08-T01), the 30-day dismissal, the steps for other iOS browsers, and when the card appears; then `refine-task` updates the task.
 - 2026-12-03: KZ-E13-T01 done (PR #101, `63fb62b`; owner checked the tab in Chrome and Safari and the maskable.app preview); KZ-E13-T02 is READY.

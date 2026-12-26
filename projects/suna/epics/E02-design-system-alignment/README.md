@@ -7,12 +7,14 @@ The Suna frontend uses the same design pattern as Kaizen: fonts, icons, control 
 ## Decisions
 
 - 2026-12-24, owner: Suna follows exactly the design pattern of Kaizen, in everything. The Suna name, logo, and functions stay.
+- 2026-12-26, owner: the kit in [`brands/suna/`](../../../../brands/suna/README.md) is the approved Suna brand. It replaces the logo that the decision of 2026-12-24 kept.
 
 ## Scope
 
 - `@fradelli/ui` `0.10.0`, installed from public npm.
 - The fonts and the Lucide icons of Kaizen, in place of Inter and Phosphor.
 - The page structure, the navigation, and the screens, after the Kaizen style guide.
+- The approved Suna symbol, name, browser icons, and social image.
 - The browser, screen reader, and performance checks that the adoption of `@fradelli/ui` left open.
 
 ## Out of scope
@@ -30,6 +32,7 @@ The Suna frontend uses the same design pattern as Kaizen: fonts, icons, control 
 | [SU-E02-T04](T04-use-kaizen-page-structure.md) | SU-E02-T01 | The header, the navigation, and the page width match Kaizen |
 | [SU-E02-T05](T05-align-screens-with-kaizen.md) | SU-E02-T04 | Every Suna screen uses the Kaizen patterns |
 | [SU-E02-T06](T06-remove-development-block-from-home.md) | — | The public home shows only content for the people who use Suna |
+| [SU-E02-T07](T07-adopt-approved-brand-kit.md) | — | Suna shows the approved symbol, name, browser icons, and social image |
 
 Status lives only in the project `README.md`.
 

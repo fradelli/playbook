@@ -238,6 +238,74 @@ terms:
     notes: Component names in the design system and in code stay as they are.
     source: Owner answer of 2026-12-26
 
+  # Planning
+
+  - id: board
+    term: board
+    category: system
+    definition: The web app where users and agents plan and follow the Fradelli projects.
+    status: approved
+    not_when: For the current read-only page that reads Markdown, use "viewer".
+    notes: The page with one column for each status is the "Board page".
+    source: docs/decisions/playbook-board.md; owner answer of 2026-12-26
+
+  - id: work-item
+    term: work item
+    category: entity
+    definition: Any epic, story, or task.
+    status: approved
+    use_when: The text applies to all three.
+    not_when: For one of them, use its own word. For the Kaizen schedule, use "schedule item".
+    avoid:
+      - form: ticket
+        use: work item
+        reason: Same meaning; one word for one thing.
+      - form: issue
+        use: work item
+        reason: Also means a problem.
+    source: docs/decisions/playbook-board.md; owner answer of 2026-12-26
+
+  - id: epic
+    term: epic
+    category: entity
+    definition: A group of stories and tasks that together deliver one outcome.
+    status: approved
+    source: docs/decisions/playbook-board.md; owner answer of 2026-12-26
+
+  - id: story
+    term: story
+    category: entity
+    definition: A result for a user, described without the technical solution.
+    status: approved
+    not_when: For the work that delivers the result, use "task".
+    ambiguous:
+      approved: The work item.
+      other_senses:
+        - sense: An example of a component in Storybook.
+          use: Storybook story
+    source: standards/general/writing.md; owner answer of 2026-12-26
+
+  - id: task
+    term: task
+    category: entity
+    definition: One piece of work in one repository, with criteria that say when it is done.
+    status: approved
+    not_when: For the result that a user gets, use "story".
+    source: docs/agents/rules.md; owner answer of 2026-12-26
+
+  - id: condition
+    term: condition
+    category: entity
+    definition: Something other than a task that must happen before a task can start or finish.
+    status: approved
+    not_when: When another task must finish first, it is a "dependency".
+    avoid:
+      - form: blocker
+        use: condition
+        reason: Same meaning; one word for one thing.
+    notes: The status BLOCKED needs a pending condition.
+    source: docs/decisions/playbook-board.md; owner answer of 2026-12-26
+
   # Actions of the user and of delivery
 
   - id: sign-in

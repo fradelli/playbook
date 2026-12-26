@@ -57,12 +57,12 @@ A commit in the Suna frontend repository is rejected when its code fails lint or
 
 ## Subtasks
 
-- [ ] Install the dependencies with `pnpm add -D husky lint-staged` and add the `prepare` script.
-- [ ] Create `.lintstagedrc.json` and `.husky/pre-commit`, with the hook recorded as executable in Git.
-- [ ] Confirm that `husky` replaces the obsolete local `core.hooksPath`.
-- [ ] Run `pnpm format:check` in the Quality job of `.github/workflows/ci-pr.yml`.
-- [ ] Document the gate in `CLAUDE.md` and `README.md`.
-- [ ] Measure the hook time for one changed file, with and without the TypeScript cache.
+- [x] Install the dependencies with `pnpm add -D husky lint-staged` and add the `prepare` script.
+- [x] Create `.lintstagedrc.json` and `.husky/pre-commit`, with the hook recorded as executable in Git.
+- [x] Confirm that `husky` replaces the obsolete local `core.hooksPath`.
+- [x] Run `pnpm format:check` in the Quality job of `.github/workflows/ci-pr.yml`.
+- [x] Document the gate in `CLAUDE.md` and `README.md`.
+- [x] Measure the hook time for one changed file, with and without the TypeScript cache.
 
 ## Validation
 
@@ -75,11 +75,11 @@ A commit in the Suna frontend repository is rejected when its code fails lint or
 
 ## Acceptance criteria
 
-- [ ] On Windows, a commit with an ESLint error that has no automatic fix, or with an ESLint warning, is rejected.
-- [ ] On Windows, a commit with a TypeScript error is rejected.
-- [ ] A commit with only a formatting deviation succeeds and contains the formatted file.
-- [ ] ESLint and Prettier run only on staged files.
-- [ ] A new worktree has the hook active after `pnpm install`.
+- [x] On Windows, a commit with an ESLint error that has no automatic fix, or with an ESLint warning, is rejected.
+- [x] On Windows, a commit with a TypeScript error is rejected.
+- [x] A commit with only a formatting deviation succeeds and contains the formatted file.
+- [x] ESLint and Prettier run only on staged files.
+- [x] A new worktree has the hook active after `pnpm install`.
 
 ## Out of scope
 
@@ -96,4 +96,9 @@ A commit in the Suna frontend repository is rejected when its code fails lint or
 
 ## Result
 
-Not started.
+Done on 2026-12-26 with [Suna PR #103](https://github.com/fradelli/nextjs-suna-app/pull/103), merged into `develop` as `8128259`.
+
+- The six CI checks passed, with the new format check in Quality. Locally, 275 tests passed.
+- Real commits on Windows proved each criterion: an ESLint error, an ESLint warning, and a type error were rejected; a formatting deviation was fixed; a partially staged file kept its unstaged line; a new worktree had the hook after `pnpm install`.
+- A commit of one file takes about 18 s with a warm TypeScript cache and 28 s without it. The first one after a clean install took 183 s once, with no known cause.
+- When `pnpm install` answers "Already up to date" and the hook is missing, `pnpm run prepare` installs it.

@@ -36,6 +36,7 @@ Define journeys, data, privacy limits, and minimal architecture for sleep and ge
 - [ ] Define sleep metrics without diagnosis or medical claims.
 - [ ] Evaluate timezone, civil dates, overlap, and historical editing.
 - [ ] Classify the sensitivity of the data and decide the authentication gate.
+- [ ] Evaluate reusing the weekday choice and rule code of KZ-E11-T10 for the weekly sleep cycle; hours differ per day.
 - [ ] Record unknowns about integrations and devices without anticipating dependencies.
 
 ## Validation

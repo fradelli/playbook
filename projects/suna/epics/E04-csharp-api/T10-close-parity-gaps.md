@@ -39,9 +39,9 @@ The C# API has the error contract and the safeguards that the frontend needs bef
 
 ## Subtasks
 
-- [ ] Write the tests and see them fail on the current code.
-- [ ] Fix the API and regenerate the contract.
-- [ ] Update the documents.
+- [x] Write the tests and see them fail on the current code.
+- [x] Fix the API and regenerate the contract.
+- [x] Update the documents.
 
 ## Validation
 
@@ -50,11 +50,11 @@ The C# API has the error contract and the safeguards that the frontend needs bef
 
 ## Acceptance criteria
 
-- [ ] An invalid field appears in `issues` with its JSON name, also when it is missing, and no message has the name of a .NET type.
-- [ ] A test fails when an operation answers a code that the contract does not list.
-- [ ] A blocked account signs out of one session or of all of them.
-- [ ] Outside development, the API does not start when the CORS origins leave out the web app.
-- [ ] A body over 100 KB answers 413.
+- [x] An invalid field appears in `issues` with its JSON name, also when it is missing, and no message has the name of a .NET type.
+- [x] A test fails when an operation answers a code that the contract does not list.
+- [x] A blocked account signs out of one session or of all of them.
+- [x] Outside development, the API does not start when the CORS origins leave out the web app.
+- [x] A body over 100 KB answers 413.
 
 ## Out of scope
 
@@ -63,4 +63,10 @@ The C# API has the error contract and the safeguards that the frontend needs bef
 
 ## Result
 
-Not started.
+Done on 2026-12-26 with [API PR #6](https://github.com/fradelli/dotnet-suna-api/pull/6), merged into `develop` as `05455b4`.
+
+- The seven CI checks passed, the container image included. No independent review ran.
+- 181 tests pass, 125 of them integration tests. The new tests fail on `1f1df9e`.
+- Orval 8.55.0 with `--fail-on-warnings` and `tsc` accept the new contract.
+- `issues[].path` keeps the shape of the NestJS API, so SU-E04-T08 can keep the form mapping of the frontend.
+- A startup test that already existed failed once under load, inside `Microsoft.AspNetCore.Mvc.Testing`, and did not repeat in 12 runs.

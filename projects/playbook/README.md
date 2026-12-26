@@ -18,6 +18,7 @@ Read [CLAUDE.md](../../CLAUDE.md) first, then [ACTIVE.md](ACTIVE.md).
 | PB-E03 | IN_PROGRESS | [Roadmap viewer](epics/E03-roadmap-viewer/README.md) | The interactive viewer reads every project from this repository, carries the Fradelli logo, and maps each project by area and phase |
 | PB-E04 | DONE | [Task priority](epics/E04-task-priority/README.md) | Every open task has a priority, validated by the check and shown in the viewer |
 | PB-E05 | IN_PROGRESS | [Delivery pipeline](epics/E05-delivery-pipeline/README.md) | Claude and Codex plan, refine, and deliver any task through the same ordered skills |
+| PB-E06 | READY | [Playbook board](epics/E06-playbook-board/README.md) | Users and agents plan and follow every project in one web app with a database |
 
 ## Tasks
 
@@ -51,7 +52,7 @@ Read [CLAUDE.md](../../CLAUDE.md) first, then [ACTIVE.md](ACTIVE.md).
 | PB-E02-T14 | READY | P1 | [Define the business rule format and check it](epics/E02-shared-standards/T14-define-business-rule-format.md) | — |
 | PB-E02-T15 | READY | P1 | [Keep local files in the project folders](epics/E02-shared-standards/T15-keep-local-files-in-project-folders.md) | — |
 | PB-E02-T16 | DONE | — | [Create the component reuse standard and skill](epics/E02-shared-standards/T16-create-component-reuse-standard.md) | — |
-| PB-E02-T17 | READY | P1 | [Add the Kaizen API to the integration standard](epics/E02-shared-standards/T17-add-kaizen-api-to-integration-standard.md) | — |
+| PB-E02-T17 | DONE | — | [Add the Kaizen API to the integration standard](epics/E02-shared-standards/T17-add-kaizen-api-to-integration-standard.md) | — |
 | PB-E02-T18 | READY | P1 | [Create the glossary and the story and task rules](epics/E02-shared-standards/T18-create-glossary-and-story-task-rules.md) | — |
 | PB-E03-T01 | DONE | — | [Move the roadmap viewer](epics/E03-roadmap-viewer/T01-move-roadmap-viewer.md) | PB-E01-T01, PB-E01-T02 |
 | PB-E03-T02 | DONE | — | [Apply the Fradelli logo to the roadmap viewer](epics/E03-roadmap-viewer/T02-apply-fradelli-logo.md) | PB-E03-T01 |
@@ -73,7 +74,7 @@ Read [CLAUDE.md](../../CLAUDE.md) first, then [ACTIVE.md](ACTIVE.md).
 | PB-E03-T18 | DONE | — | [Show epic progress on the map](epics/E03-roadmap-viewer/T18-show-epic-progress-on-map.md) | — |
 | PB-E03-T19 | DONE | — | [Use a glass background for the viewer tooltips](epics/E03-roadmap-viewer/T19-use-glass-tooltip.md) | — |
 | PB-E03-T20 | PLANNED | P2 | [Show the business rules in the viewer](epics/E03-roadmap-viewer/T20-show-business-rules.md) | PB-E02-T14 |
-| PB-E03-T21 | READY | P1 | [Add project pages with the brand kit and the design system](epics/E03-roadmap-viewer/T21-add-project-pages.md) | — |
+| PB-E03-T21 | DONE | — | [Add project pages with the brand kit and the design system](epics/E03-roadmap-viewer/T21-add-project-pages.md) | — |
 | PB-E04-T01 | DONE | — | [Add priority levels to roadmap tasks](epics/E04-task-priority/T01-add-task-priority.md) | — |
 | PB-E04-T02 | DONE | — | [Show task priority in the roadmap viewer](epics/E04-task-priority/T02-show-priority-in-viewer.md) | PB-E04-T01 |
 | PB-E05-T01 | DONE | — | [Define the delivery pipeline contract](epics/E05-delivery-pipeline/T01-define-delivery-pipeline-contract.md) | — |
@@ -92,3 +93,20 @@ Read [CLAUDE.md](../../CLAUDE.md) first, then [ACTIVE.md](ACTIVE.md).
 | PB-E05-T14 | DONE | — | [Create backend mapping and migration planning skills](epics/E05-delivery-pipeline/T14-create-backend-planning-skills.md) | PB-E05-T02, PB-E05-T03 |
 | PB-E05-T15 | DONE | — | [Add the fast track and sync main after a merge](epics/E05-delivery-pipeline/T15-add-fast-track-and-main-sync.md) | — |
 | PB-E05-T16 | DONE | — | [Add a React frontend review checklist](epics/E05-delivery-pipeline/T16-add-react-frontend-review-checklist.md) | — |
+| PB-E06-T01 | READY | P1 | [Define the board architecture and data model](epics/E06-playbook-board/T01-define-board-architecture.md) | — |
+| PB-E06-T02 | PLANNED | P2 | [Create the board API foundation](epics/E06-playbook-board/T02-create-board-api-foundation.md) | PB-E06-T01 |
+| PB-E06-T03 | PLANNED | P2 | [Add accounts and password sign-in to the board API](epics/E06-playbook-board/T03-add-accounts-and-password-sign-in.md) | PB-E06-T02 |
+| PB-E06-T04 | PLANNED | P2 | [Create the board web app with sign-in](epics/E06-playbook-board/T04-create-board-web-app.md) | PB-E06-T03 |
+| PB-E06-T05 | PLANNED | P2 | [Publish the board on the VPS](epics/E06-playbook-board/T05-publish-board-on-vps.md) | PB-E06-T04, Owner finishes the VPS configuration, Owner confirms the board address and the database and backup locations |
+| PB-E06-T06 | PLANNED | P2 | [Add the work item tables and the roadmap importer](epics/E06-playbook-board/T06-import-roadmap-into-database.md) | PB-E06-T02 |
+| PB-E06-T07 | PLANNED | P2 | [Add the read-only work pages to the board](epics/E06-playbook-board/T07-show-work-items-in-board.md) | PB-E06-T04, PB-E06-T06 |
+| PB-E06-T08 | PLANNED | P2 | [Add the Documents and Project pages to the board](epics/E06-playbook-board/T08-show-documents-and-projects.md) | PB-E06-T07 |
+| PB-E06-T09 | PLANNED | P2 | [Add status, priority, and order changes to the board](epics/E06-playbook-board/T09-move-tasks-between-columns.md) | PB-E06-T07 |
+| PB-E06-T10 | PLANNED | P2 | [Add the creation and editing of epics, stories, and tasks](epics/E06-playbook-board/T10-create-and-edit-items.md) | PB-E06-T09 |
+| PB-E06-T11 | PLANNED | P2 | [Add dependencies, conditions, and comments to the board](epics/E06-playbook-board/T11-add-dependencies-conditions-comments.md) | PB-E06-T10 |
+| PB-E06-T12 | PLANNED | P2 | [Add live updates to open board pages](epics/E06-playbook-board/T12-add-live-updates.md) | PB-E06-T11 |
+| PB-E06-T13 | PLANNED | P2 | [Add the Administration page to the board](epics/E06-playbook-board/T13-add-administration-page.md) | PB-E06-T04, PB-E06-T06 |
+| PB-E06-T14 | PLANNED | P2 | [Create the board command-line client for agents](epics/E06-playbook-board/T14-create-board-cli.md) | PB-E06-T11, PB-E06-T13 |
+| PB-E06-T15 | PLANNED | P2 | [Change the skills and rules to use the board](epics/E06-playbook-board/T15-move-skills-to-board.md) | PB-E06-T14 |
+| PB-E06-T16 | PLANNED | P2 | [Move the roadmap to the board](epics/E06-playbook-board/T16-move-roadmap-to-board.md) | PB-E06-T05, PB-E06-T08, PB-E06-T12, PB-E06-T15, Owner authorizes the freeze and the move |
+| PB-E06-T17 | PLANNED | P2 | [Remove the roadmap Markdown and the viewer](epics/E06-playbook-board/T17-remove-roadmap-markdown.md) | PB-E06-T16, Owner confirms that the board replaced the Markdown in daily use |

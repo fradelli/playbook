@@ -18,6 +18,7 @@ it does not authorize recreating generic styles locally when an export is missin
 | KZ-E10-T09 | KZ-E10-T08 | Complete the Mira adoption after the historical deliveries KZ-E10-T01 to KZ-E10-T08 |
 | [KZ-E10-T10](T10-install-published-ui-release.md) | DS-E04-T03 | Kaizen installs `@fradelli/ui` 0.9.0 from public npm instead of a local tarball |
 | [KZ-E10-T11](T11-install-ui-0-10-0.md) | DS-E02-T19 | Kaizen runs on `@fradelli/ui` 0.10.0 with a neutral schedule selection |
+| [KZ-E10-T12](T12-adopt-approved-brand-kit.md) | — | Kaizen shows the approved Aurora sphere, name, and icons |
 
 ## Limits
 
