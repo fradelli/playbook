@@ -7,14 +7,15 @@ depends_on: []
 external: []
 ---
 
-# Verb and object
+# Verb, object, and place
 
 <!--
-Follow standards/general/writing.md. Delete these comments.
+Follow standards/general/writing.md, "Stories and tasks", and docs/glossary/glossary.yaml. Delete these comments.
 - depends_on: task IDs from any project. external: conditions that are not tasks; omit when empty.
 - The seven sections below are required and keep this order.
 - Optional sections, only when needed: Context, Decisions, Authorization (after Objective);
   Expected behavior (after Inputs); Out of scope, Risks, Rollback (after Acceptance criteria).
+- When the task comes from a story, add Context with: Origin: story "title".
 -->
 
 ## Objective

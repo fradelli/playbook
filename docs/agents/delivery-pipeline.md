@@ -70,6 +70,7 @@ A skill is `available` when its workflow and both entry points exist and pass th
 | `write-brief` | Turn an idea into a brief the owner approves | The brief | available | PB-E05-T03 |
 | `plan-task` | Turn an idea into a task | The text of a new task | available | PB-E05-T03 |
 | `refine-task` | Close the gaps of a task | The gap report and the definition of ready | available | PB-E05-T03 |
+| `review-wording` | Compare a story or task with the glossary and the writing standard | The wording suggestions | available | PB-E02-T18 |
 | `map-backend-feature` | Trace an existing backend capability | The backend feature map | available | PB-E05-T14 |
 | `plan-backend-migration` | Plan destination and coexistence | The backend migration proposal | available | PB-E05-T14 |
 | `map-repository` | Describe a repository to the pipeline | The repository map | available | PB-E05-T04 |
@@ -101,7 +102,7 @@ Families are navigation in this catalog, not extra discovery directories or mand
 | Family | Skills | Load when |
 | --- | --- | --- |
 | Discovery | `write-brief`, `clarify-decisions`, `define-rules` | Outcome, owner choice, or domain behavior is unresolved |
-| Task preparation | `plan-task`, `refine-task` | Approved scope needs tasks, or a task has readiness gaps |
+| Task preparation | `plan-task`, `refine-task`, `review-wording` | Approved scope needs tasks, a task has readiness gaps, or a new story or task has a complete draft |
 | Backend analysis | `map-backend-feature`, `plan-backend-migration` | A bounded backend feature needs investigation or a migration proposal |
 | Delivery setup | `map-repository`, `start-task`, `plan-change` | A ready task enters delivery |
 | Interface | `reuse-components` | A change creates or alters a screen or an interface element |
