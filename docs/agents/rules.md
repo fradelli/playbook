@@ -8,6 +8,12 @@ Everything is written in English (en-US), in this repository and in every Fradel
 
 The only exception is product copy shown to end users, which follows each product's localization (for example, the Portuguese and English messages of Kaizen).
 
+## Words
+
+- Before writing or reviewing a story or task, read the [glossary](../glossary/README.md) and the "Stories and tasks" rules of the [writing standard](../../standards/general/writing.md).
+- Use the glossary word. When a needed word is missing, ask the owner before adding it to the glossary.
+- Do not rewrite existing stories or tasks, or text written by a client or by the Business, to match the glossary. Suggest the change separately.
+
 ## Reading order
 
 1. Read this file. Paths written as code are relative to the repository root unless explicitly stated otherwise.

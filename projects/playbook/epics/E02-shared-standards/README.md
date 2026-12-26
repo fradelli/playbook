@@ -15,6 +15,7 @@ Kaizen holds the most recent rules (design, architecture, documentation, pull re
 - Migration of the general rules.
 - Writing standard for rules, documents, and tasks, and its application to open tasks.
 - Progressive web app rules for offline behavior, service workers, and push.
+- Glossary, and writing rules for stories and tasks.
 - Branch prefix per agent.
 - Review method and finding format for pull requests.
 - Rules for React forms built with react-hook-form and Zod.
@@ -47,6 +48,7 @@ Kaizen holds the most recent rules (design, architecture, documentation, pull re
 | PB-E02-T15 | — | The workspace root holds only the project folders, and a finished task leaves no temporary files |
 | PB-E02-T16 | — | `standards/frontend/component-reuse.md` and the `reuse-components` skill make every delivery look for an existing component before creating one |
 | PB-E02-T17 | — | `standards/general/playbook-integration.md` lists `fradelli/dotnet-kaizen-api` and places its checkout in `kz/` |
+| PB-E02-T18 | — | `docs/glossary/glossary.yaml`, the rules W-1 to W-12, and the `review-wording` skill give new stories and tasks one word per meaning |
 
 Status lives only in the project `README.md`.
 

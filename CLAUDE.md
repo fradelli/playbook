@@ -12,6 +12,10 @@ The section links below preserve existing references; rules live only in the sha
 
 See [the shared rules](docs/agents/rules.md#language).
 
+## Words
+
+See [the shared rules](docs/agents/rules.md#words).
+
 ## Reading order
 
 See [the shared rules](docs/agents/rules.md#reading-order).

@@ -1,0 +1,486 @@
+# Single source for the words of Fradelli stories and tasks.
+# Fields, categories, and statuses: README.md. How to build the text: standards/general/writing.md.
+terms:
+  # Actors
+
+  - id: owner
+    term: owner
+    category: actor
+    definition: The person who decides scope, priority, and approvals for a project.
+    status: approved
+    avoid:
+      - form: maintainer
+        use: owner
+        reason: Same meaning; one word for one thing.
+      - form: user
+        use: owner
+        reason: A user uses the product; the owner decides about it.
+    examples:
+      - The owner approves the privacy policy.
+    source: Owner answer of 2026-12-26
+
+  - id: user
+    term: user
+    screen_pt: Usuário
+    category: actor
+    definition: A person who uses a Fradelli product.
+    status: approved
+    not_when: In Suna, use "player" when the person acts as one. For the person who decides, use "owner".
+    avoid:
+      - form: person
+        use: user
+        reason: Does not say the role.
+    notes: Suna code and API responses name this identity Account; see docs/engineering/code-semantics.md.
+    source: Owner answer of 2026-12-26
+
+  - id: player
+    term: player
+    screen_pt: Jogador
+    project: suna
+    category: actor
+    definition: A user who books courts, joins open matches, and enters tournaments.
+    status: approved
+    source: docs/glossary/domain-glossary.md; Suna pt-BR.json; owner answer of 2026-12-26
+
+  # Entities
+
+  - id: program
+    term: program
+    screen_pt: Programa
+    project: kaizen
+    category: entity
+    definition: The set of workouts that a user follows in Kaizen.
+    status: approved
+    not_when: For meals, use "nutrition program".
+    avoid:
+      - form: plan
+        use: program
+        reason: Reserved for the paid subscription plans of the future.
+    examples:
+      - Create a program
+    notes: Code identifiers, tables, and stored values keep "plan".
+    source: KZ-E12-T31, owner decision of 2026-12-26
+
+  - id: nutrition-program
+    term: nutrition program
+    screen_pt: Programa alimentar
+    project: kaizen
+    category: entity
+    definition: The set of meals that a user follows in Kaizen.
+    status: approved
+    avoid:
+      - form: diet
+        use: nutrition program
+        reason: Same meaning; the screen says "Programa alimentar".
+      - form: nutrition plan
+        use: nutrition program
+        reason: Reserved for the paid subscription plans of the future.
+    source: KZ-E12-T31, owner decision of 2026-12-26
+
+  - id: workout
+    term: workout
+    screen_pt: Treino
+    project: kaizen
+    category: entity
+    definition: One training unit of a program, done on a day.
+    status: approved
+    not_when: Anything outside the program is an "activity".
+    avoid:
+      - form: training
+        use: workout
+        reason: Also names the whole subject, not one unit.
+      - form: session
+        use: workout
+        reason: Reserved for access to the account.
+    source: Kaizen messages/en.json and pt-BR.json; owner answer of 2026-12-26
+
+  - id: warm-up
+    term: warm-up
+    screen_pt: Aquecimento
+    project: kaizen
+    category: entity
+    definition: The optional stage done before the main part of a workout or an activity.
+    status: approved
+    avoid:
+      - form: preparation
+        use: warm-up
+        reason: Same meaning; one word for one thing.
+    ambiguous:
+      approved: The stage before the main part.
+      other_senses:
+        - sense: A lighter set done before the working sets of an exercise.
+          use: warm-up set
+    source: Owner answer of 2026-12-26; Kaizen pt-BR.json
+
+  - id: activity
+    term: activity
+    screen_pt: Atividade
+    project: kaizen
+    category: entity
+    definition: Anything the user does that is not in their training program.
+    status: approved
+    use_when: A futevôlei match or any other entry outside the program.
+    not_when: A workout from the program is a "workout". For either of them on the schedule, use "schedule item".
+    examples:
+      - Record a futevôlei match as an activity
+    notes: Some Kaizen screens still call a scheduled workout "atividade".
+    source: Owner answer of 2026-12-26
+
+  - id: schedule
+    term: schedule
+    screen_pt: Agenda
+    project: kaizen
+    category: entity
+    definition: The days and times where the user sees their workouts and activities.
+    status: approved
+    avoid:
+      - form: agenda
+        use: schedule
+        reason: Portuguese screen name; the English screen says "Schedule".
+      - form: calendar
+        use: schedule
+        reason: Same meaning; one word for one thing.
+    source: Kaizen messages/en.json and pt-BR.json; owner answer of 2026-12-26
+
+  - id: schedule-item
+    term: schedule item
+    screen_pt: Item da agenda
+    project: kaizen
+    category: entity
+    definition: Any entry on the schedule, either a workout or an activity.
+    status: approved
+    avoid:
+      - form: reservation
+        use: schedule item
+        reason: Reserved for a court in Suna.
+      - form: block
+        use: schedule item
+        reason: Also means a group of exercises.
+    examples:
+      - Move a schedule item to another day
+    notes: The Kaizen screens do not show "Item da agenda" yet.
+    source: Owner answer of 2026-12-26
+
+  - id: open-match
+    term: open match
+    screen_pt: Partida aberta
+    project: suna
+    category: entity
+    definition: A scheduled game with spots that players can join.
+    status: approved
+    notes: The menu shows the short form "Partidas". The code uses OpenMatch.
+    source: docs/glossary/domain-glossary.md; Suna pt-BR.json; owner answer of 2026-12-26
+
+  - id: organization
+    term: organization
+    screen_pt: Organização
+    project: suna
+    category: entity
+    definition: The operator of courts, venues, or events, such as an arena or a club.
+    status: approved
+    not_when: For classes, coaches, and students, use "academy".
+    avoid:
+      - form: partner
+        use: organization
+        reason: Former name of the entity.
+    source: docs/glossary/domain-glossary.md; Suna pt-BR.json; owner answer of 2026-12-26
+
+  - id: academy
+    term: academy
+    screen_pt: Academia
+    project: suna
+    category: entity
+    definition: The part of Suna for classes, coaches, students, and class plans.
+    status: approved
+    not_when: For the operator of courts or events, use "organization".
+    source: docs/glossary/domain-glossary.md; Suna pt-BR.json; owner answer of 2026-12-26
+
+  - id: reservation
+    term: reservation
+    screen_pt: Reserva
+    project: suna
+    category: entity
+    definition: A booking of a court for a time slot, attempted or confirmed.
+    status: approved
+    not_when: For an entry on the Kaizen schedule, use "schedule item".
+    avoid:
+      - form: booking
+        use: reservation
+        reason: Same meaning; one word for one thing.
+    source: docs/glossary/domain-glossary.md; owner answer of 2026-12-26
+
+  - id: session
+    term: session
+    screen_pt: Sessão
+    category: entity
+    definition: The period in which a user stays signed in.
+    status: approved
+    ambiguous:
+      approved: Access to the account.
+      other_senses:
+        - sense: One training unit in Kaizen.
+          use: workout
+        - sense: A conversation with an AI agent.
+          use: agent session
+    examples:
+      - The session expires and the user signs in again.
+    source: Owner answer of 2026-12-26
+
+  - id: modal
+    term: modal
+    category: entity
+    definition: A window that opens over the page and blocks it until the user closes it.
+    status: approved
+    avoid:
+      - form: dialog
+        use: modal
+        reason: Same meaning; one word for one thing.
+    notes: Component names in the design system and in code stay as they are.
+    source: Owner answer of 2026-12-26
+
+  # Planning
+
+  - id: board
+    term: board
+    category: system
+    definition: The web app where users and agents plan and follow the Fradelli projects.
+    status: approved
+    not_when: For the current read-only page that reads Markdown, use "viewer".
+    notes: The page with one column for each status is the "Board page".
+    source: docs/decisions/playbook-board.md; owner answer of 2026-12-26
+
+  - id: work-item
+    term: work item
+    category: entity
+    definition: Any epic, story, or task.
+    status: approved
+    use_when: The text applies to all three.
+    not_when: For one of them, use its own word. For the Kaizen schedule, use "schedule item".
+    avoid:
+      - form: ticket
+        use: work item
+        reason: Same meaning; one word for one thing.
+      - form: issue
+        use: work item
+        reason: Also means a problem.
+    source: docs/decisions/playbook-board.md; owner answer of 2026-12-26
+
+  - id: epic
+    term: epic
+    category: entity
+    definition: A group of stories and tasks that together deliver one outcome.
+    status: approved
+    source: docs/decisions/playbook-board.md; owner answer of 2026-12-26
+
+  - id: story
+    term: story
+    category: entity
+    definition: A result for a user, described without the technical solution.
+    status: approved
+    not_when: For the work that delivers the result, use "task".
+    ambiguous:
+      approved: The work item.
+      other_senses:
+        - sense: An example of a component in Storybook.
+          use: Storybook story
+    source: standards/general/writing.md; owner answer of 2026-12-26
+
+  - id: task
+    term: task
+    category: entity
+    definition: One piece of work in one repository, with criteria that say when it is done.
+    status: approved
+    not_when: For the result that a user gets, use "story".
+    source: docs/agents/rules.md; owner answer of 2026-12-26
+
+  - id: condition
+    term: condition
+    category: entity
+    definition: Something other than a task that must happen before a task can start or finish.
+    status: approved
+    not_when: When another task must finish first, it is a "dependency".
+    avoid:
+      - form: blocker
+        use: condition
+        reason: Same meaning; one word for one thing.
+    notes: The status BLOCKED needs a pending condition.
+    source: docs/decisions/playbook-board.md; owner answer of 2026-12-26
+
+  # Actions of the user and of delivery
+
+  - id: sign-in
+    term: sign in
+    screen_pt: Entrar
+    category: action
+    definition: Start a session in an account that already exists.
+    status: approved
+    avoid:
+      - form: log in
+        use: sign in
+        reason: Same meaning; one word for one thing.
+      - form: login
+        use: sign-in
+        reason: Same meaning; "sign-in" is the noun.
+    source: Suna pt-BR.json; owner answer of 2026-12-26
+
+  - id: publish
+    term: publish
+    category: action
+    definition: Put something in an environment where people can reach it.
+    status: approved
+    not_when: To make a version available, use "release".
+    avoid:
+      - form: deploy
+        use: publish
+        reason: Same meaning in titles; one word for one thing.
+    examples:
+      - Publish the API to preview
+    source: Owner answer of 2026-12-26
+
+  - id: release
+    term: release
+    category: action
+    definition: Make a version available, identified by a number or a date.
+    status: approved
+    not_when: To put something in an environment, use "publish".
+    notes: The noun "release" is the version itself.
+    source: Owner answer of 2026-12-26; standards/general/branches-and-releases.md
+
+  # Verbs that start a task title
+
+  - id: create
+    term: create
+    category: action
+    definition: Make something that does not exist yet.
+    status: approved
+    not_when: To put something into a thing that already exists, use "add".
+    avoid:
+      - form: build
+        use: create
+        reason: Same meaning in titles.
+      - form: implement
+        use: create
+        reason: Describes the work, not the result.
+    examples:
+      - Create the writing standard
+    source: Owner answer of 2026-12-26
+
+  - id: add
+    term: add
+    category: action
+    definition: Put something new into a thing that already exists.
+    status: approved
+    not_when: For something that stands on its own, use "create".
+    examples:
+      - Add the task dependency graph
+    source: Owner answer of 2026-12-26
+
+  - id: fix
+    term: fix
+    category: action
+    definition: Correct a defect or a vulnerability.
+    status: approved
+    not_when: When the current behavior is intended and the need is new, use "change".
+    avoid:
+      - form: remediate
+        use: fix
+        reason: Same meaning, less common word.
+      - form: resolve
+        use: fix
+        reason: Also means to look up a value.
+    examples:
+      - Fix the menu shortcut highlight
+    source: Owner answer of 2026-12-26
+
+  - id: change
+    term: change
+    category: action
+    definition: Make something that exists work or look different, and say the result.
+    status: approved
+    not_when: For a defect, use "fix".
+    avoid:
+      - form: update
+        use: change
+        reason: Does not say what becomes different.
+      - form: adjust
+        use: change
+        reason: Does not say what becomes different.
+      - form: refine
+        use: change
+        reason: Does not say what becomes different.
+      - form: align
+        use: change
+        reason: Does not say what becomes different.
+      - form: complete
+        use: change
+        reason: Does not say what was missing.
+    source: Owner answer of 2026-12-26
+
+  - id: define
+    term: define
+    category: action
+    definition: Make a decision and record it.
+    status: approved
+    avoid:
+      - form: decide
+        use: define
+        reason: Same meaning in titles.
+      - form: choose
+        use: define
+        reason: Same meaning in titles.
+      - form: design
+        use: define
+        reason: Can be read as visual design.
+    examples:
+      - Define the reservation rules
+    source: Owner answer of 2026-12-26
+
+  - id: validate
+    term: validate
+    category: action
+    definition: Check something that exists against a stated result, and record the evidence.
+    status: approved
+    avoid:
+      - form: verify
+        use: validate
+        reason: Same meaning in titles.
+      - form: test
+        use: validate
+        reason: Same meaning in titles.
+      - form: qualify
+        use: validate
+        reason: Same meaning, less common word.
+    examples:
+      - Validate backup and restore
+    source: Owner answer of 2026-12-26
+
+  - id: remove
+    term: remove
+    category: action
+    definition: Take something out so that it no longer exists or is no longer used.
+    status: approved
+    avoid:
+      - form: retire
+        use: remove
+        reason: Same meaning in titles.
+    source: Owner answer of 2026-12-26
+
+  - id: migrate
+    term: migrate
+    category: action
+    definition: Take data or code from one technology or format to another.
+    status: approved
+    not_when: When only the place changes, use "move".
+    examples:
+      - Migrate training history
+    source: Owner answer of 2026-12-26
+
+  - id: move
+    term: move
+    category: action
+    definition: Put something in another place without changing what it is.
+    status: approved
+    not_when: When the technology or format changes, use "migrate".
+    examples:
+      - Move the roadmap viewer
+    source: Owner answer of 2026-12-26

@@ -1,7 +1,7 @@
 ---
 title: Sandicts Domain Glossary
 doc-type: domain-glossary
-role: source-of-truth
+role: reference
 priority: high
 canonical: docs/glossary/domain-glossary.md
 related:
@@ -22,6 +22,8 @@ do-not-read-when:
 ---
 
 # Sandicts Domain Glossary
+
+> [`glossary.yaml`](glossary.yaml) is the current glossary. When both define a word, it wins. This file keeps the Suna entities that have not moved there yet.
 
 Use these names consistently in docs, tasks, backend, frontend, and AI routing.
 
