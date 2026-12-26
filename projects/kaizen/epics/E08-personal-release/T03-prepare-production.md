@@ -47,6 +47,7 @@ Prepare the Next.js production environment and connect it to the prepared C# API
 
 - [ ] Production on the VPS is deployed only from `master`.
 - [ ] Production uses a database and secrets that no other environment uses.
+- [ ] Before the web release serves users, the production sign-in options match the API method flags recorded by KZ-E08-T06.
 - [ ] The release checklist lists the production address, the external backup, and the CI and preview evidence required to promote.
 
 ## Result
