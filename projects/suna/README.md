@@ -94,6 +94,6 @@ Stack of the API: [the C# decision](../../docs/decisions/suna-csharp-api.md).
 | SU-E15-T01 | PLANNED | P2 | [Plan the launch hardening](epics/E15-launch-hardening/T01-plan-launch-hardening.md) | SU-E10-T01, SU-E13-T01, SU-E14-T01 |
 | SU-E16-T01 | DONE | — | [Update the frontend libraries](epics/E16-frontend-foundation/T01-update-frontend-libraries.md) | SU-E02-T01, SU-E02-T03 |
 | SU-E16-T02 | DONE | — | [Move the frontend to pnpm](epics/E16-frontend-foundation/T02-move-to-pnpm.md) | SU-E16-T01 |
-| SU-E16-T03 | IN_PROGRESS | P1 | [Add the structure and message checks](epics/E16-frontend-foundation/T03-add-structure-and-message-checks.md) | SU-E00-T03, SU-E16-T02 |
+| SU-E16-T03 | DONE | — | [Add the structure and message checks](epics/E16-frontend-foundation/T03-add-structure-and-message-checks.md) | SU-E00-T03, SU-E16-T02 |
 | SU-E16-T04 | PLANNED | P1 | [Reorganize the auth feature in layers](epics/E16-frontend-foundation/T04-reorganize-auth-feature.md) | PB-E02-T02, SU-E02-T05, SU-E16-T03 |
 | SU-E16-T05 | PLANNED | P1 | [Reorganize the remaining features](epics/E16-frontend-foundation/T05-reorganize-remaining-features.md) | SU-E16-T04 |

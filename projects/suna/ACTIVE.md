@@ -1,12 +1,13 @@
 # Active task
 
-- **Task:** [SU-E16-T03](epics/E16-frontend-foundation/T03-add-structure-and-message-checks.md)
-- **Status:** IN_PROGRESS
-- **Main input:** `fradelli/nextjs-suna-app`, branch `claude/SU-E16-T03-add-structure-and-message-checks`
-- **Next action:** Write the checks, prove them with planted errors, and open the pull request.
+- **Task:** No task selected
+- **Status:** —
+- **Main input:** —
+- **Next action:** [SU-E01-T01](epics/E01-progressive-web-app/T01-map-offline-areas.md) is the next candidate.
 
 ## Resumption and parallel work
 
+- 2026-12-26: SU-E16-T03 done ([Suna PR #104](https://github.com/fradelli/nextjs-suna-app/pull/104), `d4f4dff`). SU-E16-T04 still depends on PB-E02-T02.
 - 2026-12-26: SU-E00-T03 done ([Suna PR #103](https://github.com/fradelli/nextjs-suna-app/pull/103), `8128259`); SU-E16-T03 has no open dependency.
 - 2026-12-26: SU-E04-T06 done ([API PR #7](https://github.com/fradelli/dotnet-suna-api/pull/7), `0f18ab8`).
 - 2026-12-26: SU-E04-T10 planned (playbook PR #182, `80a9e4a`) and done ([API PR #6](https://github.com/fradelli/dotnet-suna-api/pull/6), `05455b4`).
