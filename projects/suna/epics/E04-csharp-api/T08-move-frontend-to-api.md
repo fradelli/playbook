@@ -3,7 +3,7 @@ id: SU-E04-T08
 epic: SU-E04
 project: suna
 repository: fradelli/nextjs-suna-app
-depends_on: [SU-E00-T01, SU-E04-T04, SU-E04-T05, SU-E04-T07, SU-E16-T04]
+depends_on: [SU-E00-T01, SU-E04-T04, SU-E04-T05, SU-E04-T07, SU-E04-T10, SU-E16-T04]
 ---
 
 # Move the frontend to the C# API

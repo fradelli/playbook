@@ -67,8 +67,9 @@ Stack of the API: [the C# decision](../../docs/decisions/suna-csharp-api.md).
 | SU-E04-T05 | DONE | — | [Serve the player profile](epics/E04-csharp-api/T05-manage-player-profile.md) | SU-E04-T03 |
 | SU-E04-T06 | PLANNED | P1 | [Link the C# API to the business rules](epics/E04-csharp-api/T06-link-api-to-business-rules.md) | PB-E00-T03, SU-E04-T01 |
 | SU-E04-T07 | PLANNED | P1 | [Deploy the C# API to preview](epics/E04-csharp-api/T07-deploy-api-preview.md) | SU-E04-T03, Owner creates the preview host resources and secrets |
-| SU-E04-T08 | PLANNED | P1 | [Move the frontend to the C# API](epics/E04-csharp-api/T08-move-frontend-to-api.md) | SU-E00-T01, SU-E04-T04, SU-E04-T05, SU-E04-T07, SU-E16-T04 |
+| SU-E04-T08 | PLANNED | P1 | [Move the frontend to the C# API](epics/E04-csharp-api/T08-move-frontend-to-api.md) | SU-E00-T01, SU-E04-T04, SU-E04-T05, SU-E04-T07, SU-E04-T10, SU-E16-T04 |
 | SU-E04-T09 | PLANNED | P2 | [Retire the NestJS API](epics/E04-csharp-api/T09-retire-nestjs-api.md) | SU-E04-T08, Owner archives the repository and removes its hosting resources |
+| SU-E04-T10 | READY | P1 | [Close the parity gaps of the C# API](epics/E04-csharp-api/T10-close-parity-gaps.md) | SU-E04-T04, SU-E04-T05 |
 | SU-E05-T01 | PLANNED | P2 | [Add level scales and saved levels per sport](epics/E05-player-profile/T01-add-level-scales.md) | SU-E04-T05 |
 | SU-E05-T02 | PLANNED | P2 | [Build the player profile onboarding](epics/E05-player-profile/T02-build-profile-onboarding.md) | SU-E04-T08, SU-E05-T01 |
 | SU-E05-T03 | PLANNED | P2 | [Build the player profile edit screen](epics/E05-player-profile/T03-build-profile-edit-screen.md) | SU-E05-T02 |
