@@ -14,14 +14,15 @@ Let phone users add Suna to the home screen, where it opens without the browser 
 
 ## Context
 
-- Suna has `src/app/icon.png` and `public/brand/suna-logo-source.png`, and no web app manifest.
+- Suna has no web app manifest and no `public/icons/`.
 - Kaizen defines the same install hint in [KZ-E13-T02](../../../kaizen/epics/E13-installable-web-app/T02-show-install-hint-on-mobile.md); Suna follows its expected behavior.
-- Unknown: whether `suna-logo-source.png` is large enough for a 512 px icon. If not, the task asks the owner for a source of at least 1024 px.
+- The approved brand kit has the three manifest icons ready. [SU-E02-T07](../E02-design-system-alignment/T07-adopt-approved-brand-kit.md) replaces the logo and the icons in `src/app/`, including `apple-icon.png`; the two tasks can run in any order.
 
 ## Inputs
 
 - `src/app/layout.tsx` — `viewport` and metadata, where `themeColor` and `appleWebApp` are added.
-- `src/app/icon.png` and `public/brand/suna-logo-source.png` — icon sources.
+- `fradelli/playbook: brands/suna/nextjs/public/icons/` — `icon-192.png`, `icon-512.png`, and `maskable-512.png`.
+- `fradelli/playbook: brands/suna/README.md` — section "Next.js", with the purpose of each icon.
 - `src/i18n/messages/pt-BR.json` — message catalog for the hint.
 - `fradelli/playbook: projects/kaizen/epics/E13-installable-web-app/T02-show-install-hint-on-mobile.md` — section "Expected behavior".
 
@@ -32,12 +33,12 @@ Let phone users add Suna to the home screen, where it opens without the browser 
 ## Deliverables
 
 - `src/app/manifest.ts` (or `manifest.webmanifest`) with `id`, `name`, `short_name`, `description`, `start_url`, `scope`, `display: "standalone"`, theme and background colors, and 192, 512, and maskable 512 icons.
-- `src/app/apple-icon.png` with an opaque background.
+- `public/icons/icon-192.png`, `public/icons/icon-512.png`, and `public/icons/maskable-512.png`, copied from the kit.
 - The install hint component and its messages.
 
 ## Subtasks
 
-- [ ] Generate the icons, keeping the maskable and Apple icons opaque.
+- [ ] Copy the three icons from the kit without changing them.
 - [ ] Add the manifest and the `themeColor` and `appleWebApp` metadata.
 - [ ] Add the install hint and its messages.
 - [ ] Record the change where the repository records releases.

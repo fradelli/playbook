@@ -179,6 +179,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E10-T09 | IN_PROGRESS | P1 | [Complete the adoption of the Mira design system](epics/E10-portfolio-visual-alignment/T09-complete-mira-adoption.md) | KZ-E10-T08 |
 | KZ-E10-T10 | DONE | — | [Install `@fradelli/ui` 0.9.0 from public npm](epics/E10-portfolio-visual-alignment/T10-install-published-ui-release.md) | DS-E04-T03 |
 | KZ-E10-T11 | DONE | — | [Install `@fradelli/ui` 0.10.0](epics/E10-portfolio-visual-alignment/T11-install-ui-0-10-0.md) | DS-E02-T19 |
+| KZ-E10-T12 | PLANNED | P2 | [Replace the Kaizen logo with the approved kit](epics/E10-portfolio-visual-alignment/T12-adopt-approved-brand-kit.md) | — |
 | KZ-E11-T01 | DONE | — | [Validate the integrated schedule base](epics/E11-schedule-evolution/T01-validate-integrated-schedule.md) | — |
 | KZ-E11-T02 | DONE | — | [Validate the selection and drag-and-drop POC](epics/E11-schedule-evolution/T02-prototype-calendar-interactions.md) | KZ-E11-T01 |
 | KZ-E11-T03 | DONE | — | [Integrate the approved gestures with persistence](epics/E11-schedule-evolution/T03-persist-calendar-interactions.md) | KZ-E11-T02 |

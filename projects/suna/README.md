@@ -59,6 +59,7 @@ Stack of the API: [the C# decision](../../docs/decisions/suna-csharp-api.md).
 | SU-E02-T04 | DONE | — | [Use the page structure of Kaizen](epics/E02-design-system-alignment/T04-use-kaizen-page-structure.md) | SU-E02-T01 |
 | SU-E02-T05 | DONE | — | [Align the screens with Kaizen](epics/E02-design-system-alignment/T05-align-screens-with-kaizen.md) | SU-E02-T04 |
 | SU-E02-T06 | DONE | — | [Remove the development block from the public home](epics/E02-design-system-alignment/T06-remove-development-block-from-home.md) | — |
+| SU-E02-T07 | PLANNED | P2 | [Replace the Suna logo with the approved kit](epics/E02-design-system-alignment/T07-adopt-approved-brand-kit.md) | — |
 | SU-E03-T01 | READY | P1 | [Connect the Suna domain to the VPS](epics/E03-domain-and-hosting/T01-connect-suna-domain.md) | — |
 | SU-E04-T01 | DONE | — | [Create the C# API repository foundation](epics/E04-csharp-api/T01-bootstrap-api-repository.md) | Owner creates the API repository |
 | SU-E04-T02 | DONE | — | [Serve the sports catalog from PostgreSQL](epics/E04-csharp-api/T02-serve-sports-catalog.md) | SU-E04-T01 |
