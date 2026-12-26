@@ -14,9 +14,9 @@
 
 - **Task:** [KZ-E15-T04](epics/E15-accounts-and-csharp-api/T04-implement-sign-in-methods.md) — Implement magic link and Google sign-in
 - **Status:** IN_PROGRESS
-- **Branch:** none yet for the second pull request
+- **Branch:** `claude/KZ-E15-T04-sign-in-with-google`
 - **Main input:** `fradelli/nextjs-kaizen-app: docs/decisions/CSHARP-API-AND-AUTHENTICATION.md`, section "Accounts and sign-in methods"
-- **Next action:** add Google and the first owner in a second pull request, whose real check needs the local Google OAuth client from the owner.
+- **Next action:** the owner reviews and merges dotnet-kaizen-api PR #4, with Google and the first owner, whose real check needs the local Google OAuth client from the owner.
 
 ## Resumption and parallel work
 

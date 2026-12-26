@@ -9,6 +9,7 @@
 ## Resumption and parallel work
 
 - 2026-12-26: PB-E02-T17 done (PR #176, `b809c0a`); the integration standard lists `fradelli/dotnet-kaizen-api` and its checkout in `kz/`.
+- 2026-12-26: PB-E03-T21 done (PR #181, `9599b10`); each project page shows its summary, brand kit, and design system, and the approved kits live in `brands/`.
 - 2026-12-25: PB-E05-T10 done (PR #164, `488c5c0`); Review runs before Propose, and the owner approved the pipeline for the other repositories. DS-E00-T13 has its dependency done and waits for the owner to promote it.
 - 2026-12-25: PB-E02-T16 done (PR #160, `4c628dd`); `reuse-components` runs before any interface code, and the first delivery with its table is Kaizen PR #144.
 - 2026-12-24: PB-E03-T16 done (PR #151, `6716c9d`); the viewer uses `@fradelli/ui@0.10.0` from public npm.
