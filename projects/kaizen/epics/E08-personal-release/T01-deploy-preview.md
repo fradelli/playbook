@@ -17,12 +17,12 @@ Publish a verifiable preview on the VPS, at the preview address of KZ-E17-T02, w
 - `docs/plans/release/E08.md`: epic plan.
 - `docs/decisions/PRIVACY-AND-OPERATIONS.md`: privacy and operations decision.
 - `docs/decisions/CSHARP-API-AND-AUTHENTICATION.md`: web and API session and origin contract.
-- `docs/operations/GOOGLE-OAUTH.md`: Google client setup for the preview.
+- `fradelli/dotnet-kaizen-api: docs/operations/auth-deploy.md`: API endpoint, provider configuration, and preview signup controls from KZ-E15-T08.
 - `docs/decisions/CI-CD-GOVERNANCE.md`: CI/CD rules.
 - `.github/workflows/`: pipelines to adjust.
 - `prisma/migrations/`: migrations applied before the deploy.
 - `src/app/`: application under test.
-- `tests/e2e/`: smoke tests.
+- `tests/browser/`: browser smoke tests.
 - `src/components/shared/app-shell/components/`: the install hint of KZ-E13-T02, checked on the preview.
 
 ## Deliverables
@@ -32,13 +32,13 @@ Publish a verifiable preview on the VPS, at the preview address of KZ-E17-T02, w
 
 ## Subtasks
 
-- [ ] Configure a database and secrets exclusive to preview.
+- [ ] Use the shared PostgreSQL connection from KZ-E15-T08 if the environment shares a database. For separate databases, provision the approved Prisma database. Create the preview-only Prisma roles and secrets.
 - [ ] Associate `staging` with the stable preview.
 - [ ] Run CI on the promoted SHA and confirm the immutable checkout.
 - [ ] Deploy to the VPS a container image built in CI, with a single deploy run at a time.
-- [ ] Apply compatible migrations before the deploy.
+- [ ] Apply only Prisma migrations. With both schemas in place, verify the Prisma and Auth runtime roles cannot write to each other's tables.
 - [ ] Configure the Next.js preview to use the C# preview API. Verify the approved hosts, Google callback, SMTP and session cookies with the deploy runbook from KZ-E15-T08.
-- [ ] Run a sign-in, read, and mutation smoke test with synthetic data using Google, magic link, and password.
+- [ ] Run the first browser smoke for sign-in, read and mutation across all three methods. Check proxy cookie forwarding and callback pages with the real web and API origins. Use synthetic accounts and the protected qualification procedure from KZ-E15-T08.
 - [ ] Document promotion and failure diagnosis.
 - [ ] Run the install checks deferred by KZ-E13-T02 on the preview.
 

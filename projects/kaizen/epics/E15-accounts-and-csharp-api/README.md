@@ -19,7 +19,7 @@ The Kaizen C# API owns accounts and sessions from the first sign-in release, and
 - 2026-12-10, owner: Kaizen gets Google sign-in in the Next.js app through [KZ-E17](../E17-google-sign-in-and-hosting/README.md). KZ-E15-T05, KZ-E15-T06, KZ-E15-T07, and KZ-E15-T09 are cancelled and replaced by KZ-E17-T04, KZ-E17-T03, KZ-E17-T05, and KZ-E17-T06. Replaced on 2026-12-25 for where sign-in runs; the cancelled tasks stay cancelled.
 - 2026-12-25, owner: sign-in runs in the C# API from the first release, and Next.js connects to it. KZ-E17 retains the web integration, workspace access and offline work.
 - 2026-12-25, owner: people sign in with Google, a magic link, or email and password. Signup is open after email verification, and only after the owner authorizes its activation.
-- The stack and the four-layer modular monolith of the Suna C# API are the proposed reference. The owner approves them with the KZ-E15-T01 decision.
+- 2026-12-25, owner: use the Suna C# API stack and four-layer modular monolith as the baseline. KZ-E15-T01 records Kaizen's implementation details.
 - 2026-12-25, owner: initial authentication is `P1`. Preview, production, and the privacy and activation gates for public signup are `P2`. The later module migration in KZ-E16 stays `P3`.
 
 ## Scope
@@ -52,7 +52,7 @@ Use the Fradelli delivery catalog. [Bootstrap a C# API](../../../../docs/agents/
 | [KZ-E15-T05](T05-link-workspaces-to-accounts.md) | KZ-E15-T01 | Each account resolves its own workspace |
 | [KZ-E15-T06](T06-add-sign-in-to-web-app.md) | KZ-E15-T04 | People sign in and out of the Kaizen web app |
 | [KZ-E15-T07](T07-require-session-for-workspace-data.md) | KZ-E15-T05, KZ-E15-T06 | No workspace data is reachable without a session |
-| [KZ-E15-T08](T08-publish-api-preview.md) | KZ-E15-T11, Owner approves the API hosting | All three methods work at a stable API preview address |
+| [KZ-E15-T08](T08-publish-api-preview.md) | KZ-E15-T11, KZ-E17-T02, Owner confirms the preview database location, Owner provides preview Google and email credentials | All three methods pass direct API preview checks |
 | [KZ-E15-T09](T09-add-accounts-to-offline-map.md) | KZ-E15-T01 | The offline map states what happens to device data per account and session |
 | [KZ-E15-T10](T10-add-password-enrollment-and-sign-in.md) | KZ-E15-T04 | A person sets a password after verifying their mailbox and signs in |
 | [KZ-E15-T11](T11-add-password-change-and-recovery.md) | KZ-E15-T10 | A person changes or recovers a password and old sessions end |

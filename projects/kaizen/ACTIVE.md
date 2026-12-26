@@ -1,10 +1,10 @@
 # Active task
 
-- **Task:** [KZ-E17-T01](epics/E17-google-sign-in-and-hosting/T01-decide-sign-in-and-hosting.md) — Decide the sign-in library and the hosting constraints
+- **Task:** [KZ-E17-T01](epics/E17-google-sign-in-and-hosting/T01-decide-sign-in-and-hosting.md) — Define the hosting and domain requirements
 - **Status:** IN_PROGRESS
 - **Branch:** `claude/KZ-E17-T01-decide-sign-in-and-hosting`
 - **Main input:** `fradelli/nextjs-kaizen-app: docs/decisions/PUBLIC-SINGLE-WORKSPACE-MODE.md`
-- **Next action:** Kaizen PR #118 is merged (`3185d04`). The owner bought `appkaizen.com.br` on 2026-12-20, so the layout gives `https://appkaizen.com.br` and `https://preview.appkaizen.com.br`. Before finishing, the owner decides whether that meets the criterion "names the production and preview addresses", or it stays open until KZ-E17-T02 writes the name in the decision.
+- **Next action:** Check the merged hosting evidence from Kaizen PR #118 (`3185d04`) against the approved VPS and Cloudflare requirements and record the handoff addresses `https://appkaizen.com.br` and `https://preview.appkaizen.com.br`. KZ-E17-T02 uses the handoff to configure DNS and TLS.
 
 - **Task:** [KZ-E10-T09](epics/E10-portfolio-visual-alignment/T09-complete-mira-adoption.md) — Complete the adoption of the Mira design system
 - **Status:** IN_PROGRESS

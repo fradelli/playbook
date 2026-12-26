@@ -3,7 +3,7 @@ id: KZ-E14-T08
 epic: KZ-E14
 project: kaizen
 repository: fradelli/nextjs-kaizen-app
-depends_on: [KZ-E14-T03, KZ-E14-T06]
+depends_on: [KZ-E14-T03, KZ-E14-T06, KZ-E17-T05]
 ---
 
 # Queue offline writes and sync them
@@ -14,8 +14,8 @@ Keep writes made without a connection on the device and send them when the app i
 
 ## Context
 
-- The queue calls the Next.js use cases of today, in the fixed workspace.
-- [KZ-E17-T06](../E17-google-sign-in-and-hosting/T06-add-accounts-to-offline-map.md) defines ownership of waiting writes and how to revalidate the C# session before replay. The owner still decides whether this task waits for that map and whether to adjust the prerequisite priorities.
+- The queue calls the Next.js use cases using the workspace resolved on the server by KZ-E17-T05.
+- [KZ-E17-T06](../E17-google-sign-in-and-hosting/T06-add-accounts-to-offline-map.md) defines ownership of waiting writes and how to revalidate the C# session before replay. The owner still decides whether this task waits for that map before implementation starts. Replay uses the approved account and session rules.
 - [KZ-E16](../E16-backend-migration/README.md) moves the areas to the C# API. KZ-E16-T01 plans how queued writes reach it.
 
 ## Decisions
@@ -55,6 +55,7 @@ Keep writes made without a connection on the device and send them when the app i
 
 - [ ] Create the queue in the device store, with a stable `operationId` per write.
 - [ ] Create the Route Handler with the same origin, workspace, input, and revision checks as the Server Actions.
+- [ ] Revalidate the online session before replay. Use the server-resolved workspace and hold writes when the signed-in account differs from the account that queued them.
 - [ ] Send one write at a time when the app opens, when it returns to the screen, and on the `online` event.
 - [ ] Prevent two open tabs from sending the same queue at once.
 - [ ] Build the notices and the choice between trying again and discarding.
@@ -64,6 +65,7 @@ Keep writes made without a connection on the device and send them when the app i
 
 - Unit tests cover order, replay, rejection, a network failure during sending, two tabs, and a device that cannot store.
 - Integration tests show that the Route Handler rejects another origin, an unknown write kind, and an ownership field from the client.
+- Integration tests prove that a write queued for one account is held after another account signs in.
 - A write queued with one build is accepted after a deploy of the next build.
 - `pnpm lint`, `pnpm typecheck`, and `pnpm test` pass.
 

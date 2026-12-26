@@ -4,6 +4,7 @@ epic: KZ-E08
 project: kaizen
 repository: fradelli/dotnet-kaizen-api
 depends_on: [KZ-E08-T02, KZ-E15-T08]
+external: [Owner confirms the production database location, Owner provides production Google and email credentials]
 ---
 
 # Prepare the API production
@@ -14,21 +15,22 @@ Prepare the production environment of the C# API without releasing the MVP.
 
 ## Inputs
 
-- `fradelli/nextjs-kaizen-app: docs/decisions/CSHARP-API-AND-AUTHENTICATION.md` — hosting and secrets.
+- `fradelli/nextjs-kaizen-app: docs/decisions/CSHARP-API-AND-AUTHENTICATION.md` — Auth schema and VPS deployment sequence.
 - `docs/operations/auth-deploy.md` — deploy and rollback procedure from KZ-E15-T08.
 - `.github/workflows/` — preview deploy to extend.
 - The evidence of KZ-E08-T02.
 
 ## Deliverables
 
-- The production environment, its deploy workflow, and its checklist.
+- The production Auth environment, its deploy workflow, and `docs/operations/auth-deploy.md` updated with the production database handoff, provider settings and rollback evidence.
 
 ## Subtasks
 
-- [ ] Create the production database role, signing keys, and email and Google credentials.
+- [ ] Provision or verify the production PostgreSQL before applying Auth migrations. If shared, hand the database coordinates to KZ-E08-T03 for Prisma setup. If separate, record which Prisma database the web task provisions.
+- [ ] Create the production Auth roles and signing keys. Configure Google and email through the production secret store and record the provider settings without secret values.
 - [ ] Restrict the accepted origin to the Kaizen production address.
-- [ ] Keep public signup off. Verify that the first verified owner can be provisioned through the approved operator procedure and that the configured method flags match the web deployment.
-- [ ] Apply migrations before the deploy.
+- [ ] Keep public signup off. Verify the operator procedure for provisioning the verified owner and record the method flags for KZ-E08-T03 to check with the deployed web app.
+- [ ] Apply only Auth migrations before the deploy and verify the Auth roles cannot write outside their schema.
 - [ ] Deploy only a commit approved in preview.
 - [ ] Back up the API schema and restore it once.
 

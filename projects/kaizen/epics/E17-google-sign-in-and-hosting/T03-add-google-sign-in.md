@@ -3,7 +3,7 @@ id: KZ-E17-T03
 epic: KZ-E17
 project: kaizen
 repository: fradelli/nextjs-kaizen-app
-depends_on: [KZ-E15-T11, KZ-E17-T01]
+depends_on: [KZ-E15-T11]
 ---
 
 # Connect the web app to Kaizen API authentication
@@ -33,7 +33,7 @@ Let people sign up and sign in with Google, magic link, or email and password th
 
 - The generated API client, server-only session adapter, and same-origin auth routes or forwarding defined by the decision.
 - Google, magic-link and password forms, callbacks, setup, change, recovery, account entry, and sign-out in both locales.
-- `.env.example` with configuration keys and `docs/operations/GOOGLE-OAUTH.md` with the redirect addresses and credential owners for each environment.
+- `.env.example` with web configuration keys and a reference to the API authentication runbook delivered by KZ-E15-T08.
 - Integration fixtures and browser scenarios for the three methods and the signup and password switches.
 - A `CHANGELOG.md` entry.
 
@@ -44,7 +44,7 @@ Let people sign up and sign in with Google, magic link, or email and password th
 - [ ] Use an OIDC redirect for Google. Use purpose-bound email callbacks with no referrer, no shared cache, and no analytics or third-party scripts on the callback.
 - [ ] Build localized credential forms with labels, password-manager autocomplete, visible pending and retry states, and neutral errors. Keep callbacks and credentials out of persistent browser storage and offline write queues.
 - [ ] Wire sign-out and reset to clear local session data. Coordinate cache, draft, and queue handling with KZ-E17-T06.
-- [ ] Document local, preview, and production callback setup and test feature-off and provider-unavailable behavior.
+- [ ] Document the web routes that receive authentication callbacks. Refer to the API runbook for provider redirect URIs and credential owners. Test feature-off and provider-unavailable behavior.
 
 ## Validation
 
