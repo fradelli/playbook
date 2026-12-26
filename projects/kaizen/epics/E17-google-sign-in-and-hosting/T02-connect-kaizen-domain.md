@@ -39,7 +39,7 @@ Make `appkaizen.com.br` resolve, with TLS, to the VPS for production and the sta
 ## Subtasks
 
 - [ ] Confirm that the VPS configuration is finished.
-- [ ] Update the hosting and domain sections of the sign-in decision, and keep the replaced text marked as replaced.
+- [ ] Update the hosting and domain sections of the sign-in decision. Mark the historical Next.js authentication selection as replaced and point to KZ-E15-T01 for the current contract.
 - [ ] Point the domain's name servers at the registrar to Cloudflare.
 - [ ] Create the DNS records in Cloudflare for production and the stable preview.
 - [ ] Configure the HTTPS proxy of the VPS for both addresses, with automatic certificates.

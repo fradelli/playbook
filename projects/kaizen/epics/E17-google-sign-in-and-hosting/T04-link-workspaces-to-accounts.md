@@ -53,7 +53,7 @@ Resolve the workspace of an account on the server, give each new account an empt
 
 ## Rollback
 
-Keep the additive membership schema. Restore an access-controlled build or close protected routes until the resolver is available.
+Keep the additive membership schema. In isolated testing before KZ-E17-T05 enables account access, restore the preceding build to exercise the rollback. Once protected access is enabled or additional accounts have workspace data, use a build that enforces authorization or close protected routes during recovery.
 
 ## Result
 

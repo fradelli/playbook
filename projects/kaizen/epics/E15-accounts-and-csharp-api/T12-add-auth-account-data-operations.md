@@ -32,13 +32,13 @@ The C# API supports authorized account data export and deletion for its Auth sch
 
 ## Validation
 
-- Run PostgreSQL integration tests for authorization, export field filtering, duplicate requests, partial failure, and data removal. Check that an unrelated account and its sessions remain usable.
+- Run PostgreSQL integration tests for authorization, export field filtering, duplicate requests, partial failure, and data removal. Simulate the workspace handoff and verify that completion requires a matching confirmation. KZ-E15-T13 tests the real end-to-end handoff.
 
 ## Acceptance criteria
 
 - [ ] Auth data can be exported for the verified account through the approved interface, with credentials and challenge secrets excluded.
 - [ ] Disabling a verified account blocks sign-in and renewal, and finalization removes the Auth data designated for deletion.
-- [ ] Retrying a partially completed deletion converges on the same result and reports completion only after the workspace handoff.
+- [ ] API integration tests prove that a pending or mismatched handoff leaves deletion incomplete and that retry after matching confirmation converges on the same result.
 
 ## Result
 

@@ -37,7 +37,7 @@ Installed Kaizen opens without a connection, keeps every area working offline as
 | [KZ-E14-T05](T05-send-workout-reminders.md) | KZ-E14-T04 | A planned workout triggers a reminder on the user's devices |
 | [KZ-E14-T06](T06-show-schedule-offline.md) | KZ-E14-T03 | The schedule and the task lists open offline with the last data seen |
 | [KZ-E14-T07](T07-open-workouts-offline.md) | KZ-E14-T03, KZ-E14-T06 | The workouts of today and tomorrow open offline before they are visited |
-| [KZ-E14-T08](T08-queue-offline-writes.md) | KZ-E14-T03, KZ-E14-T06 | Writes made offline wait on the device and are sent when the connection returns |
+| [KZ-E14-T08](T08-queue-offline-writes.md) | KZ-E14-T03, KZ-E14-T06, KZ-E17-T05 | Writes made offline sync to the workspace resolved on the server |
 | [KZ-E14-T09](T09-finish-workouts-offline.md) | KZ-E14-T03, KZ-E14-T07, KZ-E14-T08 | A workout finished offline syncs for up to 7 days |
 | [KZ-E14-T10](T10-create-and-check-tasks-offline.md) | KZ-E14-T03, KZ-E14-T06, KZ-E14-T08 | A task can be created and checked offline |
 | [KZ-E14-T11](T11-disable-online-only-writes.md) | KZ-E14-T03, KZ-E14-T06, KZ-E14-T07 | Writes that need a connection are disabled offline and keep what was typed |

@@ -3,7 +3,7 @@ id: KZ-E17-T06
 epic: KZ-E17
 project: kaizen
 repository: fradelli/nextjs-kaizen-app
-depends_on: [KZ-E15-T01, KZ-E17-T01]
+depends_on: [KZ-E15-T01]
 ---
 
 # Add accounts and sessions to the offline map

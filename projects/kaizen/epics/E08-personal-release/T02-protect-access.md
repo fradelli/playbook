@@ -17,6 +17,7 @@ Prove in preview that only a signed-in account reaches its own workspace data.
 - `docs/plans/release/E08.md`: epic plan.
 - `docs/decisions/PRIVACY-AND-OPERATIONS.md`: privacy and operations decision.
 - `docs/decisions/CSHARP-API-AND-AUTHENTICATION.md`: three methods, cookies, and public routes.
+- `fradelli/dotnet-kaizen-api: docs/operations/auth-deploy.md`: restricted preview qualification and provider settings.
 - `src/lib/security/workspace.ts`: workspace resolution after KZ-E17-T05.
 - `next.config.ts`: headers and configuration.
 - Preview environment published in KZ-E08-T01.
@@ -30,7 +31,7 @@ Prove in preview that only a signed-in account reaches its own workspace data.
 - [ ] Confirm that reads and mutations without a session reach no workspace data.
 - [ ] Confirm that two accounts cannot reach each other's data.
 - [ ] Confirm the attributes of the session cookies, sign-out, and session revocation.
-- [ ] In preview, verify Google, magic-link and password signup with synthetic accounts, linking to one account, reset revocation in a second browser context, and the owner workspace binding.
+- [ ] In an owner-authorized, restricted preview window, verify Google, magic-link and password signup with synthetic accounts, linking to one account, reset revocation in a second browser context, and the owner workspace binding. Check that an unapproved visitor cannot create a preview account.
 - [ ] Verify that a failed API session check closes protected access and that disabling public signup still allows permitted existing sign-in.
 - [ ] Test that a client-supplied `workspace_id` does not change ownership.
 - [ ] Verify private cache, indexing, headers, logs, and errors.

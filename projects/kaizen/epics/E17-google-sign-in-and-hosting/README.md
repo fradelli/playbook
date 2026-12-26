@@ -45,12 +45,12 @@ People sign in to Kaizen at `appkaizen.com.br`, hosted on a VPS, through the C# 
 
 | Task | Depends on | Outcome |
 | --- | --- | --- |
-| [KZ-E17-T01](T01-decide-sign-in-and-hosting.md) | — | The sign-in library, the sessions, and the hosting constraints are approved |
+| [KZ-E17-T01](T01-decide-sign-in-and-hosting.md) | — | The VPS and domain requirements are confirmed |
 | [KZ-E17-T02](T02-connect-kaizen-domain.md) | KZ-E17-T01 | The Kaizen domain points to the VPS with TLS |
-| [KZ-E17-T03](T03-add-google-sign-in.md) | KZ-E15-T11, KZ-E17-T01 | People sign in to the web app through the C# API |
+| [KZ-E17-T03](T03-add-google-sign-in.md) | KZ-E15-T11 | People sign in to the web app through the C# API |
 | [KZ-E17-T04](T04-link-workspaces-to-accounts.md) | KZ-E17-T03, KZ-E17-T07 | Each account resolves its own workspace |
 | [KZ-E17-T05](T05-require-session-for-workspace-data.md) | KZ-E17-T03, KZ-E17-T04 | No workspace data is reachable without a session |
-| [KZ-E17-T06](T06-add-accounts-to-offline-map.md) | KZ-E15-T01, KZ-E17-T01 | The offline map states what happens to device data per account and session |
+| [KZ-E17-T06](T06-add-accounts-to-offline-map.md) | KZ-E15-T01 | The offline map states what happens to device data per account and session |
 | [KZ-E17-T07](T07-map-account-data.md) | — | Every table and data source has an owner, and the changes for per-account data are planned |
 | [KZ-E17-T08](T08-give-training-plans-a-workspace.md) | KZ-E17-T07 | Training plans and the active plan belong to one workspace |
 | [KZ-E17-T09](T09-give-nutrition-plans-a-workspace.md) | KZ-E17-T07 | Nutrition plans and the active nutrition plan belong to one workspace |

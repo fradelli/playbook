@@ -6,18 +6,16 @@ repository: fradelli/nextjs-kaizen-app
 depends_on: []
 ---
 
-# Decide the sign-in library and the hosting constraints
+# Define the hosting and domain requirements
 
 ## Objective
 
-Approve how Kaizen signs people in with Google, keeps their sessions, and stays portable from Vercel to a VPS or AWS.
+Confirm the Kaizen VPS hosting and domain requirements before the domain and TLS setup.
 
 ## Context
 
-- Kaizen runs on Next.js with Prisma and Neon. It has no accounts, and `docs/decisions/PUBLIC-SINGLE-WORKSPACE-MODE.md` records the fixed workspace.
-- The earlier hosting decision selected a temporary Next.js sign-in implementation while the C# API was deferred.
-- Sign-up is open, so the decision must limit abuse without an invitation list.
-- The Google-only Next.js authentication choice records the earlier plan. [KZ-E15-T01](../E15-accounts-and-csharp-api/T01-define-csharp-api-architecture.md) records the C#-first decision. This task retains its hosting evidence and open checkpoint.
+- Kaizen PR #118 merged the original hosting decision. Use its hosting and domain sections as the evidence for this task.
+- [KZ-E15-T01](../E15-accounts-and-csharp-api/T01-define-csharp-api-architecture.md) owns the C# authentication architecture. KZ-E17-T02 records the VPS and domain configuration once the domain setup runs.
 
 ## Decisions
 
@@ -27,47 +25,32 @@ Approve how Kaizen signs people in with Google, keeps their sessions, and stays 
 
 ## Inputs
 
-- `docs/decisions/DATABASE-AND-ORM.md` — Prisma, Neon, and the connection limits.
 - `docs/decisions/BRANCHING-AND-ENVIRONMENTS.md` — local, preview, and production environments.
-- `docs/decisions/PUBLIC-SINGLE-WORKSPACE-MODE.md` — decision this one replaces.
-- `docs/decisions/CSHARP-API-AND-AUTHENTICATION.md` — cookie, renewal, and safe return rules worth keeping.
-- `docs/decisions/PRIVACY-AND-OPERATIONS.md` — what may be stored about a person.
-- `fradelli/playbook: docs/decisions/frontend-deployment-target.md` — the Vercel tiers and the deploy rules already used in Fradelli.
-- `fradelli/nestjs-suna-api: src/modules/auth/application/use-cases/google-sign-in/` — Google token checks to use as reference.
+- `docs/decisions/GOOGLE-SIGN-IN-AND-HOSTING.md` — the merged hosting and domain requirements in sections 8 and 9.
+- `fradelli/playbook: projects/kaizen/epics/E17-google-sign-in-and-hosting/README.md` — the approved VPS, TLS, and domain decisions.
 
 ## Deliverables
 
-- `docs/decisions/GOOGLE-SIGN-IN-AND-HOSTING.md`, approved by the owner.
-- `docs/decisions/CSHARP-API-AND-AUTHENTICATION.md` marked as deferred, with a link to the new decision.
+- Hosting and domain evidence for KZ-E17-T02, with production and stable preview addresses and the approved VPS requirements.
 
 ## Subtasks
 
-- [ ] Compare at least two sign-in libraries that work with Next.js and Prisma, and recommend one.
-- [ ] Define where sessions live, how long they last, and how sign-out ends them.
-- [ ] Define the cookie attributes and the cookie domain for local, preview, and production.
-- [ ] Define how the owner's account is recognized, so that it keeps the existing records.
-- [ ] Define the limits against abuse of open sign-up.
-- [ ] List the Vercel features Kaizen may use, and how each one is replaced on a VPS or AWS.
-- [ ] Define the domain layout: production address, stable preview address, and registrar.
-- [ ] Get the owner's approval and record it with the date.
+- [ ] Compare the merged hosting evidence with the owner's VPS, Docker, HTTPS proxy, and Cloudflare decisions.
+- [ ] Confirm the production and stable preview addresses derived from the purchased domain. Record any hosting prerequisite for KZ-E17-T02.
 
 ## Validation
 
-- Inspect the decision: every subtask has a section with a chosen option and the reason.
-- The documentation checks of the Kaizen CI pass.
+- Compare the addresses, container and proxy requirements in the merged decision and the owner-approved Playbook entries.
 
 ## Acceptance criteria
 
-- [ ] The decision names one sign-in library and where sessions are stored.
-- [ ] The decision states how the owner's account keeps the records created before sign-in existed.
-- [ ] The decision lists every Vercel feature Kaizen uses, with its replacement on a VPS or AWS.
-- [ ] The decision names the production and preview addresses.
-- [ ] The owner's approval is recorded with its date.
+- [ ] Hosting evidence names the approved VPS, container and HTTPS proxy requirements, and Cloudflare DNS.
+- [ ] The production and stable preview addresses are recorded for KZ-E17-T02.
 
 ## Out of scope
 
-- Application code: KZ-E17-T03 to KZ-E17-T05.
-- The C# API: KZ-E15.
+- DNS and TLS configuration and the hosting document update: KZ-E17-T02.
+- Authentication architecture and session design: KZ-E15-T01.
 
 ## Result
 

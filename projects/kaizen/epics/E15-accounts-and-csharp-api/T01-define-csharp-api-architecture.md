@@ -14,7 +14,7 @@ Record how the Kaizen web app uses its new C# API for authentication and how pro
 
 ## Decisions
 
-- Proposed, for the owner to approve with this task: the Suna C# API is the technology and architecture reference. Kaizen uses .NET 10 LTS, ASP.NET Core controllers, EF Core 10 with Npgsql and PostgreSQL, and a modular monolith.
+- 2026-12-25, owner: use the Suna C# API's technology and architecture as the baseline. Kaizen uses .NET 10 LTS, ASP.NET Core controllers, EF Core 10 with Npgsql and PostgreSQL, and a four-layer modular monolith.
 - 2026-12-25, owner: the first sign-in release uses the C# API. Next.js consumes it from the beginning and continues to run the current product use cases during the transition.
 - 2026-12-25, owner: signup is open using Google, magic link, or email and password after email verification, once the owner authorizes its activation. Each proof leads to one Kaizen account and one workspace.
 - Kaizen uses one deployable API. The API starts with Auth. Nutrition, schedule, and workouts move in separate work under [KZ-E16](../E16-backend-migration/README.md).
@@ -25,19 +25,21 @@ Record how the Kaizen web app uses its new C# API for authentication and how pro
 - `fradelli/dotnet-suna-api: docs/architecture.md`, `docs/persistence.md`, and `docs/authentication.md` — layer references, migration, HTTP contract, and concurrent refresh behavior.
 - `docs/architecture/TARGET-ARCHITECTURE.md` and `docs/decisions/DATABASE-AND-ORM.md` — current Next.js data access and PostgreSQL ownership.
 - `docs/decisions/GOOGLE-SIGN-IN-AND-HOSTING.md` — prior library choice, original session policy, server-side Google flow, owner binding, and release gates.
+- `fradelli/playbook: projects/kaizen/epics/E17-google-sign-in-and-hosting/README.md` — approved VPS and domain decisions.
 - `docs/decisions/PRIVACY-AND-OPERATIONS.md` and `docs/decisions/PUBLIC-SINGLE-WORKSPACE-MODE.md` — public-signup conditions, cookie policy, and ownership of existing data.
 - [Google OpenID Connect](https://developers.google.com/identity/openid-connect/openid-connect), [OWASP Authentication](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html), [OWASP Password Storage](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html), and [OWASP Forgot Password](https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html) — implementation guidance.
 
 ## Deliverables
 
 - `docs/decisions/CSHARP-API-AND-AUTHENTICATION.md` with the layer and schema boundaries, browser and server session contract, signup and linking policy, provider choices, and rollout gates.
-- Updates to `docs/architecture/TARGET-ARCHITECTURE.md` and `docs/decisions/GOOGLE-SIGN-IN-AND-HOSTING.md` that identify the current architecture and which earlier authentication decisions it replaces.
+- `docs/architecture/TARGET-ARCHITECTURE.md` updated with the C# Auth boundary and references to the current decisions.
 
 ## Subtasks
 
 - [ ] Define `Kaizen.Domain` for entities and rules, `Kaizen.Application` for use cases and ports, `Kaizen.Infrastructure` for EF Core, email and Google adapters, and `Kaizen.Api` for controllers, composition and OpenAPI. Follow Suna's dependency direction and direct controller-to-use-case calls.
 - [ ] Confirm the repository name `fradelli/dotnet-kaizen-api`. Define one EF Core context, migrations applied in a deployment step, generated OpenAPI, Problem Details with `code` and `requestId`, and xUnit, WebApplicationFactory and Testcontainers validation.
 - [ ] Assign C# ownership of authentication tables and Prisma ownership of current workspace and product tables. Define separate migration histories and least-privilege roles. Specify the stable account ID Next.js uses to bind the workspace without dual writes.
+- [ ] Document deployment on the approved VPS. Define the API proxy routes that operate before Next.js deploys, the web integration sequence, and the shared or separate PostgreSQL handoff. The owner confirms each environment's database location before provisioning.
 - [ ] Define a single server-side session contract for pages, Server Actions and Route Handlers, with API-owned revocation, browser-readable states without secrets, and host-only HttpOnly cookies. Review Kaizen's 30-day idle and 90-day absolute proposal against the Suna refresh pattern. Record expiry, rotation, concurrent refresh behavior, CSRF, and what an unavailable API means for protected requests.
 - [ ] Keep the Google authorization-code redirect on the server. Define verified-email normalization, Google identity by provider subject, account linking with fresh proof of the existing account, and conflict handling for mismatched identities and changed email addresses.
 - [ ] Define separate magic-link, password-setup and reset proof purposes. Record link lifetime and throttling, password policy and approved adaptive hasher, change/reset session revocation, and safe defaults. Use OWASP guidance to select and benchmark the parameters before implementation.
@@ -56,6 +58,7 @@ Record how the Kaizen web app uses its new C# API for authentication and how pro
 - [ ] The session contract works for browser navigation and server-side code, and revoked or unverifiable sessions cannot reach workspace data.
 - [ ] The rules define verification, linking, account creation and failure behavior for all three methods and retain the privacy and abuse gates for public production signup.
 - [ ] The owner binding preserves existing data, and account identity can support later modules without moving product data in this epic.
+- [ ] The VPS deployment plan separates direct API checks from web integration and assigns database provisioning and schema migrations to their owning tasks.
 
 ## Result
 

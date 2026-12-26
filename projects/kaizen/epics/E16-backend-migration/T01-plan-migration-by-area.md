@@ -19,7 +19,7 @@ Turn the approved C# API architecture into migration tasks for every Kaizen area
 
 ## Decisions
 
-- 2026-11-30, owner: nutrition starts in C#, then the schedule moves, then workouts.
+- Follow the [epic decisions](README.md#decisions). Move existing nutrition first after Auth, then schedule and workouts, and use the delivered Next.js behavior as the parity baseline.
 
 ## Inputs
 
@@ -43,6 +43,7 @@ Turn the approved C# API architecture into migration tasks for every Kaizen area
 - [ ] Use `map-backend-feature` per area to capture current endpoints, Server Actions, queries, records, ownership, transactions, catalogs, imports, and invariants. Include the Auth stable account ID and server-resolved workspace at every boundary.
 - [ ] Use `plan-backend-migration` to define additive schema changes, backfill and row-level reconciliation, a read-only parity stage if useful, a single writer handoff, and a rollback that accounts for writes after cutover.
 - [ ] Define how cross-area operations coordinate while only one area has moved. Keep the Prisma writer until the relevant module passes parity, data and authorization checks.
+- [ ] Before the first nutrition cutover, position workspace and membership in `platform.prisma` and the exercise catalog in `catalog.prisma` in the dependency graph. Name the writer and API or use-case boundary for each phase. If a module needs to move either writer, add its cutover as a prerequisite. Otherwise prove the retained boundary preserves IDs and ownership.
 - [ ] Create separate API and web tasks for each area. Put a verifiable cutover gate after Auth works and after any earlier module required for its transactions.
 - [ ] Keep completed KZ-E07 results as evidence. Change only open work whose owner or dependencies change.
 - [ ] Classify the open KZ-E12 tasks.
@@ -57,7 +58,7 @@ Turn the approved C# API architecture into migration tasks for every Kaizen area
 ## Acceptance criteria
 
 - [ ] Each model has a named owner and writer for every phase, and each module has parity, reconciliation, cutover and rollback criteria.
-- [ ] Module cutover requires verified Auth and keeps account ownership, workspace IDs and all named product rules intact.
+- [ ] The nutrition cutover names verified Auth and the workspace, membership and catalog prerequisites. The cutover proves stable IDs and ownership at each retained or migrated boundary.
 - [ ] The plan separates completed nutrition behavior from remaining migration work.
 - [ ] Every open KZ-E12 task is listed as keep, move, or cancel.
 

@@ -155,7 +155,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E08-T03 | PLANNED | P2 | [Prepare production](epics/E08-personal-release/T03-prepare-production.md) | KZ-E08-T02, KZ-E08-T06, KZ-E05-T05 |
 | KZ-E08-T04 | PLANNED | P2 | [Validate operations and rollback](epics/E08-personal-release/T04-validate-operations-and-rollback.md) | KZ-E08-T03 |
 | KZ-E08-T05 | PLANNED | P2 | [Release the personal MVP](epics/E08-personal-release/T05-release-personal-mvp.md) | KZ-E08-T04 |
-| KZ-E08-T06 | PLANNED | P2 | [Prepare the API production](epics/E08-personal-release/T06-prepare-api-production.md) | KZ-E08-T02, KZ-E15-T08 |
+| KZ-E08-T06 | PLANNED | P2 | [Prepare the API production](epics/E08-personal-release/T06-prepare-api-production.md) | KZ-E08-T02, KZ-E15-T08, Owner confirms the production database location, Owner provides production Google and email credentials |
 | KZ-E09-T01 | PLANNED | P3 | [Design sleep and general activities](epics/E09-future-evolution/T01-design-sleep-and-general-activities.md) | KZ-E08-T05 |
 | KZ-E09-T02 | PLANNED | P3 | [Implement sleep tracking](epics/E09-future-evolution/T02-implement-sleep-tracking.md) | KZ-E09-T01, KZ-E14-T08 |
 | KZ-E09-T03 | PLANNED | P3 | [Implement general activity logging](epics/E09-future-evolution/T03-implement-general-activity-tracking.md) | KZ-E09-T01, KZ-E14-T08 |
@@ -227,7 +227,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E14-T05 | PLANNED | P3 | [Send workout reminders](epics/E14-progressive-web-app/T05-send-workout-reminders.md) | KZ-E14-T04 |
 | KZ-E14-T06 | PLANNED | P3 | [Show the schedule offline with the last data seen](epics/E14-progressive-web-app/T06-show-schedule-offline.md) | KZ-E14-T03 |
 | KZ-E14-T07 | PLANNED | P3 | [Open the workouts of today and tomorrow offline](epics/E14-progressive-web-app/T07-open-workouts-offline.md) | KZ-E14-T03, KZ-E14-T06 |
-| KZ-E14-T08 | PLANNED | P3 | [Queue offline writes and sync them](epics/E14-progressive-web-app/T08-queue-offline-writes.md) | KZ-E14-T03, KZ-E14-T06 |
+| KZ-E14-T08 | PLANNED | P3 | [Queue offline writes and sync them](epics/E14-progressive-web-app/T08-queue-offline-writes.md) | KZ-E14-T03, KZ-E14-T06, KZ-E17-T05 |
 | KZ-E14-T09 | PLANNED | P3 | [Finish workouts offline](epics/E14-progressive-web-app/T09-finish-workouts-offline.md) | KZ-E14-T03, KZ-E14-T07, KZ-E14-T08 |
 | KZ-E14-T10 | PLANNED | P3 | [Create and check tasks offline](epics/E14-progressive-web-app/T10-create-and-check-tasks-offline.md) | KZ-E14-T03, KZ-E14-T06, KZ-E14-T08 |
 | KZ-E14-T11 | PLANNED | P3 | [Disable online-only writes without a connection](epics/E14-progressive-web-app/T11-disable-online-only-writes.md) | KZ-E14-T03, KZ-E14-T06, KZ-E14-T07 |
@@ -238,7 +238,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E15-T05 | CANCELLED | — | [Link workspaces to accounts](epics/E15-accounts-and-csharp-api/T05-link-workspaces-to-accounts.md) | KZ-E15-T01 |
 | KZ-E15-T06 | CANCELLED | — | [Add sign-in to the web app](epics/E15-accounts-and-csharp-api/T06-add-sign-in-to-web-app.md) | KZ-E15-T04 |
 | KZ-E15-T07 | CANCELLED | — | [Require a session for workspace data](epics/E15-accounts-and-csharp-api/T07-require-session-for-workspace-data.md) | KZ-E15-T05, KZ-E15-T06 |
-| KZ-E15-T08 | PLANNED | P2 | [Publish the API preview](epics/E15-accounts-and-csharp-api/T08-publish-api-preview.md) | KZ-E15-T11, Owner approves the API hosting |
+| KZ-E15-T08 | PLANNED | P2 | [Publish the API preview](epics/E15-accounts-and-csharp-api/T08-publish-api-preview.md) | KZ-E15-T11, KZ-E17-T02, Owner confirms the preview database location, Owner provides preview Google and email credentials |
 | KZ-E15-T09 | CANCELLED | — | [Add accounts and sessions to the offline map](epics/E15-accounts-and-csharp-api/T09-add-accounts-to-offline-map.md) | KZ-E15-T01 |
 | KZ-E15-T10 | PLANNED | P1 | [Add password enrollment and sign-in](epics/E15-accounts-and-csharp-api/T10-add-password-enrollment-and-sign-in.md) | KZ-E15-T04 |
 | KZ-E15-T11 | PLANNED | P1 | [Add password change and recovery](epics/E15-accounts-and-csharp-api/T11-add-password-change-and-recovery.md) | KZ-E15-T10 |
@@ -246,12 +246,12 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E15-T13 | PLANNED | P2 | [Complete the privacy gates for public signup](epics/E15-accounts-and-csharp-api/T13-complete-public-signup-privacy-gates.md) | KZ-E15-T12, KZ-E17-T05, Owner approves the public privacy policy and account data process |
 | KZ-E15-T14 | PLANNED | P2 | [Enable verified public signup](epics/E15-accounts-and-csharp-api/T14-enable-verified-public-signup.md) | KZ-E08-T05, KZ-E15-T13, KZ-E17-T06, Owner authorizes activation of public signup |
 | KZ-E16-T01 | PLANNED | P3 | [Plan the backend migration by area](epics/E16-backend-migration/T01-plan-migration-by-area.md) | KZ-E15-T01 |
-| KZ-E17-T01 | IN_PROGRESS | P1 | [Decide the sign-in library and the hosting constraints](epics/E17-google-sign-in-and-hosting/T01-decide-sign-in-and-hosting.md) | — |
+| KZ-E17-T01 | IN_PROGRESS | P1 | [Define the hosting and domain requirements](epics/E17-google-sign-in-and-hosting/T01-decide-sign-in-and-hosting.md) | — |
 | KZ-E17-T02 | PLANNED | P1 | [Connect the Kaizen domain to the VPS](epics/E17-google-sign-in-and-hosting/T02-connect-kaizen-domain.md) | KZ-E17-T01 |
-| KZ-E17-T03 | PLANNED | P1 | [Connect the web app to Kaizen API authentication](epics/E17-google-sign-in-and-hosting/T03-add-google-sign-in.md) | KZ-E15-T11, KZ-E17-T01 |
+| KZ-E17-T03 | PLANNED | P1 | [Connect the web app to Kaizen API authentication](epics/E17-google-sign-in-and-hosting/T03-add-google-sign-in.md) | KZ-E15-T11 |
 | KZ-E17-T04 | PLANNED | P1 | [Link workspaces to accounts](epics/E17-google-sign-in-and-hosting/T04-link-workspaces-to-accounts.md) | KZ-E17-T03, KZ-E17-T07 |
 | KZ-E17-T05 | PLANNED | P1 | [Require a session for workspace data](epics/E17-google-sign-in-and-hosting/T05-require-session-for-workspace-data.md) | KZ-E17-T03, KZ-E17-T04 |
-| KZ-E17-T06 | PLANNED | P1 | [Add accounts and sessions to the offline map](epics/E17-google-sign-in-and-hosting/T06-add-accounts-to-offline-map.md) | KZ-E15-T01, KZ-E17-T01 |
+| KZ-E17-T06 | PLANNED | P1 | [Add accounts and sessions to the offline map](epics/E17-google-sign-in-and-hosting/T06-add-accounts-to-offline-map.md) | KZ-E15-T01 |
 | KZ-E17-T07 | IN_PROGRESS | P1 | [Map which data belongs to each account](epics/E17-google-sign-in-and-hosting/T07-map-account-data.md) | — |
 | KZ-E17-T08 | DONE | — | [Give training plans and the active plan a workspace](epics/E17-google-sign-in-and-hosting/T08-give-training-plans-a-workspace.md) | KZ-E17-T07 |
 | KZ-E17-T09 | DONE | — | [Give nutrition plans and the active plan a workspace](epics/E17-google-sign-in-and-hosting/T09-give-nutrition-plans-a-workspace.md) | KZ-E17-T07 |
