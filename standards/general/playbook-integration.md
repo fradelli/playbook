@@ -21,6 +21,7 @@ The roadmap and the shared standards live in [`fradelli/playbook`](https://githu
 | --- | --- | --- | --- |
 | `fradelli/design-system` | `design-system` | `DS` | `../../pb/playbook` |
 | `fradelli/nextjs-kaizen-app` | `kaizen` | `KZ` | `../../pb/playbook` |
+| `fradelli/dotnet-kaizen-api` | `kaizen` | `KZ` | `../../pb/playbook` |
 | `fradelli/nextjs-suna-app` | `suna` | `SU` | `../../pb/playbook` |
 | `fradelli/nestjs-suna-api` | `suna` | `SU` | `../../pb/playbook` |
 | `fradelli/dotnet-suna-api` | `suna` | `SU` | `../../pb/playbook` |
@@ -38,6 +39,7 @@ fradelli/
     design-system/
   kz/
     nextjs-kaizen-app/
+    dotnet-kaizen-api/
   pb/
     playbook/
   su/
@@ -49,7 +51,7 @@ fradelli/
 | Folder | Project | Holds |
 | --- | --- | --- |
 | `ds/` | Design system | The main checkout and the manual worktrees of `fradelli/design-system` |
-| `kz/` | Kaizen | The main checkout and the manual worktrees of `fradelli/nextjs-kaizen-app` |
+| `kz/` | Kaizen | The main checkouts and the manual worktrees of `fradelli/nextjs-kaizen-app` and `fradelli/dotnet-kaizen-api` |
 | `pb/` | Playbook | The main checkout and the manual worktrees of `fradelli/playbook` |
 | `su/` | Suna | The main checkouts and the manual worktrees of `fradelli/nextjs-suna-app`, `fradelli/nestjs-suna-api`, and `fradelli/dotnet-suna-api` |
 
