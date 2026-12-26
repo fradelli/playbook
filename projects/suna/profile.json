@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "summary": "Connects players, courts, and academies around sand sports.",
+  "links": [
+    { "label": "Web repository", "url": "https://github.com/fradelli/nextjs-suna-app" },
+    { "label": "API repository", "url": "https://github.com/fradelli/dotnet-suna-api" }
+  ],
+  "brand": "suna",
+  "designSystem": { "repository": "fradelli/nextjs-suna-app", "branches": ["develop", "main"], "manifest": "package.json" }
+}

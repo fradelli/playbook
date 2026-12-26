@@ -34,6 +34,9 @@ function searchHits(data: RoadmapData | null, query: string): Hit[] {
   const normalized = query.trim().toLowerCase();
   if (!normalized || !data) return [];
   return [
+    ...data.projects
+      .filter((project) => project.name.toLowerCase().includes(normalized))
+      .map((project) => ({ href: `#/project/${project.id}`, title: project.name, kind: "Project" })),
     ...data.tasks
       .filter((task) => matchesTask(task, normalized))
       .map((task) => ({ href: `#/task/${task.id}`, title: `${task.id} · ${task.title}`, kind: STATUS_LABEL[task.status], status: task.status })),
@@ -89,8 +92,8 @@ function GlobalSearch({ data }: { data: RoadmapData | null }) {
       <ComboboxInput
         ref={input}
         type="search"
-        aria-label="Search tasks, epics, or documents"
-        placeholder="Search tasks, epics, or documents"
+        aria-label="Search projects, tasks, epics, or documents"
+        placeholder="Search projects, tasks, or documents"
         showTrigger={false}
         className="w-full"
       >

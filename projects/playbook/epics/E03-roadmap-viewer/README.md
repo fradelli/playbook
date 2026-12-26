@@ -19,6 +19,7 @@ The interactive roadmap viewer built in Kaizen (`KZ-E00-T10` and `KZ-E00-T11`) r
 - Show operational conditions, contextual prompts, and task dependencies.
 - Recover live snapshots after invalid edits and server restarts.
 - Show the business rules of each project.
+- Show the brand kit and the design system of each project.
 
 ## Out of scope
 
@@ -50,6 +51,7 @@ The interactive roadmap viewer built in Kaizen (`KZ-E00-T10` and `KZ-E00-T11`) r
 | PB-E03-T18 | — | The map shows which epics are done, under way and how far, or not started. |
 | PB-E03-T19 | — | Tooltips let the map and page behind them show through a glass background. |
 | PB-E03-T20 | PB-E02-T14 | The viewer lists each project's business rules by area and opens a rule by its ID. |
+| PB-E03-T21 | — | Each project page shows its summary, its brand kit, and the design system it declares. |
 
 Status lives only in the project `README.md`.
 

@@ -1,5 +1,5 @@
-// Hash routes: #/ · #/projects · #/epic/KZ-E06 · #/matrix · #/kanban · #/map · #/task/KZ-E06-T26 · #/docs · #/doc/<path>
-// Query: ?a=<anchor> on any page; the home also keeps its filters there (?project=…&status=…&priority=…&q=…).
+// Hash routes: #/ · #/projects · #/project/kaizen · #/epic/KZ-E06 · #/matrix · #/kanban · #/map · #/task/KZ-E06-T26 · #/docs · #/doc/<path>
+// Query: ?a=<anchor> on any page; Projects keeps its project there, and the home its filters (?project=…&status=…&priority=…&q=…).
 import { useSyncExternalStore } from "react";
 
 export type Route = { anchor: string | null; path: string[]; query: URLSearchParams; raw: string };
@@ -47,7 +47,7 @@ export function useHash(): string {
 export function tabOf(kind: string | undefined): string {
   if (kind === "projects" || kind === "matrix" || kind === "kanban" || kind === "map" || kind === "graph") return kind;
   if (kind === "docs" || kind === "doc") return "docs";
-  // Epic and task pages sit under Projects, as their breadcrumb says.
-  if (kind === "epic" || kind === "task") return "projects";
+  // Project, epic, and task pages sit under Projects, as their breadcrumb says.
+  if (kind === "project" || kind === "epic" || kind === "task") return "projects";
   return "home";
 }

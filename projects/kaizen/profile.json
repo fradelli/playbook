@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "summary": "Plans training and nutrition, records what was done, and keeps the context for the next adjustment.",
+  "links": [
+    { "label": "Web repository", "url": "https://github.com/fradelli/nextjs-kaizen-app" },
+    { "label": "API repository", "url": "https://github.com/fradelli/dotnet-kaizen-api" }
+  ],
+  "brand": "kaizen",
+  "designSystem": { "repository": "fradelli/nextjs-kaizen-app", "branches": ["developer"], "manifest": "package.json" }
+}

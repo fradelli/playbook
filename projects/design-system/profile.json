@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "summary": "Defines the colors, typography, and components that every fradelli application shares.",
+  "links": [
+    { "label": "Component catalog", "url": "https://fradelli.github.io/design-system/" },
+    { "label": "Repository", "url": "https://github.com/fradelli/design-system" }
+  ],
+  "brand": "fradelli",
+  "designSystem": { "repository": "fradelli/design-system", "branches": ["main"], "manifest": "package.json" }
+}

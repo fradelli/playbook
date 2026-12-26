@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "summary": "Holds the roadmap, standards, business rules, and brands of every fradelli project.",
+  "links": [{ "label": "Repository", "url": "https://github.com/fradelli/playbook" }],
+  "brand": "fradelli",
+  "designSystem": { "repository": "fradelli/playbook", "branches": ["main"], "manifest": "viewer/package.json" }
+}

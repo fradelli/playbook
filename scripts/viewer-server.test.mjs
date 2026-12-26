@@ -134,6 +134,9 @@ before(() => {
   mkdirSync(join(main, "projects", "playbook"), { recursive: true });
   writeFileSync(join(main, "projects", "playbook", "README.md"), "# Playbook roadmap\n");
   writeFileSync(join(main, "package.json"), '{ "type": "module" }\n');
+  mkdirSync(join(main, "brands", "suna", "exports"), { recursive: true });
+  writeFileSync(join(main, "brands", "suna", "README.md"), "# Suna brand guide\n");
+  writeFileSync(join(main, "brands", "suna", "exports", "logo.png"), "image");
   mkdirSync(join(main, "docs", "agents"), { recursive: true });
   writeFileSync(join(main, "docs", "agents", "rules.md"), "# Shared rules\n");
   git(main, "init", "-q");
@@ -253,6 +256,17 @@ for (const place of ["main checkout", "worktree"]) {
         writeFileSync(page, saved);
         await quiet();
       }
+    });
+
+    test("serves only the files of a brand kit, and its ZIP", async () => {
+      const get = (path) => fetch(`${url}brands/${path}`);
+      const image = await get("suna/exports/logo.png");
+      assert.equal(image.headers.get("content-type"), "image/png");
+      assert.equal(await image.text(), "image");
+      const archive = await get("suna.zip");
+      assert.equal(archive.headers.get("content-disposition"), 'attachment; filename="suna-brand-kit.zip"');
+      assert.equal(Buffer.from(await archive.arrayBuffer()).toString("latin1", 0, 2), "PK");
+      for (const path of ["other.zip", "suna/brand.json", "suna/..%2f..%2fpackage.json"]) assert.equal((await get(path)).status, 404, path);
     });
 
     test("restarts on the same port when the server or a script changes", async () => {

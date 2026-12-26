@@ -4,6 +4,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { brokenLinks } from "./markdown-links.mjs";
+import { checkProfiles } from "./project-profiles.mjs";
 import { checkBusinessRules } from "./business-rules-check.mjs";
 import { mapProblems, parseMapTables } from "./roadmap-map.mjs";
 
@@ -55,7 +56,7 @@ const NO_PRIORITY = "—";
 const TASK_ID = /^[A-Z]{2}-E\d{2}-T\d{2}$/;
 const EPIC_ID = /^[A-Z]{2}-E\d{2}$/;
 // Folders whose Markdown links are checked. `docs/` holds legacy documents until PB-E00-T03.
-const LINKED_FOLDERS = ["projects", "standards", "templates"];
+const LINKED_FOLDERS = ["projects", "standards", "templates", "brands"];
 const ROOT_DOCUMENTS = ["README.md", "CLAUDE.md", "AGENTS.md"];
 
 function markdownFiles(directory) {
@@ -166,6 +167,9 @@ export function checkRoadmap(root) {
 
   // Business rules: format of each projects/<project>/business-rules/ folder and rule anchors.
   errors.push(...checkBusinessRules(root, PROJECT_PREFIXES, linked));
+
+  // Project profiles and brands, which the project pages of the viewer show.
+  errors.push(...checkProfiles(root, Object.keys(PROJECT_PREFIXES)));
 
   // Project indexes.
   const index = new Map(); // task ID -> { project, status, priority, dependsOn }

@@ -37,10 +37,17 @@ projects/<project>/
   README.md     canonical status of epics and tasks
   ACTIVE.md     selected task and next action
   OVERVIEW.md   map by area, and the viewer map tables (optional)
+  profile.json  summary, links, brand, and design system manifest for the project page
   business-rules/  approved business rules: README.md index and one file per business area (optional)
   epics/E00-<slug>/README.md
   epics/E00-<slug>/T01-<slug>.md
 ```
+
+## Project profiles and brands
+
+- Keep the logo, its meaning, its usage guide, and its artwork colors in `brands/<id>/`. Only what belongs to that brand goes there.
+- Change shared colors, fonts, and components only in `fradelli/design-system`. Never copy its palette or a version of `@fradelli/ui` into a profile or a brand guide.
+- In `profile.json`, name the manifest that declares the design system; the viewer reads the version from it.
 
 ## Task frontmatter
 
@@ -177,6 +184,7 @@ The roadmap check enforces:
 - Every open task has a priority from `P0` to `P3`, every `DONE` or `CANCELLED` task shows `—`, and no open task depends on an open task of a lower priority.
 - A `Map` table in a project `OVERVIEW.md` places every epic of the project exactly once, in a phase of its `Phases` table.
 - Each `projects/<project>/business-rules/` folder follows the [business rule format](../../standards/general/playbook-integration.md#writing-a-rule): a linked index, rule IDs with the project prefix, anchors, required fields, a known status, and examples; and every link to a rule anchor lands on it.
+- Each `profile.json` and `brand.json` has the expected fields, each brand has its guide and preview images, and a brand guide names only its own artwork colors.
 - Open tasks have at least one acceptance criterion, only allowed optional sections, and no "not recorded" placeholder. Known debt is listed in `scripts/writing-baseline.json`, which may only shrink.
 
 Links under `docs/` are not checked, because it still holds legacy Suna documents; [PB-E00-T03](../../projects/playbook/epics/E00-repository-foundation/T03-relocate-suna-product-docs.md) moves their business rules to `projects/suna/business-rules/`.
