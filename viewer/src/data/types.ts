@@ -76,7 +76,7 @@ export type RoadmapDocument = {
   kind: string;
   folder: string;
   markdown: string;
-  section?: "Guides" | "Standards" | "Skills" | "Agents" | "Templates" | null;
+  section?: "Guides" | "Standards" | "Skills" | "Agents" | "Templates" | "Brands" | null;
   group?: string;
   description?: string;
   prompt?: string;
@@ -99,6 +99,32 @@ export type Project = {
   total: number;
   epics: number;
   map: ProjectMap | null;
+  // Both null when the project has no profile.json.
+  profile: ProjectProfile | null;
+  profileError: string | null;
+};
+
+export type ProjectProfile = {
+  summary: string;
+  links: { label: string; url: string }[];
+  brand?: string;
+  designSystem?: { repository: string; branches: string[]; manifest: string };
+};
+
+export type Brand = {
+  id: string;
+  name: string;
+  meaning: string;
+  colors: { name: string; value: string }[];
+  assets: { path: string; width?: number; height?: number }[];
+};
+
+// The shape of /design-system.json, read from the project repositories by scripts/design-system-versions.mjs.
+export type DesignSystemVersions = {
+  package: string;
+  latest: string | null;
+  declared: { project: string; branch: string; url: string; version: string | null; error: string | null }[];
+  readAt: string;
 };
 
 export type ActiveBlock = {
@@ -117,5 +143,6 @@ export type RoadmapData = {
   epics: Epic[];
   documents: RoadmapDocument[];
   projects: Project[];
+  brands: Brand[];
   active: ActiveBlock[];
 };

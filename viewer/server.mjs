@@ -14,6 +14,9 @@ import { networkInterfaces } from "node:os";
 import { dirname, extname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildRoadmapData, documentWatchRoots } from "../scripts/build-roadmap-view.mjs";
+import { brandArchive } from "../scripts/brand-archive.mjs";
+import { readVersions } from "../scripts/design-system-versions.mjs";
+import { brandFiles } from "../scripts/project-profiles.mjs";
 import { watchChanges } from "./watch-changes.mjs";
 
 const viewerRoot = fileURLToPath(new URL(".", import.meta.url));
@@ -32,6 +35,7 @@ const bootstrap = {
 const types = {
   ".css": "text/css; charset=utf-8",
   ".html": "text/html; charset=utf-8",
+  ".ico": "image/x-icon",
   ".js": "text/javascript; charset=utf-8",
   ".png": "image/png",
   ".svg": "image/svg+xml",
@@ -77,6 +81,21 @@ function data() {
   return cached;
 }
 
+// The versions come from GitHub and npm, so they are read only when a project page asks, at most every five minutes.
+// A roadmap change clears them, because a profile may point to another manifest.
+let versionsRead = null;
+function versions() {
+  if (!versionsRead || Date.now() - versionsRead.at > 5 * 60_000) {
+    const read = { at: Date.now(), result: readVersions(JSON.parse(data()).projects) };
+    versionsRead = read;
+    // A failed read is not kept, so the next page tries again.
+    void read.result.then(({ latest, declared }) => {
+      if (versionsRead === read && (!latest || declared.some((item) => item.error))) versionsRead = null;
+    });
+  }
+  return versionsRead.result;
+}
+
 let action = null; // The message of the last bootstrap change, kept for pages that connect later.
 
 const send = (event, payload = {}) => {
@@ -94,6 +113,7 @@ function afterBurst(action) {
 
 const changed = afterBurst(() => {
   cached = null;
+  versionsRead = null;
   send("change");
 });
 const pageChanged = afterBurst(() => send("reload"));
@@ -158,6 +178,33 @@ async function handle(request, response) {
     if (action) response.write(`event: action\ndata: ${JSON.stringify({ message: action })}\n\n`);
     clients.add(response);
     request.on("close", () => clients.delete(response));
+    return;
+  }
+
+  if (url.pathname === "/design-system.json") {
+    response.writeHead(200, { "cache-control": "no-store", "content-type": "application/json; charset=utf-8" });
+    response.end(JSON.stringify(await versions()));
+    return;
+  }
+
+  // Brand kits: /brands/<id>.zip is built on request, and /brands/<id>/<file> serves only a file of that kit.
+  const kit = url.pathname.match(/^\/brands\/([a-z][a-z0-9-]*)(?:\.zip|\/(.+))$/);
+  if (kit) {
+    const [, id, path] = kit;
+    if (!path) {
+      const archive = brandArchive(repositoryRoot, id);
+      if (!archive) return void response.writeHead(404).end();
+      response.writeHead(200, {
+        "cache-control": "no-store",
+        "content-disposition": `attachment; filename="${id}-brand-kit.zip"`,
+        "content-type": "application/zip",
+      });
+      response.end(archive);
+      return;
+    }
+    if (!brandFiles(repositoryRoot, id).includes(path) || !types[extname(path)]) return void response.writeHead(404).end();
+    response.writeHead(200, { "cache-control": "no-store", "content-type": types[extname(path)] });
+    response.end(await readFile(join(repositoryRoot, "brands", id, path)));
     return;
   }
 

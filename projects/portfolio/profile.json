@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "summary": "Public personal site that presents the owner's professional work.",
+  "links": [
+    { "label": "Site", "url": "https://devlucaslima.com/" },
+    { "label": "Repository", "url": "https://github.com/developerlucaslima/dev-lucas-lima-web" }
+  ],
+  "designSystem": { "repository": "developerlucaslima/dev-lucas-lima-web", "branches": ["main"], "manifest": "package.json" }
+}

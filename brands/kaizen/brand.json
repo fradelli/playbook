@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "name": "kaizen",
+  "meaning": "Continuous improvement. The Aurora sun brings the energy of summer days by the sea to move and make the most of each day.",
+  "colors": [
+    { "name": "Cyan", "value": "#00D4E8" },
+    { "name": "Green", "value": "#10D986" },
+    { "name": "Gold", "value": "#FFD21A" },
+    { "name": "Orange", "value": "#FF7915" },
+    { "name": "Pink", "value": "#FF409F" },
+    { "name": "Purple", "value": "#9147FA" }
+  ]
+}

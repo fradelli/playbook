@@ -1,6 +1,6 @@
 // Builds the data of the local roadmap viewer (viewer/) from the files on disk.
 // Sources: every projects/<project>/README.md (status), ACTIVE.md (active tasks), epics and tasks,
-// plus the Markdown documents in standards/ and at the repository root. All computation lives here;
+// plus the project profiles, the brands, and the Markdown documents in standards/ and at the repository root. All computation lives here;
 // the page only draws. viewer/server.mjs calls buildRoadmapData on every change.
 // Usage: node scripts/build-roadmap-view.mjs [repository root]   prints the data as JSON.
 import { execFileSync } from "node:child_process";
@@ -14,13 +14,14 @@ import { buildTaskPrompt } from "./roadmap-task-prompt.mjs";
 import { acceptanceCriteria, homeSections } from "./roadmap-home.mjs";
 import { readOperations } from "./read-roadmap-operations.mjs";
 import { readCatalog } from "./skill-check.mjs";
+import { readBrands, readProfile } from "./project-profiles.mjs";
 import { buildProjectMap, parseMapTables } from "./roadmap-map.mjs";
 
 export const statusOrder = ["PLANNED", "READY", "IN_PROGRESS", "BLOCKED", "DONE", "CANCELLED"];
 export { byPriority, computeTaskState, priorityOrder };
 const TASK_ID = /^[A-Z]{2}-E\d{2}-T\d{2}$/;
 const EPIC_ID = /^[A-Z]{2}-E\d{2}$/;
-const documentRoots = ["README.md", "AGENTS.md", "CLAUDE.md", "standards", "templates"];
+const documentRoots = ["README.md", "AGENTS.md", "CLAUDE.md", "standards", "templates", "brands"];
 const catalogPath = "docs/agents/delivery-pipeline.md";
 const workflowRoot = "docs/agents/workflows";
 const rulesPath = "docs/agents/rules.md";
@@ -112,6 +113,11 @@ function countByStatus(tasks) {
   return Object.fromEntries(statusOrder.map((status) => [status, tasks.filter((task) => task.status === status).length]));
 }
 
+function profileFields(repositoryRoot, project) {
+  const { profile, error } = readProfile(repositoryRoot, project);
+  return { profile, profileError: error };
+}
+
 function readProject(repositoryRoot, project, prefix) {
   const folder = `projects/${project}`;
   const read = (path) => readFileSync(resolve(repositoryRoot, path), "utf8");
@@ -173,6 +179,7 @@ function readProject(repositoryRoot, project, prefix) {
       name: firstHeading(readmeText).replace(/\s+roadmap$/i, "") || project,
       path: `${folder}/README.md`,
       prefix,
+      ...profileFields(repositoryRoot, project),
     },
     tasks,
   };
@@ -181,6 +188,7 @@ function readProject(repositoryRoot, project, prefix) {
 function documentKind(path) {
   if (path.startsWith("standards/")) return "Standard";
   if (path.startsWith("templates/")) return "Template";
+  if (path.startsWith("brands/")) return "Brand";
   if (path.startsWith("projects/")) return "Project";
   return "Repository";
 }
@@ -329,7 +337,7 @@ export function buildRoadmapData(repositoryRoot = process.cwd()) {
       path,
       project: path.match(/^projects\/([^/]+)\//)?.[1] ?? null,
       title: documentTitles[path] ?? (firstHeading(source) || path),
-      section: { Project: null, Standard: "Standards", Template: "Templates", Repository: "Guides" }[kind],
+      section: { Project: null, Standard: "Standards", Template: "Templates", Brand: "Brands", Repository: "Guides" }[kind],
       ...entries.get(path),
     };
   });
@@ -347,6 +355,7 @@ export function buildRoadmapData(repositoryRoot = process.cwd()) {
 
   return {
     active,
+    brands: readBrands(repositoryRoot),
     commit,
     counts: countByStatus(tasks),
     documents,

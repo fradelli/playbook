@@ -18,6 +18,7 @@ import { MapPage } from "./pages/Map";
 import { MatrixPage } from "./pages/Matrix";
 import { NotFound } from "./pages/NotFound";
 import { HomePage } from "./pages/Home";
+import { ProjectPage } from "./pages/Project";
 import { ProjectsPage } from "./pages/Projects";
 import { TaskPage } from "./pages/Task";
 
@@ -39,6 +40,7 @@ function store(key: string, value: string) {
 
 const PAGES: Record<string, () => ReactNode> = {
   projects: ProjectsPage,
+  project: ProjectPage,
   epic: EpicPage,
   matrix: MatrixPage,
   kanban: KanbanPage,

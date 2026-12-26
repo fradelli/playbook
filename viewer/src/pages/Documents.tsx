@@ -13,7 +13,7 @@ import { useRoadmapContext } from "../lib/context";
 import { editorHref } from "../lib/roadmap";
 import { NotFound } from "./NotFound";
 
-const sections = ["Guides", "Standards", "Skills", "Agents", "Templates"] as const;
+const sections = ["Guides", "Standards", "Skills", "Agents", "Templates", "Brands"] as const;
 
 function SkillPrompt({ title, prompt }: { title: string; prompt: string }) {
   const [status, setStatus] = useState<"idle" | "copied" | "manual">("idle");

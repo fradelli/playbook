@@ -29,7 +29,8 @@ Stack profiles are planned in [PB-E02](projects/playbook/epics/E02-shared-standa
 ```txt
 CLAUDE.md        rules for this repository
 templates/       epic and task templates
-projects/        one folder per project: index, active task, epics, tasks
+projects/        one folder per project: index, active task, profile, epics, tasks
+brands/          one folder per brand: guide, images, and artwork colors
 standards/       shared rules (being built, see PB-E02)
 scripts/         roadmap check and viewer data, with their tests
 viewer/          local roadmap viewer (npm run roadmap:view)
@@ -44,7 +45,7 @@ Project repositories point agents to this clone for the active task and shared s
 
 ## Roadmap viewer
 
-`npm run roadmap:view` serves an interactive roadmap of every project at `http://127.0.0.1:4173/`. It reads `projects/`, `standards/`, and `templates/` from disk and redraws open pages as soon as a file or the checked-out commit changes. Pass `-- --port <number>` to change the port. The IBM Plex Sans and Figtree fonts of the design system load from Google Fonts; offline, the page falls back to system fonts.
+`npm run roadmap:view` serves an interactive roadmap of every project at `http://127.0.0.1:4173/`. It reads `projects/`, `brands/`, `standards/`, and `templates/` from disk and redraws open pages as soon as a file or the checked-out commit changes. Pass `-- --port <number>` to change the port. The IBM Plex Sans and Figtree fonts of the design system load from Google Fonts; offline, the page falls back to system fonts.
 
 The page is a React app in `viewer/src/`, built with Vite and Tailwind CSS from `@fradelli/ui` components. Its packages live in `viewer/package.json` and `viewer/package-lock.json`, with exact versions, and install from the public npm registry with no token. Install them once with Node.js 24, then start the viewer:
 
@@ -86,7 +87,11 @@ Choosing a task on the home opens its panel at the side; it does not copy or sta
 
 The `Projects` tab shows the active tasks of each project, overall progress, each project and epic, and the lists that help decide the next step. The page also has a wave × status matrix, a kanban, every task and epic, and the documents. A project filter limits the `Projects` tab, matrix, and kanban to one project. A task waiting on another project names that project. Pointing at or focusing a task ID or a map station shows its details.
 
-The Documents tab groups reference material into guides, standards, skills, agents, and templates.
+A project card opens the project page (`#/project/<project>`): its summary and links, its brand kit, and its design system. The brand kit previews the artwork on dark and light backgrounds and downloads one image or the whole kit as a ZIP, which the server builds from `brands/<id>/`. `projects/<project>/profile.json` holds the summary, the links, the brand, and where the project declares `@fradelli/ui`. `Projects` keeps its project in the URL (`#/projects?project=<project>`).
+
+The design system has one source, [`fradelli/design-system`](https://github.com/fradelli/design-system). The page reads each version from the manifest in the project repository on GitHub, and the palette and font sizes from the `@fradelli/ui` package that the viewer installs, so the playbook keeps no copy of either. A palette change appears after its release, when the viewer updates the package. Offline, the versions are not shown.
+
+The Documents tab groups reference material into guides, standards, skills, agents, templates, and brands.
 Skills come from the available entries in the [delivery catalog](docs/agents/delivery-pipeline.md), and each opens
 its workflow and offers a copyable prompt. The Fradelli entry shows how to invoke it in Codex and Claude Code.
 Project roadmap and active-task documents still open at their existing URLs.

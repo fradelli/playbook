@@ -2,7 +2,7 @@ import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle }
 import { Button } from "@fradelli/ui/button";
 import { Item, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@fradelli/ui/item";
 import { FileText } from "@fradelli/ui/lucide-icons";
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import {
   ChipOrId,
   CountBadge,
@@ -24,13 +24,23 @@ import {
 import type { Task } from "../data/types";
 import { inProject, projectName, useRoadmapContext } from "../lib/context";
 import { countStatuses, isFinal, percent, waveLabel } from "../lib/roadmap";
+import { queryHref } from "../lib/route";
 import { InlineMarkdown } from "../markdown/Markdown";
 
 const cardLink = "block rounded-lg outline-none transition-colors focus-visible:ring-2 focus-visible:ring-focus-ring [&>[data-slot=card]]:h-full hover:[&>[data-slot=card]]:border-primary/50";
 
 export function ProjectsPage() {
-  const roadmap = useRoadmapContext();
-  const { data, index, view } = roadmap;
+  const shared = useRoadmapContext();
+  const { data, index, route, setProject } = shared;
+  // The project of the URL wins, so a link or the back button shows it; without one, the shared filter applies.
+  const linked = route.query.get("project") ?? "";
+  const selected = linked === "all" || index.projectsById.has(linked) ? linked : shared.view.project;
+  const view = { ...shared.view, project: selected };
+  const roadmap = { ...shared, view };
+  // The other pages follow the project that a link opened.
+  useEffect(() => {
+    if (selected !== shared.view.project) setProject(selected);
+  }, [selected, shared.view.project, setProject]);
   const tasks = data.tasks.filter((task) => inProject(roadmap, task));
   const epics = data.epics.filter((epic) => inProject(roadmap, epic));
   const projects = data.projects.filter((project) => view.project === "all" || project.id === view.project);
@@ -97,7 +107,12 @@ export function ProjectsPage() {
       />
       <Card size="sm" surface="solid">
         <CardContent>
-          <ProjectFilter />
+          <ProjectFilter
+            selected={selected}
+            onSelect={(project) => {
+              window.location.hash = queryHref(route, { project });
+            }}
+          />
         </CardContent>
       </Card>
 
@@ -188,13 +203,8 @@ export function ProjectsPage() {
               return (
                 <a
                   key={project.id}
-                  href="#/projects"
+                  href={`#/project/${project.id}`}
                   className={cardLink}
-                  aria-label={`Show only ${project.name}`}
-                  onClick={(event) => {
-                    event.preventDefault();
-                    roadmap.setProject(project.id);
-                  }}
                 >
                   <Card size="sm" surface="solid">
                     <CardHeader>
@@ -206,6 +216,7 @@ export function ProjectsPage() {
                         <ProjectMark project={project.id} />
                         {project.name}
                       </CardTitle>
+                      {project.profile ? <CardDescription>{project.profile.summary}</CardDescription> : null}
                     </CardHeader>
                     <CardContent className="flex flex-col gap-3">
                       {total ? (

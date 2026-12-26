@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "name": "suna",
+  "meaning": "Sand in Japanese, and close to the sound of sun. Four different grains stand for the variety of people who play.",
+  "colors": [
+    { "name": "Gold", "value": "#FFD21A" },
+    { "name": "Green", "value": "#10D986" },
+    { "name": "Orange", "value": "#FF7915" },
+    { "name": "Purple", "value": "#9147FA" }
+  ]
+}
