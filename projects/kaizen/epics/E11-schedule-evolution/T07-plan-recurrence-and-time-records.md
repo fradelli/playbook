@@ -34,7 +34,7 @@ Workout projection does not implement general recurrence; do not assume it does.
 ## Subtasks
 
 - [ ] Reconcile the conceptual model, proposed tables, and the existing schema.
-- [ ] Define the scope of only this one / this and following, exceptions, identity, and history.
+- [ ] Define how to-dos reuse the recurrence contract of KZ-E11-T10: scope, exceptions, identity, and history.
 - [ ] Separate reservation, completion, and actual time; record questions that are still open.
 
 ## Validation
@@ -50,6 +50,7 @@ Workout projection does not implement general recurrence; do not assume it does.
 
 ## Out of scope
 
+- Recurrence of common activities, which is KZ-E11-T10.
 - Migration, automatic scheduling, and unspecified diet integration.
 
 ## Result

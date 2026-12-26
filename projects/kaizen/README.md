@@ -187,6 +187,9 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E11-T06 | PLANNED | P3 | [Define the schedule interaction extensions](epics/E11-schedule-evolution/T06-define-calendar-extension-rules.md) | — |
 | KZ-E11-T07 | PLANNED | P3 | [Detail recurrence and time records](epics/E11-schedule-evolution/T07-plan-recurrence-and-time-records.md) | — |
 | KZ-E11-T08 | PLANNED | P3 | [Define overlap presentation and the grouper](epics/E11-schedule-evolution/T08-define-overlap-presentation.md) | — |
+| KZ-E11-T09 | PLANNED | P1 | [Rebuild the activity editor with automatic saving](epics/E11-schedule-evolution/T09-rebuild-activity-editor.md) | KZ-E11-T03, DS-E02-T24 |
+| KZ-E11-T10 | PLANNED | P2 | [Repeat common activities](epics/E11-schedule-evolution/T10-repeat-activities.md) | KZ-E11-T09 |
+| KZ-E11-T11 | PLANNED | P3 | [Copy, cut, and duplicate activities](epics/E11-schedule-evolution/T11-copy-and-duplicate-activities.md) | KZ-E11-T10 |
 | KZ-E11-T12 | DONE | — | [Keep the items of an edited or deleted schedule block](epics/E11-schedule-evolution/T12-keep-items-of-edited-blocks.md) | — |
 | KZ-E12-T01 | DONE | — | [Sanitize dependencies and overrides](epics/E12-code-health/T01-sanitize-dependencies-and-overrides.md) | KZ-E00-T13 |
 | KZ-E12-T02 | DONE | — | [Apply security headers and error and loading pages](epics/E12-code-health/T02-add-security-headers-and-route-states.md) | — |
