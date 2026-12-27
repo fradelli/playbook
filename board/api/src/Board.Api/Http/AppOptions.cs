@@ -1,6 +1,6 @@
 namespace Board.Api.Http;
 
-internal sealed class AppOptions
+public sealed class AppOptions
 {
     public const string SectionName = "App";
 

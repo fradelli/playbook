@@ -1,8 +1,11 @@
+using Board.Application.Access;
 using Board.Application.Health;
+using Board.Infrastructure.Access;
 using Board.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;
 using Npgsql;
 
@@ -21,6 +24,30 @@ public static class DependencyInjection
         services.AddSingleton<IReadinessProbe, DatabaseReadinessProbe>();
         services.AddDbContext<BoardDbContext>((provider, options) =>
             Configure(options, provider.GetRequiredService<NpgsqlDataSource>()));
+
+        return services.AddAccess();
+    }
+
+    private static IServiceCollection AddAccess(this IServiceCollection services)
+    {
+        services.AddOptions<AccessOptions>().BindConfiguration(AccessOptions.SectionName).ValidateOnStart();
+        services.AddSingleton<IValidateOptions<AccessOptions>, AccessOptionsValidator>();
+        services.TryAddSingleton(TimeProvider.System);
+        services.AddSingleton<IPasswordHasher, Argon2PasswordHasher>();
+        services.AddSingleton<ExpiredDataCleaner>();
+        services.AddHostedService(provider => provider.GetRequiredService<ExpiredDataCleaner>());
+        services.AddScoped<IAccessTransaction, AccessTransaction>();
+        services.AddScoped<IAccountStore, AccountStore>();
+        services.AddScoped<ILinkStore, LinkStore>();
+        services.AddScoped<IRateLimiter, RateLimiter>();
+        services.AddScoped<ISessionStore, SessionStore>();
+        services.AddScoped<AuthenticateSession>();
+        services.AddScoped<CreateAdministrator>();
+        services.AddScoped<LinkIssuer>();
+        services.AddScoped<ManageAccounts>();
+        services.AddScoped<SetPassword>();
+        services.AddScoped<SignIn>();
+        services.AddScoped<SignOut>();
 
         return services;
     }

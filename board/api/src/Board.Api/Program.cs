@@ -1,3 +1,4 @@
+using Board.Api.Access;
 using Board.Api.Errors;
 using Board.Api.Http;
 using Board.Api.Json;
@@ -23,6 +24,7 @@ builder.Services.AddExceptionHandler<UnexpectedExceptionHandler>();
 builder.Services.AddJson();
 builder.Services.AddTrustedProxy();
 builder.Services.AddAppOrigin();
+builder.Services.AddAccessControl();
 builder.Services.AddContract();
 builder.Services.AddInfrastructure();
 
@@ -42,6 +44,13 @@ if (args is [DatabaseMigrator.Command])
     return;
 }
 
+if (args is [CreateAdministratorCommand.Name])
+{
+    Environment.ExitCode = await CreateAdministratorCommand.RunAsync(app.Services, Console.In, Console.Out);
+
+    return;
+}
+
 app.UseForwardedHeaders();
 app.UseMiddleware<RequestIdMiddleware>();
 app.UseMiddleware<RequestLoggingMiddleware>();
@@ -49,7 +58,9 @@ app.UseExceptionHandler();
 app.UseStatusCodePages();
 app.UseMiddleware<AppOriginMiddleware>();
 app.UseRouting();
-app.MapControllers();
+app.UseAuthentication();
+app.UseAuthorization();
+app.MapControllers().RequireSession();
 
 if (app.Environment.IsDevelopment())
 {

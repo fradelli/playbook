@@ -15,9 +15,12 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
 
     public Dictionary<string, string> Settings { get; } = new()
     {
+        ["Access:RateLimitSecret"] = "integration-tests-only-not-a-real-secret",
         ["App:Origin"] = AppOrigin,
         ["Database:ConnectionString"] = UnreachableDatabase,
     };
+
+    public TestClock Clock { get; } = new();
 
     public ConcurrentQueue<string> Logs { get; } = new();
 
@@ -42,6 +45,7 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
         builder.ConfigureTestServices(services =>
         {
             services.AddControllers().AddApplicationPart(typeof(ProbeController).Assembly);
+            services.AddSingleton<TimeProvider>(Clock);
             services.AddSingleton<IStartupFilter>(new CallerAddressFilter(CallerAddress));
             services.AddSingleton<ILoggerProvider>(new LogCollector(Logs));
         });
