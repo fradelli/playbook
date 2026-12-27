@@ -2,7 +2,7 @@
 
 The web app that replaces the roadmap Markdown. The [decision document](../docs/decisions/playbook-board.md) has its architecture, data model, and rules, and [PB-E06](../projects/playbook/epics/E06-playbook-board/README.md) has its tasks.
 
-Today it has only the API foundation: health checks, and a database without tables. The roadmap still lives in Markdown.
+Today it has the API with accounts and sign-in, and no page. The roadmap still lives in Markdown.
 
 ## Requirements
 
@@ -21,8 +21,11 @@ In `board/api/`:
 
 ```shell
 dotnet run --project src/Board.Api -- migrate
+dotnet run --project src/Board.Api -- create-admin
 dotnet run --project src/Board.Api
 ```
+
+`create-admin` asks for a username and prints the link that sets its password. [Accounts and sign-in](docs/authentication.md) explains it, the roles, and the limits.
 
 | Local service | Address |
 | --- | --- |
@@ -91,8 +94,10 @@ The API stops at startup when a variable is wrong. The message names the variabl
 | Variable | Required | Meaning |
 | --- | --- | --- |
 | `App__Origin` | Yes | Address of the page, such as `https://board.example.com` |
+| `Access__RateLimitSecret` | Yes | At least 32 random characters. It hides the addresses in the limit counters |
+| `Access__Limits__…` | No | The [limits](docs/authentication.md#limits) of sign-in and link use |
 | `Database__ConnectionString` | Yes | Connection of `board_runtime` |
 | `Database__MigrationConnectionString` | Only by `migrate` | Connection of `board_migration`. Do not give it to the running API |
 | `Proxy__TrustedNetworks__0`, `__1`, … | No | Networks of the proxy. Without one, the API ignores `X-Forwarded-*` |
 
-The passwords in `compose.yaml` and `appsettings.Development.json` work only in the local container.
+The passwords and the secret in `compose.yaml` and `appsettings.Development.json` work only in the local container.

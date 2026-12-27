@@ -8,9 +8,9 @@ internal sealed class BoardDbContext(DbContextOptions<BoardDbContext> options) :
     public const string Schema = "board";
     public const string HistoryTable = "__ef_migrations_history";
 
-    // Configurations are applied one by one: scanning an assembly that has none logs a warning.
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.HasDefaultSchema(Schema);
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(BoardDbContext).Assembly);
     }
 }

@@ -2,10 +2,12 @@ using Board.Api.Contracts;
 using Board.Api.Errors;
 using Board.Application.Errors;
 using Board.Application.Health;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Board.Api.Controllers;
 
+[AllowAnonymous]
 [ApiController]
 [Route("health")]
 [Tags("Health")]

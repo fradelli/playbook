@@ -58,9 +58,16 @@ public sealed class PostgresFixture : IAsyncLifetime
     }
 
     /// <summary>Returns the API on a database that has every migration.</summary>
-    public async Task<ApiFactory> CreateApiAsync()
+    /// <param name="settings">What differs from the usual configuration. It has no effect after this call.</param>
+    public async Task<ApiFactory> CreateApiAsync(params (string Key, string Value)[] settings)
     {
         var factory = await CreateApiOnEmptyDatabaseAsync();
+
+        foreach (var (key, value) in settings)
+        {
+            factory.Settings[key] = value;
+        }
+
         await DatabaseMigrator.MigrateAsync(factory.Services, TestContext.Current.CancellationToken);
 
         return factory;
