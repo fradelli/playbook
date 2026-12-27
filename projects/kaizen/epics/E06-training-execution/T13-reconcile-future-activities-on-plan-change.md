@@ -16,8 +16,13 @@ Stop future structured workouts created from an old plan from staying on the sch
 
 Activation switches the active version, and the day's activities keep `source` and `trainingPlanVersionId`. Dates already materialized are not reconciled. The executed history points to the original version and must stay intact.
 
+## Decisions
+
+- 2026-12-27, owner: replace saved future activities that were never started or edited by hand, and leave the rest (Q-10 of the training rules review).
+
 ## Inputs
 
+- `fradelli/playbook: docs/plans/kaizen-training-rules/09-open-questions.md` — Q-10 and Q-11.
 - `docs/architecture/TARGET-ARCHITECTURE.md`
 - `prisma/models/training.prisma`
 - `src/features/plan-definition-import/data/activate-selected-plan-definitions.ts`
@@ -35,14 +40,14 @@ Activation switches the active version, and the day's activities keep `source` a
 ## Deliverables
 
 - An approved reconciliation strategy, chosen among logical deletion, invalidation, recreation, and on-demand regeneration as the smallest option that preserves integrity.
-- A policy for plan activities edited by hand and for future dates with an execution already started.
+- The approved policy applied: activities edited by hand or already started stay.
 - The implementation, with migration and rollback specified before any destructive operation.
 
 ## Subtasks
 
 - [ ] Reanalyze the current code and compare the four strategies.
-- [ ] Define the policy for manual edits and started executions.
-- [ ] Present the plan and wait for explicit approval of the strategy and the policy.
+- [ ] Define what happens to saved future activities when no program is left active.
+- [ ] Present the plan and wait for explicit approval of the strategy.
 - [ ] Implement it with migration and rollback.
 - [ ] Add tests for repetition, concurrency, and rollback.
 
