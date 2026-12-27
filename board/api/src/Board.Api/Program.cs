@@ -3,6 +3,7 @@ using Board.Api.Errors;
 using Board.Api.Http;
 using Board.Api.Json;
 using Board.Api.OpenApi;
+using Board.Api.Roadmap;
 using Board.Infrastructure;
 using Board.Infrastructure.Persistence;
 
@@ -47,6 +48,13 @@ if (args is [DatabaseMigrator.Command])
 if (args is [CreateAdministratorCommand.Name])
 {
     Environment.ExitCode = await CreateAdministratorCommand.RunAsync(app.Services, Console.In, Console.Out);
+
+    return;
+}
+
+if (args is [ImportRoadmapCommand.Name, .. var options])
+{
+    Environment.ExitCode = await ImportRoadmapCommand.RunAsync(app.Services, options, Console.Out);
 
     return;
 }

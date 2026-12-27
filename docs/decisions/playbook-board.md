@@ -76,10 +76,12 @@ Conventions come from the Kaizen API: singular `snake_case` tables, `uuid` versi
 | `work_item` | `key`, `project_id`, `type`, `parent_id`, `repository_id`, `title`, `status`, `priority`, `position`, `assignee_id`, `objective`, `description`, `result`, `branch`, `next_action`, `version`, `created_at`, `updated_at`, `started_at`, `finished_at`, `archived_at` | `key` is unique and permanent |
 | `checklist_item` | `work_item_id`, `kind`, `text`, `checked`, `position` | `kind` is `subtask` or `criterion` |
 | `item_link` | `from_id`, `to_id`, `kind` | `depends_on` or `relates_to`; unique, and never to itself |
-| `condition` | `work_item_id`, `kind`, `stage`, `state`, `reason`, `action`, `responsible`, `evidence`, `resolved_at` | Same fields as `projects/<project>/operations.json` |
+| `condition` | `work_item_id`, `kind`, `stage`, `state`, `reason`, `action`, `responsible`, `evidence`, `source_key`, `recorded_at`, `resolved_at` | Same fields as `projects/<project>/operations.json`; `source_key` and `recorded_at` keep its `id` and `updatedAt` |
 | `comment` | `work_item_id`, `author_id`, `text`, `edited_at`, `deleted_at` | A deleted comment keeps its place |
 | `item_event` | `work_item_id`, `actor_id`, `token_id`, `kind`, `changes`, `created_at` | Append-only; `changes` has each field with its old and new value |
 | `item_source` | `work_item_id`, `path`, `commit`, `markdown` | The original file, kept by the import |
+
+PB-E06-T11 creates `comment`, and PB-E06-T09 creates `item_event`, because they are the first to write in them.
 
 `description` is Markdown and holds the sections that need no field of their own: Context, Decisions, Inputs, Deliverables, Expected behavior, Validation, Out of scope, Risks, and Rollback.
 
@@ -107,7 +109,7 @@ Conventions come from the Kaizen API: singular `snake_case` tables, `uuid` versi
 
 1. **Types:** an epic has no parent. The parent of a story is an epic. The parent of a task is an epic or a story. Parent and child belong to one project.
 2. **IDs:** a new item takes the next number of its project in the same transaction. Old IDs such as `KZ-E06-T36` are kept as they are. Moving an item to another epic does not change its ID.
-3. **Status:** the six current values stay. A story and a task have their own status. The status of an epic comes from its children and nobody edits it.
+3. **Status:** the six current values stay. A story and a task have their own status. The status of an epic comes from its children and nobody edits it: `DONE` when all of them ended, `IN_PROGRESS` when one started or is `DONE`, and otherwise the first of `BLOCKED`, `READY`, and `PLANNED` that a child has. With no children it is `PLANNED`, and with only cancelled ones it is `CANCELLED`.
 4. **Ready:** a task enters `READY` or `IN_PROGRESS` only when every dependency is `DONE` and no `start` condition is pending.
 5. **Blocked:** a task enters `BLOCKED` only with a pending condition that has a reason and an action.
 6. **Done:** a task enters `DONE` only with a result and no pending `completion` condition. A story enters `DONE` only when its tasks are `DONE` or `CANCELLED`. An unchecked criterion shows a warning.
@@ -142,6 +144,7 @@ The importer reads the JSON that `buildRoadmapData()` in `scripts/build-roadmap-
 | `external` and `operations.json` | `condition` |
 | Status and Priority columns of the project index | `status`, `priority` |
 | Objective, Subtasks, Acceptance criteria, Result | `objective`, `checklist_item`, `result` |
+| Result column of an epic in the project index | `result` |
 | Other sections | `description` |
 | Blocks of `ACTIVE.md` | `branch`, `next_action` |
 | The whole file | `item_source` |
