@@ -111,12 +111,16 @@ export type ProjectProfile = {
   designSystem?: { repository: string; branches: string[]; manifest: string };
 };
 
-export type Brand = {
+type BrandArtwork = {
+  colors: { name: string; value: string }[];
+  assets: { path: string; width?: number; height?: number }[];
+};
+
+export type Brand = BrandArtwork & {
   id: string;
   name: string;
   meaning: string;
-  colors: { name: string; value: string }[];
-  assets: { path: string; width?: number; height?: number }[];
+  variant?: BrandArtwork & { label: string; folder: string };
 };
 
 // The shape of /design-system.json, read from the project repositories by scripts/design-system-versions.mjs.

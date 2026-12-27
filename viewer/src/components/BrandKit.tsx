@@ -23,9 +23,13 @@ const GROUPS = [
   { folder: "exports/social/", title: "Social networks" },
 ];
 
-const fileUrl = (brand: Brand, path: string) => `/brands/${brand.id}/${path}`;
-
 export function BrandKit({ brand }: { brand: Brand }) {
+  const [version, setVersion] = useState("variant");
+  const variant = version === "variant" ? brand.variant : undefined;
+  const artwork = variant ?? brand;
+  const kitPath = variant ? `/brands/${brand.id}/${variant.folder}` : `/brands/${brand.id}`;
+  const archiveName = variant ? `${variant.folder.split("/").at(-1)}.zip` : `${brand.id}-brand-kit.zip`;
+  const fileUrl = (path: string) => `${kitPath}/${path}`;
   const [layout, setLayout] = useState<Layout>("horizontal");
   const [background, setBackground] = useState<Background>("dark");
   const [size, setSize] = useState<Size>("fit");
@@ -41,6 +45,17 @@ export function BrandKit({ brand }: { brand: Brand }) {
       <Card size="sm" surface="solid">
         <CardContent className="flex flex-col gap-4">
           <p className="max-w-3xl text-sm">{brand.meaning}</p>
+          {brand.variant ? (
+            <OptionToggle
+              label="Version"
+              value={version}
+              onChange={setVersion}
+              options={[
+                { value: "variant", label: brand.variant.label },
+                { value: "vivid", label: "Vivid" },
+              ]}
+            />
+          ) : null}
           <div className="flex flex-wrap gap-4">
             <OptionToggle
               label="Artwork"
@@ -77,7 +92,7 @@ export function BrandKit({ brand }: { brand: Brand }) {
           </div>
           <div className="flex h-56 items-center justify-center rounded-lg border border-border p-4 sm:h-80" style={{ background: BACKGROUND[background] }}>
             <img
-              src={fileUrl(brand, path)}
+              src={fileUrl(path)}
               alt={`${brand.name} ${layout === "symbol" ? "symbol" : `${layout} lockup`} on a ${background} background`}
               className={pixels ? undefined : "max-h-full max-w-full object-contain"}
               {...(pixels ? { width: pixels, height: pixels } : {})}
@@ -85,28 +100,36 @@ export function BrandKit({ brand }: { brand: Brand }) {
           </div>
           <div className="flex flex-wrap gap-2">
             <Button asChild size="sm">
-              <a href={`/brands/${brand.id}.zip`} download={`${brand.id}-brand-kit.zip`}>
+              <a href={`${kitPath}.zip`} download={archiveName}>
                 <Download aria-hidden="true" data-icon="inline-start" />
                 Download brand kit
               </a>
             </Button>
             <Button asChild size="sm" variant="outline">
-              <a href={fileUrl(brand, path)} download>
+              <a href={fileUrl(path)} download>
                 <Download aria-hidden="true" data-icon="inline-start" />
                 Download this image
               </a>
             </Button>
             <Button asChild size="sm" variant="outline">
-              <a href={`#/doc/brands/${brand.id}/README.md`}>
+              <a href={`#/doc${kitPath}/README.md`}>
                 <FileText aria-hidden="true" data-icon="inline-start" />
                 Read brand guide
               </a>
             </Button>
+            {variant ? (
+              <Button asChild size="sm" variant="outline">
+                <a href={fileUrl("brand-board.png")} download>
+                  <Download aria-hidden="true" data-icon="inline-start" />
+                  Download brand board
+                </a>
+              </Button>
+            ) : null}
           </div>
         </CardContent>
       </Card>
 
-      {brand.colors.length ? (
+      {artwork.colors.length ? (
         <Card size="sm" surface="solid">
           <CardHeader>
             <CardTitle>
@@ -116,7 +139,7 @@ export function BrandKit({ brand }: { brand: Brand }) {
           <CardContent className="flex flex-col gap-2">
             <p className="text-xs text-muted-foreground">Colors of the symbol only. The interface uses the design system below.</p>
             <div className={swatchGrid}>
-              {brand.colors.map((color) => (
+              {artwork.colors.map((color) => (
                 <ColorButton key={color.value} name={color.name} value={color.value} copies={color.value} onCopy={(text) => void copy(text)} />
               ))}
             </div>
@@ -135,7 +158,7 @@ export function BrandKit({ brand }: { brand: Brand }) {
             </CardHeader>
             <CardContent>
               <ItemGroup className="gap-2">
-                {brand.assets
+                {artwork.assets
                   .filter((asset) => asset.path.startsWith(group.folder))
                   .map((asset) => {
                     const name = asset.path.slice(group.folder.length);
@@ -151,7 +174,7 @@ export function BrandKit({ brand }: { brand: Brand }) {
                         </ItemContent>
                         <ItemActions>
                           <Button asChild variant="ghost" size="icon">
-                            <a href={fileUrl(brand, asset.path)} download aria-label={`Download ${name}`}>
+                            <a href={fileUrl(asset.path)} download aria-label={`Download ${name}`}>
                               <Download aria-hidden="true" />
                             </a>
                           </Button>

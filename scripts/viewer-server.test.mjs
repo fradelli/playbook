@@ -263,10 +263,26 @@ for (const place of ["main checkout", "worktree"]) {
       const image = await get("suna/exports/logo.png");
       assert.equal(image.headers.get("content-type"), "image/png");
       assert.equal(await image.text(), "image");
+      const variant = "variants/solid";
+      const brandRoot = join(cwd, "brands", "suna");
+      const original = Buffer.from("supplied ZIP bytes");
+      mkdirSync(join(brandRoot, variant, "exports"), { recursive: true });
+      writeFileSync(join(brandRoot, "brand.json"), JSON.stringify({
+        schemaVersion: 1, name: "suna", meaning: "Sand.", colors: [],
+        variant: { label: "Solid", folder: variant, colors: [] },
+      }));
+      writeFileSync(join(brandRoot, variant, "exports", "logo.png"), "solid image");
+      writeFileSync(join(brandRoot, `${variant}.zip`), original);
+      assert.equal(await (await get(`suna/${variant}/exports/logo.png`)).text(), "solid image");
+      const solid = await get(`suna/${variant}.zip`);
+      assert.equal(solid.headers.get("content-disposition"), 'attachment; filename="solid.zip"');
+      assert.deepEqual(Buffer.from(await solid.arrayBuffer()), original);
+      assert.equal((await get("suna/variants/unknown.zip")).status, 404);
       const archive = await get("suna.zip");
       assert.equal(archive.headers.get("content-disposition"), 'attachment; filename="suna-brand-kit.zip"');
       assert.equal(Buffer.from(await archive.arrayBuffer()).toString("latin1", 0, 2), "PK");
       for (const path of ["other.zip", "suna/brand.json", "suna/..%2f..%2fpackage.json"]) assert.equal((await get(path)).status, 404, path);
+      await quiet();
     });
 
     test("restarts on the same port when the server or a script changes", async () => {

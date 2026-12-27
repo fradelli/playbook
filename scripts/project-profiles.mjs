@@ -40,6 +40,16 @@ const profileSchema = {
   },
 };
 
+const artworkColors = {
+  type: "array",
+  items: {
+    type: "object",
+    required: ["name", "value"],
+    additionalProperties: false,
+    properties: { name: text, value: { type: "string", pattern: "^#[0-9A-F]{6}$" } },
+  },
+};
+
 const brandSchema = {
   type: "object",
   required: ["schemaVersion", "name", "meaning", "colors"],
@@ -48,13 +58,15 @@ const brandSchema = {
     schemaVersion: { const: 1 },
     name: text,
     meaning: text,
-    colors: {
-      type: "array",
-      items: {
-        type: "object",
-        required: ["name", "value"],
-        additionalProperties: false,
-        properties: { name: text, value: { type: "string", pattern: "^#[0-9A-F]{6}$" } },
+    colors: artworkColors,
+    variant: {
+      type: "object",
+      required: ["label", "folder", "colors"],
+      additionalProperties: false,
+      properties: {
+        label: text,
+        folder: { type: "string", pattern: "^variants/(?:[a-z0-9-]+/)*[a-z0-9-]+$" },
+        colors: artworkColors,
       },
     },
   },
@@ -107,24 +119,51 @@ const brandIds = (root) =>
 // The files of a kit, relative to brands/<id>/. brand.json is data of the viewer, not part of the kit.
 export function brandFiles(root, id) {
   if (!brandIds(root).includes(id)) return [];
-  return files(join(root, "brands", id)).filter((path) => path === "README.md" || /^(?:exports|nextjs|sources)\/.+\.(?:png|svg|ico)$/.test(path));
+  return kitFiles(join(root, "brands", id));
+}
+
+function kitFiles(folder) {
+  if (!existsSync(folder)) return [];
+  return files(folder).filter((path) => path === "README.md" || /^(?:exports|nextjs|sources)\/.+\.(?:png|svg|ico)$/.test(path));
+}
+
+function readBrand(root, id) {
+  return readJson(join(root, "brands", id, "brand.json"), brandSchema, `brands/${id}/brand.json`);
+}
+
+export function isBrandFile(root, id, path) {
+  if (!brandIds(root).includes(id)) return false;
+  const { value } = readBrand(root, id);
+  const folder = value?.variant?.folder;
+  if (folder && path === `${folder}.zip`) return existsSync(join(root, "brands", id, path));
+  if (folder && path.startsWith(`${folder}/`)) {
+    const file = path.slice(folder.length + 1);
+    return kitFiles(join(root, "brands", id, folder)).includes(file) ||
+      (file === "brand-board.png" && existsSync(join(root, "brands", id, path)));
+  }
+  return brandFiles(root, id).includes(path);
+}
+
+function artwork(folder) {
+  return kitFiles(folder)
+    .filter((path) => path.startsWith("exports/") && path.endsWith(".png"))
+    .map((path) => ({ path, ...pngSize(readFileSync(join(folder, path))) }));
 }
 
 export function readBrands(root) {
   return brandIds(root).flatMap((id) => {
-    const { value } = readJson(join(root, "brands", id, "brand.json"), brandSchema, `brands/${id}/brand.json`);
+    const { value } = readBrand(root, id);
     if (!value) return [];
-    return [
-      {
-        id,
-        name: value.name,
-        meaning: value.meaning,
-        colors: value.colors,
-        assets: brandFiles(root, id)
-          .filter((path) => path.startsWith("exports/") && path.endsWith(".png"))
-          .map((path) => ({ path, ...pngSize(readFileSync(join(root, "brands", id, path))) })),
-      },
-    ];
+    const folder = join(root, "brands", id);
+    const { variant, ...brand } = value;
+    return [{
+      id,
+      name: brand.name,
+      meaning: brand.meaning,
+      colors: brand.colors,
+      assets: artwork(folder),
+      ...(variant && { variant: { ...variant, assets: artwork(join(folder, variant.folder)) } }),
+    }];
   });
 }
 
@@ -144,12 +183,25 @@ export function checkProfiles(root, projects) {
   }
   for (const id of ids) {
     const folder = join(root, "brands", id);
-    const { value, errors: problems } = readJson(join(folder, "brand.json"), brandSchema, `brands/${id}/brand.json`);
+    const { value, errors: problems } = readBrand(root, id);
     errors.push(...problems);
     const found = new Set(brandFiles(root, id));
     for (const path of ["README.md", ...previews(id)]) if (!found.has(path)) errors.push(`brands/${id}/${path}: missing`);
     for (const path of found) {
       if (path.endsWith(".png") && !pngSize(readFileSync(join(folder, path)))) errors.push(`brands/${id}/${path}: not a PNG file`);
+    }
+    if (value?.variant) {
+      const variant = value.variant.folder;
+      const variantFolder = join(folder, variant);
+      const paths = kitFiles(variantFolder);
+      for (const path of ["README.md", ...previews(id)]) {
+        if (!paths.includes(path)) errors.push(`brands/${id}/${variant}/${path}: missing`);
+      }
+      for (const path of [...paths.filter((path) => path.endsWith(".png")), "brand-board.png"]) {
+        const image = join(variantFolder, path);
+        if (!existsSync(image) || !pngSize(readFileSync(image))) errors.push(`brands/${id}/${variant}/${path}: missing or invalid PNG`);
+      }
+      if (!existsSync(`${variantFolder}.zip`)) errors.push(`brands/${id}/${variant}.zip: missing`);
     }
     if (!value || !found.has("README.md")) continue;
     const own = new Set(value.colors.map((color) => color.value));
