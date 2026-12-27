@@ -1,7 +1,9 @@
 using Board.Application.Access;
 using Board.Application.Health;
+using Board.Application.Roadmap;
 using Board.Infrastructure.Access;
 using Board.Infrastructure.Persistence;
+using Board.Infrastructure.Work;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.DependencyInjection;
@@ -24,6 +26,8 @@ public static class DependencyInjection
         services.AddSingleton<IReadinessProbe, DatabaseReadinessProbe>();
         services.AddDbContext<BoardDbContext>((provider, options) =>
             Configure(options, provider.GetRequiredService<NpgsqlDataSource>()));
+
+        services.AddScoped<IRoadmapImporter, RoadmapImporter>();
 
         return services.AddAccess();
     }

@@ -2,7 +2,7 @@
 
 The web app that replaces the roadmap Markdown. The [decision document](../docs/decisions/playbook-board.md) has its architecture, data model, and rules, and [PB-E06](../projects/playbook/epics/E06-playbook-board/README.md) has its tasks.
 
-Today it has the API with accounts and sign-in, and no page. The roadmap still lives in Markdown.
+Today it has the API with accounts and sign-in, a command that copies the roadmap to the database, and no page. The roadmap still lives in Markdown, and the copy can be thrown away.
 
 ## Requirements
 
@@ -34,6 +34,27 @@ dotnet run --project src/Board.Api
 | PostgreSQL | `127.0.0.1:5437` |
 
 The ports differ from the ones of the Kaizen and Suna projects. Do not write `localhost` in a connection string: on Windows it tries IPv6 first and takes about two seconds to connect.
+
+## Import the roadmap
+
+At the repository root, write the roadmap to a file. Git ignores `board/data/`.
+
+```shell
+node scripts/export-roadmap.mjs board/data/roadmap.json
+```
+
+In `board/api/`, try the import, and then save it. The path is relative to `src/Board.Api`.
+
+```shell
+dotnet run --project src/Board.Api -- import-roadmap ../../../data/roadmap.json --trial
+dotnet run --project src/Board.Api -- import-roadmap ../../../data/roadmap.json
+```
+
+The command reads the database again before it saves, and prints a report. With any difference, it saves nothing and exits with code 1.
+
+- **Another import:** it updates by `key` and creates no copy. It overwrites what changed in the board, and archives an imported item that left the roadmap.
+- **Data that breaks a rule:** the report lists it, and the import keeps it as it is.
+- **Checkboxes:** only the ones in Subtasks and in the criteria become `checklist_item`. The ones in other sections stay in the text of `description`.
 
 ## Validate
 
