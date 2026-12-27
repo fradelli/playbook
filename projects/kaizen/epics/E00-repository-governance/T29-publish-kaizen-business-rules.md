@@ -47,7 +47,7 @@ On 2026-12-14 a review listed every Kaizen training rule from the code of fradel
 
 ## Acceptance criteria
 
-- [ ] Every published rule matches an approved owner decision of the recorded review commit.
+- [ ] Every published rule matches an approved owner decision of the recorded review commit, or of the approved schedule rules for the subjects the review leaves out.
 - [ ] Every rule has a `KZ-BR-<NNN>` ID, an explicit anchor, a statement, and at least one example.
 - [ ] `inventory.md` gives each source section a destination or a retention reason.
 - [ ] No published file holds private records, personal context, or credentials.
