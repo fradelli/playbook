@@ -1,0 +1,38 @@
+# Kaizen rule discrepancies
+
+Differences between the Kaizen code and the [approved rules](README.md), and decisions the rules still wait for. Remove a row once the owner decides and the rule or the code follows.
+
+"Current behavior" describes `fradelli/nextjs-kaizen-app@c2d509e`, read in the code; the app was not run. Tasks are in the [roadmap](../README.md); a row says so when no task covers it.
+
+| Rule | Source | Current behavior | Proposed behavior | Owner decision |
+| --- | --- | --- | --- | --- |
+| [KZ-BR-002](programs.md#kz-br-002), [KZ-BR-023](exercises-and-sets.md#kz-br-023), [KZ-BR-014](workouts-and-warm-ups.md#kz-br-014) | Program editor | No screen creates a program or changes its exercises, sets, or order | Create and change programs in an editor | 2026-12-15: approved; KZ-E06-T31 |
+| [KZ-BR-002](programs.md#kz-br-002) | Program import | Programs still come from files of the repository | No import | 2026-12-27: approved; KZ-E06-T34, KZ-E12-T26 |
+| [KZ-BR-003](programs.md#kz-br-003) | Imported programs | An imported program can have no name | Every program has a name | 2026-12-27: approved; KZ-E06-T34 |
+| [KZ-BR-001](programs.md#kz-br-001), [KZ-BR-040](workout-recording.md#kz-br-040) | `src/lib/security/workspace.ts` | The server always uses one fixed workspace, with no sign-in | The workspace of the signed-in user | 2026-12-27: approved; KZ-E17-T04, KZ-E17-T05 |
+| [KZ-BR-004](programs.md#kz-br-004) | Active program | The active program refuses changes to its workouts | Accept them when no workout is running | Planned in KZ-E06-T42; update the rule with that task |
+| [KZ-BR-006](programs.md#kz-br-006), [KZ-BR-007](programs.md#kz-br-007), [KZ-BR-010](programs.md#kz-br-010) | Program list | Other programs are not ordered by last change, and there is no duplicate or deactivate action | Follow the rules | 2026-12-27: approved; KZ-E06-T40 |
+| [KZ-BR-012](programs.md#kz-br-012) | Program activation | Every saved future workout keeps the old program | Replace the untouched ones | 2026-12-27: approved; KZ-E06-T13 |
+| [KZ-BR-021](workouts-and-warm-ups.md#kz-br-021) | Sport activities | A 10-minute warm-up is added when none was chosen or suggested, and the warm-up of a sport comes from the imported weekly schedule | Only the warm-up the user chose or defined | 2026-12-27: approved; KZ-E06-T47 |
+| [KZ-BR-022](exercises-and-sets.md#kz-br-022) | Exercise library | The library comes from the program import | Load it from product files | 2026-12-21: approved; KZ-E12-T25 |
+| [KZ-BR-023](exercises-and-sets.md#kz-br-023), [KZ-BR-026](exercises-and-sets.md#kz-br-026), [KZ-BR-032](exercises-and-sets.md#kz-br-032) | Workout screen | It shows one prescription and one rest for the whole exercise | Show the dose, load, and rest of each set | 2026-12-15: approved; KZ-E06-T33 |
+| [KZ-BR-025](exercises-and-sets.md#kz-br-025) | Exercise groups | A group has at most two exercises | Two or more; KZ-E06-T46 proposes a maximum to the owner | 2026-12-27: approved; the maximum is pending |
+| [KZ-BR-029](exercises-and-sets.md#kz-br-029), [KZ-BR-057](history.md#kz-br-057) | Workout screen | No set can be removed, and "Anterior" looks only at the last workout | Follow the rules | 2026-12-27: approved; KZ-E06-T43 |
+| [KZ-BR-039](workout-recording.md#kz-br-039), [KZ-BR-040](workout-recording.md#kz-br-040) | Running workout | The server learns about a workout only when it is completed, and the check for another running workout sees one browser | Record the start, pause, resume, and finish on the server | 2026-12-27: approved; KZ-E06-T41 |
+| [KZ-BR-047](workout-recording.md#kz-br-047) | Workout recording | A workout of the program needs the clock | Accept times and sets typed afterwards | 2026-12-27: approved; KZ-E06-T44 |
+| [KZ-BR-050](workout-recording.md#kz-br-050) | Workout recording | A completed workout cannot be deleted | Delete it with a confirmation | 2026-12-27: approved; KZ-E06-T45 |
+| [KZ-BR-048](workout-recording.md#kz-br-048) | Workout states | The database still accepts a skipped state, which nothing uses | Remove the state | 2026-12-27: approved; KZ-E12-T32 |
+| [KZ-BR-052](workout-recording.md#kz-br-052) | Time zone | America/Sao_Paulo is fixed in the code | A time zone for each user | 2026-12-27: approved; KZ-E06-T48 |
+| [KZ-BR-058](weekly-schedule.md#kz-br-058) | Weekly schedule | It comes from the import, in two formats, and no screen changes it | Change it in the program | 2026-12-27: approved; KZ-E06-T35 |
+| [KZ-BR-073](schedule.md#kz-br-073) | Schedule grid | Overlapping activities are placed side by side, with no group | Two activities and a card with the number of the others | 2026-11-16: approved; KZ-E11-T08 defines the order and partial overlaps |
+| [KZ-BR-075](schedule.md#kz-br-075) | Schedule | Activities do not repeat, and changing a planned workout does not ask how far the change goes | Ask for this one, or this one and the following ones | 2026-11-16: approved; KZ-E11-T10 covers activities, and no task covers workouts of a program |
+| [KZ-BR-069](schedule.md#kz-br-069), [KZ-BR-083](schedule.md#kz-br-083) | KZ-E11-T09, activity editor | Quarter hours only | Its database change accepts any minute for activities | Pending: confirm whether quarter hours stay for activities typed in the editor |
+| [KZ-BR-034](exercises-and-sets.md#kz-br-034), [KZ-BR-031](exercises-and-sets.md#kz-br-031) | Completion of a workout, `prisma-training-repository.ts` | A set filled in and not confirmed is saved as done, because the server decides only by the measures | Only a confirmed set counts as done | Pending: two approved items of the review differ (SE-06 and SE-13). No task covers it |
+| [KZ-BR-059](weekly-schedule.md#kz-br-059) | Past days of the schedule | A past day that was not saved shows what the active program plans now | Past days keep the schedule they had | 2026-11-16: approved in the schedule rules; no task covers it |
+| [KZ-BR-061](weekly-schedule.md#kz-br-061), [KZ-BR-066](weekly-schedule.md#kz-br-066), [KZ-BR-075](schedule.md#kz-br-075) | Planned workouts | Deleting or moving one changes only that date, with no question | The schedule rules ask for this one, or this one and the following ones | Pending: decide whether deleting and moving a planned workout ask the question |
+| [KZ-BR-064](weekly-schedule.md#kz-br-064) | Activity form | A new activity cannot be a specific training; only the import creates it | Offer both types | 2026-10-26: approved; no task covers it |
+| [KZ-BR-071](schedule.md#kz-br-071) | Schedule grid | A workout on the grid opens the activity editor, which links to the workout; the day list opens it directly | Open the workout | 2026-11-16: approved; no task covers it |
+| [KZ-BR-011](programs.md#kz-br-011) | Deactivating a program | Not built | Decide what happens to future workouts already saved | Pending; KZ-E06-T13 |
+| Proposed: end date of a program | Schedule rules, section 5 | Not built | A program can have an end date or none | Pending: confirm the rule and what happens on the end date |
+| Proposed: workout sequence | Kaizen `docs/product/telas/planos.md`, last section | Not built | Workouts follow a sequence, such as A, B, C, and completing the expected one moves to the next; the section calls this approved inside a proposal | Pending: confirm the rule and how it works with [KZ-BR-058](weekly-schedule.md#kz-br-058) |
+| Proposed: nutrition rules | Kaizen `docs/guides/NUTRITION.md` and `src/features/nutrition` | Nutrition programs, day types, and meal records are built | Review and publish the rules of these screens | 2026-12-27: only the limits [KZ-BR-087](nutrition.md#kz-br-087) to [KZ-BR-089](nutrition.md#kz-br-089) are published; the rest waits for its own review |

@@ -4,6 +4,8 @@ Canonical status of every `KZ-` epic and task. Task files do not repeat the stat
 
 Read [CLAUDE.md](../../CLAUDE.md) first, then [ACTIVE.md](ACTIVE.md). [Overview by area](OVERVIEW.md).
 
+Approved product behavior: [Kaizen business rules](business-rules/README.md).
+
 Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T02-migrate-kaizen-roadmap.md) from `fradelli/nextjs-kaizen-app: roadmap/`, translated from Portuguese. Statuses are kept as in the source. Plans by subject stay in the Kaizen repository (`docs/plans/`); they complement tasks and never hold status.
 
 ## States
