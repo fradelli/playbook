@@ -7,5 +7,27 @@
     { "name": "Green", "value": "#10D986" },
     { "name": "Orange", "value": "#FF7915" },
     { "name": "Purple", "value": "#9147FA" }
-  ]
+  ],
+  "variant": {
+    "label": "Solid",
+    "folder": "variants/suna-brand-kit-solid",
+    "colors": [
+      {
+        "name": "Gold",
+        "value": "#F2CF63"
+      },
+      {
+        "name": "Green",
+        "value": "#7BC8A4"
+      },
+      {
+        "name": "Orange",
+        "value": "#F0A866"
+      },
+      {
+        "name": "Purple",
+        "value": "#B79AF2"
+      }
+    ]
+  }
 }

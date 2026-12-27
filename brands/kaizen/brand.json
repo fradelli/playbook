@@ -9,5 +9,35 @@
     { "name": "Orange", "value": "#FF7915" },
     { "name": "Pink", "value": "#FF409F" },
     { "name": "Purple", "value": "#9147FA" }
-  ]
+  ],
+  "variant": {
+    "label": "Aurora Padrão",
+    "folder": "variants/aurora-padrao/kaizen-brand-kit",
+    "colors": [
+      {
+        "name": "Cyan",
+        "value": "#65C8D0"
+      },
+      {
+        "name": "Green",
+        "value": "#7BC8A4"
+      },
+      {
+        "name": "Gold",
+        "value": "#F2CF63"
+      },
+      {
+        "name": "Orange",
+        "value": "#F0A866"
+      },
+      {
+        "name": "Pink",
+        "value": "#E58AB7"
+      },
+      {
+        "name": "Purple",
+        "value": "#B79AF2"
+      }
+    ]
+  }
 }

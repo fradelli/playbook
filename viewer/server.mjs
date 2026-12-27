@@ -11,12 +11,12 @@ import { mkdirSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { networkInterfaces } from "node:os";
-import { dirname, extname, join, resolve, sep } from "node:path";
+import { basename, dirname, extname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildRoadmapData, documentWatchRoots } from "../scripts/build-roadmap-view.mjs";
 import { brandArchive } from "../scripts/brand-archive.mjs";
 import { readVersions } from "../scripts/design-system-versions.mjs";
-import { brandFiles } from "../scripts/project-profiles.mjs";
+import { isBrandFile } from "../scripts/project-profiles.mjs";
 import { watchChanges } from "./watch-changes.mjs";
 
 const viewerRoot = fileURLToPath(new URL(".", import.meta.url));
@@ -202,8 +202,12 @@ async function handle(request, response) {
       response.end(archive);
       return;
     }
-    if (!brandFiles(repositoryRoot, id).includes(path) || !types[extname(path)]) return void response.writeHead(404).end();
-    response.writeHead(200, { "cache-control": "no-store", "content-type": types[extname(path)] });
+    const extension = extname(path);
+    const type = extension === ".zip" ? "application/zip" : types[extension];
+    if (!type || !isBrandFile(repositoryRoot, id, path)) return void response.writeHead(404).end();
+    const headers = { "cache-control": "no-store", "content-type": type };
+    if (extension === ".zip") headers["content-disposition"] = `attachment; filename="${basename(path)}"`;
+    response.writeHead(200, headers);
     response.end(await readFile(join(repositoryRoot, "brands", id, path)));
     return;
   }
