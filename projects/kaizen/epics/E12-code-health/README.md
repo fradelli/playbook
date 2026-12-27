@@ -51,6 +51,10 @@ Application code aligned with the target architecture, with boundaries, validati
 | [KZ-E12-T29](T29-share-dialogs-messages-and-route-errors.md) | — | Confirmations, action messages, and page errors look and work the same in every feature |
 | [KZ-E12-T30](T30-share-the-plan-list.md) | KZ-E12-T29 | The lists of training and nutrition plans are the same page with different data |
 | [KZ-E12-T31](T31-rename-plans-to-programs.md) | KZ-E12-T30 | The interface says "Programa", and "Plano" is free for paid subscriptions |
+| [KZ-E12-T32](T32-remove-unused-workout-rules.md) | KZ-E06-T34, KZ-E06-T41, KZ-E06-T47 | Workout code has no field, status, or rule that nothing uses |
+| [KZ-E12-T33](T33-store-workout-data-in-checked-columns.md) | KZ-E12-T25, KZ-E12-T26 | The database checks names, doses, and guidance, and each is stored in one place |
+| [KZ-E12-T34](T34-remove-old-workout-record-tables.md) | KZ-E12-T26 | Workout records live only in the activity tables |
+| [KZ-E12-T35](T35-change-warm-up-and-workout-texts.md) | KZ-E12-T31 | The interface says "Aquecimento" for a warm-up and "Treino" for a workout of the program |
 
 Status lives only in the project `README.md`.
 
