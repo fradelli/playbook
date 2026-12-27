@@ -33,6 +33,7 @@ The Suna frontend uses the same design pattern as Kaizen: fonts, icons, control 
 | [SU-E02-T05](T05-align-screens-with-kaizen.md) | SU-E02-T04 | Every Suna screen uses the Kaizen patterns |
 | [SU-E02-T06](T06-remove-development-block-from-home.md) | — | The public home shows only content for the people who use Suna |
 | [SU-E02-T07](T07-adopt-approved-brand-kit.md) | — | Suna shows the approved symbol, name, browser icons, and social image |
+| [SU-E02-T08](T08-apply-solid-brand-kit.md) | — | The app uses the Suna Solid artwork across existing brand surfaces. |
 
 Status lives only in the project `README.md`.
 
