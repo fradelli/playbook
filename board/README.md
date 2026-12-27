@@ -1,0 +1,98 @@
+# Board
+
+The web app that replaces the roadmap Markdown. The [decision document](../docs/decisions/playbook-board.md) has its architecture, data model, and rules, and [PB-E06](../projects/playbook/epics/E06-playbook-board/README.md) has its tasks.
+
+Today it has only the API foundation: health checks, and a database without tables. The roadmap still lives in Markdown.
+
+## Requirements
+
+- .NET SDK 10, at the version of [`global.json`](api/global.json)
+- Docker, for the local PostgreSQL and the integration tests
+
+## Run
+
+In `board/`:
+
+```shell
+docker compose up --detach --wait
+```
+
+In `board/api/`:
+
+```shell
+dotnet run --project src/Board.Api -- migrate
+dotnet run --project src/Board.Api
+```
+
+| Local service | Address |
+| --- | --- |
+| API | `http://localhost:5090` |
+| Contract, only in development | `http://localhost:5090/openapi/board-api.json` |
+| PostgreSQL | `127.0.0.1:5437` |
+
+The ports differ from the ones of the Kaizen and Suna projects. Do not write `localhost` in a connection string: on Windows it tries IPv6 first and takes about two seconds to connect.
+
+## Validate
+
+In `board/api/`:
+
+```shell
+dotnet restore Board.slnx --locked-mode
+dotnet format Board.slnx --no-restore --verify-no-changes
+dotnet build Board.slnx --no-restore
+dotnet test --solution Board.slnx --no-build
+```
+
+After a change to an endpoint, generate the contract again and commit it. The path is relative to `src/Board.Api`.
+
+```shell
+dotnet run --project src/Board.Api --no-launch-profile -- generate-openapi ../../openapi/board-api.json
+```
+
+After a change to a package, run `dotnet restore Board.slnx` and commit the `packages.lock.json` files.
+
+## Structure
+
+A dependency points only to a project lower in this table. `ArchitectureTests` checks it.
+
+| Project | Holds |
+| --- | --- |
+| `Board.Api` | Controllers, HTTP errors, OpenAPI, and composition |
+| `Board.Infrastructure` | Database and external services |
+| `Board.Application` | Use cases, their errors, and the ports they need |
+| `Board.Domain` | Entities and rules without input or output |
+
+The layers, errors, and naming follow the [architecture](https://github.com/fradelli/dotnet-kaizen-api/blob/develop/docs/architecture.md) and [persistence](https://github.com/fradelli/dotnet-kaizen-api/blob/develop/docs/persistence.md) documents of the Kaizen API. Here, everything lives in the `board` schema.
+
+Every request that can change state needs an `Origin` header equal to `App__Origin`. Otherwise the API answers 403 with `origin_not_allowed`.
+
+## Database
+
+| Role | Used by | May |
+| --- | --- | --- |
+| `board_migration` | The `migrate` command | Own the `board` schema and its tables |
+| `board_runtime` | The running API | Read and write rows, and only read the migration history |
+
+[`setup-roles.sql`](api/database/setup-roles.sql) creates both roles and the empty schema. Docker Compose runs it when it creates the local database.
+
+Starting the API applies no database migration. To add one:
+
+```shell
+dotnet tool restore
+dotnet ef migrations add <Name> --project src/Board.Infrastructure --startup-project src/Board.Api --output-dir Persistence/Migrations
+```
+
+Never edit a migration that is already in `main`; add another one.
+
+## Configuration
+
+The API stops at startup when a variable is wrong. The message names the variable and not its value.
+
+| Variable | Required | Meaning |
+| --- | --- | --- |
+| `App__Origin` | Yes | Address of the page, such as `https://board.example.com` |
+| `Database__ConnectionString` | Yes | Connection of `board_runtime` |
+| `Database__MigrationConnectionString` | Only by `migrate` | Connection of `board_migration`. Do not give it to the running API |
+| `Proxy__TrustedNetworks__0`, `__1`, … | No | Networks of the proxy. Without one, the API ignores `X-Forwarded-*` |
+
+The passwords in `compose.yaml` and `appsettings.Development.json` work only in the local container.

@@ -471,6 +471,11 @@ terms:
     definition: Take data or code from one technology or format to another.
     status: approved
     not_when: When only the place changes, use "move".
+    ambiguous:
+      approved: Take data or code to another technology or format.
+      other_senses:
+        - sense: A versioned change to the tables of a database.
+          use: database migration
     examples:
       - Migrate training history
     source: Owner answer of 2026-12-26

@@ -16,6 +16,7 @@ A user can find and read any epic, story, or task in the board as completely as 
 
 - `docs/decisions/playbook-board.md` — section "Pages".
 - `viewer/src/pages/Home.tsx`, `Kanban.tsx`, `Projects.tsx`, `Epic.tsx`, `Task.tsx`, and `Graph.tsx` — the current behavior.
+- `scripts/roadmap-task-prompt.mjs` — the prompt of each task, and when each one applies.
 - `scripts/roadmap-task-state.mjs` and `scripts/roadmap-home.mjs` — what can start, what waits, and the order.
 
 ## Deliverables
@@ -26,6 +27,7 @@ A user can find and read any epic, story, or task in the board as completely as 
 ## Subtasks
 
 - [ ] Move the "can start" and "waits for" calculations to the API, with tests.
+- [ ] Move the task prompt to the API, and add the button that copies it.
 - [ ] Add filters by project, status, priority, type, assignee, and text.
 - [ ] Keep the filters and the open item in the address.
 - [ ] Limit the finished items that a list loads.
@@ -42,6 +44,7 @@ A user can find and read any epic, story, or task in the board as completely as 
 
 - [ ] A search by an old ID such as `KZ-E06-T36` opens the item.
 - [ ] Item shows dependencies and dependents, with their status.
+- [ ] The copied prompt of a task matches the one of the viewer for the same commit.
 - [ ] Home lists the same tasks that can start as the viewer.
 - [ ] The first Board load with the full import takes less than 2 seconds on the local stack.
 
