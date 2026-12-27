@@ -51,6 +51,7 @@ Application code aligned with the target architecture, with boundaries, validati
 | [KZ-E12-T29](T29-share-dialogs-messages-and-route-errors.md) | — | Confirmations, action messages, and page errors look and work the same in every feature |
 | [KZ-E12-T30](T30-share-the-plan-list.md) | KZ-E12-T29 | The lists of training and nutrition plans are the same page with different data |
 | [KZ-E12-T31](T31-rename-plans-to-programs.md) | KZ-E12-T30 | The interface says "Programa", and "Plano" is free for paid subscriptions |
+| [KZ-E12-T32](T32-change-warm-up-and-workout-texts.md) | KZ-E12-T31 | The interface says "Aquecimento" for a warm-up and "Treino" for a workout of the program |
 
 Status lives only in the project `README.md`.
 
