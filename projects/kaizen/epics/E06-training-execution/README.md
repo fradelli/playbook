@@ -44,6 +44,15 @@ The day's workout, preparation, mobility, or rest can be viewed and recorded in 
 | KZ-E06-T37 | KZ-E06-T30 | Training page with the workouts of the active plan |
 | KZ-E06-T38 | — | Training screens and editors keep their content after a failed save or read |
 | KZ-E06-T39 | — | Typed training data survives edits and failures, and every activity can be created and completed |
+| KZ-E06-T40 | KZ-E06-T32 | Programs can be duplicated or deactivated, and the last changed ones come first |
+| KZ-E06-T41 | — | The server knows which workout is running, on any device |
+| KZ-E06-T42 | KZ-E06-T13, KZ-E06-T31, KZ-E06-T41 | The active program can be edited when no workout is running |
+| KZ-E06-T43 | — | Added sets can be removed, and "Anterior" finds the last time each set was done |
+| KZ-E06-T44 | — | A workout done without the app can be recorded with its times and sets |
+| KZ-E06-T45 | — | A workout recorded by mistake can be deleted |
+| KZ-E06-T46 | KZ-E06-T31 | A group of combined exercises can hold three or more |
+| KZ-E06-T47 | — | Kaizen creates no warm-up that the user did not choose |
+| KZ-E06-T48 | KZ-E17-T04 | Dates and times follow the time zone of the user |
 
 Tasks KZ-E06-T06 to KZ-E06-T22 are a complementary round. None starts
 automatically or expands the KZ-E06-T05 gate without new prioritization. When

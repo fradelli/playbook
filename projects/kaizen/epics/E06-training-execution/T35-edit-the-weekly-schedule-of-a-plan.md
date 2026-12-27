@@ -20,8 +20,13 @@ Let a person choose the weekday and time of each workout of a plan, so that an a
 - Saving already keeps the stored weekly schedule when it creates a new version, but the save input has no field for it. The server refuses to save the active plan.
 - `docs/product/telas/planos.md` also describes a workout sequence with an optional cadence. This task covers only its fixed weekly routine.
 
+## Decisions
+
+- 2026-12-27, owner: the weekly schedule belongs to the program and is stored as rows, not JSON (SC-01 and Q-30 of the training rules review).
+
 ## Inputs
 
+- `fradelli/playbook: docs/plans/kaizen-training-rules/07-schedule-and-weekly-programming.md` — SC-01 to SC-06, the approved rules.
 - `docs/product/telas/planos.md` — plan rules and section "Sequência de treinos e programação opcional".
 - `prisma/models/training.prisma` — `weeklySchedule` in `TrainingPlanVersion`.
 - `src/features/training/domain/training-weekly-schedule.types.ts` — entry format 2.0.0.

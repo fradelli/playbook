@@ -4,7 +4,6 @@ epic: KZ-E00
 project: kaizen
 repository: fradelli/playbook
 depends_on: [PB-E00-T03]
-external: [Owner approves the Kaizen rules review]
 ---
 
 # Publish the approved Kaizen business rules in the playbook
@@ -15,12 +14,12 @@ The Kaizen business rules the owner approved live in `projects/kaizen/business-r
 
 ## Context
 
-On 2026-12-14 a review listed every Kaizen training rule from the code of fradelli/nextjs-kaizen-app#120 (merged as `6e72ca3`), with a suggestion under three decisions and a blank owner decision for each rule and open question. The draft is the untracked folder `output/kaizen-training-rules/` of the local playbook checkout. Suna goes first as the pilot.
+On 2026-12-14 a review listed every Kaizen training rule from the code of fradelli/nextjs-kaizen-app#120 (merged as `6e72ca3`), with a suggestion under three decisions and a blank owner decision for each rule and open question. The owner approved it on 2026-12-27, after a comparison with `developer` at `4ce2bf1`; it is in `docs/plans/kaizen-training-rules/`. Suna goes first as the pilot.
 
 ## Inputs
 
 - `standards/general/playbook-integration.md` — section "Business rules".
-- The owner's approved review, committed in the playbook before the work starts; record its commit. If approvals arrive by area, use only the approved areas, and check that the reviewed code is still current before copying.
+- `docs/plans/kaizen-training-rules/` — the approved review; record its commit. The "Owner decision" and "Owner answer" fields win over the older text around them. Check that the reviewed code is still current before copying, and tell a delivered rule from an approved one that still has an open task.
 - `fradelli/nextjs-kaizen-app: docs/product/telas/agenda-regras-de-produto.md`, `execucao.md`, `planos.md`, `medidas.md`, and `meu-dia.md` in the same folder — product rule candidates.
 - `fradelli/nextjs-kaizen-app: docs/guides/TRAINING-RULES.md` — training domain rules inherited from the private snapshot.
 - `fradelli/nextjs-kaizen-app: docs/guides/NUTRITION.md` — nutrition behavior, moved only after the owner approves it for public specification.
