@@ -236,6 +236,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E12-T32 | PLANNED | P2 | [Remove the unused workout rules and fields](epics/E12-code-health/T32-remove-unused-workout-rules.md) | KZ-E06-T34, KZ-E06-T41, KZ-E06-T47 |
 | KZ-E12-T33 | PLANNED | P3 | [Change workout names, doses, and exercise guidance to checked columns](epics/E12-code-health/T33-store-workout-data-in-checked-columns.md) | KZ-E12-T25, KZ-E12-T26 |
 | KZ-E12-T34 | PLANNED | P3 | [Remove the old workout record tables](epics/E12-code-health/T34-remove-old-workout-record-tables.md) | KZ-E12-T26 |
+| KZ-E12-T35 | PLANNED | P3 | [Change the warm-up and workout texts in the interface](epics/E12-code-health/T35-change-warm-up-and-workout-texts.md) | KZ-E12-T31 |
 | KZ-E13-T01 | DONE | — | [Remove the background from the Kaizen browser icon](epics/E13-installable-web-app/T01-remove-icon-background.md) | Owner sends the Kaizen icon files with a transparent background |
 | KZ-E13-T02 | DONE | — | [Show an install hint on mobile](epics/E13-installable-web-app/T02-show-install-hint-on-mobile.md) | KZ-E13-T01 |
 | KZ-E14-T01 | DONE | — | [Map every Kaizen area for offline use](epics/E14-progressive-web-app/T01-map-offline-areas.md) | — |
