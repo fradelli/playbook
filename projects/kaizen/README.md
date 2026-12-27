@@ -65,7 +65,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E00-T26 | DONE | — | [Remove the manual input templates](epics/E00-repository-governance/T26-remove-manual-input-templates.md) | — |
 | KZ-E00-T27 | DONE | — | [Add the repository map and the delivery entry points](epics/E00-repository-governance/T27-add-repository-map-and-delivery-entry-points.md) | PB-E05-T09 |
 | KZ-E00-T28 | READY | P1 | [Update the local playbook path](epics/E00-repository-governance/T28-update-local-playbook-path.md) | — |
-| KZ-E00-T29 | PLANNED | P1 | [Publish the approved Kaizen business rules in the playbook](epics/E00-repository-governance/T29-publish-kaizen-business-rules.md) | PB-E00-T03, Owner approves the Kaizen rules review |
+| KZ-E00-T29 | PLANNED | P1 | [Publish the approved Kaizen business rules in the playbook](epics/E00-repository-governance/T29-publish-kaizen-business-rules.md) | PB-E00-T03 |
 | KZ-E00-T30 | PLANNED | P1 | [Link Kaizen to the playbook business rules](epics/E00-repository-governance/T30-link-kaizen-to-business-rules.md) | KZ-E00-T29 |
 | KZ-E00-T31 | DONE | — | [Require the lint and structure gates for tooling changes](epics/E00-repository-governance/T31-require-lint-and-structure-gates-for-tooling.md) | — |
 | KZ-E01-T01 | DONE | — | [Freeze source snapshot](epics/E01-training-data-migration/T01-freeze-source-snapshot.md) | KZ-E00-T05 |
@@ -142,6 +142,15 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E06-T37 | DONE | — | [Add the training page with the workouts of the active plan](epics/E06-training-execution/T37-add-the-training-page.md) | KZ-E06-T30 |
 | KZ-E06-T38 | DONE | — | [Keep training screens and editors after a failure](epics/E06-training-execution/T38-keep-training-screens-after-a-failure.md) | — |
 | KZ-E06-T39 | DONE | — | [Keep typed training data and close the remaining editing gaps](epics/E06-training-execution/T39-fix-remaining-editing-gaps.md) | — |
+| KZ-E06-T40 | PLANNED | P2 | [Add duplicating and deactivating programs to the program list](epics/E06-training-execution/T40-add-program-list-actions.md) | KZ-E06-T32 |
+| KZ-E06-T41 | PLANNED | P2 | [Add the start, pause, and finish of a workout to the server](epics/E06-training-execution/T41-record-running-workout-on-server.md) | — |
+| KZ-E06-T42 | PLANNED | P2 | [Add editing of the active program](epics/E06-training-execution/T42-change-the-active-program.md) | KZ-E06-T13, KZ-E06-T31, KZ-E06-T41 |
+| KZ-E06-T43 | PLANNED | P2 | [Change set removal and the "Anterior" reference in the workout](epics/E06-training-execution/T43-change-set-removal-and-reference.md) | — |
+| KZ-E06-T44 | PLANNED | P2 | [Add recording a workout after it was done](epics/E06-training-execution/T44-record-workout-afterwards.md) | — |
+| KZ-E06-T45 | PLANNED | P2 | [Add deleting a completed workout](epics/E06-training-execution/T45-delete-completed-workout.md) | — |
+| KZ-E06-T46 | PLANNED | P2 | [Change combined exercises to accept more than two](epics/E06-training-execution/T46-change-exercise-group-size.md) | KZ-E06-T31 |
+| KZ-E06-T47 | PLANNED | P2 | [Remove the automatic warm-up of sport activities](epics/E06-training-execution/T47-remove-automatic-warm-up.md) | — |
+| KZ-E06-T48 | PLANNED | P2 | [Add a time zone to each user](epics/E06-training-execution/T48-add-user-time-zone.md) | KZ-E17-T04 |
 | KZ-E07-T01 | DONE | — | [Project the diet and the day's execution](epics/E07-nutrition-execution/T01-project-active-nutrition-plan.md) | KZ-E05-T05, KZ-E17-T09 |
 | KZ-E07-T02 | DONE | — | [Create the diet page for the day](epics/E07-nutrition-execution/T02-create-nutrition-page.md) | KZ-E04-T04, KZ-E07-T01 |
 | KZ-E07-T03 | DONE | — | [Record choices, adherence, and comments](epics/E07-nutrition-execution/T03-record-meal-execution.md) | KZ-E07-T02 |
@@ -224,7 +233,10 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E12-T29 | DONE | — | [Share the confirmation dialog, action messages, and route error](epics/E12-code-health/T29-share-dialogs-messages-and-route-errors.md) | — |
 | KZ-E12-T30 | DONE | — | [Share the plan list between training and nutrition](epics/E12-code-health/T30-share-the-plan-list.md) | KZ-E12-T29 |
 | KZ-E12-T31 | DONE | — | [Rename plans to programs in the interface](epics/E12-code-health/T31-rename-plans-to-programs.md) | KZ-E12-T30 |
-| KZ-E12-T32 | PLANNED | P3 | [Change the warm-up and workout texts in the interface](epics/E12-code-health/T32-change-warm-up-and-workout-texts.md) | KZ-E12-T31 |
+| KZ-E12-T32 | PLANNED | P2 | [Remove the unused workout rules and fields](epics/E12-code-health/T32-remove-unused-workout-rules.md) | KZ-E06-T34, KZ-E06-T41, KZ-E06-T47 |
+| KZ-E12-T33 | PLANNED | P3 | [Change workout names, doses, and exercise guidance to checked columns](epics/E12-code-health/T33-store-workout-data-in-checked-columns.md) | KZ-E12-T25, KZ-E12-T26 |
+| KZ-E12-T34 | PLANNED | P3 | [Remove the old workout record tables](epics/E12-code-health/T34-remove-old-workout-record-tables.md) | KZ-E12-T26 |
+| KZ-E12-T35 | PLANNED | P3 | [Change the warm-up and workout texts in the interface](epics/E12-code-health/T35-change-warm-up-and-workout-texts.md) | KZ-E12-T31 |
 | KZ-E13-T01 | DONE | — | [Remove the background from the Kaizen browser icon](epics/E13-installable-web-app/T01-remove-icon-background.md) | Owner sends the Kaizen icon files with a transparent background |
 | KZ-E13-T02 | DONE | — | [Show an install hint on mobile](epics/E13-installable-web-app/T02-show-install-hint-on-mobile.md) | KZ-E13-T01 |
 | KZ-E14-T01 | DONE | — | [Map every Kaizen area for offline use](epics/E14-progressive-web-app/T01-map-offline-areas.md) | — |
