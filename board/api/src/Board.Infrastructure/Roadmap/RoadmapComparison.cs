@@ -3,7 +3,7 @@ using Board.Domain.Work;
 using Board.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
-namespace Board.Infrastructure.Work;
+namespace Board.Infrastructure.Roadmap;
 
 /// <summary>Reads the database again and compares every imported value with the file.</summary>
 internal static class RoadmapComparison

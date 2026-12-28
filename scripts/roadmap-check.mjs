@@ -55,8 +55,8 @@ export const PRIORITIES = priorityOrder;
 const NO_PRIORITY = "—";
 const TASK_ID = /^[A-Z]{2}-E\d{2}-T\d{2}$/;
 const EPIC_ID = /^[A-Z]{2}-E\d{2}$/;
-// Folders whose Markdown links are checked. `docs/` holds legacy documents until PB-E00-T03.
-const LINKED_FOLDERS = ["projects", "standards", "templates", "brands"];
+// Folders whose Markdown links are checked.
+const LINKED_FOLDERS = ["projects", "docs", "standards", "templates", "brands"];
 const ROOT_DOCUMENTS = ["README.md", "CLAUDE.md", "AGENTS.md"];
 
 function markdownFiles(directory) {

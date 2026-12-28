@@ -64,7 +64,7 @@ epic: KZ-E00
 project: kaizen                          # design-system | kaizen | suna | playbook | portfolio
 repository: fradelli/nextjs-kaizen-app   # where the work happens; Inputs paths are relative to it
 depends_on: [KZ-E00-T03, DS-E04-T01]     # may depend on tasks of other projects
-external: [Maintainer merges the version PR]   # conditions that are not tasks; omit when empty
+external: [Owner merges the version PR]   # conditions that are not tasks; omit when empty
 ---
 ```
 
@@ -82,7 +82,7 @@ external: [Maintainer merges the version PR]   # conditions that are not tasks; 
 
 `PLANNED` · `READY` · `IN_PROGRESS` · `BLOCKED` · `DONE` · `CANCELLED`
 
-- A project may have any number of `IN_PROGRESS` tasks. The maintainer decides how many to run at once, based on the capacity to review and merge.
+- A project may have any number of `IN_PROGRESS` tasks. The owner decides how many to run at once, based on the capacity to review and merge.
 - Tasks in progress at the same time in one repository must not change the same files, and each one has its own branch. When two tasks would touch the same files, finish one first.
 - `READY` only when every dependency is `DONE`.
 - An epic status follows its tasks. An epic may be `READY` when its first task is `READY`.
@@ -185,7 +185,7 @@ The roadmap check enforces:
 - IDs unique and with the right prefix for `project`; `epic` and the file name match the ID and the epic folder.
 - Every dependency exists (including across projects) and there are no cycles.
 - Frontmatter, project index, and epic table carry the same dependencies.
-- The seven sections are present and in order, relative links are valid, and `ACTIVE.md` lists every `IN_PROGRESS` task with the index status and, when more than one task is listed, a `Branch`.
+- The seven sections are present and in order, relative links are valid, also in `docs/`, `standards/`, `templates/`, and `brands/`, and `ACTIVE.md` lists every `IN_PROGRESS` task with the index status and, when more than one task is listed, a `Branch`.
 - No `READY` task has an open dependency.
 - Every open task has a priority from `P0` to `P3`, every `DONE` or `CANCELLED` task shows `—`, and no open task depends on an open task of a lower priority.
 - A `Map` table in a project `OVERVIEW.md` places every epic of the project exactly once, in a phase of its `Phases` table.
@@ -193,11 +193,9 @@ The roadmap check enforces:
 - Each `profile.json` and `brand.json` has the expected fields, each brand has its guide and preview images, and a brand guide names only its own artwork colors.
 - Open tasks have at least one acceptance criterion, only allowed optional sections, and no "not recorded" placeholder. Known debt is listed in `scripts/writing-baseline.json`, which may only shrink.
 
-Links under `docs/` are not checked, because it still holds legacy Suna documents; [PB-E00-T03](../../projects/playbook/epics/E00-repository-foundation/T03-relocate-suna-product-docs.md) moves their business rules to `projects/suna/business-rules/`.
-
 ## Agent coordination
 
-- Keep task priority separate from agent assignment. Follow the maintainer's assignment and record the executing branch when starting work.
+- Keep task priority separate from agent assignment. Follow the owner's assignment and record the executing branch when starting work.
 - Serialize edits to shared project indexes and ACTIVE files, even when implementation branches differ. Read the latest diff and preserve other tasks' blocks.
 - Coordinate one Git synchronization or status update at a time in the shared main checkout. Do not run concurrent pull, rebase, or autostash operations there.
 - Use existing session authorization for agreed actions. Ask only for missing decisions or additional authorization; do not repeat an approval already given.

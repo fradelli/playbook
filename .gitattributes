@@ -1,4 +1,4 @@
-board/** text=auto eol=lf
+* text=auto eol=lf
 *.png binary
 *.ico binary
 brands/*/variants/** -text

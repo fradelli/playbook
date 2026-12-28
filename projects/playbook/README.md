@@ -12,7 +12,7 @@ Read [CLAUDE.md](../../CLAUDE.md) first, then [ACTIVE.md](ACTIVE.md).
 
 | ID | Status | Epic | Outcome |
 | --- | --- | --- | --- |
-| PB-E00 | DONE | [Repository foundation](epics/E00-repository-foundation/README.md) | The former Suna docs repository works as the shared playbook |
+| PB-E00 | IN_PROGRESS | [Repository foundation](epics/E00-repository-foundation/README.md) | The former Suna docs repository works as the shared playbook |
 | PB-E01 | DONE | [Project migration](epics/E01-project-migration/README.md) | Design system, Kaizen, and Suna roadmaps live here |
 | PB-E02 | IN_PROGRESS | [Shared standards](epics/E02-shared-standards/README.md) | Architecture and organization rules shared across projects |
 | PB-E03 | IN_PROGRESS | [Roadmap viewer](epics/E03-roadmap-viewer/README.md) | The interactive viewer reads every project from this repository, carries the Fradelli logo, and maps each project by area and phase |
@@ -32,6 +32,7 @@ Read [CLAUDE.md](../../CLAUDE.md) first, then [ACTIVE.md](ACTIVE.md).
 | PB-E00-T06 | DONE | — | [Remove the in-progress limit](epics/E00-repository-foundation/T06-remove-in-progress-limit.md) | PB-E00-T05 |
 | PB-E00-T07 | DONE | — | [Batch status changes into a daily commit](epics/E00-repository-foundation/T07-batch-daily-status-commits.md) | PB-E00-T06 |
 | PB-E00-T08 | DONE | — | [Add the update-roadmap skill](epics/E00-repository-foundation/T08-add-update-roadmap-skill.md) | PB-E00-T04 |
+| PB-E00-T09 | READY | P1 | [Fix the module, link, and CI gaps of the playbook](epics/E00-repository-foundation/T09-fix-repository-organization.md) | — |
 | PB-E01-T01 | DONE | — | [Import the design system roadmap](epics/E01-project-migration/T01-import-design-system-roadmap.md) | PB-E00-T01 |
 | PB-E01-T02 | DONE | — | [Migrate the Kaizen roadmap](epics/E01-project-migration/T02-migrate-kaizen-roadmap.md) | PB-E00-T01 |
 | PB-E01-T03 | DONE | — | [Create the Suna roadmap](epics/E01-project-migration/T03-create-suna-roadmap.md) | PB-E00-T03 |

@@ -3,7 +3,7 @@ using Board.Domain.Work;
 using Board.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
-namespace Board.Infrastructure.Work;
+namespace Board.Infrastructure.Roadmap;
 
 /// <summary>Makes the rows equal to the file. A row that is already equal does not change.</summary>
 internal sealed class RoadmapWriter

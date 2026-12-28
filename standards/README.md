@@ -14,7 +14,7 @@ standards/
     next-plus-api.md    Next.js with a separate NestJS API and a generated client (Suna)
 ```
 
-The [rule inventory](INVENTORY.md) says where each existing rule goes. The maintainer approved it on 2026-11-29.
+The [rule inventory](INVENTORY.md) says where each existing rule goes. The owner approved it on 2026-11-29.
 
 Each project declares the profile it follows. General rules apply to every project.
 
