@@ -38,7 +38,7 @@ Read the selected row of [Stages](../delivery-pipeline.md#stages) and its entry 
 | Approved brief without a task | `plan-task` |
 | Task readiness has gaps | `refine-task` |
 | Delivery branch, artifacts, or PR | The state reader's stage, after checking its prerequisites |
-| A screen or interface element is created or altered | `reuse-components` inside `plan-change`, before any interface code |
+| A screen or interface element is created or altered | `reuse-components` inside `plan-change`, before any interface code; then `build-interface` inside `implement-change` |
 | An existing screen, its texts, or its accessibility needs a review | `review-interface`, which needs no task |
 | Observed skill friction or requested retrospective | `review-delivery` |
 

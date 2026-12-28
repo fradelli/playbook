@@ -35,6 +35,15 @@ The change plan (class, criteria, and planned files), the code diff (in a `fix`,
 
 A stack adds its own section here, as a `###` heading named after the stack, or in a file under `docs/agents/references/` linked from such a heading when the section is long, when its tests need more than the steps above: its test levels, runner commands, fakes, fixtures, and where each kind of test lives. A stack section adds detail. It never removes the proof of step 4 or the source of step 1. Until a stack has a section, use the repository's test rules.
 
+### React interface
+
+- **Pure function**: filters, formats, validation, and the choice between states. Prefer it: move the decision out of the component and test it there.
+- **Component test**: what the person sees and does in one component. Find elements by role and accessible name, not by class, test ID, or component structure. Act as the person does, with a click or a key. Cover each state that depends on logic: empty, error, unavailable, and pending.
+- **Browser test**: only what a simulated page cannot prove, such as layout, scroll, focus across pages, and offline. Look and contrast belong to [review-interface](review-interface.md), not to a test.
+- Load the real messages of the application and assert the text that the person reads. A fake translator that returns the key hides a missing message.
+- Replace only the boundary: the server action, the request, the clock, and the router. Do not replace a design system component or a child component.
+- Do not use a snapshot of the markup as the proof of a behavior. It changes with every edit and names no rule.
+
 ## Done when
 
 Each behavior the change adds or fixes has a test that failed on its assertion without the change, or on a planted edit in a `refactor` or `tooling` change, and passes with it using the same command. In a `fix`, the passing run follows Implement.

@@ -34,11 +34,11 @@ Every screen of an application is built through one procedure, from its texts to
 
 ## Subtasks
 
-- [ ] `build-interface`: write the screen texts before the code.
-- [ ] `build-interface`: look for the component in the design system first, and read its types before using it.
-- [ ] `build-interface`: keep logic out of the markup, and cover loading, empty, error, offline, keyboard, and small screen states.
-- [ ] `build-interface`: run `review-interface` on the result.
-- [ ] Split a large screen or migration into slices, with the owner's approval before the first one.
+- [x] `build-interface`: write the screen texts before the code.
+- [x] `build-interface`: look for the component in the design system first, and read its types before using it.
+- [x] `build-interface`: keep logic out of the markup, and cover loading, empty, error, offline, keyboard, and small screen states.
+- [x] `build-interface`: run `review-interface` on the result.
+- [x] Split a large screen or migration into slices, with the owner's approval before the first one.
 
 ## Validation
 
@@ -47,9 +47,9 @@ Every screen of an application is built through one procedure, from its texts to
 
 ## Acceptance criteria
 
-- [ ] `build-interface` requires a search in the design system before a new component.
-- [ ] `build-interface` lists the states that each screen covers.
-- [ ] `build-interface` requires the screen texts before the code and `review-interface` after it.
+- [x] `build-interface` requires a search in the design system before a new component.
+- [x] `build-interface` lists the states that each screen covers.
+- [x] `build-interface` requires the screen texts before the code and `review-interface` after it.
 
 ## Out of scope
 
@@ -57,4 +57,21 @@ Every screen of an application is built through one procedure, from its texts to
 
 ## Result
 
-Not started.
+The skill, its entry points, its route, and the React section of `write-tests` are ready. The trial changed one Kaizen screen in a disposable worktree at `c2d509e`. The change was not proposed to Kaizen: it needs a task there.
+
+**Trial.** On `/programs`, "Novo programa" was disabled and only a screen reader received the reason. The style guide asks for "Em breve" on an action that is not available yet. The search was also cut with a large font.
+
+| Step | Evidence |
+| --- | --- |
+| Texts first | "Em breve: criar programas." and "Coming soon: creating programs." replaced the hidden text before any code |
+| States | Unavailable action and large text changed. The other states kept their code |
+| Components | `PlanList`, `Button`, and `InputGroup` reused. No new component or color |
+| Tests | The new test failed on its assertion without the change, because the text had the class `sr-only`. With it, the 12 tests of `PlanList` pass |
+| `review-interface` | Source check of the changed files: no candidate. Page check at 1280, 390, and 320 px, and at 390 and 320 px with the root font at 200%: no new problem, and the search shows its whole placeholder |
+| Sibling | The search and the button have the same position and size on the training and the nutrition screens, at 390 and 1280 px |
+
+**Found and not corrected.** The font sizes of the design system are still in `px`, as PB-E05-T17 reports. When the button wraps with a large font, it goes to the left and its reason stays on the right.
+
+**Correction to the skills.** The trial changed the font size before the page finished loading and caused a hydration error. `review-interface` now says when to change it.
+
+**Not checked.** The slices of a large change, a form, a screen reader, the light theme, and the full Kaizen gates.
