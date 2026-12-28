@@ -43,6 +43,7 @@ Agents find the visual, text, and accessibility problems of an existing screen w
 
 - `npm run roadmap:check`, `npm run skill:check`, `npm test`, and `git diff --check` pass.
 - Plant one error for each rule of the source check. The check reports each one, and the corrected fixture has no finding.
+- Plant one error for each result of the page check in a page, and open it in a Chromium browser. `npm test` does this when it finds a browser, and reports the test as skipped when it does not.
 
 ## Acceptance criteria
 
@@ -74,5 +75,7 @@ The skill, its commands, and their tests are ready. The trial reviewed one Kaize
 **Discarded.** The focus ring of the card title seemed absent: it is on the `::after` that covers the card. The same `::after` made the title look like a small target, so the page check now measures it. The colors of the generated Suna brand file came from a trial on that repository, so the check now skips generated files.
 
 **Passed.** Sideways scroll, contrast, target size, and control names in the five runs. With the keyboard, each action was reached with visible focus, and Escape closed the deletion dialog and returned the focus to its menu button.
+
+**After the trial.** The independent review found code that the commands skipped, and the commands were corrected. The new source check has one more candidate for this screen, still to judge: `src/components/shared/editable-text/editable-text.styles.ts:6` removes the focus outline of the name field. The page runs above used the page check before the correction, so scroll inside inner areas and text cut by a parent element were not measured on this screen.
 
 **Not checked.** Large text of the fixed-size texts, a screen reader, the light theme, the empty, loading, error, and offline states in the page, and dialogs other than deletion.

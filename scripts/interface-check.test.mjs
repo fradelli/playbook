@@ -1,15 +1,39 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { after, before, describe, test } from "node:test";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
-import { checkSource, contrastRatio, pageScript, readElements, readTexts } from "./interface-check.mjs";
+import { checkSource, contrastRatio, pageScript, readElements, readTexts, visibleColors } from "./interface-check.mjs";
 
 const SCRIPT = join(dirname(fileURLToPath(import.meta.url)), "interface-check.mjs");
 const rules = (source, path = "screen.tsx") => checkSource(source, path).map((item) => item.rule);
+
+const BROWSER = [
+  process.env.INTERFACE_CHECK_BROWSER,
+  "/usr/bin/google-chrome",
+  "/usr/bin/chromium",
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+].find((path) => path && existsSync(path));
+
+// Each id names its planted problem. The elements that start with "ok" are the corrected forms.
+const PAGE = `<!doctype html><html lang="en"><title>Page</title><style>
+body { margin: 0; background: #fff; color: #222; font: 1rem sans-serif } button { font-size: 1rem; min-width: 30px; min-height: 30px }
+#ok-moving { transition: all 1s } #ok-card { position: relative; display: block; width: 18px; height: 18px } #ok-card::after { content: ""; position: absolute; inset: -20px }
+</style><body>
+<p id="ok-text">Good text</p><p id="pale" style="color:#999">Pale text</p><p id="faded" style="color:#fff;background:#000;opacity:.5">Faded box</p>
+<p id="gradient" style="background:linear-gradient(red,blue)">Gradient</p>
+<p id="cut" style="width:60px;overflow:hidden;white-space:nowrap">A long text that is cut</p>
+<div style="width:60px;overflow:hidden;white-space:nowrap"><span id="cut-by-parent">A long text that is cut</span></div>
+<p id="fixed" style="font-size:16px">Fixed size</p><button id="ok-moving">Grows</button>
+<div id="area" style="width:200px;overflow-y:auto"><div style="width:600px;height:9px"></div></div><div style="width:3000px;height:4px"></div>
+<button id="small" style="min-width:0;min-height:0;width:16px;height:16px;padding:0;font-size:.5rem">x</button><a id="ok-card" href="/x">Card</a>
+<button id="unnamed"><svg width="9" height="9"></svg></button><button id="ok-named" aria-label="Close"><svg width="9" height="9"></svg></button>
+<pre id="result" hidden></pre><script>document.getElementById("result").textContent = encodeURIComponent(JSON.stringify(SCRIPT));</script></body></html>`;
 
 // One planted error and its corrected form for each rule.
 const CASES = [
@@ -17,6 +41,10 @@ const CASES = [
   ["color-literal", `<Card style={{ color: "rgb(255 0 0)" }} />`, `<a href="#add">Add</a>`],
   ["color-palette", `<Card className="p-2 hover:bg-red-500" />`, `<Card className="p-2 hover:bg-danger" />`],
   ["text-size", `<p className="text-[13px]">{name}</p>`, `<p className="text-xs">{name}</p>`],
+  ["text-size", `<p className="text-[length:13px]">{name}</p>`, `<p className="text-[color:var(--x)]">{name}</p>`],
+  ["zoom-blocked", `export const viewport = { "maximumScale": 1.0 };`, `export const viewport = { maximumScale: 1.5 };`],
+  ["control-name", `<button onClick={() => toast(t("saved"))}><X /></button>`, `<button {...named(t("close"))}><X /></button>`],
+  ["focus-hidden", `const base = "outline-none";`, `const base = "outline-none focus-visible:ring-2";`],
   ["zoom-blocked", `export const viewport = { maximumScale: 1 };`, `export const viewport = { maximumScale: 10 };`],
   ["control-name", `<Button size="icon"><Plus aria-hidden /></Button>`, `<Button size="icon" aria-label={t("add")}><Plus aria-hidden /></Button>`],
   ["control-name", `<button onClick={() => close()}><X /></button>`, `<button onClick={() => close()}><X /><span className="sr-only">Close</span></button>`],
@@ -37,6 +65,24 @@ describe("source check", () => {
     assert.deepEqual(rules("/* #ff0000 */\n.a { color: #00ff00; }", "a.css"), ["color-literal"]);
     assert.deepEqual(rules("// see #ffaa00\n{/* <img /> */}"), []);
   });
+
+  test("reads font sizes in a style sheet and ignores ids", () => {
+    assert.deepEqual(rules("#feed .a {\n  font-size: 11px;\n}", "a.css"), ["text-size"]);
+    assert.deepEqual(rules('router.push("#add")'), []);
+  });
+
+  test("reads the class names of a .styles.ts file", () => assert.deepEqual(rules('export const styles = { icon: "animate-spin" };', "a.styles.ts"), ["motion"]));
+
+  test("keeps the code after a comment mark inside a string", () => {
+    assert.deepEqual(rules('<input accept="image/*" />\n<img src="a" />\n{/* footer */}'), ["image-text"]);
+  });
+
+  test("reads an element with an apostrophe in a comment or in a text", () => {
+    assert.deepEqual(rules("<div onClick={() => {\n  open(); // don't wait\n}}>a</div>"), ["click-target"]);
+    assert.deepEqual(rules("<div onClick={() => show(<p>don't</p>)}>a</div>"), ["click-target"]);
+  });
+
+  test("reports an element that it cannot read", () => assert.deepEqual(rules("<div onClick={() => {"), ["not-read"]));
 
   test("gives the line of the problem after a multiline comment", () => {
     assert.equal(checkSource('/*\n\n*/\n<img src="a" />', "a.tsx")[0].line, 4);
@@ -62,9 +108,24 @@ describe("screen texts", () => {
   test("lists message keys with their values, and reports a missing one", () => {
     const texts = readTexts('const t = useTranslations("plans");\n<h1>{t("title")}</h1>\n<p>{t("empty")}</p>', { en: { plans: { title: "Plans" } } });
     assert.deepEqual(texts, [
-      { line: 2, key: "plans.title", dynamic: false, values: { en: "Plans" } },
-      { line: 3, key: "plans.empty", dynamic: false, values: { en: undefined } },
+      { line: 2, key: "plans.title", values: { en: "Plans" } },
+      { line: 3, key: "plans.empty", values: { en: undefined } },
     ]);
+  });
+
+  test("binds each call to the translator of its component", () => {
+    const texts = readTexts('function A() { const t = useTranslations("a"); return t("x"); }\nasync function B() { const t = await getTranslations({ locale, namespace: "b" }); return t("y"); }');
+    assert.deepEqual(texts.map((item) => item.key), ["a.x", "b.y"]);
+  });
+
+  test("lists both keys of a condition, and the calls it cannot resolve", () => {
+    const texts = readTexts('const t = useTranslations("a");\nt(busy ? "saving" : "save");\nt(key);\nt(`day.${name}`);');
+    assert.deepEqual(texts.map((item) => item.key ?? item.unresolved), ["a.saving", "a.save", "t(key)", "t(`day.${name}`)"]);
+    assert.deepEqual(readTexts('function A({ t }) { return t("x"); }').map((item) => item.unresolved), ['t("x")']);
+  });
+
+  test("lists text with punctuation or in braces", () => {
+    assert.deepEqual(readTexts('<p>Hello (now)</p>\n<p>{"In braces"}</p>\n<Field label={"Save me"} />').map((item) => item.literal), ["Hello (now)", "In braces", "Save me"]);
   });
 
   test("lists text written in the code", () => {
@@ -77,6 +138,34 @@ describe("page check", () => {
   test("computes the WCAG contrast", () => {
     assert.equal(contrastRatio([0, 0, 0], [255, 255, 255]), 21);
     assert.equal(contrastRatio([119, 119, 119], [255, 255, 255]).toFixed(2), "4.48");
+  });
+
+  test("fades the text and its background together", () => {
+    const [front, back] = visibleColors({ rgb: [255, 255, 255], alpha: 1 }, [{ rgb: [0, 0, 0], alpha: 1, opacity: 0.5 }], [255, 255, 255]);
+    assert.deepEqual([front, back], [[255, 255, 255], [127.5, 127.5, 127.5]]);
+  });
+
+  test("finds the planted problems in a real page", { skip: !BROWSER && "no Chromium browser; set INTERFACE_CHECK_BROWSER" }, () => {
+    const folder = mkdtempSync(join(tmpdir(), "interface-page-"));
+    try {
+      const file = join(folder, "page.html");
+      writeFileSync(file, PAGE.replace("SCRIPT", () => pageScript()));
+      const result = spawnSync(BROWSER, ["--headless=new", "--disable-gpu", "--no-sandbox", "--no-first-run", `--user-data-dir=${join(folder, "profile")}`, "--window-size=800,600", "--dump-dom", pathToFileURL(file).href], { encoding: "utf8", timeout: 50_000 });
+      const output = result.stdout.match(/<pre id="result"[^>]*>([^<]*)<\/pre>/)?.[1];
+      assert.ok(output, `the browser returned no result: ${result.error ?? result.stderr}`);
+      const report = JSON.parse(decodeURIComponent(output));
+      const ids = (key) => report[key].map((item) => item.match(/^\w+#([\w-]+)|id="([\w-]+)"/)).map((match) => match?.[1] ?? match?.[2]);
+      assert.equal(report.sidewaysScroll > 0, true);
+      assert.deepEqual(ids("sidewaysAreas"), ["area"]);
+      assert.deepEqual(ids("lowContrast"), ["pale", "faded"]);
+      assert.deepEqual(ids("contrastToCheckByEye"), ["gradient"]);
+      assert.deepEqual(ids("cutText"), ["cut", "cut-by-parent"]);
+      assert.deepEqual(ids("fixedText"), ["fixed"]);
+      assert.deepEqual(ids("smallTargets"), ["small"]);
+      assert.deepEqual(ids("unnamedControls"), ["unnamed"]);
+    } finally {
+      rmSync(folder, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+    }
   });
 
   test("prints code that a browser can parse", () => assert.doesNotThrow(() => new Function(`return ${pageScript()}`)));
