@@ -12,6 +12,7 @@ Use this checklist when planning or refining a task. Structural validation alone
 | Dependencies | Existing task IDs and matching tables; every start prerequisite DONE before READY; external start conditions resolved |
 | Shared files | Active branches and planned change surfaces checked for overlap; a coordination action for any conflict |
 | Offline behavior | For a new screen or write, explicit behavior for lost connection, retries and recovery where applicable; otherwise a stated reason it does not apply |
+| Screen states | For a new screen, what the person sees when it is empty, loading, and failed, and when an action is unavailable; for a changed screen, the states that change; otherwise a stated reason it does not apply |
 | Verification | Required gates and any service or manual-check requirements identified; no fabricated passing result |
 | Owner decisions | Scope and priority authorized; no unresolved product decision. Report semantic readiness separately from the later owner decision to promote to READY |
 

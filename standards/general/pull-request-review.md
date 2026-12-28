@@ -8,16 +8,26 @@ Applies to every review of a delivery branch or a pull request in a Fradelli rep
 2. Run the repository checks before reading the diff: the gates of the map for the class of the change, or the commands in the repository instructions. Take the CI result of the reviewed commit when it exists.
 3. Record each check in the report with its command and result.
 4. Read the final diff: `git diff <base>...<head>`, three dots, against the base branch. Do not review commit by commit.
-5. Review the diff with three lenses, one at a time, and keep their findings apart:
+5. Review the diff with these lenses, one at a time, and keep their findings apart. The last one runs only when an interface file changed:
    - `rules`: the repository rules and these standards, including naming, responsibilities, and layer direction.
    - `criteria`: each acceptance criterion of the task is met by the diff, and the diff holds nothing outside the task.
    - `risk`: wrong behavior, security, stored data, compatibility, and the changes in "Changes that need a human look".
+   - `experience`: what the person sees and does, under "Experience lens".
 6. Compare the pull request body, when there is one, with the final diff, as the [pull request standard](pull-requests.md#body) requires.
 7. Write the report in the format below.
 
 - Leave to the checks what a check decides: formatting, lint, types, tests, links, and whitespace. Do not repeat a check result as a finding.
 - Treat a failed required check as blocking the merge by itself. Report it under `Checks`, not as a finding.
 - Never weaken, skip, or rerun a check with other options to make it pass. A change that does so in the diff is a `blocker` (see [dependency security remediation](dependency-security-remediation.md#non-negotiable-rules) for the audit).
+
+## Experience lens
+
+An interface file is a `.tsx`, `.jsx`, `.css`, or `.styles.ts` file, or a file with the messages of an application. Tests, stories, and generated files do not count.
+
+- Without an interface file in the diff, do not run the lens. Write `- \`experience lens\`: not run, no interface file changed` under `Checks`.
+- With one, run [review-interface](../../docs/agents/workflows/review-interface.md) on the changed screens, with the base branch of the pull request. Write its commands and page runs under `Checks`, including each one that did not run and why.
+- The lens owns texts, screen states, keyboard, focus, contrast, large text, and accessible names. Component reuse, tokens, and code structure stay in `rules`. A missing result that a criterion asks for stays in `criteria`.
+- When the screen does something that no criterion, rule, or recorded decision defines, do not report a finding: the author cannot correct it. Write it under `Human review` as a question for the owner, with one proposed answer.
 
 ## Findings report
 
@@ -75,13 +85,13 @@ The report starts with these lines, in this order, each as `Name: value`:
 - Write the sections `Checks`, `Findings`, and `Human review`, in this order, each as a level-two heading.
 - Write `- None.` under a section that has no item.
 - Write each check as `` - `<command>`: <passed | failed | not run>``, followed by a short reason when it failed or did not run.
-- Write each human review item as `- <path or glob>: <reason>`.
+- Write each human review item as `- <path or glob>: <reason>`. Write a question for the owner as `- <path>: question: <question> Proposal: <answer>`.
 
 ### Finding
 
 - Start each finding with the heading `### F<n> <severity>`. Number findings from `F1` in the order they are found.
 - Follow it with these fields, in this order, one list item each: `Lens`, `Path`, `Line`, `Problem`, `Action`, `State`.
-- Write `Lens` as `rules`, `criteria`, or `risk`.
+- Write `Lens` as `rules`, `criteria`, `risk`, or `experience`.
 - Write `Path` relative to the repository root, without quotes.
 - Write `Line` as a line number or a range (`42`, `42-48`) in the head version of the file. For removed lines, write `base` before the number (`base 42`), with the line number in the base version.
 - Write `Problem` as one sentence with what is wrong and its effect.
@@ -153,6 +163,7 @@ The reviewer reviews these changes and also lists them under `Human review`, so 
 - Dependencies: manifests, lockfiles, and overrides, under [dependency security remediation](dependency-security-remediation.md).
 - Agent configuration: agent definitions, skill entry points, hooks, and permission settings, because they change what an agent may do.
 - The paths in `humanReview` of the repository map.
+- Behavior of a screen that nothing defines, as a question.
 
 ## Breaking changes
 
