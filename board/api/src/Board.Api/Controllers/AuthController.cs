@@ -11,7 +11,7 @@ namespace Board.Api.Controllers;
 
 [ApiController]
 [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
-[Route("auth")]
+[Route("api/auth")]
 [Tags("Auth")]
 public sealed class AuthController(SessionCookie cookie) : ControllerBase
 {

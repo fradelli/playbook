@@ -53,14 +53,14 @@ internal sealed class AccessClient(ApiFactory factory) : IDisposable
     }
 
     public Task<HttpResponseMessage> TrySignInAsync(string username, string password) =>
-        SendAsync(HttpMethod.Post, "/auth/sign-in", body: new { username, password });
+        SendAsync(HttpMethod.Post, "/api/auth/sign-in", body: new { username, password });
 
     public Task<HttpResponseMessage> SetPasswordAsync(string token, string password) =>
-        SendAsync(HttpMethod.Post, "/auth/set-password", body: new { token, password });
+        SendAsync(HttpMethod.Post, "/api/auth/set-password", body: new { token, password });
 
     public async Task<HttpStatusCode> GetSessionStatusAsync(string session)
     {
-        using var response = await SendAsync(HttpMethod.Get, "/auth/session", session);
+        using var response = await SendAsync(HttpMethod.Get, "/api/auth/session", session);
 
         return response.StatusCode;
     }

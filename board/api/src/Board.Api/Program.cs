@@ -4,6 +4,7 @@ using Board.Api.Http;
 using Board.Api.Json;
 using Board.Api.OpenApi;
 using Board.Api.Roadmap;
+using Board.Api.WebApp;
 using Board.Infrastructure;
 using Board.Infrastructure.Persistence;
 
@@ -65,6 +66,7 @@ app.UseMiddleware<RequestLoggingMiddleware>();
 app.UseExceptionHandler();
 app.UseStatusCodePages();
 app.UseMiddleware<AppOriginMiddleware>();
+app.UseWebApp();
 app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();

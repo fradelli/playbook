@@ -15,7 +15,7 @@ namespace Board.Api.Controllers;
 [ProducesResponseType<ApiProblem>(StatusCodes.Status403Forbidden, "application/problem+json")]
 [RequireRole(AccountRole.Admin)]
 [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
-[Route("accounts")]
+[Route("api/accounts")]
 [Tags("Accounts")]
 public sealed class AccountsController(ManageAccounts accounts) : ControllerBase
 {

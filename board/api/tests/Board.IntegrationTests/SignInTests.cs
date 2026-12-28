@@ -24,7 +24,7 @@ public sealed class SignInTests(PostgresFixture postgres)
 
         using var session = await client.SendAsync(
             HttpMethod.Get,
-            "/auth/session",
+            "/api/auth/session",
             cookie.Split(';')[0].Split('=', 2)[1]);
         var account = await AccessClient.ReadAsync(session);
         Assert.Equal(id, account.GetProperty("accountId").GetGuid());
@@ -41,7 +41,7 @@ public sealed class SignInTests(PostgresFixture postgres)
         var (disabled, _) = await client.CreateSignedInAsync("disabled", AccountRole.Member);
         await client.CreateAccountAsync("no-password", AccountRole.Member);
         var admin = await client.SignInAsync("known");
-        using var disable = await client.SendAsync(HttpMethod.Post, $"/accounts/{disabled}/disable", admin);
+        using var disable = await client.SendAsync(HttpMethod.Post, $"/api/accounts/{disabled}/disable", admin);
         Assert.Equal(HttpStatusCode.OK, disable.StatusCode);
 
         var answers = new HashSet<string>
@@ -64,7 +64,7 @@ public sealed class SignInTests(PostgresFixture postgres)
         var (_, first) = await client.CreateSignedInAsync("ana", AccountRole.Reader);
         var second = await client.SignInAsync("ana");
 
-        using var signOut = await client.SendAsync(HttpMethod.Post, "/auth/sign-out", first);
+        using var signOut = await client.SendAsync(HttpMethod.Post, "/api/auth/sign-out", first);
 
         Assert.Equal(HttpStatusCode.NoContent, signOut.StatusCode);
         Assert.Equal(HttpStatusCode.Unauthorized, await client.GetSessionStatusAsync(first));
@@ -140,7 +140,7 @@ public sealed class SignInTests(PostgresFixture postgres)
         var (_, admin) = await client.CreateSignedInAsync("admin", AccountRole.Admin);
         using var created = await client.SendAsync(
             HttpMethod.Post,
-            "/accounts",
+            "/api/accounts",
             admin,
             new { username = "ana", displayName = "Ana", role = "member" });
         var link = AccessClient.GetToken((await AccessClient.ReadAsync(created)).GetProperty("link"));
@@ -149,11 +149,11 @@ public sealed class SignInTests(PostgresFixture postgres)
         using var again = await client.SetPasswordAsync(link, "a password of ana");
         using var wrong = await client.TrySignInAsync("ana", "a wrong password");
         var session = await client.SignInAsync("ana", "a password of ana");
-        using var signOut = await client.SendAsync(HttpMethod.Post, "/auth/sign-out", session);
-        using var ended = await client.SendAsync(HttpMethod.Get, "/auth/session", session);
+        using var signOut = await client.SendAsync(HttpMethod.Post, "/api/auth/sign-out", session);
+        using var ended = await client.SendAsync(HttpMethod.Get, "/api/auth/session", session);
 
         Assert.Equal(HttpStatusCode.NoContent, set.StatusCode);
-        Assert.Contains(factory.Logs, line => line.Contains("/auth/sign-in", StringComparison.Ordinal));
+        Assert.Contains(factory.Logs, line => line.Contains("/api/auth/sign-in", StringComparison.Ordinal));
 
         foreach (var secret in new[]
         {

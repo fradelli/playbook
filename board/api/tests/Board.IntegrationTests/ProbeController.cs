@@ -7,7 +7,7 @@ namespace Board.IntegrationTests;
 /// <summary>Endpoints that exist only in tests, to reach the foundation without a real endpoint.</summary>
 [AllowAnonymous]
 [ApiController]
-[Route("test")]
+[Route("api/test")]
 public sealed class ProbeController : ControllerBase
 {
     [HttpGet("unexpected")]
@@ -22,7 +22,7 @@ public sealed class ProbeController : ControllerBase
 
 /// <summary>Operations that set nothing about access, as a new one whose author forgot it.</summary>
 [ApiController]
-[Route("test/plain")]
+[Route("api/test/plain")]
 public sealed class PlainController : ControllerBase
 {
     [HttpGet]

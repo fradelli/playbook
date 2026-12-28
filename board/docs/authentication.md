@@ -6,15 +6,15 @@ How a user gets an account and signs in, and how the API checks the role. For an
 
 | Operation | Needs | Answer |
 | --- | --- | --- |
-| `POST /auth/sign-in` | Username and password | `204` with the session cookie |
-| `POST /auth/set-password` | The token of a link and a password | `204`. The user signs in after it |
-| `GET /auth/session` | A session | `200` with the account ID, username, name, and role |
-| `POST /auth/sign-out` | A session | `204`, and the session ends |
-| `GET /accounts` | `admin` | `200` with every account |
-| `POST /accounts` | `admin` | `201` with the account and its link |
-| `POST /accounts/{id}/password-link` | `admin` | `201` with a new link |
-| `PUT /accounts/{id}/role` | `admin` | `200` with the account |
-| `POST /accounts/{id}/disable` and `/enable` | `admin` | `200` with the account |
+| `POST /api/auth/sign-in` | Username and password | `204` with the session cookie |
+| `POST /api/auth/set-password` | The token of a link and a password | `204`. The user signs in after it |
+| `GET /api/auth/session` | A session | `200` with the account ID, username, name, and role |
+| `POST /api/auth/sign-out` | A session | `204`, and the session ends |
+| `GET /api/accounts` | `admin` | `200` with every account |
+| `POST /api/accounts` | `admin` | `201` with the account and its link |
+| `POST /api/accounts/{id}/password-link` | `admin` | `201` with a new link |
+| `PUT /api/accounts/{id}/role` | `admin` | `200` with the account |
+| `POST /api/accounts/{id}/disable` and `/enable` | `admin` | `200` with the account |
 
 ## Create the first administrator
 
@@ -28,8 +28,8 @@ When the username already belongs to an administrator, the command prints a new 
 
 ## Links
 
-1. `POST /accounts` and `POST /accounts/{id}/password-link` answer with `<App__Origin>/set-password#token=<token>`. The API shows the link only once, and the administrator sends it to the user.
-2. The browser never sends the part after `#` to a server. The page sends the token and the new password to `POST /auth/set-password`.
+1. `POST /api/accounts` and `POST /api/accounts/{id}/password-link` answer with `<App__Origin>/set-password#token=<token>`. The API shows the link only once, and the administrator sends it to the user.
+2. The browser never sends the part after `#` to a server. The page sends the token and the new password to `POST /api/auth/set-password`.
 
 A link works once, for 24 hours, and a new one replaces the unused one. Creating a link changes nothing for the user until its use. Using it ends every session of the account.
 
@@ -71,6 +71,8 @@ An unknown username, a wrong password, an account without a password, and a disa
 | Cookie | `__Host-board_session`, `HttpOnly`, `Secure`, `SameSite=Lax`, path `/`. In development, `board_session` without `Secure` |
 | Idle limit | 30 days. A request moves it, at most once in 24 hours |
 | Total limit | 90 days after the sign-in |
+
+The page cannot read the cookie. `board.signed-in` in the local storage only marks that the browser had a session, so the sign-in page can say that it ended.
 
 The API reads the session and the account on every request that needs them. `401` with `invalid_session` never tells the cause.
 

@@ -10,4 +10,6 @@ Thumbs.db
 bin/
 obj/
 TestResults/
+test-results/
+playwright-report/
 /board/data/

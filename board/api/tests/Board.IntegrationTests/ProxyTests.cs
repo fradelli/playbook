@@ -18,7 +18,7 @@ public sealed class ProxyTests
         }
 
         using var client = factory.CreateClient();
-        using var request = new HttpRequestMessage(HttpMethod.Get, "/test/caller");
+        using var request = new HttpRequestMessage(HttpMethod.Get, "/api/test/caller");
         request.Headers.Add("X-Forwarded-For", "203.0.113.7");
         request.Headers.Add("X-Forwarded-Host", "app.example.com");
         request.Headers.Add("X-Forwarded-Proto", "https");

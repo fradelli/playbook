@@ -98,7 +98,7 @@ Read [CLAUDE.md](../../CLAUDE.md) first, then [ACTIVE.md](ACTIVE.md).
 | PB-E06-T01 | DONE | — | [Define the board architecture and data model](epics/E06-playbook-board/T01-define-board-architecture.md) | — |
 | PB-E06-T02 | DONE | — | [Create the board API foundation](epics/E06-playbook-board/T02-create-board-api-foundation.md) | PB-E06-T01 |
 | PB-E06-T03 | DONE | — | [Add accounts and password sign-in to the board API](epics/E06-playbook-board/T03-add-accounts-and-password-sign-in.md) | PB-E06-T02 |
-| PB-E06-T04 | PLANNED | P2 | [Create the board web app with sign-in](epics/E06-playbook-board/T04-create-board-web-app.md) | PB-E06-T03 |
+| PB-E06-T04 | IN_PROGRESS | P2 | [Create the board web app with sign-in](epics/E06-playbook-board/T04-create-board-web-app.md) | PB-E06-T03 |
 | PB-E06-T05 | PLANNED | P2 | [Publish the board on the VPS](epics/E06-playbook-board/T05-publish-board-on-vps.md) | PB-E06-T04, Owner finishes the VPS configuration, Owner confirms the board address and the database and backup locations |
 | PB-E06-T06 | DONE | — | [Add the work item tables and the roadmap importer](epics/E06-playbook-board/T06-import-roadmap-into-database.md) | PB-E06-T02 |
 | PB-E06-T07 | PLANNED | P2 | [Add the read-only work pages to the board](epics/E06-playbook-board/T07-show-work-items-in-board.md) | PB-E06-T04, PB-E06-T06 |

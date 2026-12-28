@@ -24,7 +24,7 @@ public sealed class AccountTests(PostgresFixture postgres)
             AccessClient.Password);
         await client.SignInAsync("ana.silva");
 
-        using var list = await client.SendAsync(HttpMethod.Get, "/accounts", admin);
+        using var list = await client.SendAsync(HttpMethod.Get, "/api/accounts", admin);
         var text = (await AccessClient.ReadAsync(list)).GetRawText();
         Assert.Contains("\"username\":\"ana.silva\"", text, StringComparison.Ordinal);
         Assert.DoesNotContain("argon2id", text, StringComparison.Ordinal);
@@ -52,21 +52,21 @@ public sealed class AccountTests(PostgresFixture postgres)
         var (_, admin) = await client.CreateSignedInAsync("admin", AccountRole.Admin);
         var (id, first) = await client.CreateSignedInAsync("ana", AccountRole.Member);
         var second = await client.SignInAsync("ana");
-        using var link = await client.SendAsync(HttpMethod.Post, $"/accounts/{id}/password-link", admin);
+        using var link = await client.SendAsync(HttpMethod.Post, $"/api/accounts/{id}/password-link", admin);
         var token = AccessClient.GetToken(await AccessClient.ReadAsync(link));
 
-        using var disable = await client.SendAsync(HttpMethod.Post, $"/accounts/{id}/disable", admin);
+        using var disable = await client.SendAsync(HttpMethod.Post, $"/api/accounts/{id}/disable", admin);
 
         Assert.Equal(HttpStatusCode.OK, disable.StatusCode);
         Assert.Equal(HttpStatusCode.Unauthorized, await client.GetSessionStatusAsync(first));
         Assert.Equal(HttpStatusCode.Unauthorized, await client.GetSessionStatusAsync(second));
         using var use = await client.SetPasswordAsync(token, AccessClient.Password);
         await ErrorTests.AssertProblem(use, HttpStatusCode.Unauthorized, "invalid_link");
-        using var another = await client.SendAsync(HttpMethod.Post, $"/accounts/{id}/password-link", admin);
+        using var another = await client.SendAsync(HttpMethod.Post, $"/api/accounts/{id}/password-link", admin);
         await ErrorTests.AssertProblem(another, HttpStatusCode.Conflict, "account_disabled");
 
         // The old sessions stay closed after the account comes back.
-        using var enable = await client.SendAsync(HttpMethod.Post, $"/accounts/{id}/enable", admin);
+        using var enable = await client.SendAsync(HttpMethod.Post, $"/api/accounts/{id}/enable", admin);
         Assert.Equal(HttpStatusCode.OK, enable.StatusCode);
         Assert.Equal(HttpStatusCode.Unauthorized, await client.GetSessionStatusAsync(first));
         await client.SignInAsync("ana");
@@ -81,7 +81,7 @@ public sealed class AccountTests(PostgresFixture postgres)
         var (id, session) = await client.CreateSignedInAsync("ana", AccountRole.Member);
 
         using var change = await ChangeRoleAsync(client, admin, id, "reader");
-        using var write = await client.SendAsync(HttpMethod.Post, "/test/plain", session);
+        using var write = await client.SendAsync(HttpMethod.Post, "/api/test/plain", session);
 
         Assert.Equal(HttpStatusCode.OK, change.StatusCode);
         Assert.Equal(HttpStatusCode.Forbidden, write.StatusCode);
@@ -98,7 +98,7 @@ public sealed class AccountTests(PostgresFixture postgres)
         await client.CreateAccountAsync("not-ready", AccountRole.Admin);
 
         using var demote = await ChangeRoleAsync(client, admin, id, "member");
-        using var disable = await client.SendAsync(HttpMethod.Post, $"/accounts/{id}/disable", admin);
+        using var disable = await client.SendAsync(HttpMethod.Post, $"/api/accounts/{id}/disable", admin);
 
         await ErrorTests.AssertProblem(demote, HttpStatusCode.UnprocessableEntity, "last_administrator");
         await ErrorTests.AssertProblem(disable, HttpStatusCode.UnprocessableEntity, "last_administrator");
@@ -135,7 +135,7 @@ public sealed class AccountTests(PostgresFixture postgres)
         {
             using var response = await client.SendAsync(
                 HttpMethod.Post,
-                $"/accounts/{Guid.CreateVersion7()}/{operation}",
+                $"/api/accounts/{Guid.CreateVersion7()}/{operation}",
                 admin);
 
             await ErrorTests.AssertProblem(response, HttpStatusCode.NotFound, "account_not_found");
@@ -158,7 +158,7 @@ public sealed class AccountTests(PostgresFixture postgres)
         using var set = await client.SetPasswordAsync(output.Trim().Split("#token=")[1], AccessClient.Password);
         Assert.Equal(HttpStatusCode.NoContent, set.StatusCode);
         var session = await client.SignInAsync("owner");
-        using var list = await client.SendAsync(HttpMethod.Get, "/accounts", session);
+        using var list = await client.SendAsync(HttpMethod.Get, "/api/accounts", session);
         Assert.Equal(1, (await AccessClient.ReadAsync(list)).GetArrayLength());
 
         var (refused, reason) = await RunCommandAsync(factory, "another", "Another");
@@ -183,7 +183,7 @@ public sealed class AccountTests(PostgresFixture postgres)
     private static Task<HttpResponseMessage> CreateAsync(AccessClient client, string session, string username) =>
         client.SendAsync(
             HttpMethod.Post,
-            "/accounts",
+            "/api/accounts",
             session,
             new { username, displayName = "Someone", role = "member" });
 
@@ -192,5 +192,5 @@ public sealed class AccountTests(PostgresFixture postgres)
         string session,
         Guid id,
         string role) =>
-        client.SendAsync(HttpMethod.Put, $"/accounts/{id}/role", session, new { role });
+        client.SendAsync(HttpMethod.Put, $"/api/accounts/{id}/role", session, new { role });
 }
