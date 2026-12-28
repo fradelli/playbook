@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import type { WorkItemSummary, WorkList } from "@/api/work";
-import { groupItems } from "./work-list.utils";
+import { groupItems } from "./item-groups.utils";
 
 const create = (key: string, changes: Partial<WorkItemSummary>): WorkItemSummary => ({
   key,

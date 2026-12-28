@@ -241,6 +241,43 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/now": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read what to do next, among the stories and tasks that pass every filter */
+        get: operations["getNow"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/board": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read the stories and tasks that pass every filter, by status
+         * @description Without a status in the filters, the answer has every column except the cancelled items.
+         */
+        get: operations["getBoard"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/work-items/{key}": {
         parameters: {
             query?: never;
@@ -328,6 +365,17 @@ export interface components {
         };
         /** @enum {unknown} */
         AssigneeFilter: "me" | "nobody" | null;
+        BoardColumnResponse: {
+            /** @description The status of every item in the column. */
+            status: components["schemas"]["WorkItemStatus"];
+            /**
+             * Format: int32
+             * @description How many items passed the filters, also the ones that the limit left out.
+             */
+            total: number;
+            /** @description In the order of the work, or the latest first when they are finished. */
+            items: components["schemas"]["WorkItemSummaryResponse"][];
+        };
         ChangeRoleRequest: {
             role: components["schemas"]["AccountRole"];
         };
@@ -403,6 +451,19 @@ export interface components {
             /** @description Always `ok`. A failure answers with Problem Details. */
             status: string;
         };
+        HoldingItemResponse: {
+            item: components["schemas"]["WorkItemSummaryResponse"];
+            /**
+             * Format: int32
+             * @description How many of the others wait only for this one.
+             */
+            releases: number;
+        };
+        OwnerActionResponse: {
+            item: components["schemas"]["WorkItemSummaryResponse"];
+            /** @description Only the ones that the owner must resolve. */
+            conditions: components["schemas"]["ConditionResponse"][];
+        };
         PasswordLinkResponse: {
             /** @description Works once. The API shows it only in this answer. */
             url: string;
@@ -441,6 +502,17 @@ export interface components {
         TaskPromptResponse: {
             intent: components["schemas"]["TaskPromptIntent"];
             text: string;
+        };
+        WorkBoardResponse: {
+            /** @description In the order of the work. */
+            columns: components["schemas"]["BoardColumnResponse"][];
+        };
+        WorkInProgressResponse: {
+            item: components["schemas"]["WorkItemSummaryResponse"];
+            /** @description The branch of the work. */
+            branch: null | string;
+            /** @description Markdown. */
+            nextAction: null | string;
         };
         WorkItemDependenciesResponse: {
             /** @description The item that was asked for and the ones around it. */
@@ -532,6 +604,16 @@ export interface components {
              * @description Finished items that passed the filters and not the limit.
              */
             hiddenFinished: number;
+        };
+        WorkNowResponse: {
+            /** @description Open items with a decision, a review, or a check that only the owner can do. */
+            needsOwner: components["schemas"]["OwnerActionResponse"][];
+            /** @description Items that someone started. */
+            inProgress: components["schemas"]["WorkInProgressResponse"][];
+            /** @description Ready, with every dependency done and every start condition resolved. */
+            canStart: components["schemas"]["WorkItemSummaryResponse"][];
+            /** @description Open items that others wait for, the ones with more dependents first. */
+            holding: components["schemas"]["HoldingItemResponse"][];
         };
         /** @enum {unknown} */
         WorkReadiness: "can_start" | "planned_without_open_dependency" | null;
@@ -1238,6 +1320,117 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["WorkListResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+        };
+    };
+    getNow: {
+        parameters: {
+            query?: {
+                project?: string;
+                type?: components["schemas"]["WorkItemType"];
+                status?: components["schemas"]["WorkItemStatus"];
+                priority?: components["schemas"]["WorkItemPriority"];
+                assignee?: components["schemas"]["AssigneeFilter"];
+                readiness?: components["schemas"]["WorkReadiness"];
+                text?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkNowResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+        };
+    };
+    getBoard: {
+        parameters: {
+            query?: {
+                project?: string;
+                type?: components["schemas"]["WorkItemType"];
+                status?: components["schemas"]["WorkItemStatus"];
+                priority?: components["schemas"]["WorkItemPriority"];
+                assignee?: components["schemas"]["AssigneeFilter"];
+                readiness?: components["schemas"]["WorkReadiness"];
+                text?: string;
+                finishedLimit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkBoardResponse"];
                 };
             };
             /** @description Bad Request */

@@ -47,6 +47,62 @@ public sealed class WorkTests(PostgresFixture postgres)
     }
 
     [Theory]
+    [InlineData("", "KZ-E01-T04", "KZ-E01-T02", "KZ-E01-T03", "KZ-E01-T02:2:1 KZ-E01-T04:1:0")]
+    [InlineData("project=suna", "", "", "", "")]
+    [InlineData("status=done", "", "", "", "")]
+    [InlineData("priority=p0", "KZ-E01-T04", "", "KZ-E01-T03", "KZ-E01-T04:1:0")]
+    public async Task Now_has_four_parts_with_the_same_filters(
+        string filters,
+        string needsOwner,
+        string inProgress,
+        string canStart,
+        string holding)
+    {
+        await using var factory = await postgres.CreateApiAsync();
+        using var client = new AccessClient(factory);
+        var (reader, session) = await client.CreateSignedInAsync("reader", AccountRole.Reader);
+        await SeedAsync(factory, reader);
+
+        var now = await ReadAsync(client, session, $"now?{filters}");
+        Assert.Equal(needsOwner, GetInnerKeys(now.GetProperty("needsOwner")));
+        Assert.Equal(inProgress, GetInnerKeys(now.GetProperty("inProgress")));
+        Assert.Equal(canStart, GetKeys(now.GetProperty("canStart")));
+        Assert.Equal(holding, string.Join(' ', now.GetProperty("holding").EnumerateArray().Select(entry =>
+            $"{entry.GetProperty("item").GetProperty("key").GetString()}"
+            + $":{entry.GetProperty("item").GetProperty("openDependents").GetInt32()}"
+            + $":{entry.GetProperty("releases").GetInt32()}")));
+
+        // The other condition of the item belongs to nobody, so the owner does not see it here.
+        Assert.All(
+            now.GetProperty("needsOwner").EnumerateArray(),
+            entry => Assert.Equal("Choose it", entry.GetProperty("conditions")[0].GetProperty("action").GetString()));
+        Assert.All(
+            now.GetProperty("inProgress").EnumerateArray(),
+            entry => Assert.Equal("claude/x", entry.GetProperty("branch").GetString()));
+    }
+
+    [Theory]
+    [InlineData("", "planned:2=SU-E01-T01,SU-E01-T02 ready:2=KZ-E01-T03,KZ-E01-T04 in_progress:1=KZ-E01-T02 blocked:0= done:1=KZ-E01-T05")]
+    [InlineData("finishedLimit=0&project=kaizen", "planned:0= ready:2=KZ-E01-T03,KZ-E01-T04 in_progress:1=KZ-E01-T02 blocked:0= done:1=")]
+    [InlineData("status=cancelled", "cancelled:1=KZ-E01-T06")]
+    [InlineData("type=epic", "planned:0= ready:0= in_progress:0= blocked:0= done:0=")]
+    public async Task Board_has_one_column_for_each_status(string filters, string columns)
+    {
+        await using var factory = await postgres.CreateApiAsync();
+        using var client = new AccessClient(factory);
+        var (reader, session) = await client.CreateSignedInAsync("reader", AccountRole.Reader);
+        await SeedAsync(factory, reader);
+
+        var board = await ReadAsync(client, session, $"board?{filters}");
+
+        Assert.Equal(columns, string.Join(' ', board.GetProperty("columns").EnumerateArray().Select(column =>
+            $"{column.GetProperty("status").GetString()}:{column.GetProperty("total").GetInt32()}"
+            + $"={GetKeys(column.GetProperty("items")).Replace(' ', ',')}")));
+    }
+
+    [Theory]
+    [InlineData("now?status=waiting")]
+    [InlineData("board?finishedLimit=-1")]
     [InlineData("work-items?status=waiting")]
     [InlineData("work-items?status=2")]
     [InlineData("work-items?finishedLimit=-1")]
@@ -76,7 +132,7 @@ public sealed class WorkTests(PostgresFixture postgres)
         Assert.False(summary.GetProperty("canStart").GetBoolean());
         Assert.Equal("Name of reader", summary.GetProperty("assignee").GetString());
         Assert.Equal("KZ-E01-T02", summary.GetProperty("waitsFor")[0].GetString());
-        Assert.Equal(1, summary.GetProperty("openConditions").GetInt32());
+        Assert.Equal(2, summary.GetProperty("openConditions").GetInt32());
         Assert.Equal("KZ-E01", item.GetProperty("parent").GetProperty("key").GetString());
         Assert.Equal("KZ-E01-T05 KZ-E01-T02", GetKeys(item.GetProperty("dependsOn")));
         Assert.Equal("SU-E01-T01", GetKeys(item.GetProperty("dependents")));
@@ -107,9 +163,10 @@ public sealed class WorkTests(PostgresFixture postgres)
         await SeedAsync(factory, reader);
 
         var near = await ReadAsync(client, session, "work-items/KZ-E01-T02/dependencies");
-        Assert.Equal("KZ-E01-T02 KZ-E01-T04", GetKeys(near.GetProperty("items")));
-        Assert.Equal(2, near.GetProperty("omitted").GetInt32());
-        var link = Assert.Single(near.GetProperty("dependencies").EnumerateArray());
+        Assert.Equal("KZ-E01-T02 KZ-E01-T04 SU-E01-T01", GetKeys(near.GetProperty("items")));
+        Assert.Equal(1, near.GetProperty("omitted").GetInt32());
+        Assert.Equal(3, near.GetProperty("dependencies").GetArrayLength());
+        var link = near.GetProperty("dependencies")[0];
         Assert.Equal("KZ-E01-T02", link.GetProperty("from").GetString());
         Assert.Equal("KZ-E01-T04", link.GetProperty("to").GetString());
 
@@ -129,7 +186,10 @@ public sealed class WorkTests(PostgresFixture postgres)
     private static string GetKeys(JsonElement items) =>
         string.Join(' ', items.EnumerateArray().Select(item => item.GetProperty("key").GetString()));
 
-    /// <summary>Two projects. The fourth task depends on the fifth and on the second, and Suna depends on it.</summary>
+    private static string GetInnerKeys(JsonElement entries) =>
+        string.Join(' ', entries.EnumerateArray().Select(entry => entry.GetProperty("item").GetProperty("key").GetString()));
+
+    /// <summary>Two projects. The fourth task depends on the fifth and on the second, and Suna depends on it and on the second.</summary>
     private static async Task SeedAsync(ApiFactory factory, Guid assignee)
     {
         await using var scope = factory.Services.CreateAsyncScope();
@@ -157,7 +217,7 @@ public sealed class WorkTests(PostgresFixture postgres)
         context.AddRange(second, third, fourth, fifth, sixth, archived, other, free);
         await context.SaveChangesAsync(Cancellation);
 
-        foreach (var (from, to) in new[] { (fourth, fifth), (fourth, second), (other, fourth) })
+        foreach (var (from, to) in new[] { (fourth, fifth), (fourth, second), (other, fourth), (other, second) })
         {
             context.Add(new ItemLink(Guid.CreateVersion7(), from.Id, to.Id, LinkKind.DependsOn));
             await context.SaveChangesAsync(Cancellation);
@@ -178,6 +238,19 @@ public sealed class WorkTests(PostgresFixture postgres)
                     "Needs a server",
                     "Buy it",
                     null,
+                    null),
+                []),
+            new Condition(
+                Guid.CreateVersion7(DateTimeOffset.UtcNow.AddSeconds(1)),
+                fourth.Id,
+                "color",
+                new ConditionContent(
+                    ConditionKind.Decision,
+                    ConditionStage.Start,
+                    ConditionState.Pending,
+                    "Needs a color",
+                    "Choose it",
+                    "maintainer: Ana",
                     null),
                 []));
         await context.SaveChangesAsync(Cancellation);
@@ -208,6 +281,7 @@ public sealed class WorkTests(PostgresFixture postgres)
                 Priority = priority,
                 Position = position,
                 Objective = "The goal.",
+                Branch = status == WorkItemStatus.InProgress ? "claude/x" : null,
             },
             DateTimeOffset.UnixEpoch);
 }

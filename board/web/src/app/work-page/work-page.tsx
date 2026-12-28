@@ -1,39 +1,37 @@
-import { Button } from "@fradelli/ui/button";
-import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@fradelli/ui/empty";
-import { LoadingRegion } from "@fradelli/ui/loading-region";
-import { Skeleton } from "@fradelli/ui/skeleton";
 import { useCallback, useMemo } from "react";
 import { useSearchParams } from "react-router";
-import { listProjects, listWorkItems, type Project, type WorkListQuery } from "@/api/work";
+import { listProjects, type Project } from "@/api/work";
+import { BoardView } from "@/features/work/board-view/board-view";
 import { type GetItemAddress, ItemAddressContext } from "@/features/work/item-address";
 import { ItemPanel } from "@/features/work/item-panel/item-panel";
-import { LoadError } from "@/features/work/load-error";
+import { ListView } from "@/features/work/list-view/list-view";
+import { NowView } from "@/features/work/now-view/now-view";
 import { SearchField } from "@/features/work/search-field/search-field";
 import { useRequest } from "@/features/work/use-request";
-import { count } from "@/features/work/work.utils";
+import { ViewSwitch } from "@/features/work/view-switch/view-switch";
+import { readView } from "@/features/work/view-switch/view-switch.utils";
 import { WorkFilters } from "@/features/work/work-filters/work-filters";
 import {
+  isFiltered,
   readFilters,
   readGrouping,
-  toListQuery,
+  toQuery,
   type WorkFilters as Filters,
   writeFilters,
 } from "@/features/work/work-filters/work-filters.utils";
-import { WorkList } from "@/features/work/work-list/work-list";
 
 const NO_PROJECTS: readonly Project[] = [];
 
-/** The address keeps the filters and the open item, so a link shows the same thing to another person. */
+/** The address keeps the view, the filters, and the open item, so a link shows the same thing to another person. */
 export function WorkPage() {
   const [address, setAddress] = useSearchParams();
   const filters = readFilters(address);
+  const view = readView(address);
   const grouping = readGrouping(address);
   const { data: projects } = useRequest(listProjects);
 
-  // Text, so that the list loads again only when the question changes, and not when an item opens.
-  const query = JSON.stringify(toListQuery(address));
-  const load = useCallback(() => listWorkItems(JSON.parse(query) as WorkListQuery), [query]);
-  const { data: list, error, isLoading, retry } = useRequest(load);
+  // Text, so that a view loads again only when the question changes, and not when an item opens.
+  const query = JSON.stringify(toQuery(address, view));
 
   const addressWithoutItem = useMemo(() => {
     const next = new URLSearchParams(address);
@@ -74,63 +72,38 @@ export function WorkPage() {
   return (
     <ItemAddressContext value={getItemAddress}>
       <title>Work · Fradelli board</title>
-      <h1 className="mb-4 font-heading text-2xl font-semibold">Work</h1>
+      <div className="mb-4 flex flex-wrap items-center gap-x-6 gap-y-2">
+        <h1 className="font-heading text-2xl font-semibold">Work</h1>
+        <ViewSwitch address={address} view={view} />
+      </div>
       <div className="mb-6 flex flex-col gap-3">
         <SearchField text={filters.text} onChange={searchText} onOpenItem={(key) => change("item", key)} />
         <WorkFilters
           filters={filters}
-          grouping={grouping}
+          grouping={view === "list" ? grouping : null}
           projects={projects ?? NO_PROJECTS}
           onChange={changeFilters}
           onGroupingChange={(value) => change("group", value === "epic" ? null : value)}
         />
       </div>
 
-      {error !== null && <LoadError subject="The work" onRetry={retry} />}
-      {!list && error === null && (
-        <LoadingRegion label="Loading the work" className="flex flex-col gap-3">
-          <Skeleton className="h-6 w-60" />
-          <Skeleton className="h-14 w-full" />
-          <Skeleton className="h-14 w-full" />
-          <Skeleton className="h-14 w-full" />
-        </LoadingRegion>
+      {view === "now" && <NowView query={query} isFiltered={isFiltered(filters)} projects={projects ?? NO_PROJECTS} />}
+      {view === "board" && (
+        <BoardView
+          query={query}
+          isFiltered={isFiltered(filters)}
+          onShowAllFinished={() => change("finished", "all")}
+        />
       )}
-      {list && (
-        <div aria-busy={isLoading} className="flex flex-col gap-6 aria-busy:opacity-60">
-          <div className="flex min-h-8 flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted-foreground">
-            <p role="status">
-              {count(list.items.length, "item")}
-              {list.hiddenFinished > 0 && `, and ${count(list.hiddenFinished, "finished item")} not shown`}
-            </p>
-            {list.hiddenFinished > 0 && (
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() =>
-                  filters.status === "open"
-                    ? changeFilters({ status: "all" })
-                    : change("finished", "all")
-                }
-              >
-                {filters.status === "open" ? "Show finished" : "Show all"}
-              </Button>
-            )}
-          </div>
-          {list.items.length > 0 ? (
-            <WorkList list={list} grouping={grouping} projects={projects ?? NO_PROJECTS} />
-          ) : (
-            <Empty>
-              <EmptyHeader>
-                <EmptyTitle>No item to show</EmptyTitle>
-                <EmptyDescription>
-                  {list.hiddenFinished > 0
-                    ? "Only finished items pass the filters."
-                    : "Change the search or a filter to see more."}
-                </EmptyDescription>
-              </EmptyHeader>
-            </Empty>
-          )}
-        </div>
+      {view === "list" && (
+        <ListView
+          query={query}
+          grouping={grouping}
+          projects={projects ?? NO_PROJECTS}
+          showsFinished={filters.status !== "open"}
+          onShowFinished={() => changeFilters({ status: "all" })}
+          onShowAllFinished={() => change("finished", "all")}
+        />
       )}
       <ItemPanel
         itemKey={address.get("item")}

@@ -24,6 +24,7 @@ public sealed class WorkMapTests
         Assert.Equal([free, reviewed], new[] { free, waiting, held, reviewed, planned }.Where(map.CanStart));
         Assert.Equal([cancelled], map.GetOpenPrerequisites(waiting));
         Assert.Equal(1, map.CountOpenDependents(done));
+        Assert.Equal((1, 0), (map.CountReleases(cancelled), map.CountReleases(free)));
     }
 
     [Fact]

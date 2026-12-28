@@ -47,6 +47,8 @@ internal sealed class WorkStore(BoardDbContext context) : IWorkStore
                 AssigneeName = assignee == null ? null : assignee.DisplayName,
                 item.FinishedAt,
                 item.ArchivedAt,
+                item.Branch,
+                item.NextAction,
             }).ToListAsync(cancellationToken);
 
         return new WorkMap(
@@ -66,12 +68,21 @@ internal sealed class WorkStore(BoardDbContext context) : IWorkStore
                     AssigneeName = row.AssigneeName,
                     FinishedAt = row.FinishedAt,
                     IsArchived = row.ArchivedAt is not null,
+                    Branch = row.Branch,
+                    NextAction = row.NextAction,
                     OpenStartConditions = conditions[row.Id].Count(stage => stage == ConditionStage.Start),
                     OpenCompletionConditions = conditions[row.Id].Count(stage => stage == ConditionStage.Completion),
                 }),
             ],
             dependencies);
     }
+
+    public async Task<ILookup<Guid, Condition>> LoadOpenConditionsAsync(CancellationToken cancellationToken) =>
+        (await context.Set<Condition>().AsNoTracking()
+            .Where(condition => condition.State != ConditionState.Resolved)
+            .OrderBy(condition => condition.Id)
+            .ToListAsync(cancellationToken))
+        .ToLookup(condition => condition.WorkItemId);
 
     public async Task<WorkItemRows> GetAsync(Guid id, CancellationToken cancellationToken)
     {

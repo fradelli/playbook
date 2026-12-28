@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { DEFAULT_FILTERS, isFiltered, readFilters, readGrouping, toListQuery, writeFilters } from "./work-filters.utils";
+import { countFilters, DEFAULT_FILTERS, isFiltered, readFilters, readGrouping, toQuery, writeFilters } from "./work-filters.utils";
 
 const address = (text: string) => new URLSearchParams(text);
 
@@ -19,20 +19,25 @@ test("writes only what differs from the default, and keeps the rest of the addre
   expect(next.toString()).toBe("group=status&status=ready");
   expect(isFiltered(readFilters(next))).toBe(true);
   expect(isFiltered(DEFAULT_FILTERS)).toBe(false);
+  expect(countFilters({ ...readFilters(next), text: "a" })).toBe(1);
 });
 
-describe("toListQuery", () => {
+describe("toQuery", () => {
   test.each([
-    ["", 0],
-    ["status=all", 50],
-    ["status=all&finished=all", 5000],
-    ["status=done", 50],
-  ])("limits the finished items of %s to %i", (text, limit) => {
-    expect(toListQuery(address(text)).finishedLimit).toBe(limit);
+    ["list", "", 0],
+    ["list", "status=all", 50],
+    ["list", "status=all&finished=all", 5000],
+    ["list", "status=done", 50],
+    ["now", "status=all", undefined],
+    ["board", "", 10],
+    ["board", "finished=all", 5000],
+    ["board", "status=done", 50],
+  ] as const)("limits the finished items of the %s with %j to %s", (view, text, limit) => {
+    expect(toQuery(address(text), view).finishedLimit).toBe(limit);
   });
 
   test("sends only the filters in use", () => {
-    expect(JSON.parse(JSON.stringify(toListQuery(address("assignee=me&text= a &readiness=can_start"))))).toEqual({
+    expect(JSON.parse(JSON.stringify(toQuery(address("assignee=me&text= a &readiness=can_start"), "list")))).toEqual({
       assignee: "me",
       text: "a",
       readiness: "can_start",

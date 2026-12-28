@@ -33,6 +33,8 @@ public static class DependencyInjection
         services.AddScoped<IWorkStore, WorkStore>();
         services.AddScoped<ListWorkItems>();
         services.AddScoped<ReadWorkItem>();
+        services.AddScoped<ReadNow>();
+        services.AddScoped<ReadBoard>();
 
         return services.AddAccess();
     }

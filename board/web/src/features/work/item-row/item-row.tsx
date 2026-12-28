@@ -1,6 +1,7 @@
 import { Badge } from "@fradelli/ui/badge";
 import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup } from "@fradelli/ui/item";
 import { StatusBadge } from "@fradelli/ui/status-badge";
+import type { ReactNode } from "react";
 import { Link } from "react-router";
 import type { WorkItemSummary } from "@/api/work";
 import { useItemAddress } from "../item-address";
@@ -17,8 +18,16 @@ function describeWait(item: WorkItemSummary): string {
     .join(" · ");
 }
 
+type ItemRowProps = {
+  item: WorkItemSummary;
+  /** For a list where every item has the same status. */
+  hideStatus?: boolean;
+  /** What the list says about the item besides the usual. */
+  children?: ReactNode;
+};
+
 /** One item in a list, with what a person needs to choose it. */
-export function ItemRow({ item }: { item: WorkItemSummary }) {
+export function ItemRow({ item, hideStatus = false, children }: ItemRowProps) {
   const getItemAddress = useItemAddress();
   const wait = describeWait(item);
 
@@ -37,22 +46,25 @@ export function ItemRow({ item }: { item: WorkItemSummary }) {
             {[wait, item.assignee && `Assigned to ${item.assignee}`].filter(Boolean).join(" · ")}
           </ItemDescription>
         )}
+        {children}
       </ItemContent>
       <ItemActions className="flex-wrap">
         {item.canStart && <Badge variant="success">Can start</Badge>}
         {item.type !== "task" && <Badge variant="outline">{TYPE_LABEL[item.type]}</Badge>}
         {item.priority && <Badge variant="secondary">{item.priority.toUpperCase()}</Badge>}
-        <StatusBadge label={STATUS_LABEL[item.status]} tone={STATUS_TONE[item.status]} />
+        {!hideStatus && <StatusBadge label={STATUS_LABEL[item.status]} tone={STATUS_TONE[item.status]} />}
       </ItemActions>
     </Item>
   );
 }
 
-export function ItemRows({ items }: { items: readonly WorkItemSummary[] }) {
+type ItemRowsProps = { items: readonly WorkItemSummary[]; hideStatus?: boolean };
+
+export function ItemRows({ items, hideStatus }: ItemRowsProps) {
   return (
     <ItemGroup className="gap-2">
       {items.map((item) => (
-        <ItemRow key={item.key} item={item} />
+        <ItemRow key={item.key} item={item} hideStatus={hideStatus} />
       ))}
     </ItemGroup>
   );
