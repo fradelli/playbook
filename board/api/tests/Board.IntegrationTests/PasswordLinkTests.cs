@@ -126,7 +126,7 @@ public sealed class PasswordLinkTests(PostgresFixture postgres)
 
     private static async Task<string> CreateLinkAsync(AccessClient client, string admin, Guid id)
     {
-        using var response = await client.SendAsync(HttpMethod.Post, $"/accounts/{id}/password-link", admin);
+        using var response = await client.SendAsync(HttpMethod.Post, $"/api/accounts/{id}/password-link", admin);
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
 
         return AccessClient.GetToken(await AccessClient.ReadAsync(response));

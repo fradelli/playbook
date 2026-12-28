@@ -14,7 +14,7 @@ public sealed class ErrorTests : IDisposable
     public async Task Unknown_path_is_a_problem()
     {
         using var client = _factory.CreateClient();
-        using var response = await client.GetAsync("/missing", TestContext.Current.CancellationToken);
+        using var response = await client.GetAsync("/api/missing", TestContext.Current.CancellationToken);
 
         await AssertProblem(response, HttpStatusCode.NotFound, "resource_not_found");
     }
@@ -34,7 +34,7 @@ public sealed class ErrorTests : IDisposable
     public async Task Unexpected_exception_hides_its_message()
     {
         using var client = _factory.CreateClient();
-        using var response = await client.GetAsync("/test/unexpected", TestContext.Current.CancellationToken);
+        using var response = await client.GetAsync("/api/test/unexpected", TestContext.Current.CancellationToken);
 
         var body = await AssertProblem(response, HttpStatusCode.InternalServerError, "internal_error");
         Assert.DoesNotContain("person@example.com", body, StringComparison.Ordinal);
@@ -49,7 +49,7 @@ public sealed class ErrorTests : IDisposable
     {
         using var client = _factory.CreateClient();
         using var content = new StringContent(json, new System.Net.Http.Headers.MediaTypeHeaderValue("application/json"));
-        using var response = await client.PostAsync("/test/validation", content, TestContext.Current.CancellationToken);
+        using var response = await client.PostAsync("/api/test/validation", content, TestContext.Current.CancellationToken);
 
         await AssertProblem(response, HttpStatusCode.BadRequest, "validation_error");
     }
@@ -60,7 +60,7 @@ public sealed class ErrorTests : IDisposable
     public async Task Request_id_of_the_caller_is_kept_only_when_it_is_safe(string sent, bool kept)
     {
         using var client = _factory.CreateClient();
-        using var request = new HttpRequestMessage(HttpMethod.Get, "/missing");
+        using var request = new HttpRequestMessage(HttpMethod.Get, "/api/missing");
         request.Headers.Add("X-Request-Id", sent);
         using var response = await client.SendAsync(request, TestContext.Current.CancellationToken);
 

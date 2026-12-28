@@ -9,7 +9,7 @@ namespace Board.IntegrationTests;
 public sealed class AuthorizationTests(PostgresFixture postgres)
 {
     private static readonly string[] _open =
-        ["GET /health/live", "GET /health/ready", "POST /auth/set-password", "POST /auth/sign-in"];
+        ["GET /health/live", "GET /health/ready", "POST /api/auth/set-password", "POST /api/auth/sign-in"];
 
     [Fact]
     public async Task Only_health_sign_in_and_link_use_answer_without_a_session()
@@ -44,7 +44,7 @@ public sealed class AuthorizationTests(PostgresFixture postgres)
         var writes = GetOperations(factory)
             .Where(operation => !IsRead(operation.Method))
             .Where(operation => !_open.Contains($"{operation.Method} {operation.Path}"))
-            .Where(operation => operation.Path != "/auth/sign-out")
+            .Where(operation => operation.Path != "/api/auth/sign-out")
             .ToList();
 
         Assert.NotEmpty(writes);
@@ -56,7 +56,7 @@ public sealed class AuthorizationTests(PostgresFixture postgres)
             await ErrorTests.AssertProblem(response, HttpStatusCode.Forbidden, "forbidden");
         }
 
-        using var signOut = await client.SendAsync(HttpMethod.Post, "/auth/sign-out", session);
+        using var signOut = await client.SendAsync(HttpMethod.Post, "/api/auth/sign-out", session);
         Assert.Equal(HttpStatusCode.NoContent, signOut.StatusCode);
     }
 
@@ -74,9 +74,9 @@ public sealed class AuthorizationTests(PostgresFixture postgres)
         using var client = new AccessClient(factory);
         var (_, session) = await client.CreateSignedInAsync("someone", role);
 
-        using var readAnswer = await client.SendAsync(HttpMethod.Get, "/test/plain", session);
-        using var writeAnswer = await client.SendAsync(HttpMethod.Post, "/test/plain", session);
-        using var administerAnswer = await client.SendAsync(HttpMethod.Get, "/accounts", session);
+        using var readAnswer = await client.SendAsync(HttpMethod.Get, "/api/test/plain", session);
+        using var writeAnswer = await client.SendAsync(HttpMethod.Post, "/api/test/plain", session);
+        using var administerAnswer = await client.SendAsync(HttpMethod.Get, "/api/accounts", session);
 
         Assert.Equal(read, readAnswer.StatusCode);
         Assert.Equal(write, writeAnswer.StatusCode);

@@ -1,0 +1,16 @@
+/* Components, colors, and tokens come from @fradelli/ui, which has only a dark theme. */
+@import "tailwindcss";
+@import "@fradelli/ui/styles.css";
+@source "../node_modules/@fradelli/ui/dist/components";
+
+:root {
+  /* The design system reads its fonts from these two names. */
+  --font-ibm-plex-sans: "IBM Plex Sans";
+  --font-figtree: "Figtree Variable";
+}
+
+@layer base {
+  body {
+    min-height: 100svh;
+  }
+}

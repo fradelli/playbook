@@ -29,7 +29,7 @@ Nothing is synchronized in both directions. Until the move in PB-E06-T16, Markdo
 - `board/api/`: ASP.NET Core 10 with controllers, EF Core 10, and PostgreSQL 18, in the four layers and conventions of `fradelli/dotnet-kaizen-api: docs/architecture.md` and `docs/persistence.md`.
 - `board/web/`: React and Vite with `@fradelli/ui`. It starts from the viewer components that stay useful, such as the Markdown renderer.
 - `viewer/` receives only fixes until PB-E06-T17 removes it. It keeps reading Markdown, so the roadmap stays usable during the work.
-- The API serves the built page. Page and API share one address, so there is no CORS.
+- The API serves the built page. Page and API share one address, so there is no CORS. Operations are under `/api`, so the address of a page never meets the address of an operation.
 - One API container runs in the first version. The live updates depend on that; a second container needs a shared channel first.
 - It runs on the owner's VPS with Docker, behind the HTTPS proxy that Kaizen and Suna also use.
 

@@ -14,7 +14,7 @@ public sealed class OriginTests : IDisposable
     [InlineData("https://other.example.com")]
     public async Task Change_from_another_origin_is_refused(string? origin)
     {
-        using var response = await SendAsync(HttpMethod.Post, "/test/validation", origin);
+        using var response = await SendAsync(HttpMethod.Post, "/api/test/validation", origin);
 
         await ErrorTests.AssertProblem(response, HttpStatusCode.Forbidden, "origin_not_allowed");
     }
@@ -22,7 +22,7 @@ public sealed class OriginTests : IDisposable
     [Fact]
     public async Task Change_from_the_application_is_accepted()
     {
-        using var response = await SendAsync(HttpMethod.Post, "/test/validation", ApiFactory.AppOrigin);
+        using var response = await SendAsync(HttpMethod.Post, "/api/test/validation", ApiFactory.AppOrigin);
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
     }

@@ -1,0 +1,14 @@
+# A disposable database for the browser tests. It never touches the local one, which uses port 5437.
+name: fradelli-board-e2e
+
+services:
+  postgres:
+    extends:
+      file: ../../compose.yaml
+      service: postgres
+    ports: !override
+      - "127.0.0.1:5438:5432"
+    volumes: !override
+      - ../../api/database/setup-roles.sql:/docker-entrypoint-initdb.d/setup-roles.sql:ro
+    tmpfs:
+      - /var/lib/postgresql

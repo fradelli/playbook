@@ -5,7 +5,7 @@
     "version": "1.0.0"
   },
   "paths": {
-    "/accounts": {
+    "/api/accounts": {
       "get": {
         "tags": [
           "Accounts"
@@ -133,7 +133,7 @@
         }
       }
     },
-    "/accounts/{id}/password-link": {
+    "/api/accounts/{id}/password-link": {
       "post": {
         "tags": [
           "Accounts"
@@ -216,7 +216,7 @@
         }
       }
     },
-    "/accounts/{id}/role": {
+    "/api/accounts/{id}/role": {
       "put": {
         "tags": [
           "Accounts"
@@ -314,7 +314,7 @@
         }
       }
     },
-    "/accounts/{id}/disable": {
+    "/api/accounts/{id}/disable": {
       "post": {
         "tags": [
           "Accounts"
@@ -396,7 +396,7 @@
         }
       }
     },
-    "/accounts/{id}/enable": {
+    "/api/accounts/{id}/enable": {
       "post": {
         "tags": [
           "Accounts"
@@ -468,7 +468,7 @@
         }
       }
     },
-    "/auth/sign-in": {
+    "/api/auth/sign-in": {
       "post": {
         "tags": [
           "Auth"
@@ -528,7 +528,7 @@
         }
       }
     },
-    "/auth/set-password": {
+    "/api/auth/set-password": {
       "post": {
         "tags": [
           "Auth"
@@ -608,7 +608,7 @@
         }
       }
     },
-    "/auth/session": {
+    "/api/auth/session": {
       "get": {
         "tags": [
           "Auth"
@@ -649,7 +649,7 @@
         }
       }
     },
-    "/auth/sign-out": {
+    "/api/auth/sign-out": {
       "post": {
         "tags": [
           "Auth"
