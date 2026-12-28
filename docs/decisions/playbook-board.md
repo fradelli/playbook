@@ -96,7 +96,7 @@ Conventions come from the Kaizen API: singular `snake_case` tables, `uuid` versi
 | `item_event` | `work_item_id`, `actor_id`, `token_id`, `kind`, `changes`, `created_at` | Append-only; `changes` has each field with its old and new value |
 | `item_source` | `work_item_id`, `path`, `commit`, `markdown` | The original file, kept by the import |
 
-PB-E06-T11 creates `comment`, PB-E06-T09 creates `item_event`, PB-E06-T19 creates `phase`, and PB-E06-T20 creates `former_key`, because they are the first to write in them.
+PB-E06-T11 creates `comment`, PB-E06-T09 creates `item_event` without `token_id`, which enters with the tokens in PB-E06-T13, PB-E06-T19 creates `phase`, and PB-E06-T20 creates `former_key`, because they are the first to write in them.
 
 `description` is Markdown and holds the sections that need no field of their own: Context, Decisions, Inputs, Deliverables, Expected behavior, Validation, Out of scope, Risks, and Rollback.
 

@@ -1,4 +1,5 @@
 using Board.Application.Results;
+using Board.Application.Transactions;
 using Board.Domain.Access;
 
 namespace Board.Application.Access;
@@ -10,7 +11,7 @@ namespace Board.Application.Access;
 public sealed class CreateAdministrator(
     IAccountStore accounts,
     ManageAccounts manage,
-    IAccessTransaction transaction)
+    ITransaction transaction)
 {
     public async Task<Result<IssuedLink>> ExecuteAsync(
         string username,

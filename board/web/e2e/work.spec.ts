@@ -20,7 +20,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("the list filters, groups, and keeps both in the address", async ({ page }) => {
-  await expect(page.getByRole("status").first()).toHaveText("7 items, and 1 finished item not shown");
+  await expect(page.getByRole("status").first()).toHaveText("8 items, and 1 finished item not shown");
   await expect(page.getByRole("main").getByRole("listitem").filter({ hasText: "KZ-E01-T04" })).toContainText("Waits for KZ-E01-T03");
   await expectNoSidewaysScroll(page);
 
@@ -28,7 +28,7 @@ test("the list filters, groups, and keeps both in the address", async ({ page })
   await page.getByLabel("Readiness").selectOption("Can start");
   await expect(page.getByRole("listitem").filter({ hasText: /-T\d/ })).toHaveText([/KZ-E01-T02 Show the plan list.*Can start.*P1.*Ready/]);
   await page.getByLabel("Readiness").selectOption("Planned, no open dependency");
-  await expect(page.getByRole("listitem").filter({ hasText: /-T\d/ })).toHaveText([/SU-E01-T01/]);
+  await expect(page.getByRole("listitem").filter({ hasText: /-T\d/ })).toHaveText([/KZ-E01-T06/, /SU-E01-T01/]);
 
   await page.getByRole("button", { name: "Clear filters" }).click();
   await page.getByRole("button", { name: "Show finished" }).click();
@@ -162,12 +162,12 @@ test("Board has a column for each status, and Planned opens by keyboard and by m
   await expect(column("Done").getByRole("listitem")).toHaveText([/KZ-E01-T01/]);
   await expect(column("Blocked")).toContainText("Nothing is blocked.");
   await expect(column("Cancelled")).toHaveCount(0);
-  await expect(column("Planned")).toContainText("3");
+  await expect(column("Planned")).toContainText("4");
   await expect(column("Planned").getByRole("listitem")).toHaveCount(0);
   await expectNoSidewaysScroll(page);
 
   await column("Planned").getByRole("button", { name: "Show Planned" }).press("Enter");
-  await expect(column("Planned").getByRole("listitem")).toHaveCount(3);
+  await expect(column("Planned").getByRole("listitem")).toHaveCount(4);
   await expectNoSidewaysScroll(page);
   await column("Planned").getByRole("button", { name: "Hide Planned" }).click();
   await expect(column("Planned").getByRole("listitem")).toHaveCount(0);

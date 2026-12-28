@@ -14,7 +14,7 @@ public sealed record WorkItemContent
 
     public WorkItemPriority? Priority { get; init; }
 
-    /// <summary>The order among the items of the same project and priority.</summary>
+    /// <summary>The order among the items of the same priority.</summary>
     public int Position { get; init; }
 
     public string? Objective { get; init; }
@@ -32,6 +32,8 @@ public sealed record WorkItemContent
 /// <summary>An epic, a story, or a task.</summary>
 public sealed class WorkItem
 {
+    private const string EmptyResult = "Not started.";
+
     public WorkItem(Guid id, string key, Guid projectId, WorkItemType type, WorkItemContent content, DateTimeOffset now)
     {
         Id = id;
@@ -78,6 +80,9 @@ public sealed class WorkItem
 
     public string? Result { get; private set; }
 
+    /// <summary>False when nobody wrote a result, or when the text is still the one of the task template.</summary>
+    public bool HasResult => !string.IsNullOrWhiteSpace(Result) && Result.Trim() != EmptyResult;
+
     public string? Branch { get; private set; }
 
     public string? NextAction { get; private set; }
@@ -116,6 +121,33 @@ public sealed class WorkItem
     {
         Version++;
         UpdatedAt = now;
+    }
+
+    /// <summary>A finished item has no priority and an end date. An open one has a priority and no end date.</summary>
+    public void Move(WorkItemStatus status, WorkItemPriority? priority, DateTimeOffset now)
+    {
+        Status = status;
+        Priority = status.IsFinal() ? null : priority;
+        FinishedAt = status.IsFinal() ? now : null;
+
+        if (status == WorkItemStatus.InProgress)
+        {
+            StartedAt ??= now;
+        }
+    }
+
+    public void RecordResult(string result) => Result = result;
+
+    public void Prioritize(WorkItemPriority priority) => Priority = priority;
+
+    public void PlaceAt(int position) => Position = position;
+
+    /// <summary>Records who works on the item, where, and what comes next.</summary>
+    public void Assign(Guid? assigneeId, string? branch, string? nextAction)
+    {
+        AssigneeId = assigneeId;
+        Branch = branch;
+        NextAction = nextAction;
     }
 
     public void Archive(DateTimeOffset now) => ArchivedAt = now;

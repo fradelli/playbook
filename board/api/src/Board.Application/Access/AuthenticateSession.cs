@@ -1,4 +1,5 @@
 using Board.Application.Results;
+using Board.Application.Transactions;
 using Board.Domain.Access;
 
 namespace Board.Application.Access;
@@ -10,7 +11,7 @@ namespace Board.Application.Access;
 public sealed class AuthenticateSession(
     ISessionStore sessions,
     IAccountStore accounts,
-    IAccessTransaction transaction,
+    ITransaction transaction,
     TimeProvider clock)
 {
     public async Task<Result<CurrentSession>> ExecuteAsync(string token, CancellationToken cancellationToken)

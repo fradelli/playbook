@@ -85,4 +85,17 @@ public sealed class WorkController(ReadWorkItem item) : ControllerBase
 
         return result.IsSuccess ? Ok(WorkItemDependenciesResponse.From(result.Value)) : this.ToProblem(result.Error);
     }
+
+    [HttpGet("work-items/{key}/history", Name = "getWorkItemHistory")]
+    [EndpointSummary("Read who changed what in one item, the latest change first")]
+    [ProducesResponseType<IReadOnlyList<ItemEventResponse>>(StatusCodes.Status200OK, "application/json")]
+    [ProducesResponseType<ApiProblem>(StatusCodes.Status404NotFound, "application/problem+json")]
+    public async Task<IActionResult> GetHistory(string key, CancellationToken cancellationToken)
+    {
+        var result = await item.GetHistoryAsync(key, cancellationToken);
+
+        return result.IsSuccess
+            ? Ok(result.Value.Events.Select(ItemEventResponse.From).ToList())
+            : this.ToProblem(result.Error);
+    }
 }

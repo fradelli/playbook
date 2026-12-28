@@ -267,6 +267,46 @@ namespace Board.Infrastructure.Persistence.Migrations
                     b.ToTable("condition", "board");
                 });
 
+            modelBuilder.Entity("Board.Domain.Work.ItemEvent", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("ActorId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("actor_id");
+
+                    b.Property<string>("Changes")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("changes");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("kind");
+
+                    b.Property<Guid>("WorkItemId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("work_item_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_item_event");
+
+                    b.HasIndex("ActorId")
+                        .HasDatabaseName("ix_item_event_actor_id");
+
+                    b.HasIndex("WorkItemId", "CreatedAt")
+                        .HasDatabaseName("ix_item_event_work_item_id_created_at");
+
+                    b.ToTable("item_event", "board");
+                });
+
             modelBuilder.Entity("Board.Domain.Work.ItemLink", b =>
                 {
                     b.Property<Guid>("Id")
@@ -582,6 +622,23 @@ namespace Board.Infrastructure.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_condition_work_item_work_item_id");
+                });
+
+            modelBuilder.Entity("Board.Domain.Work.ItemEvent", b =>
+                {
+                    b.HasOne("Board.Domain.Access.Account", null)
+                        .WithMany()
+                        .HasForeignKey("ActorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_item_event_account_actor_id");
+
+                    b.HasOne("Board.Domain.Work.WorkItem", null)
+                        .WithMany()
+                        .HasForeignKey("WorkItemId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_item_event_work_item_work_item_id");
                 });
 
             modelBuilder.Entity("Board.Domain.Work.ItemLink", b =>

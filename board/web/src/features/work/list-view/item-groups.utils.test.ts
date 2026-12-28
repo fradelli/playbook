@@ -11,7 +11,7 @@ const create = (key: string, changes: Partial<WorkItemSummary>): WorkItemSummary
   canStart: false,
   waitsFor: [],
   openConditions: 0,
-  openDependents: 0,
+  openDependents: 0, version: 1,
   priority: null,
   epicKey: null,
   assignee: null,

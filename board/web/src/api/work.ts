@@ -19,6 +19,18 @@ export type WorkItemDependencies = Schemas["WorkItemDependenciesResponse"];
 export type WorkNow = Schemas["WorkNowResponse"];
 export type BoardColumn = Schemas["BoardColumnResponse"];
 export type WorkBoard = Schemas["WorkBoardResponse"];
+export type Assignee = Schemas["AssigneeResponse"];
+export type ItemEvent = Schemas["ItemEventResponse"];
+export type FieldChange = Schemas["FieldChangeResponse"];
+
+type WithoutVersion<T> = Omit<T, "version">;
+
+/** One change of the state of an item. Each kind is an operation of the API. */
+export type ItemChange =
+  | ({ kind: "status" } & WithoutVersion<Schemas["ChangeStatusRequest"]>)
+  | ({ kind: "priority" } & WithoutVersion<Schemas["ChangePriorityRequest"]>)
+  | ({ kind: "order" } & WithoutVersion<Schemas["ChangeOrderRequest"]>)
+  | ({ kind: "details" } & WithoutVersion<Schemas["ChangeDetailsRequest"]>);
 
 /** The filters that every view shares, and how many finished items may come. */
 export type WorkQuery = NonNullable<operations["listWorkItems"]["parameters"]["query"]>;
@@ -43,3 +55,42 @@ export const getWorkItem = (key: string): Promise<WorkItem> =>
 /** Reads the items that are at most `levels` dependencies away, in both directions. */
 export const getWorkItemDependencies = (key: string, levels: number): Promise<WorkItemDependencies> =>
   readAnswer(client.GET("/api/work-items/{key}/dependencies", { params: { path: { key }, query: { levels } } }));
+
+/** Reads who changed what, the latest change first. */
+export const getWorkItemHistory = (key: string): Promise<ItemEvent[]> =>
+  readAnswer(client.GET("/api/work-items/{key}/history", { params: { path: { key } } }));
+
+/** Lists the accounts that can receive an item. */
+export const listAssignees = (): Promise<Assignee[]> => readAnswer(client.GET("/api/assignees"));
+
+/** Changes an item that was read with `version`, and returns it after the change. */
+export function changeWorkItem(key: string, version: number, change: ItemChange): Promise<WorkItem> {
+  const params = { path: { key } };
+
+  switch (change.kind) {
+    case "status": {
+      const { status, priority, raisesDependencies, result, block } = change;
+      const body = { version, status, priority, raisesDependencies, result, block };
+
+      return readAnswer(client.PUT("/api/work-items/{key}/status", { params, body }));
+    }
+    case "priority": {
+      const { priority, raisesDependencies } = change;
+
+      return readAnswer(
+        client.PUT("/api/work-items/{key}/priority", { params, body: { version, priority, raisesDependencies } }),
+      );
+    }
+    case "order": {
+      const { side, nextTo } = change;
+
+      return readAnswer(client.PUT("/api/work-items/{key}/order", { params, body: { version, side, nextTo } }));
+    }
+    case "details": {
+      const { assigneeUsername, branch, nextAction } = change;
+      const body = { version, assigneeUsername, branch, nextAction };
+
+      return readAnswer(client.PUT("/api/work-items/{key}/details", { params, body }));
+    }
+  }
+}

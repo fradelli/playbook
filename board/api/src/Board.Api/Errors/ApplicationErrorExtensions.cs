@@ -15,6 +15,11 @@ internal static class ApplicationErrorExtensions
             detail: error.Message);
         problem.Extensions[ProblemMetadata.CodeKey] = error.Code;
 
+        if (error.ItemKeys is { } keys)
+        {
+            problem.Extensions["itemKeys"] = keys;
+        }
+
         if (error.RetryAfter is { } wait)
         {
             controller.Response.Headers.RetryAfter =

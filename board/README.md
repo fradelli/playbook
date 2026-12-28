@@ -2,7 +2,7 @@
 
 The web app that replaces the roadmap Markdown. The [decision document](../docs/decisions/playbook-board.md) has its architecture, data model, and rules, and [PB-E06](../projects/playbook/epics/E06-playbook-board/README.md) has its tasks.
 
-Today it has accounts, the sign-in, the list of accounts for administrators, and a command that copies the roadmap to the database, and the pages that show it: Work shows the epics, stories, and tasks as what to do now, as a board, or as a list, and Item shows one of them. No page changes work yet. The roadmap still lives in Markdown, and the copy can be thrown away.
+Today it has accounts, the sign-in, the list of accounts for administrators, and a command that copies the roadmap to the database, and the pages that show it: Work shows the epics, stories, and tasks as what to do now, as a board, or as a list, and Item shows one of them. A member changes the status, priority, order, and details of a story or a task, and the item keeps the history. No page creates an item yet. The roadmap still lives in Markdown, and the copy can be thrown away.
 
 ## Requirements
 
@@ -65,6 +65,13 @@ The command reads the database again before it saves, and prints a report. With 
 - **Another import:** it updates by `key` and creates no copy. It overwrites what changed in the board, and archives an imported item that left the roadmap.
 - **Data that breaks a rule:** the report lists it, and the import keeps it as it is.
 - **Checkboxes:** only the ones in Subtasks and in the criteria become `checklist_item`. The ones in other sections stay in the text of `description`.
+
+## Changes to an item
+
+- **Rules:** `ChangeWorkItem` applies the [rules of the decision](../docs/decisions/playbook-board.md#rules-the-server-keeps). A refusal answers 422 with the code of the rule, and `itemKeys` names the items that cause it.
+- **Versions:** each write sends the version that the page read. An old one receives 409 and changes nothing.
+- **One at a time:** changes and the import wait for each other, so a rule can trust the other items that it read. Reads do not wait.
+- **History:** each change adds rows to `item_event`. The running API may add and read them, and never edit or delete them.
 
 ## Validate
 
@@ -133,6 +140,7 @@ Every request that can change state needs an `Origin` header equal to `App__Orig
 | Need | Component | Example |
 | --- | --- | --- |
 | Text input with label and error | `text-field` | Sign-in |
+| Text of several lines with label and error | `textarea-field` | Item |
 | Page with nothing to show, or an error | `page-message` | Item |
 | Choice that applies at once, outside a form | `select-field` | Work |
 | Text of an item, with lists, tables, and links | `markdown` | Item |

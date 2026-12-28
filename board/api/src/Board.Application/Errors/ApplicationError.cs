@@ -5,4 +5,10 @@ namespace Board.Application.Errors;
 /// <param name="Code">Public code from <see cref="ErrorCodes"/> or from the feature.</param>
 /// <param name="Message">Text for developers, without personal data.</param>
 /// <param name="RetryAfter">How long the caller must wait, when a limit is over.</param>
-public sealed record ApplicationError(ErrorKind Kind, string Code, string Message, TimeSpan? RetryAfter = null);
+/// <param name="ItemKeys">The IDs of the items that cause the refusal.</param>
+public sealed record ApplicationError(
+    ErrorKind Kind,
+    string Code,
+    string Message,
+    TimeSpan? RetryAfter = null,
+    IReadOnlyList<string>? ItemKeys = null);

@@ -755,6 +755,525 @@
         }
       }
     },
+    "/api/assignees": {
+      "get": {
+        "tags": [
+          "Work"
+        ],
+        "summary": "List the accounts that can receive an item, by name",
+        "operationId": "listAssignees",
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AssigneeResponse"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/work-items/{key}/status": {
+      "put": {
+        "tags": [
+          "Work"
+        ],
+        "summary": "Move an item to another status",
+        "description": "A refusal names the rule in its code, and the items that cause it in itemKeys.",
+        "operationId": "changeWorkItemStatus",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangeStatusRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangeStatusRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkItemResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/work-items/{key}/priority": {
+      "put": {
+        "tags": [
+          "Work"
+        ],
+        "summary": "Change the priority of an open item",
+        "operationId": "changeWorkItemPriority",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangePriorityRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangePriorityRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkItemResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/work-items/{key}/order": {
+      "put": {
+        "tags": [
+          "Work"
+        ],
+        "summary": "Change the place of an open item among the ones of its priority",
+        "operationId": "changeWorkItemOrder",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangeOrderRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangeOrderRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkItemResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/work-items/{key}/details": {
+      "put": {
+        "tags": [
+          "Work"
+        ],
+        "summary": "Replace the assignee, the branch, and the next action",
+        "operationId": "changeWorkItemDetails",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangeDetailsRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangeDetailsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkItemResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/projects": {
       "get": {
         "tags": [
@@ -1274,6 +1793,70 @@
           }
         }
       }
+    },
+    "/api/work-items/{key}/history": {
+      "get": {
+        "tags": [
+          "Work"
+        ],
+        "summary": "Read who changed what in one item, the latest change first",
+        "operationId": "getWorkItemHistory",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ItemEventResponse"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1388,6 +1971,16 @@
               }
             },
             "description": "Messages by field, only when the code is `validation_error`."
+          },
+          "itemKeys": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "The IDs of the items that cause the refusal, when a rule names them."
           }
         },
         "description": "Problem Details (RFC 9457) with the fields that every error of this API has."
@@ -1398,6 +1991,40 @@
           "nobody",
           null
         ]
+      },
+      "AssigneeResponse": {
+        "required": [
+          "username",
+          "displayName"
+        ],
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          }
+        }
+      },
+      "BlockRequest": {
+        "required": [
+          "reason",
+          "action"
+        ],
+        "type": "object",
+        "properties": {
+          "reason": {
+            "maxLength": 2000,
+            "type": "string",
+            "description": "Why the item cannot go on. Markdown."
+          },
+          "action": {
+            "maxLength": 2000,
+            "type": "string",
+            "description": "What someone must do. Markdown."
+          }
+        }
       },
       "BoardColumnResponse": {
         "required": [
@@ -1421,7 +2048,86 @@
             "items": {
               "$ref": "#/components/schemas/WorkItemSummaryResponse"
             },
-            "description": "In the order of the work, or the latest first when they are finished."
+            "description": "By priority and position, or the latest first when they are finished."
+          }
+        }
+      },
+      "ChangeDetailsRequest": {
+        "required": [
+          "version"
+        ],
+        "type": "object",
+        "properties": {
+          "assigneeUsername": {
+            "maxLength": 32,
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "branch": {
+            "maxLength": 255,
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "nextAction": {
+            "maxLength": 4000,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Markdown."
+          },
+          "version": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "description": "Replaces the three details. A null one becomes empty."
+      },
+      "ChangeOrderRequest": {
+        "required": [
+          "side",
+          "version"
+        ],
+        "type": "object",
+        "properties": {
+          "side": {
+            "$ref": "#/components/schemas/OrderSide"
+          },
+          "nextTo": {
+            "maxLength": 50,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The ID of an open item of the same priority. Null means every item of that priority."
+          },
+          "version": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "ChangePriorityRequest": {
+        "required": [
+          "priority",
+          "version"
+        ],
+        "type": "object",
+        "properties": {
+          "priority": {
+            "$ref": "#/components/schemas/WorkItemPriority"
+          },
+          "raisesDependencies": {
+            "type": "boolean",
+            "description": "Raises the open dependencies that have a lower priority, instead of refusing the change."
+          },
+          "version": {
+            "type": "integer",
+            "format": "int32"
           }
         }
       },
@@ -1433,6 +2139,56 @@
         "properties": {
           "role": {
             "$ref": "#/components/schemas/AccountRole"
+          }
+        }
+      },
+      "ChangeStatusRequest": {
+        "required": [
+          "status",
+          "version"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/WorkItemStatus"
+          },
+          "priority": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Needed only when a finished item opens again.",
+                "$ref": "#/components/schemas/WorkItemPriority"
+              }
+            ]
+          },
+          "raisesDependencies": {
+            "type": "boolean",
+            "description": "Raises the open dependencies that have a lower priority, instead of refusing the change."
+          },
+          "result": {
+            "maxLength": 20000,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Markdown. Needed when the item becomes done and has no result yet."
+          },
+          "block": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Needed to block an item that has no open condition.",
+                "$ref": "#/components/schemas/BlockRequest"
+              }
+            ]
+          },
+          "version": {
+            "type": "integer",
+            "format": "int32"
           }
         }
       },
@@ -1625,6 +2381,34 @@
           }
         }
       },
+      "FieldChangeResponse": {
+        "required": [
+          "field",
+          "from",
+          "to"
+        ],
+        "type": "object",
+        "properties": {
+          "field": {
+            "description": "What changed.",
+            "$ref": "#/components/schemas/ItemField"
+          },
+          "from": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The value before, or null when there was none."
+          },
+          "to": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The value after, or null when it was removed."
+          }
+        }
+      },
       "HealthResponse": {
         "required": [
           "status"
@@ -1653,6 +2437,63 @@
             "format": "int32"
           }
         }
+      },
+      "ItemEventKind": {
+        "enum": [
+          "status",
+          "priority",
+          "order",
+          "details"
+        ]
+      },
+      "ItemEventResponse": {
+        "required": [
+          "kind",
+          "actor",
+          "createdAt",
+          "changes"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "description": "The operation that made the change.",
+            "$ref": "#/components/schemas/ItemEventKind"
+          },
+          "actor": {
+            "type": "string",
+            "description": "The name of the account that made it."
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "When it happened.",
+            "format": "date-time"
+          },
+          "changes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FieldChangeResponse"
+            },
+            "description": "Only what became different."
+          }
+        }
+      },
+      "ItemField": {
+        "enum": [
+          "status",
+          "priority",
+          "result",
+          "order",
+          "assignee",
+          "branch",
+          "next_action",
+          "condition"
+        ]
+      },
+      "OrderSide": {
+        "enum": [
+          "before",
+          "after"
+        ]
       },
       "OwnerActionResponse": {
         "required": [
@@ -1885,6 +2726,7 @@
           "dependsOn",
           "dependents",
           "repository",
+          "assigneeUsername",
           "branch",
           "nextAction",
           "objective",
@@ -1940,6 +2782,13 @@
               "string"
             ],
             "description": "Where the item is delivered, such as `fradelli/playbook`."
+          },
+          "assigneeUsername": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Null when the item has no assignee."
           },
           "branch": {
             "type": [
@@ -2037,7 +2886,8 @@
           "canStart",
           "waitsFor",
           "openConditions",
-          "openDependents"
+          "openDependents",
+          "version"
         ],
         "type": "object",
         "properties": {
@@ -2105,6 +2955,11 @@
           "openDependents": {
             "type": "integer",
             "description": "How many open items depend on this one.",
+            "format": "int32"
+          },
+          "version": {
+            "type": "integer",
+            "description": "A change of the item sends it back.",
             "format": "int32"
           }
         }

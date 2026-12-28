@@ -13,13 +13,13 @@ public sealed class WorkTests(PostgresFixture postgres)
     private static CancellationToken Cancellation => TestContext.Current.CancellationToken;
 
     [Theory]
-    [InlineData("", "KZ-E01-T03 KZ-E01-T04 KZ-E01-T02 SU-E01-T01 SU-E01-T02 KZ-E01 SU-E01", 2)]
-    [InlineData("finishedLimit=1", "KZ-E01-T03 KZ-E01-T04 KZ-E01-T02 SU-E01-T01 SU-E01-T02 KZ-E01 SU-E01 KZ-E01-T06", 1)]
+    [InlineData("", "KZ-E01-T03 KZ-E01-T04 SU-E01-T01 KZ-E01-T02 SU-E01-T02 KZ-E01 SU-E01", 2)]
+    [InlineData("finishedLimit=1", "KZ-E01-T03 KZ-E01-T04 SU-E01-T01 KZ-E01-T02 SU-E01-T02 KZ-E01 SU-E01 KZ-E01-T06", 1)]
     [InlineData("project=suna", "SU-E01-T01 SU-E01-T02 SU-E01", 0)]
     [InlineData("type=epic", "KZ-E01 SU-E01", 0)]
     [InlineData("status=in_progress", "KZ-E01-T02 KZ-E01", 0)]
     [InlineData("status=done", "", 1)]
-    [InlineData("priority=p1", "KZ-E01-T02 SU-E01-T01", 0)]
+    [InlineData("priority=p1", "SU-E01-T01 KZ-E01-T02", 0)]
     [InlineData("assignee=me", "KZ-E01-T04", 0)]
     [InlineData("assignee=nobody&project=kaizen", "KZ-E01-T03 KZ-E01-T02", 2)]
     [InlineData("readiness=can_start", "KZ-E01-T03", 0)]

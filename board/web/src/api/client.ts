@@ -10,6 +10,8 @@ export class ApiError extends Error {
   constructor(
     readonly code: string,
     readonly retryAfterSeconds: number | null = null,
+    /** The IDs of the items that cause the refusal. */
+    readonly itemKeys: readonly string[] = [],
   ) {
     super(code);
     this.name = "ApiError";
@@ -48,5 +50,5 @@ export async function readAnswer<T>(request: Promise<Answer<T>>): Promise<T> {
     sessionEndListeners.forEach((listener) => listener());
   }
 
-  throw new ApiError(code, Number(answer.response.headers.get("Retry-After")) || null);
+  throw new ApiError(code, Number(answer.response.headers.get("Retry-After")) || null, answer.error?.itemKeys ?? []);
 }

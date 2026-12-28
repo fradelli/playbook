@@ -4,16 +4,27 @@ import { Link, useParams } from "react-router";
 import { ApiError } from "@/api/client";
 import { getWorkItem, listProjects } from "@/api/work";
 import { PageMessage } from "@/components/shared/page-message/page-message";
+import { useItemChanges } from "@/features/work/item-changes/item-changes-context";
 import { ItemDetails } from "@/features/work/item-details/item-details";
 import { ItemDetailsSkeleton } from "@/features/work/item-details/item-skeleton";
 import { ItemTitleText } from "@/features/work/item-row/item-title";
 import { LoadError } from "@/features/work/load-error";
 import { useRequest } from "@/features/work/use-request";
+import { WorkChanges } from "../work-changes/work-changes";
 
 export function ItemPage() {
+  return (
+    <WorkChanges>
+      <ItemContent />
+    </WorkChanges>
+  );
+}
+
+function ItemContent() {
   const { key = "" } = useParams();
+  const { revision } = useItemChanges();
   const load = useCallback(() => getWorkItem(key), [key]);
-  const { data, error, isLoading, retry } = useRequest(load);
+  const { data, error, isLoading, retry } = useRequest(load, revision);
   const { data: projects } = useRequest(listProjects);
 
   if (error instanceof ApiError && error.code === "work_item_not_found") {
@@ -33,7 +44,8 @@ export function ItemPage() {
     return <LoadError subject="The item" onRetry={retry} />;
   }
 
-  if (!data || isLoading) {
+  // After a change, the same item stays on the screen until the new one arrives.
+  if (!data || (isLoading && data.summary.key !== key.toUpperCase())) {
     return <ItemDetailsSkeleton />;
   }
 

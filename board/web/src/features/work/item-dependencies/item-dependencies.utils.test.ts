@@ -12,7 +12,7 @@ const place = (keys: string[], links: [string, string][]) =>
       canStart: false,
       waitsFor: [],
       openConditions: 0,
-      openDependents: 0,
+      openDependents: 0, version: 1,
       priority: null,
       epicKey: null,
       assignee: null,

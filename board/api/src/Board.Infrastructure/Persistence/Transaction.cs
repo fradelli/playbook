@@ -1,9 +1,8 @@
-using Board.Application.Access;
-using Board.Infrastructure.Persistence;
+using Board.Application.Transactions;
 
-namespace Board.Infrastructure.Access;
+namespace Board.Infrastructure.Persistence;
 
-internal sealed class AccessTransaction(BoardDbContext context) : IAccessTransaction
+internal sealed class Transaction(BoardDbContext context) : ITransaction
 {
     public async Task<T> RunAsync<T>(Func<Task<T>> work, CancellationToken cancellationToken)
     {

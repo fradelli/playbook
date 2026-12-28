@@ -51,7 +51,7 @@ test("describeReadiness says what holds an open item", () => {
     canStart: true,
     waitsFor: [],
     openConditions: 0,
-    openDependents: 0,
+    openDependents: 0, version: 1,
     priority: "p2",
     epicKey: "KZ-9",
     assignee: null,

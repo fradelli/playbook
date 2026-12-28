@@ -26,6 +26,11 @@ public sealed record WorkMapItem
 
     public string? AssigneeName { get; init; }
 
+    public string? AssigneeUsername { get; init; }
+
+    /// <summary>A write sends the version that it read.</summary>
+    public int Version { get; init; }
+
     public DateTimeOffset? FinishedAt { get; init; }
 
     public bool IsArchived { get; init; }

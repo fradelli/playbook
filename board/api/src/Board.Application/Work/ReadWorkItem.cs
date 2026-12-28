@@ -14,6 +14,9 @@ public sealed record WorkItemDetails(WorkMap Map, WorkMapItem Entry, WorkItemRow
 /// <param name="Neighborhood">The items around it.</param>
 public sealed record WorkItemDependencies(WorkMap Map, WorkMapItem Center, WorkNeighborhood Neighborhood);
 
+/// <param name="Events">The latest first.</param>
+public sealed record WorkItemHistory(IReadOnlyList<ItemEventEntry> Events);
+
 /// <summary>Reads one item. An archived one still opens.</summary>
 public sealed class ReadWorkItem(IWorkStore store)
 {
@@ -30,6 +33,17 @@ public sealed class ReadWorkItem(IWorkStore store)
         var prompt = entry.Type == WorkItemType.Task ? TaskPrompt.Create(map, entry, rows) : null;
 
         return new WorkItemDetails(map, entry, rows, prompt);
+    }
+
+    public async Task<Result<WorkItemHistory>> GetHistoryAsync(
+        string key,
+        CancellationToken cancellationToken)
+    {
+        var map = await store.LoadMapAsync(cancellationToken);
+
+        return map.Find(key) is { } entry
+            ? new WorkItemHistory(await store.ListEventsAsync(entry.Id, cancellationToken))
+            : WorkErrors.ItemNotFound;
     }
 
     public async Task<Result<WorkItemDependencies>> GetDependenciesAsync(
