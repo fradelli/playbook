@@ -88,12 +88,22 @@ Read [CLAUDE.md](../../CLAUDE.md) first, then [ACTIVE.md](ACTIVE.md).
 | PB-E05-T08 | DONE | — | [Create the pull request review skill](epics/E05-delivery-pipeline/T08-create-review-skill.md) | PB-E05-T02, PB-E02-T09 |
 | PB-E05-T09 | DONE | — | [Create the delivery orchestrator](epics/E05-delivery-pipeline/T09-create-delivery-orchestrator.md) | PB-E05-T02 |
 | PB-E05-T10 | DONE | — | [Apply the findings of the pilot delivery](epics/E05-delivery-pipeline/T10-apply-pilot-findings.md) | KZ-E12-T22 |
-| PB-E05-T11 | PLANNED | P2 | [Create the frontend and design system skills](epics/E05-delivery-pipeline/T11-create-frontend-skills.md) | PB-E05-T06, PB-E05-T10, PB-E02-T03 |
+| PB-E05-T11 | PLANNED | P2 | [Create the interface building skill](epics/E05-delivery-pipeline/T11-create-frontend-skills.md) | PB-E05-T06, PB-E05-T10, PB-E05-T17 |
 | PB-E05-T12 | PLANNED | P3 | [Create the C# API standard](epics/E05-delivery-pipeline/T12-create-csharp-api-standard.md) | PB-E02-T03, SU-E04-T02 |
 | PB-E05-T13 | PLANNED | P3 | [Create the C# API skills](epics/E05-delivery-pipeline/T13-create-csharp-skills.md) | PB-E05-T06, PB-E05-T10, PB-E05-T12, SU-E04-T02 |
 | PB-E05-T14 | DONE | — | [Create backend mapping and migration planning skills](epics/E05-delivery-pipeline/T14-create-backend-planning-skills.md) | PB-E05-T02, PB-E05-T03 |
 | PB-E05-T15 | DONE | — | [Add the fast track and sync main after a merge](epics/E05-delivery-pipeline/T15-add-fast-track-and-main-sync.md) | — |
 | PB-E05-T16 | DONE | — | [Add a React frontend review checklist](epics/E05-delivery-pipeline/T16-add-react-frontend-review-checklist.md) | — |
+| PB-E05-T17 | READY | P1 | [Create the interface review skill](epics/E05-delivery-pipeline/T17-create-interface-review-skill.md) | PB-E02-T16 |
+| PB-E05-T18 | PLANNED | P2 | [Add experience checks to the planning and review skills](epics/E05-delivery-pipeline/T18-add-experience-checks-to-planning-and-review.md) | PB-E05-T17 |
+| PB-E05-T19 | PLANNED | P2 | [Create the layout exploration skill](epics/E05-delivery-pipeline/T19-create-layout-exploration-skill.md) | PB-E05-T11 |
+| PB-E05-T20 | PLANNED | P2 | [Create the screen comparison skill](epics/E05-delivery-pipeline/T20-create-screen-comparison-skill.md) | PB-E05-T17 |
+| PB-E05-T21 | PLANNED | P2 | [Create the component change skill](epics/E05-delivery-pipeline/T21-create-component-change-skill.md) | PB-E05-T11 |
+| PB-E05-T22 | PLANNED | P2 | [Create the user problem skill](epics/E05-delivery-pipeline/T22-create-user-problem-skill.md) | — |
+| PB-E05-T23 | PLANNED | P2 | [Create the hypothesis test skill](epics/E05-delivery-pipeline/T23-create-hypothesis-test-skill.md) | — |
+| PB-E05-T24 | PLANNED | P2 | [Create the branded deck skill](epics/E05-delivery-pipeline/T24-create-branded-deck-skill.md) | — |
+| PB-E05-T25 | PLANNED | P2 | [Create the branded video skill](epics/E05-delivery-pipeline/T25-create-branded-video-skill.md) | PB-E05-T24 |
+| PB-E05-T26 | PLANNED | P2 | [Create the Figma library skill](epics/E05-delivery-pipeline/T26-create-figma-library-skill.md) | PB-E05-T21 |
 | PB-E06-T01 | READY | P1 | [Define the board architecture and data model](epics/E06-playbook-board/T01-define-board-architecture.md) | — |
 | PB-E06-T02 | PLANNED | P2 | [Create the board API foundation](epics/E06-playbook-board/T02-create-board-api-foundation.md) | PB-E06-T01 |
 | PB-E06-T03 | PLANNED | P2 | [Add accounts and password sign-in to the board API](epics/E06-playbook-board/T03-add-accounts-and-password-sign-in.md) | PB-E06-T02 |

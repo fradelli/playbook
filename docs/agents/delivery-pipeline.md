@@ -77,6 +77,7 @@ A skill is `available` when its workflow and both entry points exist and pass th
 | `start-task` | Open a delivery | The baseline | available | PB-E05-T04 |
 | `plan-change` | Link criteria to files and checks | The change plan | available | PB-E05-T05 |
 | `reuse-components` | Find the ready components before interface code | The component evidence table | available | PB-E02-T16 |
+| `review-interface` | Review a screen for visual, text, and accessibility problems | The interface report | available | PB-E05-T17 |
 | `implement-change` | Carry out the plan, or hand it to the stack skill | Code with no stack skill | available | PB-E05-T05 |
 | `write-tests` | Prove behavior | Tests | available | PB-E05-T06 |
 | `write-documentation` | Keep documents true | Documents | available | PB-E05-T06 |
@@ -86,7 +87,7 @@ A skill is `available` when its workflow and both entry points exist and pass th
 | `review-pull-request` | Judge the change in a clean context | The findings report | available | PB-E05-T08 |
 | `finish-task` | Close a delivery | The task `Result` | available | PB-E05-T04 |
 | `build-interface` | Build screens | Interface code in an app | planned | PB-E05-T11 |
-| `change-component` | Change the design system | Component code and stories | planned | PB-E05-T11 |
+| `change-component` | Change the design system | Component code and stories | planned | PB-E05-T21 |
 | `bootstrap-csharp-api` | Establish an authorized API foundation | C# API foundation and bootstrap evidence | available | PB-E05-T13 |
 | `create-endpoint` | Add a use case behind an endpoint | Endpoint and handler code in a C# API | available | PB-E05-T13 |
 | `add-integration` | Call an external service | Integration code in a C# API | available | PB-E05-T13 |
@@ -105,13 +106,13 @@ Families are navigation in this catalog, not extra discovery directories or mand
 | Task preparation | `plan-task`, `refine-task`, `review-wording` | Approved scope needs tasks, a task has readiness gaps, or a new story or task has a complete draft |
 | Backend analysis | `map-backend-feature`, `plan-backend-migration` | A bounded backend feature needs investigation or a migration proposal |
 | Delivery setup | `map-repository`, `start-task`, `plan-change` | A ready task enters delivery |
-| Interface | `reuse-components` | A change creates or alters a screen or an interface element |
+| Interface | `reuse-components`, `review-interface` | A change creates or alters a screen or an interface element, or an existing screen needs a review |
 | Execution | `implement-change`, `write-tests`, `write-documentation`, `write-changelog` | The change class calls for its output |
 | Verification and closure | `verify-change`, `open-pull-request`, `review-pull-request`, `finish-task` | Evidence, PR, review, or merged work needs the next step |
 | Maintenance | `update-roadmap`, `review-delivery` | Roadmap edits or observed process friction need attention |
 | Stack work | `build-interface`, `change-component`, `bootstrap-csharp-api`, `create-endpoint`, `add-integration`, `add-logging`, `change-database` | The repository map matches the change type |
 
-Catalog availability remains authoritative. A family does not make its planned skills available. `reuse-components` is a helper of `plan-change` and `implement-change`, and it is required when interface code changes. `clarify-decisions` and `define-rules` are conditional helpers inside briefing/refinement or a later stage with a newly discovered gap. They return evidence to that stage instead of adding mandatory interviews to every task.
+Catalog availability remains authoritative. A family does not make its planned skills available. `reuse-components` is a helper of `plan-change` and `implement-change`, and it is required when interface code changes. `review-interface` runs on request and reports without changing code. `clarify-decisions` and `define-rules` are conditional helpers inside briefing/refinement or a later stage with a newly discovered gap. They return evidence to that stage instead of adding mandatory interviews to every task.
 
 
 ## Skill template
