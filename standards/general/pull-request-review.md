@@ -24,10 +24,9 @@ Applies to every review of a delivery branch or a pull request in a Fradelli rep
 
 An interface file is a `.tsx`, `.jsx`, `.css`, or `.styles.ts` file, or a file with the messages of an application. Tests, stories, and generated files do not count.
 
-- Without an interface file in the diff, do not run the lens. Write `- \`experience lens\`: not run, no interface file changed` under `Checks`.
-- With one, run [review-interface](../../docs/agents/workflows/review-interface.md) on the changed screens, with the base branch of the pull request. Write its commands and page runs under `Checks`, including each one that did not run and why, and the candidates that you discarded with the reason.
-- The lens owns texts, screen states, keyboard, focus, contrast, large text, and accessible names. Component reuse, tokens, and code structure stay in `rules`. A missing result that a criterion asks for stays in `criteria`.
-- Set the severity by what the person loses. An action that the person cannot complete, with a mouse, a touch, or a keyboard, is a `blocker`. A lost focus, a missing announcement, a text that misleads, or a contrast below the limit is a `major`. The rest is a `minor`.
+- Without an interface file in the diff, do not run the lens. Write `` - `experience lens`: not run, no interface file changed `` under `Checks`.
+- With one, run [review-interface](../../docs/agents/workflows/review-interface.md) on the changed screens, with the base branch of the pull request. When only messages changed, run its commands without `--base`, on the screens that use the changed keys. Write its commands and page runs under `Checks`, including each one that did not run and why, and list the discarded candidates under the command that found them, as nested items: `` - <path>:<line>: discarded, <reason> ``.
+- The lens owns texts, screen states, keyboard, focus, contrast, large text, and accessible names. Component reuse, tokens, and code structure stay in `rules`. A missing result that a criterion asks for stays in `criteria`. A breaking change of a published package stays in `risk`, even when it changes a name or a key.
 
 ## Findings report
 
@@ -99,7 +98,7 @@ The report starts with these lines, in this order, each as `Name: value`:
 - Write `State` as one value from "Finding states".
 - Report only problems on a line of the diff. When something is missing, such as a test or a check, or when the change makes an unchanged line wrong, anchor the finding on the changed line that needs it.
 - Do not report a problem that no changed line causes or exposes. Propose a separate roadmap task for it, outside the report.
-- When the change does something that no criterion, rule, or recorded decision defines, do not report a finding: the author cannot correct it. Write it under `Human review` as a question for the owner, with one proposed answer. A clear defect stays a finding.
+- When the task asks for a behavior and no criterion, rule, or recorded decision settles a detail of it, do not report a finding: the author cannot choose it. Write it under `Human review` as a question for the owner, with one proposed answer. Behavior that the task does not need stays a `criteria` finding, and a clear defect stays a finding.
 - Report one problem per finding. Do not repeat a finding for each occurrence; list the other lines in `Problem`.
 
 ### Finding states
@@ -124,6 +123,7 @@ A severity says what the finding does to the merge.
 - Use `blocker` for: wrong behavior in the changed code, a broken acceptance criterion, a security problem, a secret in the diff, data loss, an unplanned breaking change, and a weakened check.
 - Use `major` for: a broken repository rule with no wrong behavior yet, a missing test for new behavior, a change outside the task, and a body that does not describe the final diff.
 - Use `minor` for: naming, readability, and a simpler form of the same behavior.
+- For what the person sees and does, use `blocker` when somebody cannot complete an action or read the content, with a mouse, a touch, a keyboard, or a screen reader; a control without a name and a blocked zoom are examples. Use `major` for a lost focus, a missing announcement, a missing empty, loading, or error state, a misleading text, and a contrast below the limit.
 - Set the severity by the effect, not by the lens.
 - Never downgrade a finding to let a merge happen. Only the owner waives a `blocker`.
 
@@ -164,7 +164,7 @@ The reviewer reviews these changes and also lists them under `Human review`, so 
 - Dependencies: manifests, lockfiles, and overrides, under [dependency security remediation](dependency-security-remediation.md).
 - Agent configuration: agent definitions, skill entry points, hooks, and permission settings, because they change what an agent may do.
 - The paths in `humanReview` of the repository map.
-- Behavior that nothing defines, as a question.
+- A detail of requested behavior that nothing settles, as a question.
 
 ## Breaking changes
 

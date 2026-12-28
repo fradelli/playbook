@@ -64,6 +64,6 @@ The lens, the readiness item, the independent reading, and the texts in the plan
 | `fradelli/nextjs-kaizen-app` pull request 139 | 13 read | ran | 3 of its 8 findings: a focus lost after saving, an option change that is not announced, and a text that misleads. Also 3 questions for the owner |
 | Independent reading of PB-E05-T19 | — | — | 12 gaps, such as a sketch with no format and no path when the owner rejects every concept |
 
-**Corrections from the trial.** The standard now says how to set the severity of an experience finding, how to write a CI job that stands for a local command, where discarded candidates go, and that a question for the owner is valid for any behavior, not only for a screen.
+**Corrections from the trial.** The standard now says how to set the severity of an experience finding, how to write a CI job that stands for a local command, where discarded candidates go, and that a question for the owner is valid for any behavior, not only for a screen. After the independent review, a question reaches the owner before the pull request opens, and behavior outside the task stays a finding.
 
 **Not checked.** The page runs of the lens, because the applications were not installed. The screen texts in a real change plan. The findings on the two pull requests were not verified one by one, and the gaps of PB-E05-T19 stay open for that task.
