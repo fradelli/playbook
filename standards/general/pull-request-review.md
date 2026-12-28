@@ -25,9 +25,9 @@ Applies to every review of a delivery branch or a pull request in a Fradelli rep
 An interface file is a `.tsx`, `.jsx`, `.css`, or `.styles.ts` file, or a file with the messages of an application. Tests, stories, and generated files do not count.
 
 - Without an interface file in the diff, do not run the lens. Write `- \`experience lens\`: not run, no interface file changed` under `Checks`.
-- With one, run [review-interface](../../docs/agents/workflows/review-interface.md) on the changed screens, with the base branch of the pull request. Write its commands and page runs under `Checks`, including each one that did not run and why.
+- With one, run [review-interface](../../docs/agents/workflows/review-interface.md) on the changed screens, with the base branch of the pull request. Write its commands and page runs under `Checks`, including each one that did not run and why, and the candidates that you discarded with the reason.
 - The lens owns texts, screen states, keyboard, focus, contrast, large text, and accessible names. Component reuse, tokens, and code structure stay in `rules`. A missing result that a criterion asks for stays in `criteria`.
-- When the screen does something that no criterion, rule, or recorded decision defines, do not report a finding: the author cannot correct it. Write it under `Human review` as a question for the owner, with one proposed answer.
+- Set the severity by what the person loses. An action that the person cannot complete, with a mouse, a touch, or a keyboard, is a `blocker`. A lost focus, a missing announcement, a text that misleads, or a contrast below the limit is a `major`. The rest is a `minor`.
 
 ## Findings report
 
@@ -84,7 +84,7 @@ The report starts with these lines, in this order, each as `Name: value`:
 
 - Write the sections `Checks`, `Findings`, and `Human review`, in this order, each as a level-two heading.
 - Write `- None.` under a section that has no item.
-- Write each check as `` - `<command>`: <passed | failed | not run>``, followed by a short reason when it failed or did not run.
+- Write each check as `` - `<command>`: <passed | failed | not run>``, followed by a short reason when it failed or did not run. When a CI job of the same commit stands for a local command, write its result and name the job. A command that only lists candidates is `passed` when it ran, followed by the count.
 - Write each human review item as `- <path or glob>: <reason>`. Write a question for the owner as `- <path>: question: <question> Proposal: <answer>`.
 
 ### Finding
@@ -97,8 +97,9 @@ The report starts with these lines, in this order, each as `Name: value`:
 - Write `Problem` as one sentence with what is wrong and its effect.
 - Write `Action` as one sentence with the change that resolves it, in the imperative.
 - Write `State` as one value from "Finding states".
-- Report only problems on a line of the diff. When something is missing, such as a test or a check, anchor the finding on the changed line that needs it.
+- Report only problems on a line of the diff. When something is missing, such as a test or a check, or when the change makes an unchanged line wrong, anchor the finding on the changed line that needs it.
 - Do not report a problem that no changed line causes or exposes. Propose a separate roadmap task for it, outside the report.
+- When the change does something that no criterion, rule, or recorded decision defines, do not report a finding: the author cannot correct it. Write it under `Human review` as a question for the owner, with one proposed answer. A clear defect stays a finding.
 - Report one problem per finding. Do not repeat a finding for each occurrence; list the other lines in `Problem`.
 
 ### Finding states
@@ -163,7 +164,7 @@ The reviewer reviews these changes and also lists them under `Human review`, so 
 - Dependencies: manifests, lockfiles, and overrides, under [dependency security remediation](dependency-security-remediation.md).
 - Agent configuration: agent definitions, skill entry points, hooks, and permission settings, because they change what an agent may do.
 - The paths in `humanReview` of the repository map.
-- Behavior of a screen that nothing defines, as a question.
+- Behavior that nothing defines, as a question.
 
 ## Breaking changes
 
