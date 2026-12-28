@@ -74,5 +74,5 @@ const schema = z
 - Test each step and each cross-step rule with `safeParse`, on values built from `defaultValues`.
 - Test the step configuration for every combination of values that changes the path.
 - Test the API body built on submit against an object written by hand, field by field.
-- Share one fake translation function across the form tests instead of writing one per test.
+- Share one fake translation function across the schema tests, and load the real messages in the component tests.
 - Cover what the user sees (errors while typing, moving between steps) with the project's component or end-to-end tests.
