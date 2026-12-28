@@ -43,7 +43,7 @@ In a delivery, return the report to the calling stage. Otherwise, show it in the
 
 ## Stop and ask
 
-Ask the owner when the screen opens only with real user data, when two recorded decisions conflict, or when a correction needs a color, a component, or a pattern that the design system does not have. Correct a finding only when the owner asks for it.
+Ask the owner when the screen opens only with real user data, when two recorded decisions conflict, or when a correction needs a color, a component, or a pattern that the design system does not have. Correct a finding only when the owner asks for it. A delivery stage that called this skill corrects the findings of its own change, within its plan.
 
 ## Standards
 

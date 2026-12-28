@@ -39,9 +39,9 @@ A stack adds its own section here, as a `###` heading named after the stack, or 
 
 - **Pure function**: filters, formats, validation, and the choice between states. Prefer it: move the decision out of the component and test it there.
 - **Component test**: what the person sees and does in one component. Find elements by role and accessible name, not by class, test ID, or component structure. Act as the person does, with a click or a key. Cover each state that depends on logic: empty, error, unavailable, and pending.
-- **Browser test**: only what a simulated page cannot prove, such as layout, scroll, focus across pages, and offline. Look and contrast belong to [review-interface](review-interface.md), not to a test.
-- Load the real messages of the application and assert the text that the person reads. A fake translator that returns the key hides a missing message.
-- Replace only the boundary: the server action, the request, the clock, and the router. Do not replace a design system component or a child component.
+- **Browser test**: only what a simulated page cannot prove, such as layout, scroll, focus across pages, and offline. Judge the look and the contrast of one screen in [review-interface](review-interface.md), without a new test. Keep the tests that a repository already has for its design tokens.
+- In a component test, load the real messages of the application and assert the text that the person reads. A fake translator that returns the key hides a missing message. Use one only to test a schema without a component.
+- Replace only a boundary, such as the server action, the request, the session, the clock, the router, or a script from another company. Do not replace a design system component or a child component.
 - Do not use a snapshot of the markup as the proof of a behavior. It changes with every edit and names no rule.
 
 ## Done when

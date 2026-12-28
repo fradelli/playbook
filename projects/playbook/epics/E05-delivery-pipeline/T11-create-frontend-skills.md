@@ -68,10 +68,15 @@ The skill, its entry points, its route, and the React section of `write-tests` a
 | Components | `PlanList`, `Button`, and `InputGroup` reused. No new component or color |
 | Tests | The new test failed on its assertion without the change, because the text had the class `sr-only`. With it, the 12 tests of `PlanList` pass |
 | `review-interface` | Source check of the changed files: no candidate. Page check at 1280, 390, and 320 px, and at 390 and 320 px with the root font at 200%: no new problem, and the search shows its whole placeholder |
+| Keyboard | Visible focus from the first link to the search and on the card menu. Escape closed the deletion notice and returned the focus to the menu button |
 | Sibling | The search and the button have the same position and size on the training and the nutrition screens, at 390 and 1280 px |
 
 **Found and not corrected.** The font sizes of the design system are still in `px`, as PB-E05-T17 reports. When the button wraps with a large font, it goes to the left and its reason stays on the right.
 
 **Correction to the skills.** The trial changed the font size before the page finished loading and caused a hydration error. `review-interface` now says when to change it.
 
-**Not checked.** The slices of a large change, a form, a screen reader, the light theme, and the full Kaizen gates.
+**After the trial.** The independent review moved the split into slices to `plan-change`, gave the tests back to the Test stage, and made `implement-change` call the skill. The trial ran before those corrections.
+
+**Follow-up.** The repository maps of Kaizen and Suna do not name `build-interface` in `react-ui`. `implement-change` calls it without them, and each map gains the field in its next change.
+
+**Not checked.** The empty, loading, error, and offline states in the page, the slices of a large change, a form, a screen reader, the light theme, and the full Kaizen gates.
