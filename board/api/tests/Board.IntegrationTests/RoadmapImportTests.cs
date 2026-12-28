@@ -1,5 +1,6 @@
 using System.Text.Json.Nodes;
 using Board.Api.Roadmap;
+using Board.Application.Work;
 using Board.Domain.Work;
 using Board.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
@@ -67,6 +68,30 @@ public sealed class RoadmapImportTests(PostgresFixture postgres)
         Assert.Equal(0, exitCode);
         Assert.Contains("- New rows: 0\n- New items: 0\n- Changed items: 0\n", report, StringComparison.Ordinal);
         Assert.Equal(before, await ReadAsync(factory));
+    }
+
+    [Fact]
+    public async Task Import_keeps_the_order_of_the_dependencies()
+    {
+        await using var factory = await postgres.CreateApiAsync();
+        string[] keys = [.. Enumerable.Range(10, 20).Reverse().Select(number => $"KZ-E01-T{number}")];
+        var file = CreateFile();
+        var tasks = file["tasks"]!.AsArray();
+
+        foreach (var key in keys.Order(StringComparer.Ordinal))
+        {
+            tasks.Add(CreateTask(key, key));
+        }
+
+        var last = CreateTask("KZ-E01-T30", "Last");
+        last["dependsOn"] = new JsonArray([.. keys.Select(key => JsonValue.Create(key))]);
+        tasks.Add(last);
+        var (exitCode, report) = await ImportAsync(factory, file);
+        Assert.True(exitCode == 0, report);
+
+        await using var scope = factory.Services.CreateAsyncScope();
+        var map = await scope.ServiceProvider.GetRequiredService<IWorkStore>().LoadMapAsync(Cancellation);
+        Assert.Equal(keys, map.GetPrerequisites(map.Find("KZ-E01-T30")!).Select(item => item.Key));
     }
 
     [Fact]

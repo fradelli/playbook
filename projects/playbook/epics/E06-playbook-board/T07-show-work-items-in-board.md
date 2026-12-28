@@ -27,14 +27,14 @@ A user can find and read any epic, story, or task in the board as completely as 
 
 ## Subtasks
 
-- [ ] Move the "can start" and "waits for" calculations to the API, with tests.
-- [ ] Move the task prompt to the API, and add the button that copies it.
-- [ ] Add filters by project, status, priority, type, assignee, and text.
-- [ ] Add a filter for tasks that can start, and one for `PLANNED` tasks without an open dependency.
-- [ ] Group the list by epic with its progress, by status, or by project.
-- [ ] Keep the view, the filters, and the open item in the address.
-- [ ] Draw the dependencies of an item over one to six levels.
-- [ ] Limit the finished items that a list loads.
+- [x] Move the "can start" and "waits for" calculations to the API, with tests.
+- [x] Move the task prompt to the API, and add the button that copies it.
+- [x] Add filters by project, status, priority, type, assignee, and text.
+- [x] Add a filter for tasks that can start, and one for `PLANNED` tasks without an open dependency.
+- [x] Group the list by epic with its progress, by status, or by project.
+- [x] Keep the view, the filters, and the open item in the address.
+- [x] Draw the dependencies of an item over one to six levels.
+- [x] Limit the finished items that a list loads.
 
 ## Validation
 
@@ -46,11 +46,11 @@ A user can find and read any epic, story, or task in the board as completely as 
 
 ## Acceptance criteria
 
-- [ ] A search by an old ID such as `KZ-E06-T36` opens the item.
-- [ ] Item shows dependencies and dependents with their status, and draws them over the chosen levels.
-- [ ] The copied prompt of a task matches the one of the viewer for the same commit.
-- [ ] The filter for tasks that can start lists the same tasks as the viewer.
-- [ ] The first List load with the full import takes less than 2 seconds on the local stack.
+- [x] A search by an old ID such as `KZ-E06-T36` opens the item.
+- [x] Item shows dependencies and dependents with their status, and draws them over the chosen levels.
+- [x] The copied prompt of a task matches the one of the viewer for the same commit.
+- [x] The filter for tasks that can start lists the same tasks as the viewer.
+- [x] The first List load with the full import takes less than 2 seconds on the local stack.
 
 ## Out of scope
 
@@ -60,4 +60,12 @@ A user can find and read any epic, story, or task in the board as completely as 
 
 ## Result
 
-Not started.
+Implemented, and waiting for the merge.
+
+- The API lists items, reads one, and reads the ones around it. `WorkMap` holds the rules of what can start and what waits. The Work page has the filters and the List view. Item opens over the list and as a page.
+- Compared with the viewer at `f7aca68`: the same 28 tasks can start, and the 460 prompts are equal, except for the date of the snapshot, which the board does not have.
+- The first List load with the full import took between 0.4 and 1.2 seconds in local runs, and the API answered in about 30 milliseconds.
+- 61 unit, 100 integration, and 24 browser tests passed. The browser tests cover 390 px and 1280 px, direct links, and the keyboard. At 200% text size, neither page scrolls sideways.
+- The import now keeps the order of dependencies and conditions. A database imported before this change needs a new, empty one to have that order.
+- The address has no view yet, because List is the only one. PB-E06-T18 adds it.
+- Not tested: a screen reader. No independent review ran.

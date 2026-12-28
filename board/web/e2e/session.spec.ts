@@ -1,47 +1,20 @@
 import { type APIRequestContext, expect, type Page, test } from "@playwright/test";
 import { createAdministratorLink, ORIGIN } from "./board.ts";
+import { ADMIN, expectNoSidewaysScroll, failOnPageErrors, signIn } from "./support.ts";
 
-const ADMIN = { username: "e2e.admin", displayName: "Administrator with a rather long name for a phone", password: "correct horse battery" };
 const headers = { Origin: ORIGIN };
 
 test.describe.configure({ mode: "serial" });
 
-const signIn = async (page: Page, { username, password }: { username: string; password: string }) => {
-  await page.getByLabel("Username").fill(username);
-  await page.getByLabel("Password").fill(password);
-  await page.getByRole("button", { name: "Sign in" }).click();
-};
-
 const openHome = async (page: Page, account: { username: string; password: string } = ADMIN) => {
   await page.goto("/");
   await signIn(page, account);
-  await expect(page.getByRole("heading", { name: "No work to show yet" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Work", exact: true })).toBeVisible();
 };
 
 const endSessionInServer = (request: APIRequestContext) => request.post("/api/auth/sign-out", { headers });
 
-const expectNoSidewaysScroll = async (page: Page) => {
-  const { scrollWidth, clientWidth } = await page.evaluate(() => ({
-    scrollWidth: document.documentElement.scrollWidth,
-    clientWidth: document.documentElement.clientWidth,
-  }));
-  expect(scrollWidth).toBeLessThanOrEqual(clientWidth);
-};
-
-// The content policy of the API blocks inline code. A blocked file or an exception shows as a console error.
-test.beforeEach(({ page }, { annotations }) => {
-  page.on("pageerror", (error) => annotations.push({ type: "problem", description: error.message }));
-  page.on("console", (message) => {
-    // The browser logs every answer 4xx, and the tests cause some on purpose.
-    if (message.type() === "error" && !message.text().startsWith("Failed to load resource")) {
-      annotations.push({ type: "problem", description: `${message.text()} ${message.location().url}` });
-    }
-  });
-});
-
-test.afterEach(() => {
-  expect(test.info().annotations.filter(({ type }) => type === "problem")).toEqual([]);
-});
+failOnPageErrors();
 
 test("a link sets the password once", async ({ page }) => {
   const link = createAdministratorLink(ADMIN.username, ADMIN.displayName);
@@ -128,7 +101,7 @@ test("the sign-in page works by keyboard", async ({ page }) => {
   await page.keyboard.press("Tab");
   await page.keyboard.type(ADMIN.password);
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("heading", { name: "No work to show yet" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Work", exact: true })).toBeVisible();
 });
 
 test("the navigation shows only what the role allows", async ({ page, playwright }, { project }) => {
@@ -143,7 +116,7 @@ test("the navigation shows only what the role allows", async ({ page, playwright
   await api.dispose();
 
   await openHome(page, reader);
-  await expect(page.getByRole("link", { name: "Home", exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Work", exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: "Administration" })).toHaveCount(0);
 
   await page.goto("/administration");

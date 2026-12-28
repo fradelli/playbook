@@ -17,6 +17,7 @@ internal sealed class RoadmapWriter
     private readonly ILookup<Guid, ChecklistItem> _checklists;
     private readonly ILookup<Guid, ItemLink> _links;
     private readonly ILookup<Guid, Condition> _conditions;
+    private int _orderedIds;
 
     private RoadmapWriter(
         BoardDbContext context,
@@ -260,7 +261,7 @@ internal sealed class RoadmapWriter
             else
             {
                 _context.Add(new Condition(
-                    Guid.CreateVersion7(),
+                    CreateOrderedId(),
                     itemId,
                     condition.Id,
                     condition.GetContent(),
@@ -274,6 +275,12 @@ internal sealed class RoadmapWriter
         return isChanged || existing.Count > 0;
     }
 
+    /// <summary>
+    /// Links and conditions are read by ID, so the IDs keep the order of the roadmap. Two IDs of the same millisecond
+    /// have no order, so each one receives its own.
+    /// </summary>
+    private Guid CreateOrderedId() => Guid.CreateVersion7(_now.AddMilliseconds(_orderedIds++));
+
     private bool WriteLinks(RoadmapTask task)
     {
         var itemId = _items[task.Id].Id;
@@ -284,7 +291,7 @@ internal sealed class RoadmapWriter
         {
             if (!existing.Remove(toId))
             {
-                _context.Add(new ItemLink(Guid.CreateVersion7(), itemId, toId, LinkKind.DependsOn));
+                _context.Add(new ItemLink(CreateOrderedId(), itemId, toId, LinkKind.DependsOn));
                 isChanged = true;
             }
         }

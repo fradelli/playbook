@@ -754,6 +754,308 @@
           }
         }
       }
+    },
+    "/api/projects": {
+      "get": {
+        "tags": [
+          "Work"
+        ],
+        "summary": "List the projects by name",
+        "operationId": "listProjects",
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ProjectResponse"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/work-items": {
+      "get": {
+        "tags": [
+          "Work"
+        ],
+        "summary": "List the epics, stories, and tasks that pass every filter",
+        "description": "Finished items enter only up to finishedLimit, and the answer says how many stayed out.",
+        "operationId": "listWorkItems",
+        "parameters": [
+          {
+            "name": "project",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/WorkItemType"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/WorkItemStatus"
+            }
+          },
+          {
+            "name": "priority",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/WorkItemPriority"
+            }
+          },
+          {
+            "name": "assignee",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/AssigneeFilter"
+            }
+          },
+          {
+            "name": "readiness",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/WorkReadiness"
+            }
+          },
+          {
+            "name": "text",
+            "in": "query",
+            "schema": {
+              "maxLength": 200,
+              "type": "string"
+            }
+          },
+          {
+            "name": "finishedLimit",
+            "in": "query",
+            "schema": {
+              "maximum": 5000,
+              "minimum": 0,
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/work-items/{key}": {
+      "get": {
+        "tags": [
+          "Work"
+        ],
+        "summary": "Read one epic, story, or task",
+        "operationId": "getWorkItem",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkItemResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/work-items/{key}/dependencies": {
+      "get": {
+        "tags": [
+          "Work"
+        ],
+        "summary": "Read the items around one item, over its dependencies in both directions",
+        "operationId": "getWorkItemDependencies",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "levels",
+            "in": "query",
+            "schema": {
+              "maximum": 6,
+              "minimum": 1,
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkItemDependenciesResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -872,6 +1174,13 @@
         },
         "description": "Problem Details (RFC 9457) with the fields that every error of this API has."
       },
+      "AssigneeFilter": {
+        "enum": [
+          "me",
+          "nobody",
+          null
+        ]
+      },
       "ChangeRoleRequest": {
         "required": [
           "role"
@@ -882,6 +1191,101 @@
             "$ref": "#/components/schemas/AccountRole"
           }
         }
+      },
+      "ChecklistEntryResponse": {
+        "required": [
+          "kind",
+          "text",
+          "isChecked"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/ChecklistKind"
+          },
+          "text": {
+            "type": "string"
+          },
+          "isChecked": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ChecklistKind": {
+        "enum": [
+          "subtask",
+          "criterion"
+        ]
+      },
+      "ConditionKind": {
+        "enum": [
+          "decision",
+          "review",
+          "manual_validation",
+          "external"
+        ]
+      },
+      "ConditionResponse": {
+        "required": [
+          "kind",
+          "stage",
+          "state",
+          "reason",
+          "action",
+          "responsible",
+          "evidence"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "description": "What is missing.",
+            "$ref": "#/components/schemas/ConditionKind"
+          },
+          "stage": {
+            "description": "Whether it stops the start or the end.",
+            "$ref": "#/components/schemas/ConditionStage"
+          },
+          "state": {
+            "description": "Unknown only in imported data.",
+            "$ref": "#/components/schemas/ConditionState"
+          },
+          "reason": {
+            "type": "string",
+            "description": "Why the item waits."
+          },
+          "action": {
+            "type": "string",
+            "description": "What someone must do."
+          },
+          "responsible": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Who must do it."
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Links or paths that prove the resolution."
+          }
+        }
+      },
+      "ConditionStage": {
+        "enum": [
+          "start",
+          "completion"
+        ],
+        "description": "What the condition stops: the start or the end of the item."
+      },
+      "ConditionState": {
+        "enum": [
+          "pending",
+          "resolved",
+          "unknown"
+        ]
       },
       "CreateAccountRequest": {
         "required": [
@@ -921,6 +1325,62 @@
           }
         }
       },
+      "DependencyResponse": {
+        "required": [
+          "from",
+          "to"
+        ],
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "description": "The ID of the item that must end first."
+          },
+          "to": {
+            "type": "string",
+            "description": "The ID of the item that waits."
+          }
+        }
+      },
+      "EpicProgressResponse": {
+        "required": [
+          "key",
+          "project",
+          "title",
+          "status",
+          "done",
+          "total"
+        ],
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "The ID of the epic."
+          },
+          "project": {
+            "type": "string",
+            "description": "The slug of the project."
+          },
+          "title": {
+            "type": "string",
+            "description": "It can have inline code between backticks."
+          },
+          "status": {
+            "description": "It comes from the children.",
+            "$ref": "#/components/schemas/WorkItemStatus"
+          },
+          "done": {
+            "type": "integer",
+            "description": "Children that are done, also the ones outside the filters.",
+            "format": "int32"
+          },
+          "total": {
+            "type": "integer",
+            "description": "Children that were not cancelled, also the ones outside the filters.",
+            "format": "int32"
+          }
+        }
+      },
       "HealthResponse": {
         "required": [
           "status"
@@ -948,6 +1408,25 @@
             "type": "string",
             "description": "When the link stops working.",
             "format": "date-time"
+          }
+        }
+      },
+      "ProjectResponse": {
+        "required": [
+          "slug",
+          "prefix",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "prefix": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
           }
         }
       },
@@ -1011,6 +1490,345 @@
             "type": "string"
           }
         }
+      },
+      "TaskPromptIntent": {
+        "enum": [
+          "start",
+          "resume",
+          "verify",
+          "review_readiness",
+          "investigate",
+          "review_evidence"
+        ],
+        "description": "What the prompt asks an agent to do. It depends on the state of the task."
+      },
+      "TaskPromptResponse": {
+        "required": [
+          "intent",
+          "text"
+        ],
+        "type": "object",
+        "properties": {
+          "intent": {
+            "$ref": "#/components/schemas/TaskPromptIntent"
+          },
+          "text": {
+            "type": "string"
+          }
+        }
+      },
+      "WorkItemDependenciesResponse": {
+        "required": [
+          "items",
+          "dependencies",
+          "omitted"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WorkItemSummaryResponse"
+            },
+            "description": "The item that was asked for and the ones around it."
+          },
+          "dependencies": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DependencyResponse"
+            },
+            "description": "The dependencies among the items."
+          },
+          "omitted": {
+            "type": "integer",
+            "description": "How many dependencies lead to an item that is not here.",
+            "format": "int32"
+          }
+        }
+      },
+      "WorkItemPriority": {
+        "enum": [
+          "p0",
+          "p1",
+          "p2",
+          "p3",
+          null
+        ]
+      },
+      "WorkItemResponse": {
+        "required": [
+          "summary",
+          "parent",
+          "children",
+          "dependsOn",
+          "dependents",
+          "repository",
+          "branch",
+          "nextAction",
+          "objective",
+          "description",
+          "result",
+          "checklist",
+          "conditions",
+          "prompt",
+          "sourcePath",
+          "isArchived"
+        ],
+        "type": "object",
+        "properties": {
+          "summary": {
+            "description": "What a list shows of the item.",
+            "$ref": "#/components/schemas/WorkItemSummaryResponse"
+          },
+          "parent": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Null in an epic.",
+                "$ref": "#/components/schemas/WorkItemSummaryResponse"
+              }
+            ]
+          },
+          "children": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WorkItemSummaryResponse"
+            },
+            "description": "The stories and tasks of an epic, or the tasks of a story."
+          },
+          "dependsOn": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WorkItemSummaryResponse"
+            },
+            "description": "Done or not."
+          },
+          "dependents": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WorkItemSummaryResponse"
+            },
+            "description": "The items that depend on this one."
+          },
+          "repository": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Where the item is delivered, such as `fradelli/playbook`."
+          },
+          "branch": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The branch of the work."
+          },
+          "nextAction": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Markdown."
+          },
+          "objective": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Markdown."
+          },
+          "description": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Markdown with the sections that have no field of their own."
+          },
+          "result": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Markdown."
+          },
+          "checklist": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChecklistEntryResponse"
+            },
+            "description": "Subtasks and criteria, in order."
+          },
+          "conditions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConditionResponse"
+            },
+            "description": "What the item waits for besides other items."
+          },
+          "prompt": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "The text that hands a task to an agent. Null in an epic and in a story.",
+                "$ref": "#/components/schemas/TaskPromptResponse"
+              }
+            ]
+          },
+          "sourcePath": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The Markdown file that the item came from, for the links in its texts."
+          },
+          "isArchived": {
+            "type": "boolean",
+            "description": "True when the item left the lists."
+          }
+        }
+      },
+      "WorkItemStatus": {
+        "enum": [
+          "planned",
+          "ready",
+          "in_progress",
+          "blocked",
+          "done",
+          "cancelled"
+        ]
+      },
+      "WorkItemSummaryResponse": {
+        "required": [
+          "key",
+          "type",
+          "project",
+          "title",
+          "status",
+          "priority",
+          "epicKey",
+          "assignee",
+          "canStart",
+          "waitsFor",
+          "openConditions",
+          "openDependents"
+        ],
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "The ID that people use, such as `KZ-1`."
+          },
+          "type": {
+            "description": "Epic, story, or task.",
+            "$ref": "#/components/schemas/WorkItemType"
+          },
+          "project": {
+            "type": "string",
+            "description": "The slug of the project."
+          },
+          "title": {
+            "type": "string",
+            "description": "It can have inline code between backticks."
+          },
+          "status": {
+            "description": "The one of an epic comes from its children.",
+            "$ref": "#/components/schemas/WorkItemStatus"
+          },
+          "priority": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Null in an epic and in a finished item.",
+                "$ref": "#/components/schemas/WorkItemPriority"
+              }
+            ]
+          },
+          "epicKey": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Null in an epic."
+          },
+          "assignee": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The name of the account."
+          },
+          "canStart": {
+            "type": "boolean",
+            "description": "Ready, with every dependency done and every start condition resolved."
+          },
+          "waitsFor": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The dependencies that are not done."
+          },
+          "openConditions": {
+            "type": "integer",
+            "description": "Conditions that are not resolved.",
+            "format": "int32"
+          },
+          "openDependents": {
+            "type": "integer",
+            "description": "How many open items depend on this one.",
+            "format": "int32"
+          }
+        }
+      },
+      "WorkItemType": {
+        "enum": [
+          "epic",
+          "story",
+          "task"
+        ]
+      },
+      "WorkListResponse": {
+        "required": [
+          "items",
+          "epics",
+          "hiddenFinished"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WorkItemSummaryResponse"
+            },
+            "description": "Open items by priority and position, and then the finished ones."
+          },
+          "epics": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EpicProgressResponse"
+            },
+            "description": "The epics of the items, by project and position."
+          },
+          "hiddenFinished": {
+            "type": "integer",
+            "description": "Finished items that passed the filters and not the limit.",
+            "format": "int32"
+          }
+        }
+      },
+      "WorkReadiness": {
+        "enum": [
+          "can_start",
+          "planned_without_open_dependency",
+          null
+        ]
       }
     }
   },
@@ -1023,6 +1841,9 @@
     },
     {
       "name": "Health"
+    },
+    {
+      "name": "Work"
     }
   ]
 }
