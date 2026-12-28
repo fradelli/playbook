@@ -1,0 +1,34 @@
+import { expect, type Page, test } from "@playwright/test";
+
+export const ADMIN = { username: "e2e.admin", displayName: "Administrator with a rather long name for a phone", password: "correct horse battery" };
+
+export const signIn = async (page: Page, { username, password }: { username: string; password: string }) => {
+  await page.getByLabel("Username").fill(username);
+  await page.getByLabel("Password").fill(password);
+  await page.getByRole("button", { name: "Sign in" }).click();
+};
+
+export const expectNoSidewaysScroll = async (page: Page) => {
+  const { scrollWidth, clientWidth } = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    clientWidth: document.documentElement.clientWidth,
+  }));
+  expect(scrollWidth).toBeLessThanOrEqual(clientWidth);
+};
+
+/** Fails a test when the page logs an error. The content policy of the API blocks inline code. A blocked file or an exception shows as a console error. */
+export function failOnPageErrors() {
+  test.beforeEach(({ page }, { annotations }) => {
+    page.on("pageerror", (error) => annotations.push({ type: "problem", description: error.message }));
+    page.on("console", (message) => {
+      // The browser logs every answer 4xx, and the tests cause some on purpose.
+      if (message.type() === "error" && !message.text().startsWith("Failed to load resource")) {
+        annotations.push({ type: "problem", description: `${message.text()} ${message.location().url}` });
+      }
+    });
+  });
+
+  test.afterEach(() => {
+    expect(test.info().annotations.filter(({ type }) => type === "problem")).toEqual([]);
+  });
+}

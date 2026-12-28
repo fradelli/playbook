@@ -1,0 +1,67 @@
+import { describe, expect, test } from "vitest";
+import type { WorkItemSummary } from "@/api/work";
+import { createLinkResolver, describeReadiness, isItemKey } from "./work.utils";
+
+test.each([
+  ["KZ-E06-T36", true],
+  [" kz-e06 ", true],
+  ["PB-12", true],
+  ["KZ-", false],
+  ["training plan", false],
+])("isItemKey(%j) is %j", (text, expected) => {
+  expect(isItemKey(text)).toBe(expected);
+});
+
+describe("createLinkResolver", () => {
+  const resolve = createLinkResolver(
+    "projects/kaizen/epics/E06-training/T36-add-editor.md",
+    [
+      { slug: "kaizen", prefix: "KZ", name: "Kaizen" },
+      { slug: "suna", prefix: "SU", name: "Suna" },
+    ],
+    (key) => `/items/${key}`,
+  );
+
+  test.each([
+    ["T04-show-history.md", "/items/KZ-E06-T04"],
+    ["README.md", "/items/KZ-E06"],
+    ["../../../suna/epics/E01-pwa/T01-map.md#risks", "/items/SU-E01-T01"],
+    ["../../README.md", "https://github.com/fradelli/playbook/blob/main/projects/kaizen/README.md"],
+    ["../../../other/epics/E01-a/T01-b.md", "https://github.com/fradelli/playbook/blob/main/projects/other/epics/E01-a/T01-b.md"],
+    ["https://example.com/a?b=1", "https://example.com/a?b=1"],
+  ])("opens %s", (href, expected) => {
+    expect(resolve(href)).toBe(expected);
+  });
+
+  test.each(["javascript:alert(1)", "http://example.com", "data:text/html,a", "#risks", "https://["])(
+    "makes no link of %s",
+    (href) => {
+      expect(resolve(href)).toBeNull();
+    },
+  );
+});
+
+test("describeReadiness says what holds an open item", () => {
+  const item: WorkItemSummary = {
+    key: "KZ-1",
+    type: "task",
+    project: "kaizen",
+    title: "One",
+    status: "ready",
+    canStart: true,
+    waitsFor: [],
+    openConditions: 0,
+    openDependents: 0,
+    priority: "p2",
+    epicKey: "KZ-9",
+    assignee: null,
+  };
+
+  expect(describeReadiness(item)).toBe("It can start now.");
+  expect(describeReadiness({ ...item, openConditions: 1 })).toBe("It can start, and has 1 open condition before it ends.");
+  expect(describeReadiness({ ...item, canStart: false, waitsFor: ["KZ-2", "KZ-3"] })).toBe("It waits for KZ-2, KZ-3.");
+  expect(describeReadiness({ ...item, canStart: false, waitsFor: ["KZ-2", "KZ-3", "KZ-4", "KZ-5"] })).toBe(
+    "It waits for KZ-2, KZ-3, KZ-4 and 1 more.",
+  );
+  expect(describeReadiness({ ...item, canStart: false, status: "done" })).toBeNull();
+});

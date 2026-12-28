@@ -19,26 +19,29 @@ export const apiEnvironment = {
 
 export const API_COMMAND = `dotnet run --project "${API}src/Board.Api" --no-build --no-launch-profile`;
 
-const runApi = (command: string, input = "") =>
+const runApi = (command: string[], input = "") =>
   execFileSync(
     "dotnet",
-    ["run", "--project", `${API}src/Board.Api`, "--no-build", "--no-launch-profile", "--", command],
+    ["run", "--project", `${API}src/Board.Api`, "--no-build", "--no-launch-profile", "--", ...command],
     { env: { ...process.env, ...apiEnvironment }, input, encoding: "utf8" },
   );
 
 export function startDatabase() {
   stopDatabase();
   execFileSync("docker", [...COMPOSE, "up", "--detach", "--wait"], { stdio: "pipe" });
-  runApi("migrate");
+  runApi(["migrate"]);
 }
 
 export function stopDatabase() {
   execFileSync("docker", [...COMPOSE, "down", "--volumes"], { stdio: "pipe" });
 }
 
+/** Copies the work items of an export of the roadmap. */
+export const importRoadmap = (path: string) => runApi(["import-roadmap", path]);
+
 /** Creates the first administrator and returns the link that sets its password. */
 export function createAdministratorLink(username: string, displayName: string): string {
-  const link = runApi("create-admin", `${username}\n${displayName}\n`).match(/http\S+/)?.[0];
+  const link = runApi(["create-admin"], `${username}\n${displayName}\n`).match(/http\S+/)?.[0];
 
   if (!link) {
     throw new Error("create-admin printed no link.");

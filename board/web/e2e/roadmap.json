@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "commit": "0000000",
+  "projects": [
+    {
+      "slug": "kaizen",
+      "prefix": "KZ",
+      "name": "Kaizen"
+    },
+    {
+      "slug": "suna",
+      "prefix": "SU",
+      "name": "Suna"
+    }
+  ],
+  "epics": [
+    {
+      "id": "KZ-E01",
+      "project": "kaizen",
+      "title": "Training plans",
+      "status": "in_progress",
+      "result": "Half",
+      "path": "projects/kaizen/epics/E01-plans/README.md",
+      "markdown": "# KZ-E01 — Training plans\n",
+      "source": "KZ-E01"
+    },
+    {
+      "id": "SU-E01",
+      "project": "suna",
+      "title": "Offline app",
+      "status": "in_progress",
+      "result": "Half",
+      "path": "projects/suna/epics/E01-plans/README.md",
+      "markdown": "# SU-E01 — Offline app\n",
+      "source": "SU-E01"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "KZ-E01-T01",
+      "epic": "KZ-E01",
+      "project": "kaizen",
+      "repository": "fradelli/kaizen",
+      "title": "Create the plan table",
+      "status": "done",
+      "priority": null,
+      "dependsOn": [],
+      "conditions": [],
+      "branch": null,
+      "nextAction": null,
+      "path": "projects/kaizen/epics/E01-plans/T01-task.md",
+      "markdown": "# Create the plan table\n\n",
+      "source": "KZ-E01-T01"
+    },
+    {
+      "id": "KZ-E01-T02",
+      "epic": "KZ-E01",
+      "project": "kaizen",
+      "repository": "fradelli/kaizen",
+      "title": "Show the `plan` list",
+      "status": "ready",
+      "priority": "p1",
+      "dependsOn": [
+        "KZ-E01-T01"
+      ],
+      "conditions": [],
+      "branch": null,
+      "nextAction": null,
+      "path": "projects/kaizen/epics/E01-plans/T02-task.md",
+      "markdown": "# Show the `plan` list\n\n## Objective\n\nShow every plan. See [the table](T01-task.md).\n\n## Context\n\n| Field | Use |\n| --- | --- |\n| Name | A long value that makes the table wider than a phone |\n\n## Subtasks\n\n- [x] Read the table.\n- [ ] Draw the list.\n\n## Acceptance criteria\n\n- [ ] The list shows every plan.\n",
+      "source": "KZ-E01-T02"
+    },
+    {
+      "id": "KZ-E01-T03",
+      "epic": "KZ-E01",
+      "project": "kaizen",
+      "repository": "fradelli/kaizen",
+      "title": "Edit a plan",
+      "status": "planned",
+      "priority": "p2",
+      "dependsOn": [
+        "KZ-E01-T02"
+      ],
+      "conditions": [],
+      "branch": null,
+      "nextAction": null,
+      "path": "projects/kaizen/epics/E01-plans/T03-task.md",
+      "markdown": "# Edit a plan\n\n",
+      "source": "KZ-E01-T03"
+    },
+    {
+      "id": "KZ-E01-T04",
+      "epic": "KZ-E01",
+      "project": "kaizen",
+      "repository": "fradelli/kaizen",
+      "title": "Share a plan",
+      "status": "planned",
+      "priority": "p2",
+      "dependsOn": [
+        "KZ-E01-T03"
+      ],
+      "conditions": [],
+      "branch": null,
+      "nextAction": null,
+      "path": "projects/kaizen/epics/E01-plans/T04-task.md",
+      "markdown": "# Share a plan\n\n",
+      "source": "KZ-E01-T04"
+    },
+    {
+      "id": "SU-E01-T01",
+      "epic": "SU-E01",
+      "project": "suna",
+      "repository": "fradelli/kaizen",
+      "title": "Map the offline areas",
+      "status": "planned",
+      "priority": "p2",
+      "dependsOn": [],
+      "conditions": [],
+      "branch": null,
+      "nextAction": null,
+      "path": "projects/suna/epics/E01-plans/T01-task.md",
+      "markdown": "# Map the offline areas\n\n",
+      "source": "SU-E01-T01"
+    }
+  ],
+  "notes": []
+}

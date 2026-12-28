@@ -204,6 +204,77 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/projects": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List the projects by name */
+        get: operations["listProjects"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/work-items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List the epics, stories, and tasks that pass every filter
+         * @description Finished items enter only up to finishedLimit, and the answer says how many stayed out.
+         */
+        get: operations["listWorkItems"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/work-items/{key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read one epic, story, or task */
+        get: operations["getWorkItem"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/work-items/{key}/dependencies": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read the items around one item, over its dependencies in both directions */
+        get: operations["getWorkItemDependencies"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -255,9 +326,43 @@ export interface components {
                 [key: string]: string[];
             };
         };
+        /** @enum {unknown} */
+        AssigneeFilter: "me" | "nobody" | null;
         ChangeRoleRequest: {
             role: components["schemas"]["AccountRole"];
         };
+        ChecklistEntryResponse: {
+            kind: components["schemas"]["ChecklistKind"];
+            text: string;
+            isChecked: boolean;
+        };
+        /** @enum {unknown} */
+        ChecklistKind: "subtask" | "criterion";
+        /** @enum {unknown} */
+        ConditionKind: "decision" | "review" | "manual_validation" | "external";
+        ConditionResponse: {
+            /** @description What is missing. */
+            kind: components["schemas"]["ConditionKind"];
+            /** @description Whether it stops the start or the end. */
+            stage: components["schemas"]["ConditionStage"];
+            /** @description Unknown only in imported data. */
+            state: components["schemas"]["ConditionState"];
+            /** @description Why the item waits. */
+            reason: string;
+            /** @description What someone must do. */
+            action: string;
+            /** @description Who must do it. */
+            responsible: null | string;
+            /** @description Links or paths that prove the resolution. */
+            evidence: string[];
+        };
+        /**
+         * @description What the condition stops: the start or the end of the item.
+         * @enum {unknown}
+         */
+        ConditionStage: "start" | "completion";
+        /** @enum {unknown} */
+        ConditionState: "pending" | "resolved" | "unknown";
         CreateAccountRequest: {
             /** @description Letters without accents, digits, dots, hyphens, and underscores. Stored in lower case. */
             username: string;
@@ -267,6 +372,32 @@ export interface components {
         CreatedAccountResponse: {
             account: components["schemas"]["AccountResponse"];
             link: components["schemas"]["PasswordLinkResponse"];
+        };
+        DependencyResponse: {
+            /** @description The ID of the item that must end first. */
+            from: string;
+            /** @description The ID of the item that waits. */
+            to: string;
+        };
+        EpicProgressResponse: {
+            /** @description The ID of the epic. */
+            key: string;
+            /** @description The slug of the project. */
+            project: string;
+            /** @description It can have inline code between backticks. */
+            title: string;
+            /** @description It comes from the children. */
+            status: components["schemas"]["WorkItemStatus"];
+            /**
+             * Format: int32
+             * @description Children that are done, also the ones outside the filters.
+             */
+            done: number;
+            /**
+             * Format: int32
+             * @description Children that were not cancelled, also the ones outside the filters.
+             */
+            total: number;
         };
         HealthResponse: {
             /** @description Always `ok`. A failure answers with Problem Details. */
@@ -280,6 +411,11 @@ export interface components {
              * @description When the link stops working.
              */
             expiresAt: string;
+        };
+        ProjectResponse: {
+            slug: string;
+            prefix: string;
+            name: string;
         };
         SessionResponse: {
             /** Format: uuid */
@@ -297,6 +433,108 @@ export interface components {
             username: string;
             password: string;
         };
+        /**
+         * @description What the prompt asks an agent to do. It depends on the state of the task.
+         * @enum {unknown}
+         */
+        TaskPromptIntent: "start" | "resume" | "verify" | "review_readiness" | "investigate" | "review_evidence";
+        TaskPromptResponse: {
+            intent: components["schemas"]["TaskPromptIntent"];
+            text: string;
+        };
+        WorkItemDependenciesResponse: {
+            /** @description The item that was asked for and the ones around it. */
+            items: components["schemas"]["WorkItemSummaryResponse"][];
+            /** @description The dependencies among the items. */
+            dependencies: components["schemas"]["DependencyResponse"][];
+            /**
+             * Format: int32
+             * @description How many dependencies lead to an item that is not here.
+             */
+            omitted: number;
+        };
+        /** @enum {unknown} */
+        WorkItemPriority: "p0" | "p1" | "p2" | "p3" | null;
+        WorkItemResponse: {
+            /** @description What a list shows of the item. */
+            summary: components["schemas"]["WorkItemSummaryResponse"];
+            parent: null | components["schemas"]["WorkItemSummaryResponse"];
+            /** @description The stories and tasks of an epic, or the tasks of a story. */
+            children: components["schemas"]["WorkItemSummaryResponse"][];
+            /** @description Done or not. */
+            dependsOn: components["schemas"]["WorkItemSummaryResponse"][];
+            /** @description The items that depend on this one. */
+            dependents: components["schemas"]["WorkItemSummaryResponse"][];
+            /** @description Where the item is delivered, such as `fradelli/playbook`. */
+            repository: null | string;
+            /** @description The branch of the work. */
+            branch: null | string;
+            /** @description Markdown. */
+            nextAction: null | string;
+            /** @description Markdown. */
+            objective: null | string;
+            /** @description Markdown with the sections that have no field of their own. */
+            description: null | string;
+            /** @description Markdown. */
+            result: null | string;
+            /** @description Subtasks and criteria, in order. */
+            checklist: components["schemas"]["ChecklistEntryResponse"][];
+            /** @description What the item waits for besides other items. */
+            conditions: components["schemas"]["ConditionResponse"][];
+            prompt: null | components["schemas"]["TaskPromptResponse"];
+            /** @description The Markdown file that the item came from, for the links in its texts. */
+            sourcePath: null | string;
+            /** @description True when the item left the lists. */
+            isArchived: boolean;
+        };
+        /** @enum {unknown} */
+        WorkItemStatus: "planned" | "ready" | "in_progress" | "blocked" | "done" | "cancelled";
+        WorkItemSummaryResponse: {
+            /** @description The ID that people use, such as `KZ-1`. */
+            key: string;
+            /** @description Epic, story, or task. */
+            type: components["schemas"]["WorkItemType"];
+            /** @description The slug of the project. */
+            project: string;
+            /** @description It can have inline code between backticks. */
+            title: string;
+            /** @description The one of an epic comes from its children. */
+            status: components["schemas"]["WorkItemStatus"];
+            priority: null | components["schemas"]["WorkItemPriority"];
+            /** @description Null in an epic. */
+            epicKey: null | string;
+            /** @description The name of the account. */
+            assignee: null | string;
+            /** @description Ready, with every dependency done and every start condition resolved. */
+            canStart: boolean;
+            /** @description The dependencies that are not done. */
+            waitsFor: string[];
+            /**
+             * Format: int32
+             * @description Conditions that are not resolved.
+             */
+            openConditions: number;
+            /**
+             * Format: int32
+             * @description How many open items depend on this one.
+             */
+            openDependents: number;
+        };
+        /** @enum {unknown} */
+        WorkItemType: "epic" | "story" | "task";
+        WorkListResponse: {
+            /** @description Open items by priority and position, and then the finished ones. */
+            items: components["schemas"]["WorkItemSummaryResponse"][];
+            /** @description The epics of the items, by project and position. */
+            epics: components["schemas"]["EpicProgressResponse"][];
+            /**
+             * Format: int32
+             * @description Finished items that passed the filters and not the limit.
+             */
+            hiddenFinished: number;
+        };
+        /** @enum {unknown} */
+        WorkReadiness: "can_start" | "planned_without_open_dependency" | null;
     };
     responses: never;
     parameters: never;
@@ -919,6 +1157,209 @@ export interface operations {
             };
             /** @description Service Unavailable */
             503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+        };
+    };
+    listProjects: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProjectResponse"][];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+        };
+    };
+    listWorkItems: {
+        parameters: {
+            query?: {
+                project?: string;
+                type?: components["schemas"]["WorkItemType"];
+                status?: components["schemas"]["WorkItemStatus"];
+                priority?: components["schemas"]["WorkItemPriority"];
+                assignee?: components["schemas"]["AssigneeFilter"];
+                readiness?: components["schemas"]["WorkReadiness"];
+                text?: string;
+                finishedLimit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkListResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+        };
+    };
+    getWorkItem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkItemResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+        };
+    };
+    getWorkItemDependencies: {
+        parameters: {
+            query?: {
+                levels?: number;
+            };
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkItemDependenciesResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+            /** @description Not Found */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

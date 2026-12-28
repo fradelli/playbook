@@ -9,7 +9,9 @@ internal static class JsonSetup
     public static IServiceCollection AddJson(this IServiceCollection services)
     {
         services.ConfigureHttpJsonOptions(options => Apply(options.SerializerOptions));
-        services.AddControllers().AddJsonOptions(options => Apply(options.JsonSerializerOptions));
+        services
+            .AddControllers(options => options.ModelBinderProviders.Insert(0, new QueryEnumBinderProvider()))
+            .AddJsonOptions(options => Apply(options.JsonSerializerOptions));
 
         return services;
     }

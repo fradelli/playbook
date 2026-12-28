@@ -2,7 +2,7 @@
 
 The web app that replaces the roadmap Markdown. The [decision document](../docs/decisions/playbook-board.md) has its architecture, data model, and rules, and [PB-E06](../projects/playbook/epics/E06-playbook-board/README.md) has its tasks.
 
-Today it has accounts, the sign-in, the list of accounts for administrators, and a command that copies the roadmap to the database. No page shows work yet. The roadmap still lives in Markdown, and the copy can be thrown away.
+Today it has accounts, the sign-in, the list of accounts for administrators, and a command that copies the roadmap to the database, and the pages that show it: Work lists the epics, stories, and tasks, and Item shows one of them. No page changes work yet. The roadmap still lives in Markdown, and the copy can be thrown away.
 
 ## Requirements
 
@@ -133,7 +133,9 @@ Every request that can change state needs an `Origin` header equal to `App__Orig
 | Need | Component | Example |
 | --- | --- | --- |
 | Text input with label and error | `text-field` | Sign-in |
-| Page with nothing to show, or an error | `page-message` | Home |
+| Page with nothing to show, or an error | `page-message` | Item |
+| Choice that applies at once, outside a form | `select-field` | Work |
+| Text of an item, with lists, tables, and links | `markdown` | Item |
 | Page without a session | `public-page` | Sign-in |
 
 ## Database

@@ -59,7 +59,7 @@ export function AppLayout() {
               {NAVIGATION.filter((entry) => isRoleAllowed(role, entry.minimumRole)).map((entry) => (
                 <li key={entry.to}>
                   <NavigationItem asChild>
-                    <NavLink to={entry.to} end={entry.to === "/"}>
+                    <NavLink to={entry.to}>
                       {entry.label}
                     </NavLink>
                   </NavigationItem>
