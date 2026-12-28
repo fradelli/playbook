@@ -25,7 +25,7 @@ The playbook keeps no second copy of the roadmap and no code that only served it
 - The repository without `projects/<project>/epics/`, the project indexes, `ACTIVE.md`, `OVERVIEW.md`, `operations.json`, and `viewer/`.
 - The checks that remain, for skills, business rules, profiles, and links, with names that say what each one checks.
 - `scripts/` with one folder for each subject, one module for what they share, and each test next to its file.
-- The board without the `import-roadmap` command and its CI job, because nothing exports the roadmap anymore.
+- The board without the `import-roadmap` command, `board/conversion/`, and their CI job, because nothing exports the roadmap anymore.
 - `README.md` with the board as the entry.
 
 ## Subtasks

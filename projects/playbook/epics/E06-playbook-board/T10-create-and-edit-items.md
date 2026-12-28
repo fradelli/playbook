@@ -3,7 +3,7 @@ id: PB-E06-T10
 epic: PB-E06
 project: playbook
 repository: fradelli/playbook
-depends_on: [PB-E06-T09]
+depends_on: [PB-E06-T09, PB-E06-T19]
 ---
 
 # Add the creation and editing of epics, stories, and tasks
@@ -24,6 +24,7 @@ A member can create an epic, a story, or a task and edit its text in the board.
 - Operations that create, edit, move to another parent, and archive an item.
 - The forms, with the template of each type.
 - Editable subtasks and criteria.
+- The area and phase of an epic, and the phases of a project.
 
 ## Subtasks
 

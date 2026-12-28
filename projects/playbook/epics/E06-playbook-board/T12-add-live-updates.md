@@ -20,7 +20,7 @@ A user sees the changes of other users on an open page, without reloading it or 
 ## Deliverables
 
 - An event stream that sends IDs and versions only after the commit.
-- Live refresh on Home, Board, Backlog, and Item.
+- Live refresh on the four views of Work and on Item.
 
 ## Subtasks
 

@@ -101,14 +101,22 @@ Read [CLAUDE.md](../../CLAUDE.md) first, then [ACTIVE.md](ACTIVE.md).
 | PB-E06-T04 | DONE | — | [Create the board web app with sign-in](epics/E06-playbook-board/T04-create-board-web-app.md) | PB-E06-T03 |
 | PB-E06-T05 | PLANNED | P2 | [Publish the board on the VPS](epics/E06-playbook-board/T05-publish-board-on-vps.md) | PB-E06-T04, Owner finishes the VPS configuration, Owner confirms the board address and the database and backup locations |
 | PB-E06-T06 | DONE | — | [Add the work item tables and the roadmap importer](epics/E06-playbook-board/T06-import-roadmap-into-database.md) | PB-E06-T02 |
-| PB-E06-T07 | PLANNED | P2 | [Add the read-only work pages to the board](epics/E06-playbook-board/T07-show-work-items-in-board.md) | PB-E06-T04, PB-E06-T06 |
-| PB-E06-T08 | PLANNED | P2 | [Add the Documents and Project pages to the board](epics/E06-playbook-board/T08-show-documents-and-projects.md) | PB-E06-T07 |
-| PB-E06-T09 | PLANNED | P2 | [Add status, priority, and order changes to the board](epics/E06-playbook-board/T09-move-tasks-between-columns.md) | PB-E06-T07 |
-| PB-E06-T10 | PLANNED | P2 | [Add the creation and editing of epics, stories, and tasks](epics/E06-playbook-board/T10-create-and-edit-items.md) | PB-E06-T09 |
+| PB-E06-T07 | PLANNED | P2 | [Add the Work page with its list and items to the board](epics/E06-playbook-board/T07-show-work-items-in-board.md) | PB-E06-T04, PB-E06-T06 |
+| PB-E06-T08 | PLANNED | P2 | [Add the Library page to the board](epics/E06-playbook-board/T08-show-documents-and-projects.md) | PB-E06-T07 |
+| PB-E06-T09 | PLANNED | P2 | [Add status, priority, and order changes to the board](epics/E06-playbook-board/T09-move-tasks-between-columns.md) | PB-E06-T18 |
+| PB-E06-T10 | PLANNED | P2 | [Add the creation and editing of epics, stories, and tasks](epics/E06-playbook-board/T10-create-and-edit-items.md) | PB-E06-T09, PB-E06-T19 |
 | PB-E06-T11 | PLANNED | P2 | [Add dependencies, conditions, and comments to the board](epics/E06-playbook-board/T11-add-dependencies-conditions-comments.md) | PB-E06-T10 |
 | PB-E06-T12 | PLANNED | P2 | [Add live updates to open board pages](epics/E06-playbook-board/T12-add-live-updates.md) | PB-E06-T11 |
 | PB-E06-T13 | PLANNED | P2 | [Add the Administration page to the board](epics/E06-playbook-board/T13-add-administration-page.md) | PB-E06-T04, PB-E06-T06 |
 | PB-E06-T14 | PLANNED | P2 | [Create the board command-line client for agents](epics/E06-playbook-board/T14-create-board-cli.md) | PB-E06-T11, PB-E06-T13 |
 | PB-E06-T15 | PLANNED | P2 | [Change the skills and rules to use the board](epics/E06-playbook-board/T15-move-skills-to-board.md) | PB-E06-T14 |
-| PB-E06-T16 | PLANNED | P2 | [Move the roadmap to the board](epics/E06-playbook-board/T16-move-roadmap-to-board.md) | PB-E06-T05, PB-E06-T08, PB-E06-T12, PB-E06-T15, Owner authorizes the freeze and the move |
+| PB-E06-T16 | PLANNED | P2 | [Move the roadmap to the board](epics/E06-playbook-board/T16-move-roadmap-to-board.md) | PB-E06-T05, PB-E06-T08, PB-E06-T12, PB-E06-T15, PB-E06-T21, PB-E06-T22, PB-E06-T23, PB-E06-T24, PB-E06-T25, Owner authorizes the freeze and the move |
 | PB-E06-T17 | PLANNED | P2 | [Remove the roadmap Markdown and the viewer](epics/E06-playbook-board/T17-remove-roadmap-markdown.md) | PB-E06-T16, Owner confirms that the board replaced the Markdown in daily use |
+| PB-E06-T18 | PLANNED | P2 | [Add the Now and Board views to the Work page](epics/E06-playbook-board/T18-add-now-and-board-views.md) | PB-E06-T07 |
+| PB-E06-T19 | PLANNED | P2 | [Add the Map view to the Work page](epics/E06-playbook-board/T19-add-map-view.md) | PB-E06-T18 |
+| PB-E06-T20 | PLANNED | P2 | [Add the old IDs and the conversion files to the roadmap import](epics/E06-playbook-board/T20-add-former-ids-and-conversion-files.md) | PB-E06-T07 |
+| PB-E06-T21 | PLANNED | P2 | [Define the new epics, stories, and tasks of Suna](epics/E06-playbook-board/T21-define-suna-reorganization.md) | PB-E06-T20 |
+| PB-E06-T22 | PLANNED | P2 | [Define the new epics, stories, and tasks of Kaizen](epics/E06-playbook-board/T22-define-kaizen-reorganization.md) | PB-E06-T21 |
+| PB-E06-T23 | PLANNED | P2 | [Define the new epics, stories, and tasks of the design system](epics/E06-playbook-board/T23-define-design-system-reorganization.md) | PB-E06-T21 |
+| PB-E06-T24 | PLANNED | P2 | [Define the new epics, stories, and tasks of the playbook](epics/E06-playbook-board/T24-define-playbook-reorganization.md) | PB-E06-T21 |
+| PB-E06-T25 | PLANNED | P2 | [Define the new epics, stories, and tasks of the portfolio](epics/E06-playbook-board/T25-define-portfolio-reorganization.md) | PB-E06-T21 |

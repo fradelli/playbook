@@ -6,14 +6,17 @@ How the roadmap leaves Markdown and becomes a web app with a database. For the o
 
 Proposed on 2026-12-26. The table below separates what the owner decided from what this document proposes. Merging the pull request approves the proposals.
 
+Changed on 2026-12-28 by the owner: the pages, the Map, and the IDs. The table has the current decisions.
+
 | Decided by the owner on 2026-12-26 | Proposed here |
 | --- | --- |
 | The database replaces the roadmap Markdown. | The table layout, the roles, and the rules in "Rules the server keeps". |
 | Users sign in with a username and a password. | One-use links to set the first password. |
 | Several users work in it at the same time. | Live updates, and a version check on every write. |
-| Only pages that are used stay: Matrix, Map, and Graph go. | The page list below. |
+| Two views of the same data are one page with a view selector. The Matrix goes; the Map stays as a view, and the Graph as part of an item (2026-12-28). | The page list below. |
 | The API is in C#, like the Kaizen API. | One repository, in the folder `board/`. |
-| New IDs are `KZ-1`, `KZ-2`; old IDs do not change. | Epics, stories, and tasks share one counter per project. |
+| Every item gets an ID such as `KZ-1`, and its old ID still finds it (2026-12-28). | Epics, stories, and tasks share one counter per project. |
+| Epics and tasks are reorganized during the import, project by project, with the owner's approval (2026-12-28). | The conversion files in "Reorganization". |
 
 ## What changes and what stays
 
@@ -37,15 +40,25 @@ Nothing is synchronized in both directions. Until the move in PB-E06-T16, Markdo
 
 | Page | Replaces | Purpose |
 | --- | --- | --- |
-| Home | Home | My work, active work, blocked work, and what can start next |
-| Board | Kanban | Columns by status; move a task by dragging or from a menu |
-| Backlog | Projects, Matrix | Filtered list; create and order epics, stories, and tasks |
+| Work | Home, Kanban, Projects, Map | Find, follow, and change epics, stories, and tasks |
 | Item | Task, Epic, Graph | Text, criteria, dependencies, comments, and history of one item, and a button that copies the prompt of a task |
-| Project | Project, Map | Summary, epics with progress, brand kit, and design system |
-| Documents | Documents | Repository documents, read-only |
+| Library | Project, Documents | Read what stays in Git, by project: overview, business rules, brand kit, design system, and documents; read-only |
 | Administration | — | Accounts, projects, and tokens; administrators only |
 
-Filters, the selected project, and the open item stay in the address, so a link opens the same view.
+The Matrix has no replacement: Board and List show the same tasks by status.
+
+Work has one set of filters and four views. A view changes the layout, never the filters.
+
+| View | Answers | Shows |
+| --- | --- | --- |
+| Now | What do I do next? | What needs the user, what is in progress, what can start, and which open tasks release the most others |
+| Board | Where is each task? | Columns by status. Planned starts collapsed with its count, Done shows only recent tasks, and Cancelled stays out |
+| List | What exists? | Every item that passes the filters, grouped by epic with its progress, or by status or project |
+| Map | How far is the project? | The epics of one project by area and phase, with the links between them |
+
+Work opens on Now. An item opens in a panel over the view, and also has its own page. Its dependencies can be drawn over several levels.
+
+The view, the filters, the selected project, and the open item stay in the address, so a link opens the same screen.
 
 ## Accounts
 
@@ -71,9 +84,11 @@ Conventions come from the Kaizen API: singular `snake_case` tables, `uuid` versi
 
 | Table | Main columns | Notes |
 | --- | --- | --- |
+| `phase` | `project_id`, `position`, `name`, `milestone` | The columns of the Map, in order |
 | `project` | `slug`, `prefix`, `name`, `next_number`, `archived_at` | `prefix` is unique |
 | `repository` | `project_id`, `full_name` | Such as `fradelli/playbook` |
-| `work_item` | `key`, `project_id`, `type`, `parent_id`, `repository_id`, `title`, `status`, `priority`, `position`, `assignee_id`, `objective`, `description`, `result`, `branch`, `next_action`, `version`, `created_at`, `updated_at`, `started_at`, `finished_at`, `archived_at` | `key` is unique and permanent |
+| `work_item` | `key`, `project_id`, `type`, `parent_id`, `repository_id`, `area`, `phase_id`, `title`, `status`, `priority`, `position`, `assignee_id`, `objective`, `description`, `result`, `branch`, `next_action`, `version`, `created_at`, `updated_at`, `started_at`, `finished_at`, `archived_at` | `key` is unique and permanent. Only an epic has `area` and `phase_id`; without an area, the Map shows it as a prerequisite |
+| `former_key` | `key`, `work_item_id` | The old IDs of an item; `key` is unique, and never equal to a current one |
 | `checklist_item` | `work_item_id`, `kind`, `text`, `checked`, `position` | `kind` is `subtask` or `criterion` |
 | `item_link` | `from_id`, `to_id`, `kind` | `depends_on` or `relates_to`; unique, and never to itself |
 | `condition` | `work_item_id`, `kind`, `stage`, `state`, `reason`, `action`, `responsible`, `evidence`, `source_key`, `recorded_at`, `resolved_at` | Same fields as `projects/<project>/operations.json`; `source_key` and `recorded_at` keep its `id` and `updatedAt` |
@@ -81,7 +96,7 @@ Conventions come from the Kaizen API: singular `snake_case` tables, `uuid` versi
 | `item_event` | `work_item_id`, `actor_id`, `token_id`, `kind`, `changes`, `created_at` | Append-only; `changes` has each field with its old and new value |
 | `item_source` | `work_item_id`, `path`, `commit`, `markdown` | The original file, kept by the import |
 
-PB-E06-T11 creates `comment`, and PB-E06-T09 creates `item_event`, because they are the first to write in them.
+PB-E06-T11 creates `comment`, PB-E06-T09 creates `item_event`, PB-E06-T19 creates `phase`, and PB-E06-T20 creates `former_key`, because they are the first to write in them.
 
 `description` is Markdown and holds the sections that need no field of their own: Context, Decisions, Inputs, Deliverables, Expected behavior, Validation, Out of scope, Risks, and Rollback.
 
@@ -108,7 +123,7 @@ PB-E06-T11 creates `comment`, and PB-E06-T09 creates `item_event`, because they 
 ### Rules the server keeps
 
 1. **Types:** an epic has no parent. The parent of a story is an epic. The parent of a task is an epic or a story. Parent and child belong to one project.
-2. **IDs:** a new item takes the next number of its project in the same transaction. Old IDs such as `KZ-E06-T36` are kept as they are. Moving an item to another epic does not change its ID.
+2. **IDs:** a new item takes the next number of its project in the same transaction. The import gives the existing items their number, and an old ID such as `KZ-E06-T36` still opens its item. Moving an item to another epic does not change its ID.
 3. **Status:** the six current values stay. A story and a task have their own status. The status of an epic comes from its children and nobody edits it: `DONE` when all of them ended, `IN_PROGRESS` when one started or is `DONE`, and otherwise the first of `BLOCKED`, `READY`, and `PLANNED` that a child has. With no children it is `PLANNED`, and with only cancelled ones it is `CANCELLED`.
 4. **Ready:** a task enters `READY` or `IN_PROGRESS` only when every dependency is `DONE` and no `start` condition is pending.
 5. **Blocked:** a task enters `BLOCKED` only with a pending condition that has a reason and an action.
@@ -149,12 +164,29 @@ The importer reads the JSON that `buildRoadmapData()` in `scripts/build-roadmap-
 | Blocks of `ACTIVE.md` | `branch`, `next_action` |
 | The whole file | `item_source` |
 
-Areas and phases of the Map, and the old notes of `ACTIVE.md`, are not imported. They stay in the Git history. Dates of past status changes are unknown and stay empty.
+| `Phases` and `Map` tables of `OVERVIEW.md` | `phase`, `area`, `phase_id` |
+
+The old notes of `ACTIVE.md` are not imported. They stay in the Git history. Dates of past status changes are unknown and stay empty.
+
+## Reorganization
+
+Epics and tasks are reorganized while the board is still a copy, so the Markdown and its IDs do not change before the move. The importer applies one conversion file for each project, `board/conversion/<project>.json`, which the owner approves in a pull request.
+
+| Item | May change | Stays |
+| --- | --- | --- |
+| Open | Epic, story, title, text, and criteria; one item may be split, and repeated ones joined | The objective, unless the owner changes it |
+| `DONE` | Epic, story, title, and ID | Text, result, dates, and checkboxes, because they record what was done |
+| `CANCELLED` | Epic and ID | Everything else |
+
+- The file fixes the new ID of each item, so a second import gives the same IDs.
+- Joined items keep all their old IDs. When an item is split, the old ID opens the part that the file names.
+- An item without a row keeps its old ID, and the report lists it.
+- Commits, branches, and pull requests keep the old IDs in their text.
 
 ## The move
 
-1. Freeze roadmap changes, and import the last commit.
-2. Compare every item with the viewer data: the same IDs, status, priorities, dependencies, and checkboxes.
+1. Freeze roadmap changes, and import the last commit with the conversion files.
+2. Compare every item with the viewer data through its old ID. Each difference in status, priority, dependency, or checkbox comes from a conversion file.
 3. Take a database backup and restore it once.
 4. Create the Git tag `roadmap-markdown-final`.
 5. Change the setting that points the rules and skills to the board, and allow writes.

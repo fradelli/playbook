@@ -3,7 +3,7 @@ id: PB-E06-T09
 epic: PB-E06
 project: playbook
 repository: fradelli/playbook
-depends_on: [PB-E06-T07]
+depends_on: [PB-E06-T18]
 ---
 
 # Add status, priority, and order changes to the board
@@ -21,7 +21,7 @@ A member can move a task between columns and change its priority or order, and t
 
 - Operations that change status, priority, order, assignee, branch, and next action.
 - An `item_event` for each change.
-- Dragging and a keyboard menu on Board, and the same actions on Item.
+- Dragging and a keyboard menu on the Board view, and the same actions on Item.
 
 ## Subtasks
 
