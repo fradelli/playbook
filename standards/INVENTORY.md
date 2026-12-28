@@ -2,7 +2,7 @@
 
 Classifies each section of the Kaizen rule documents, and of the shared engineering documents already in the playbook, before any rule moves. PB-E02-T02 and PB-E02-T03 write the rules at their targets.
 
-The maintainer approved every class and target, the layout, and the conflict decisions below on 2026-11-29. The text of each rule is reviewed in the pull request that writes it. Until then, each source stays in force.
+The owner approved every class and target, the layout, and the conflict decisions below on 2026-11-29. The text of each rule is reviewed in the pull request that writes it. Until then, each source stays in force.
 
 ## Sources
 

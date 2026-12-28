@@ -34,7 +34,8 @@ brands/          one folder per brand: guide, images, and artwork colors
 standards/       shared rules (being built, see PB-E02)
 scripts/         roadmap check and viewer data, with their tests
 viewer/          local roadmap viewer (npm run roadmap:view)
-docs/            legacy Suna documentation, being relocated (see PB-E00-T03)
+board/           web app that replaces the roadmap Markdown, being built (see PB-E06)
+docs/            agent rules and workflows, decisions, glossary, plans, and the older Suna product documents
 ```
 
 ## Local workspace
@@ -112,4 +113,4 @@ Agent formats follow the [Claude subagent documentation](https://code.claude.com
 
 ## History
 
-This repository was `fradelli/suna-docs` (earlier `sandicts-docs`), the shared documentation of Suna. It was renamed on 2026-11-23 to become the shared playbook for every project. The Suna documents under `docs/` remain until [PB-E00-T03](projects/playbook/epics/E00-repository-foundation/T03-relocate-suna-product-docs.md) moves them.
+This repository was `fradelli/suna-docs` (earlier `sandicts-docs`), the shared documentation of Suna. It was renamed on 2026-11-23 to become the shared playbook for every project. The Suna business rules moved to [their project](projects/suna/business-rules/README.md); the other Suna documents, still named `sandicts-*`, remain in `docs/`.

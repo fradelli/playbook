@@ -2,7 +2,7 @@ using Board.Application.Roadmap;
 using Board.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
-namespace Board.Infrastructure.Work;
+namespace Board.Infrastructure.Roadmap;
 
 internal sealed class RoadmapImporter(BoardDbContext context, TimeProvider clock) : IRoadmapImporter
 {

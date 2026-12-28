@@ -28,11 +28,12 @@ The former Suna docs repository works as the shared Fradelli playbook, with road
 | PB-E00-T06 | PB-E00-T05 | Any number of tasks in progress per project, each listed in `ACTIVE.md` |
 | PB-E00-T07 | PB-E00-T06 | Status changes reach `main` in one daily commit |
 | PB-E00-T08 | PB-E00-T04 | `/update-roadmap` settles a roadmap change before editing and validates it |
+| PB-E00-T09 | — | The repository follows its own rules for modules, words, links, and layout |
 
 Status lives only in the project `README.md`.
 
 ## Closing criteria
 
-- [x] Every required task is `DONE`.
+- [ ] Every required task is `DONE`.
 - [x] Validation and decisions are recorded.
 - [x] The next eligible epic is identified: PB-E01, through PB-E01-T03.

@@ -23,6 +23,7 @@ function validFiles() {
   return {
     "README.md": "# Root\n\n[Rules](CLAUDE.md)\n",
     "CLAUDE.md": "# Rules\n\nA path in code is not a link: `[x](missing.md)`.\n",
+    "docs/guide.md": "# Guide\n\n[Rules](../CLAUDE.md)\n",
     "projects/playbook/README.md": [
       "# Playbook roadmap",
       "",
@@ -185,6 +186,11 @@ describe("sections and files", () => {
   test("rejects a broken relative link", () => {
     edit("README.md", "[Rules](CLAUDE.md)", "[Rules](MISSING.md)");
     expectError(/README.md: broken link MISSING.md/);
+  });
+
+  test("rejects a broken relative link in docs", () => {
+    edit("docs/guide.md", "[Rules](../CLAUDE.md)", "[Rules](CLAUDE.md)");
+    expectError(/docs\/guide.md: broken link CLAUDE.md/);
   });
 });
 
