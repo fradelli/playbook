@@ -6,14 +6,9 @@
 - **Main input:** `standards/INVENTORY.md`
 - **Next action:** Reconcile the inventory with the Kaizen and Suna architecture sources and draft both stack profiles.
 
-- **Task:** [PB-E06-T04](epics/E06-playbook-board/T04-create-board-web-app.md)
-- **Status:** IN_PROGRESS
-- **Branch:** `claude/PB-E06-T04-create-board-web-app`
-- **Main input:** `docs/decisions/playbook-board.md`
-- **Next action:** Build the web app with local commits, and stop before the push for the owner's review.
-
 ## Resumption and parallel work
 
+- 2026-12-28: PB-E06-T04 done (PR #200, `2f6ab87`). PB-E06-T07 and PB-E06-T13 have no open dependency and stay PLANNED until the owner promotes them.
 - 2026-12-28: the owner promoted PB-E06-T04 to READY (P2), and it started on Claude, on a branch in the main checkout by the owner's choice.
 - 2026-12-28: PB-E02-T12, PB-E02-T13, PB-E02-T14, and PB-E02-T15 closed; they were merged on 2026-12-13 and 2026-12-14 (PRs #116, #119, #120, and #121).
 - 2026-12-28: PB-E00-T09 done in the fast track (PR #199, `2ffc161`). It added the folders and the lint of `board/web/` to PB-E06-T04, and the organization of `scripts/` to PB-E06-T17.
