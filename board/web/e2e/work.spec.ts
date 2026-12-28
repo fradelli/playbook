@@ -109,3 +109,19 @@ test("the prompt is copied, or shown when the browser refuses", async ({ page })
   await page.getByRole("button", { name: "Copy prompt" }).click();
   await expect(page.getByLabel("Prompt", { exact: true })).toHaveValue(/^Vamos iniciar a tarefa KZ-E01-T02/);
 });
+
+test("two changes in a row both count", async ({ page }) => {
+  await page.evaluate(() => {
+    const choose = (label: string, value: string) => {
+      const name = [...document.querySelectorAll("label")].find((element) => element.textContent === label);
+      const select = name?.control as HTMLSelectElement;
+      select.value = value;
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+    };
+    choose("Status", "all");
+    choose("Group by", "status");
+  });
+
+  await expect(page).toHaveURL("/work?status=all&group=status");
+  await expect(page.getByRole("heading", { name: "Done" })).toBeVisible();
+});

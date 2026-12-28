@@ -16,6 +16,7 @@ import {
   readFilters,
   readGrouping,
   toListQuery,
+  type WorkFilters as Filters,
   writeFilters,
 } from "@/features/work/work-filters/work-filters.utils";
 import { WorkList } from "@/features/work/work-list/work-list";
@@ -47,21 +48,27 @@ export function WorkPage() {
     return `/work?${next}`;
   }, [addressWithoutItem]);
 
-  const change = (name: string, value: string | null) => {
-    const next = new URLSearchParams(address);
+  // The router draws a change later, so a second one right after it starts from the browser and not from `address`.
+  const update = useCallback(
+    (edit: (current: URLSearchParams) => URLSearchParams, options?: { replace: boolean }) =>
+      setAddress(edit(new URLSearchParams(window.location.search)), options),
+    [setAddress],
+  );
+  const changeFilters = (changes: Partial<Filters>) => update((current) => writeFilters(current, changes));
+  const change = (name: string, value: string | null) =>
+    update((current) => {
+      if (value === null) {
+        current.delete(name);
+      } else {
+        current.set(name, value);
+      }
 
-    if (value === null) {
-      next.delete(name);
-    } else {
-      next.set(name, value);
-    }
-
-    setAddress(next);
-  };
+      return current;
+    });
   // Each letter would be a step of the browser history, so the text replaces the current one.
   const searchText = useCallback(
-    (text: string) => setAddress(writeFilters(address, { text }), { replace: true }),
-    [address, setAddress],
+    (text: string) => update((current) => writeFilters(current, { text }), { replace: true }),
+    [update],
   );
 
   return (
@@ -74,7 +81,7 @@ export function WorkPage() {
           filters={filters}
           grouping={grouping}
           projects={projects ?? NO_PROJECTS}
-          onChange={(changes) => setAddress(writeFilters(address, changes))}
+          onChange={changeFilters}
           onGroupingChange={(value) => change("group", value === "epic" ? null : value)}
         />
       </div>
@@ -101,7 +108,7 @@ export function WorkPage() {
                 size="sm"
                 onClick={() =>
                   filters.status === "open"
-                    ? setAddress(writeFilters(address, { status: "all" }))
+                    ? changeFilters({ status: "all" })
                     : change("finished", "all")
                 }
               >

@@ -65,7 +65,7 @@ Implemented, and waiting for the merge.
 - The API lists items, reads one, and reads the ones around it. `WorkMap` holds the rules of what can start and what waits. The Work page has the filters and the List view. Item opens over the list and as a page.
 - Compared with the viewer at `f7aca68`: the same 28 tasks can start, and the 460 prompts are equal, except for the date of the snapshot, which the board does not have.
 - The first List load with the full import took between 0.4 and 1.2 seconds in local runs, and the API answered in about 30 milliseconds.
-- 61 unit, 100 integration, and 24 browser tests passed. The browser tests cover 390 px and 1280 px, direct links, and the keyboard. At 200% text size, neither page scrolls sideways.
+- 61 unit, 100 integration, and 26 browser tests passed. The browser tests cover 390 px and 1280 px, direct links, and the keyboard. At 200% text size, neither page scrolls sideways.
 - The import now keeps the order of dependencies and conditions. A database imported before this change needs a new, empty one to have that order.
 - The address has no view yet, because List is the only one. PB-E06-T18 adds it.
 - Not tested: a screen reader. No independent review ran.
