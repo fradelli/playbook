@@ -51,4 +51,8 @@ Make Claude Code the only supported development agent and replace Jira reference
 
 ## Result
 
-Not started.
+Merged on 2026-11-23 in `fradelli/design-system` PR #23 (`9912651`), together with DS-E00-T08. This result was written on 2026-12-28 from that pull request.
+
+- `CLAUDE.md` holds the repository contract, and `AGENTS.md` points to it. The pull request template and the Release workflow have no Jira key.
+- The `rg` search of the Validation found only historical records. `Validate package` passed in CI.
+- `npm run format:check` failed locally because of an untracked folder, which DS-E00-T02 covers; the check of the changed files passed.

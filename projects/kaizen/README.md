@@ -16,19 +16,19 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 
 | ID | Status | Epic | Outcome |
 | --- | --- | --- | --- |
-| KZ-E00 | READY | [Repository governance](epics/E00-repository-governance/README.md) | Public repository governed, context optimized for Claude, and traceable legacy |
+| KZ-E00 | IN_PROGRESS | [Repository governance](epics/E00-repository-governance/README.md) | Public repository governed, context optimized for Claude, and traceable legacy |
 | KZ-E01 | DONE | [Training data migration](epics/E01-training-data-migration/README.md) | Training foundation migrated and validated |
 | KZ-E02 | DONE | [Nutrition data migration](epics/E02-nutrition-data-migration/README.md) | Nutrition plan reviewed, versioned, and validated |
 | KZ-E03 | DONE | [Product and architecture](epics/E03-product-and-architecture/README.md) | P0, architecture, and implementation guide approved |
 | KZ-E04 | DONE | [Next.js foundation](epics/E04-nextjs-foundation/README.md) | Minimal application with gates and the shared design system |
 | KZ-E05 | DONE | [Database, import, and access](epics/E05-database-and-import/README.md) | Sound persistence and import; access deferred by explicit decision |
-| KZ-E06 | READY | [Training execution](epics/E06-training-execution/README.md) | Usable training lookup and recording |
-| KZ-E07 | PLANNED | [Nutrition execution](epics/E07-nutrition-execution/README.md) | Usable nutrition lookup and recording |
+| KZ-E06 | IN_PROGRESS | [Training execution](epics/E06-training-execution/README.md) | Usable training lookup and recording |
+| KZ-E07 | IN_PROGRESS | [Nutrition execution](epics/E07-nutrition-execution/README.md) | Usable nutrition lookup and recording |
 | KZ-E08 | PLANNED | [Personal release](epics/E08-personal-release/README.md) | Local, preview, and production verified |
-| KZ-E09 | PLANNED | [Future evolution](epics/E09-future-evolution/README.md) | Backlog after the personal MVP |
+| KZ-E09 | IN_PROGRESS | [Future evolution](epics/E09-future-evolution/README.md) | Backlog after the personal MVP |
 | KZ-E10 | IN_PROGRESS | [Visual alignment with the portfolio](epics/E10-portfolio-visual-alignment/README.md) | Historical base delivered; Mira adoption being completed |
-| KZ-E11 | PLANNED | [Schedule evolution](epics/E11-schedule-evolution/README.md) | Validate the integrated base and evolve interactions while preserving history |
-| KZ-E12 | READY | [Technical code health](epics/E12-code-health/README.md) | Code aligned with the architecture after the technical audit |
+| KZ-E11 | IN_PROGRESS | [Schedule evolution](epics/E11-schedule-evolution/README.md) | Validate the integrated base and evolve interactions while preserving history |
+| KZ-E12 | IN_PROGRESS | [Technical code health](epics/E12-code-health/README.md) | Code aligned with the architecture after the technical audit |
 | KZ-E13 | DONE | [Installable web app](epics/E13-installable-web-app/README.md) | Transparent browser icon and a mobile hint to add Kaizen to the home screen |
 | KZ-E14 | IN_PROGRESS | [Progressive web app](epics/E14-progressive-web-app/README.md) | Installed Kaizen works offline as its offline map allows and sends workout reminders |
 | KZ-E15 | IN_PROGRESS | [Accounts and C# API](epics/E15-accounts-and-csharp-api/README.md) | The C# API owns the first authentication release and verified signup |

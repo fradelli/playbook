@@ -20,6 +20,7 @@
 
 ## Resumption and parallel work
 
+- 2026-12-28: KZ-E00, KZ-E06, KZ-E07, KZ-E09, KZ-E11, and KZ-E12 move to IN_PROGRESS, because the status of an epic follows its tasks.
 - 2026-12-27: KZ-E00-T29 done (playbook PR #194, `2f37451`). The rules are in `business-rules/`, and `discrepancies.md` lists the decisions that wait for the owner. KZ-E00-T30 has no open dependency and stays PLANNED until the owner promotes it.
 - 2026-12-27: KZ-E10-T12 done. The brand kit landed in [Kaizen PR #151](https://github.com/fradelli/nextjs-kaizen-app/pull/151), and the spacing follow-up landed in [PR #152](https://github.com/fradelli/nextjs-kaizen-app/pull/152).
 - 2026-12-26: the magic link part of KZ-E15-T04 is merged (dotnet-kaizen-api PR #3, `dc5f1ea`). The task stays open.

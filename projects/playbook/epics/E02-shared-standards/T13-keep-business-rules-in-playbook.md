@@ -34,10 +34,10 @@ The integration standard makes `projects/<project>/business-rules/` the only hom
 
 ## Subtasks
 
-- [ ] Split the "One product only" row into business rules (playbook) and how a repository is built (product repository).
-- [ ] Write the "Business rules" section of the integration standard.
-- [ ] Add `business-rules/` to the project folder layout and point the `define-rules` workflow at it.
-- [ ] Search for "product repository" and "business rules" and change only the affected references.
+- [x] Split the "One product only" row into business rules (playbook) and how a repository is built (product repository).
+- [x] Write the "Business rules" section of the integration standard.
+- [x] Add `business-rules/` to the project folder layout and point the `define-rules` workflow at it.
+- [x] Search for "product repository" and "business rules" and change only the affected references.
 
 ## Validation
 
@@ -46,11 +46,11 @@ The integration standard makes `projects/<project>/business-rules/` the only hom
 
 ## Acceptance criteria
 
-- [ ] The placement table in `standards/general/playbook-integration.md` sends business rules of one product to `projects/<project>/business-rules/` in the playbook.
-- [ ] The integration standard defines the rule ID format `<PREFIX>-BR-<NNN>`, the explicit anchor, and the pinned link form `https://github.com/fradelli/playbook/blob/<full-sha>/projects/<project>/business-rules/README.md`.
-- [ ] The integration standard says the playbook pull request merges before the app pin changes.
-- [ ] The project folder layout in `docs/agents/rules.md` lists `business-rules/`, and step 4 of `define-rules` names it.
-- [ ] No document under `README.md`, `standards/`, or `docs/agents/` says that business rules stay in the product repository.
+- [x] The placement table in `standards/general/playbook-integration.md` sends business rules of one product to `projects/<project>/business-rules/` in the playbook.
+- [x] The integration standard defines the rule ID format `<PREFIX>-BR-<NNN>`, the explicit anchor, and the pinned link form `https://github.com/fradelli/playbook/blob/<full-sha>/projects/<project>/business-rules/README.md`.
+- [x] The integration standard says the playbook pull request merges before the app pin changes.
+- [x] The project folder layout in `docs/agents/rules.md` lists `business-rules/`, and step 4 of `define-rules` names it.
+- [x] No document under `README.md`, `standards/`, or `docs/agents/` says that business rules stay in the product repository.
 
 ## Out of scope
 
@@ -59,4 +59,8 @@ The integration standard makes `projects/<project>/business-rules/` the only hom
 
 ## Result
 
-Not started.
+Merged on 2026-12-14 in PR #119 (`2b5e17d`). Its status stayed `READY` until 2026-12-28, when each criterion was checked on `main` at `be37226`.
+
+- The integration standard has the placement row, the rule IDs, the pinned link, and the merge order. The project layout and `define-rules` name `business-rules/`.
+- A search found no document that sends business rules to a product repository.
+- CI passed on the pull request. No independent review is recorded.

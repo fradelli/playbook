@@ -16,7 +16,7 @@ Stack of the API: [the C# decision](../../docs/decisions/suna-csharp-api.md).
 
 | ID | Status | Epic | Outcome |
 | --- | --- | --- | --- |
-| SU-E00 | IN_PROGRESS | [Repository governance](epics/E00-repository-governance/README.md) | The Suna frontend takes tasks from the playbook and accepts Claude and Codex branches in CI |
+| SU-E00 | DONE | [Repository governance](epics/E00-repository-governance/README.md) | The Suna frontend takes tasks from the playbook and accepts Claude and Codex branches in CI |
 | SU-E01 | READY | [Progressive web app](epics/E01-progressive-web-app/README.md) | Suna installs, works offline as its offline map allows, and notifies players through push |
 | SU-E02 | IN_PROGRESS | [Design system alignment](epics/E02-design-system-alignment/README.md) | The Suna frontend uses the same design pattern as Kaizen |
 | SU-E03 | READY | [Domain and hosting](epics/E03-domain-and-hosting/README.md) | Suna answers at `appsuna.com.br`, with TLS, on a VPS |

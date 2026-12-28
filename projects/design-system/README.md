@@ -14,11 +14,11 @@ Imported on 2026-11-23 by [PB-E01-T01](../playbook/epics/E01-project-migration/T
 
 | ID | Status | Epic | Outcome |
 | --- | --- | --- | --- |
-| DS-E00 | READY | [Repository governance](epics/E00-repository-governance/README.md) | Roadmap, Claude contract, current documentation, and reliable gates |
+| DS-E00 | IN_PROGRESS | [Repository governance](epics/E00-repository-governance/README.md) | Roadmap, Claude contract, current documentation, and reliable gates |
 | DS-E01 | IN_PROGRESS | [Package contract](epics/E01-package-contract/README.md) | Real peers, derived checks, generated theme, and coverage |
-| DS-E02 | READY | [Component quality](epics/E02-component-quality/README.md) | Accessible, consistent, and cataloged components |
+| DS-E02 | IN_PROGRESS | [Component quality](epics/E02-component-quality/README.md) | Accessible, consistent, and cataloged components |
 | DS-E03 | READY | [Mira adoption](epics/E03-mira-adoption/README.md) | Every component follows a Mira recipe or a recorded exception |
-| DS-E04 | READY | [Consumer release](epics/E04-consumer-release/README.md) | One published version adopted by every consumer |
+| DS-E04 | IN_PROGRESS | [Consumer release](epics/E04-consumer-release/README.md) | One published version adopted by every consumer |
 
 ## Tasks
 

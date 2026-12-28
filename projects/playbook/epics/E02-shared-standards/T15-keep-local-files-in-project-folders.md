@@ -34,9 +34,9 @@ On 2026-12-14, the owner approved planning and implementing this task immediatel
 
 ## Subtasks
 
-- [ ] Write the rules for the workspace root, lasting local files, and temporary task files in the integration standard.
-- [ ] Add the removal of the temporary files of the task to the `finish-task` workflow.
-- [ ] Update the `README.md` summary.
+- [x] Write the rules for the workspace root, lasting local files, and temporary task files in the integration standard.
+- [x] Add the removal of the temporary files of the task to the `finish-task` workflow.
+- [x] Update the `README.md` summary.
 
 ## Validation
 
@@ -45,10 +45,10 @@ On 2026-12-14, the owner approved planning and implementing this task immediatel
 
 ## Acceptance criteria
 
-- [ ] The integration standard says that the workspace root holds only the project folders and `local-references.md`.
-- [ ] The integration standard places a lasting local file of one project in `_local/` of its project folder, and a temporary task file in the temporary folder of the session or in `_local/<ID>/`.
-- [ ] The `finish-task` workflow removes the temporary files of the task and keeps any file needed to finish or explain the delivery.
-- [ ] Moving or deleting an existing local file stays the owner's decision.
+- [x] The integration standard says that the workspace root holds only the project folders and `local-references.md`.
+- [x] The integration standard places a lasting local file of one project in `_local/` of its project folder, and a temporary task file in the temporary folder of the session or in `_local/<ID>/`.
+- [x] The `finish-task` workflow removes the temporary files of the task and keeps any file needed to finish or explain the delivery.
+- [x] Moving or deleting an existing local file stays the owner's decision.
 
 ## Out of scope
 
@@ -57,4 +57,8 @@ On 2026-12-14, the owner approved planning and implementing this task immediatel
 
 ## Result
 
-Not started.
+Merged on 2026-12-14 in PR #121 (`46ea801`). Its status stayed `READY` until 2026-12-28, when each criterion was checked on `main` at `be37226`.
+
+- The section "Local files" defines the workspace root, `_local/`, and the temporary files. `finish-task` removes the temporary files of the task.
+- Only the integration standard defines where local files go.
+- CI passed on the pull request. No independent review is recorded.

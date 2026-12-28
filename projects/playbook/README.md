@@ -48,10 +48,10 @@ Read [CLAUDE.md](../../CLAUDE.md) first, then [ACTIVE.md](ACTIVE.md).
 | PB-E02-T09 | DONE | — | [Create the pull request review standard](epics/E02-shared-standards/T09-create-pull-request-review-standard.md) | — |
 | PB-E02-T10 | PLANNED | P3 | [Sort the Portuguese documents of the playbook](epics/E02-shared-standards/T10-sort-portuguese-documents.md) | — |
 | PB-E02-T11 | DONE | — | [Create the react-hook-form standard](epics/E02-shared-standards/T11-create-react-hook-form-standard.md) | — |
-| PB-E02-T12 | READY | P1 | [Define the local workspace layout](epics/E02-shared-standards/T12-define-local-workspace-layout.md) | — |
-| PB-E02-T13 | READY | P1 | [Keep product business rules in the playbook](epics/E02-shared-standards/T13-keep-business-rules-in-playbook.md) | — |
-| PB-E02-T14 | READY | P1 | [Define the business rule format and check it](epics/E02-shared-standards/T14-define-business-rule-format.md) | — |
-| PB-E02-T15 | READY | P1 | [Keep local files in the project folders](epics/E02-shared-standards/T15-keep-local-files-in-project-folders.md) | — |
+| PB-E02-T12 | DONE | — | [Define the local workspace layout](epics/E02-shared-standards/T12-define-local-workspace-layout.md) | — |
+| PB-E02-T13 | DONE | — | [Keep product business rules in the playbook](epics/E02-shared-standards/T13-keep-business-rules-in-playbook.md) | — |
+| PB-E02-T14 | DONE | — | [Define the business rule format and check it](epics/E02-shared-standards/T14-define-business-rule-format.md) | — |
+| PB-E02-T15 | DONE | — | [Keep local files in the project folders](epics/E02-shared-standards/T15-keep-local-files-in-project-folders.md) | — |
 | PB-E02-T16 | DONE | — | [Create the component reuse standard and skill](epics/E02-shared-standards/T16-create-component-reuse-standard.md) | — |
 | PB-E02-T17 | DONE | — | [Add the Kaizen API to the integration standard](epics/E02-shared-standards/T17-add-kaizen-api-to-integration-standard.md) | — |
 | PB-E02-T18 | DONE | — | [Create the glossary and the story and task rules](epics/E02-shared-standards/T18-create-glossary-and-story-task-rules.md) | — |

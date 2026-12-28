@@ -32,10 +32,10 @@ PB-E02-T13 placed approved business rules in `projects/<project>/business-rules/
 
 ## Subtasks
 
-- [ ] Write the two templates.
-- [ ] Describe the fields, states, examples, and discrepancies in the standard, linking the templates.
-- [ ] Align the `define-rules` workflow with the same fields.
-- [ ] Add the check and its tests, and run it from `roadmap:check`.
+- [x] Write the two templates.
+- [x] Describe the fields, states, examples, and discrepancies in the standard, linking the templates.
+- [x] Align the `define-rules` workflow with the same fields.
+- [x] Add the check and its tests, and run it from `roadmap:check`.
 
 ## Validation
 
@@ -44,10 +44,10 @@ PB-E02-T13 placed approved business rules in `projects/<project>/business-rules/
 
 ## Acceptance criteria
 
-- [ ] The integration standard lists the required fields of a rule and links both templates.
-- [ ] `roadmap:check` rejects a rule without its anchor, with an ID of another project, with a repeated ID, without a required field, with an unknown state, or without an example.
-- [ ] `roadmap:check` rejects an area file the product index does not link, and a link to a rule anchor that does not exist.
-- [ ] The `define-rules` workflow names the same fields as the standard.
+- [x] The integration standard lists the required fields of a rule and links both templates.
+- [x] `roadmap:check` rejects a rule without its anchor, with an ID of another project, with a repeated ID, without a required field, with an unknown state, or without an example.
+- [x] `roadmap:check` rejects an area file the product index does not link, and a link to a rule anchor that does not exist.
+- [x] The `define-rules` workflow names the same fields as the standard.
 
 ## Out of scope
 
@@ -56,4 +56,8 @@ PB-E02-T13 placed approved business rules in `projects/<project>/business-rules/
 
 ## Result
 
-Not started.
+Merged on 2026-12-14 in PR #120 (`d532614`). Its status stayed `READY` until 2026-12-28, when each criterion was checked on `main` at `be37226`.
+
+- The 16 tests of `scripts/business-rules-check.test.mjs` pass and cover each rejected case of the criteria.
+- The standard links both templates, and `define-rules` names the same fields.
+- CI passed on the pull request. No independent review is recorded.

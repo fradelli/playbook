@@ -27,10 +27,10 @@ Every local checkout and manual worktree of a Fradelli repository sits in the fo
 
 ## Subtasks
 
-- [ ] Write the layout and the worktree placement rule in the integration standard.
-- [ ] Update the relative playbook paths and the local setup example.
-- [ ] Replace the README tree with a link, and link the rule where agents create worktrees.
-- [ ] Search the repository for the old layout and `git worktree add` examples, and change only the affected references.
+- [x] Write the layout and the worktree placement rule in the integration standard.
+- [x] Update the relative playbook paths and the local setup example.
+- [x] Replace the README tree with a link, and link the rule where agents create worktrees.
+- [x] Search the repository for the old layout and `git worktree add` examples, and change only the affected references.
 
 ## Validation
 
@@ -40,11 +40,11 @@ Every local checkout and manual worktree of a Fradelli repository sits in the fo
 
 ## Acceptance criteria
 
-- [ ] The integration standard defines `ds/`, `kz/`, `pb/`, and `su/` as the folders that hold the checkouts and manual worktrees of each project.
-- [ ] A manual worktree goes in the folder of its project and never directly in `fradelli/` or in an unrelated folder, and the rule sets no required worktree name.
-- [ ] Tool-managed worktrees, such as those of Codex in `.codex/worktrees`, stay where the tool puts them, without junctions or copies in the workspace.
-- [ ] Existing worktrees are never moved automatically.
-- [ ] The integration table gives `../../pb/playbook` for every project repository, and no other document repeats the layout.
+- [x] The integration standard defines `ds/`, `kz/`, `pb/`, and `su/` as the folders that hold the checkouts and manual worktrees of each project.
+- [x] A manual worktree goes in the folder of its project and never directly in `fradelli/` or in an unrelated folder, and the rule sets no required worktree name.
+- [x] Tool-managed worktrees, such as those of Codex in `.codex/worktrees`, stay where the tool puts them, without junctions or copies in the workspace.
+- [x] Existing worktrees are never moved automatically.
+- [x] The integration table gives `../../pb/playbook` for every project repository, and no other document repeats the layout.
 
 ## Out of scope
 
@@ -54,4 +54,8 @@ Every local checkout and manual worktree of a Fradelli repository sits in the fo
 
 ## Result
 
-Not started.
+Merged on 2026-12-13 in PR #116 (`52e1b29`). Its status stayed `READY` until 2026-12-28, when each criterion was checked on `main` at `be37226`.
+
+- The section "Local workspace" holds the layout and the worktree rule, and the other documents link to it.
+- From the seven main checkouts, the path of the integration table reaches `pb/playbook`.
+- CI passed on the pull request. No independent review is recorded.

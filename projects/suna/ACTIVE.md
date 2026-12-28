@@ -7,6 +7,7 @@
 
 ## Resumption and parallel work
 
+- 2026-12-28: SU-E00 done; each of its tasks is DONE or CANCELLED.
 - 2026-12-27: SU-E02-T07 done ([Suna PR #105](https://github.com/fradelli/nextjs-suna-app/pull/105), `e7a3f06`).
 - 2026-12-26: SU-E16-T03 done ([Suna PR #104](https://github.com/fradelli/nextjs-suna-app/pull/104), `d4f4dff`). SU-E16-T04 still depends on PB-E02-T02.
 - 2026-12-26: SU-E00-T03 done ([Suna PR #103](https://github.com/fradelli/nextjs-suna-app/pull/103), `8128259`); SU-E16-T03 has no open dependency.
