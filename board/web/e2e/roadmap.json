@@ -107,6 +107,34 @@
       "source": "KZ-E01-T04"
     },
     {
+      "id": "KZ-E01-T05",
+      "epic": "KZ-E01",
+      "project": "kaizen",
+      "repository": "fradelli/kaizen",
+      "title": "Import a plan",
+      "status": "in_progress",
+      "priority": "p0",
+      "dependsOn": [],
+      "conditions": [
+        {
+          "id": "format",
+          "kind": "decision",
+          "stage": "completion",
+          "state": "pending",
+          "reason": "Two formats exist.",
+          "action": "Choose the format of the file.",
+          "responsible": "maintainer: Ana",
+          "evidence": [],
+          "updatedAt": null
+        }
+      ],
+      "branch": "claude/KZ-E01-T05-import-plan",
+      "nextAction": "Read [the list task](epics/E01-plans/T02-task.md) first.",
+      "path": "projects/kaizen/epics/E01-plans/T05-task.md",
+      "markdown": "# Import a plan\n",
+      "source": "KZ-E01-T05"
+    },
+    {
       "id": "SU-E01-T01",
       "epic": "SU-E01",
       "project": "suna",

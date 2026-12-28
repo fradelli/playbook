@@ -25,10 +25,10 @@ A user sees what to do next and where each task is, without leaving the Work pag
 
 ## Subtasks
 
-- [ ] Show in Now what needs the user, what is in progress, what can start, and which open tasks release the most others.
-- [ ] Show in Board one column for each status, with Planned collapsed and only recent Done tasks.
-- [ ] Keep the filters and the open item when the view changes.
-- [ ] Say in each empty section what its emptiness means.
+- [x] Show in Now what needs the user, what is in progress, what can start, and which open tasks release the most others.
+- [x] Show in Board one column for each status, with Planned collapsed and only recent Done tasks.
+- [x] Keep the filters and the open item when the view changes.
+- [x] Say in each empty section what its emptiness means.
 
 ## Validation
 
@@ -40,11 +40,11 @@ A user sees what to do next and where each task is, without leaving the Work pag
 
 ## Acceptance criteria
 
-- [ ] Now lists the same tasks in progress and the same tasks that can start as the viewer Home.
-- [ ] Now orders the tasks that hold others by how many wait for them.
-- [ ] Changing the view keeps the project, the filters, and the open item.
-- [ ] The collapsed Planned column shows its count, and opens by mouse and by keyboard.
-- [ ] The first Board load with the full import takes less than 2 seconds on the local stack.
+- [x] Now lists the same tasks in progress and the same tasks that can start as the viewer Home.
+- [x] Now orders the tasks that hold others by how many wait for them.
+- [x] Changing the view keeps the project, the filters, and the open item.
+- [x] The collapsed Planned column shows its count, and opens by mouse and by keyboard.
+- [x] The first Board load with the full import takes less than 2 seconds on the local stack.
 
 ## Out of scope
 
@@ -52,4 +52,13 @@ A user sees what to do next and where each task is, without leaving the Work pag
 
 ## Result
 
-Not started.
+Implemented, and waiting for the merge.
+
+- Work opens on Now, with four parts: what needs the owner, what is in progress, what can start, and what holds others. Board has one column for each status, read-only. The filters start closed on a phone.
+- Compared with the viewer at `df64382`: the same 5 tasks in progress, the same 28 that can start, the same 115 that hold others with the same counts, and the same number of tasks in each of the five columns.
+- The first load with the full import took less than 0.8 seconds for Now and for Board in local runs.
+- 61 unit, 110 integration, and 32 browser tests passed. At 200% text size, neither view scrolls the page sideways.
+- "Needs the owner" is empty with the current data, as in the viewer: no open condition names who acts.
+- An imported task has no end date, so Done shows the highest numbers first among them.
+- The open item covers the page, so the user closes it to change the view. The address of each view keeps it.
+- Not tested: a screen reader. No independent review ran.

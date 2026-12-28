@@ -16,12 +16,25 @@ export type Condition = Schemas["ConditionResponse"];
 export type ChecklistEntry = Schemas["ChecklistEntryResponse"];
 export type TaskPrompt = Schemas["TaskPromptResponse"];
 export type WorkItemDependencies = Schemas["WorkItemDependenciesResponse"];
-export type WorkListQuery = NonNullable<operations["listWorkItems"]["parameters"]["query"]>;
+export type WorkNow = Schemas["WorkNowResponse"];
+export type BoardColumn = Schemas["BoardColumnResponse"];
+export type WorkBoard = Schemas["WorkBoardResponse"];
+
+/** The filters that every view shares, and how many finished items may come. */
+export type WorkQuery = NonNullable<operations["listWorkItems"]["parameters"]["query"]>;
 
 export const listProjects = (): Promise<Project[]> => readAnswer(client.GET("/api/projects"));
 
-export const listWorkItems = (query: WorkListQuery): Promise<WorkList> =>
+export const listWorkItems = (query: WorkQuery): Promise<WorkList> =>
   readAnswer(client.GET("/api/work-items", { params: { query } }));
+
+/** Reads what to do next. Finished items never come. */
+export const getNow = (query: Omit<WorkQuery, "finishedLimit">): Promise<WorkNow> =>
+  readAnswer(client.GET("/api/now", { params: { query } }));
+
+/** Reads the stories and tasks by status. */
+export const getBoard = (query: WorkQuery): Promise<WorkBoard> =>
+  readAnswer(client.GET("/api/board", { params: { query } }));
 
 /** Finds an item by its ID, in upper or lower case. */
 export const getWorkItem = (key: string): Promise<WorkItem> =>

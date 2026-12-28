@@ -12,7 +12,7 @@ import { ItemDependencies } from "../item-dependencies/item-dependencies";
 import { ItemRows } from "../item-row/item-row";
 import { ItemTitleText } from "../item-row/item-title";
 import { PRIORITY_LABEL, STATUS_LABEL, STATUS_TONE, TYPE_LABEL } from "../work.constants";
-import { createLinkResolver, describeReadiness } from "../work.utils";
+import { createLinkResolver, describeReadiness, getCheckpointPath } from "../work.utils";
 import { ItemConditions } from "./item-conditions";
 import { type HeadingLevel, ItemSection } from "./item-section";
 
@@ -101,7 +101,10 @@ export function ItemDetails({ item, projects, headingLevel }: ItemDetailsProps) 
       {prompt && <CopyPrompt prompt={prompt} />}
       {nextAction && (
         <ItemSection title="Next action" level={headingLevel}>
-          <Markdown source={nextAction} resolveLink={resolveLink} />
+          <Markdown
+            source={nextAction}
+            resolveLink={createLinkResolver(getCheckpointPath(summary.project), projects, getItemAddress)}
+          />
         </ItemSection>
       )}
       {item.conditions.length > 0 && (

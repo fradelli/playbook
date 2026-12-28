@@ -3,7 +3,6 @@ using Board.Api.Access;
 using Board.Api.Contracts;
 using Board.Api.Errors;
 using Board.Application.Work;
-using Board.Domain.Work;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Board.Api.Controllers;
@@ -15,6 +14,8 @@ namespace Board.Api.Controllers;
 [Tags("Work")]
 public sealed class WorkController(ReadWorkItem item) : ControllerBase
 {
+    private Guid AccountId => HttpContext.GetCurrentSession().Account.Id;
+
     [HttpGet("projects", Name = "listProjects")]
     [EndpointSummary("List the projects by name")]
     [ProducesResponseType<IReadOnlyList<ProjectResponse>>(StatusCodes.Status200OK, "application/json")]
@@ -30,31 +31,34 @@ public sealed class WorkController(ReadWorkItem item) : ControllerBase
     [ProducesResponseType<ApiProblem>(StatusCodes.Status400BadRequest, "application/problem+json")]
     public async Task<IActionResult> List(
         [FromServices] ListWorkItems workItems,
-        [FromQuery] string? project,
-        [FromQuery] WorkItemType? type,
-        [FromQuery] WorkItemStatus? status,
-        [FromQuery] WorkItemPriority? priority,
-        [FromQuery] AssigneeFilter? assignee,
-        [FromQuery] WorkReadiness? readiness,
-        [FromQuery, MaxLength(200)] string? text,
+        [FromQuery] WorkFilters filters,
         CancellationToken cancellationToken,
-        [FromQuery, Range(0, 5000)] int finishedLimit = 50)
-    {
-        var query = new WorkQuery
-        {
-            Project = project,
-            Type = type,
-            Status = status,
-            Priority = priority,
-            AssigneeId = assignee == AssigneeFilter.Me ? HttpContext.GetCurrentSession().Account.Id : null,
-            IsUnassigned = assignee == AssigneeFilter.Nobody,
-            Readiness = readiness,
-            Text = text,
-            FinishedLimit = finishedLimit,
-        };
+        [FromQuery, Range(0, 5000)] int finishedLimit = 50) =>
+        Ok(WorkListResponse.From(
+            await workItems.ListAsync(filters.ToQuery(AccountId, finishedLimit), cancellationToken)));
 
-        return Ok(WorkListResponse.From(await workItems.ListAsync(query, cancellationToken)));
-    }
+    [HttpGet("now", Name = "getNow")]
+    [EndpointSummary("Read what to do next, among the stories and tasks that pass every filter")]
+    [ProducesResponseType<WorkNowResponse>(StatusCodes.Status200OK, "application/json")]
+    [ProducesResponseType<ApiProblem>(StatusCodes.Status400BadRequest, "application/problem+json")]
+    public async Task<IActionResult> GetNow(
+        [FromServices] ReadNow now,
+        [FromQuery] WorkFilters filters,
+        CancellationToken cancellationToken) =>
+        Ok(WorkNowResponse.From(await now.ReadAsync(filters.ToQuery(AccountId), cancellationToken)));
+
+    [HttpGet("board", Name = "getBoard")]
+    [EndpointSummary("Read the stories and tasks that pass every filter, by status")]
+    [EndpointDescription("Without a status in the filters, the answer has every column except the cancelled items.")]
+    [ProducesResponseType<WorkBoardResponse>(StatusCodes.Status200OK, "application/json")]
+    [ProducesResponseType<ApiProblem>(StatusCodes.Status400BadRequest, "application/problem+json")]
+    public async Task<IActionResult> GetBoard(
+        [FromServices] ReadBoard board,
+        [FromQuery] WorkFilters filters,
+        CancellationToken cancellationToken,
+        [FromQuery, Range(0, 5000)] int finishedLimit = 10) =>
+        Ok(WorkBoardResponse.From(
+            await board.ReadAsync(filters.ToQuery(AccountId, finishedLimit), cancellationToken)));
 
     [HttpGet("work-items/{key}", Name = "getWorkItem")]
     [EndpointSummary("Read one epic, story, or task")]

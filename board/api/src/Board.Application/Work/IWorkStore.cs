@@ -23,5 +23,8 @@ public interface IWorkStore
     /// <summary>Reads every item, also the archived ones, because a dependency can point to them.</summary>
     Task<WorkMap> LoadMapAsync(CancellationToken cancellationToken);
 
+    /// <summary>Returns the conditions that are not resolved, by item.</summary>
+    Task<ILookup<Guid, Condition>> LoadOpenConditionsAsync(CancellationToken cancellationToken);
+
     Task<WorkItemRows> GetAsync(Guid id, CancellationToken cancellationToken);
 }

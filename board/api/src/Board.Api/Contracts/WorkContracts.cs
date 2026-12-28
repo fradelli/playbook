@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using Board.Application.Work;
 using Board.Domain.Work;
+using Microsoft.AspNetCore.Mvc;
 
 namespace Board.Api.Contracts;
 
@@ -9,6 +10,48 @@ public enum AssigneeFilter
 {
     Me,
     Nobody,
+}
+
+/// <summary>The filters that every view of the work shares. One without a value lets every item pass.</summary>
+public sealed record WorkFilters
+{
+    /// <summary>The slug of a project.</summary>
+    [FromQuery(Name = "project")]
+    public string? Project { get; init; }
+
+    [FromQuery(Name = "type")]
+    public WorkItemType? Type { get; init; }
+
+    [FromQuery(Name = "status")]
+    public WorkItemStatus? Status { get; init; }
+
+    [FromQuery(Name = "priority")]
+    public WorkItemPriority? Priority { get; init; }
+
+    [FromQuery(Name = "assignee")]
+    public AssigneeFilter? Assignee { get; init; }
+
+    [FromQuery(Name = "readiness")]
+    public WorkReadiness? Readiness { get; init; }
+
+    /// <summary>Words that the ID or the title must have.</summary>
+    [FromQuery(Name = "text"), MaxLength(200)]
+    public string? Text { get; init; }
+
+    /// <param name="accountId">Who asks, for the filter by assignee.</param>
+    /// <param name="finishedLimit">How many finished items may enter the answer.</param>
+    internal WorkQuery ToQuery(Guid accountId, int finishedLimit = 0) => new()
+    {
+        Project = Project,
+        Type = Type,
+        Status = Status,
+        Priority = Priority,
+        AssigneeId = Assignee == AssigneeFilter.Me ? accountId : null,
+        IsUnassigned = Assignee == AssigneeFilter.Nobody,
+        Readiness = Readiness,
+        Text = Text,
+        FinishedLimit = finishedLimit,
+    };
 }
 
 internal sealed record ProjectResponse(
@@ -126,7 +169,17 @@ internal sealed record ConditionResponse(
     [property: Required] string Reason,
     [property: Required] string Action,
     string? Responsible,
-    [property: Required] IReadOnlyList<string> Evidence);
+    [property: Required] IReadOnlyList<string> Evidence)
+{
+    public static ConditionResponse From(Condition condition) => new(
+        condition.Kind,
+        condition.Stage,
+        condition.State,
+        condition.Reason,
+        condition.Action,
+        condition.Responsible,
+        condition.Evidence);
+}
 
 internal sealed record TaskPromptResponse(
     [property: Required] TaskPromptIntent Intent,
@@ -184,16 +237,7 @@ internal sealed record WorkItemResponse(
             item.Description,
             item.Result,
             [.. rows.Checklist.Select(line => new ChecklistEntryResponse(line.Kind, line.Text, line.IsChecked))],
-            [
-                .. rows.Conditions.Select(condition => new ConditionResponse(
-                    condition.Kind,
-                    condition.Stage,
-                    condition.State,
-                    condition.Reason,
-                    condition.Action,
-                    condition.Responsible,
-                    condition.Evidence)),
-            ],
+            [.. rows.Conditions.Select(ConditionResponse.From)],
             prompt is null ? null : new TaskPromptResponse(prompt.Intent, prompt.Text),
             rows.SourcePath,
             entry.IsArchived);
@@ -225,4 +269,70 @@ internal sealed record WorkItemDependenciesResponse(
             [.. result.Neighborhood.Edges.Select(edge => new DependencyResponse(keys[edge.ToId], keys[edge.FromId]))],
             result.Neighborhood.Omitted);
     }
+}
+
+/// <param name="Item">The item that waits for the owner.</param>
+/// <param name="Conditions">Only the ones that the owner must resolve.</param>
+internal sealed record OwnerActionResponse(
+    [property: Required] WorkItemSummaryResponse Item,
+    [property: Required] IReadOnlyList<ConditionResponse> Conditions);
+
+/// <param name="Item">The item that someone started.</param>
+/// <param name="Branch">The branch of the work.</param>
+/// <param name="NextAction">Markdown.</param>
+internal sealed record WorkInProgressResponse(
+    [property: Required] WorkItemSummaryResponse Item,
+    string? Branch,
+    string? NextAction);
+
+/// <param name="Item">The open item that others wait for.</param>
+/// <param name="Releases">How many of the others wait only for this one.</param>
+internal sealed record HoldingItemResponse(
+    [property: Required] WorkItemSummaryResponse Item,
+    [property: Required] int Releases);
+
+/// <param name="NeedsOwner">Open items with a decision, a review, or a check that only the owner can do.</param>
+/// <param name="InProgress">Items that someone started.</param>
+/// <param name="CanStart">Ready, with every dependency done and every start condition resolved.</param>
+/// <param name="Holding">Open items that others wait for, the ones with more dependents first.</param>
+internal sealed record WorkNowResponse(
+    [property: Required] IReadOnlyList<OwnerActionResponse> NeedsOwner,
+    [property: Required] IReadOnlyList<WorkInProgressResponse> InProgress,
+    [property: Required] IReadOnlyList<WorkItemSummaryResponse> CanStart,
+    [property: Required] IReadOnlyList<HoldingItemResponse> Holding)
+{
+    public static WorkNowResponse From(WorkNow now)
+    {
+        return new WorkNowResponse(
+            [
+                .. now.NeedsOwner.Select(action => new OwnerActionResponse(
+                    ToSummary(action.Item),
+                    [.. action.Conditions.Select(ConditionResponse.From)])),
+            ],
+            [.. now.InProgress.Select(item => new WorkInProgressResponse(ToSummary(item), item.Branch, item.NextAction))],
+            [.. now.CanStart.Select(ToSummary)],
+            [.. now.Holding.Select(item => new HoldingItemResponse(ToSummary(item), now.Map.CountReleases(item)))]);
+
+        WorkItemSummaryResponse ToSummary(WorkMapItem item) => WorkItemSummaryResponse.From(now.Map, item);
+    }
+}
+
+/// <param name="Status">The status of every item in the column.</param>
+/// <param name="Total">How many items passed the filters, also the ones that the limit left out.</param>
+/// <param name="Items">In the order of the work, or the latest first when they are finished.</param>
+internal sealed record BoardColumnResponse(
+    [property: Required] WorkItemStatus Status,
+    [property: Required] int Total,
+    [property: Required] IReadOnlyList<WorkItemSummaryResponse> Items);
+
+/// <param name="Columns">In the order of the work.</param>
+internal sealed record WorkBoardResponse([property: Required] IReadOnlyList<BoardColumnResponse> Columns)
+{
+    public static WorkBoardResponse From(WorkBoard board) => new(
+        [
+            .. board.Columns.Select(column => new BoardColumnResponse(
+                column.Status,
+                column.Total,
+                [.. column.Items.Select(item => WorkItemSummaryResponse.From(board.Map, item))])),
+        ]);
 }

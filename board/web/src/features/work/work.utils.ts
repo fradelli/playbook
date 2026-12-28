@@ -14,6 +14,9 @@ export const isItemKey = (text: string): boolean => /^[a-z]{2}-(\d+|e\d+(-t\d+)?
 export const count = (amount: number, singular: string, plural = `${singular}s`): string =>
   `${amount} ${amount === 1 ? singular : plural}`;
 
+/** The file that the branch and the next action of an imported item came from. */
+export const getCheckpointPath = (project: string): string => `projects/${project}/ACTIVE.md`;
+
 /** Resolves the links of a text that came from a file of the playbook, where they are relative to that file. */
 export function createLinkResolver(
   sourcePath: string | null | undefined,

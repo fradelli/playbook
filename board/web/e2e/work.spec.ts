@@ -1,30 +1,40 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 import { ADMIN, expectNoSidewaysScroll, failOnPageErrors, signIn } from "./support.ts";
 
 // session.spec.ts runs first and sets the password of the administrator.
 failOnPageErrors();
 
+/** A phone starts with the filters closed. */
+const openFilters = async (page: Page) => {
+  const button = page.getByRole("button", { name: /^Filters/ });
+
+  if (await button.isVisible()) {
+    await button.click();
+  }
+};
+
 test.beforeEach(async ({ page }) => {
-  await page.goto("/sign-in");
+  await page.goto("/work?view=list");
   await signIn(page, ADMIN);
   await expect(page.getByRole("heading", { name: "Training plans" })).toBeVisible();
 });
 
 test("the list filters, groups, and keeps both in the address", async ({ page }) => {
-  await expect(page.getByRole("status").first()).toHaveText("6 items, and 1 finished item not shown");
+  await expect(page.getByRole("status").first()).toHaveText("7 items, and 1 finished item not shown");
   await expect(page.getByRole("main").getByRole("listitem").filter({ hasText: "KZ-E01-T04" })).toContainText("Waits for KZ-E01-T03");
   await expectNoSidewaysScroll(page);
 
+  await openFilters(page);
   await page.getByLabel("Readiness").selectOption("Can start");
-  await expect(page.getByRole("main").getByRole("listitem")).toHaveText([/KZ-E01-T02 Show the plan list.*Can start.*P1.*Ready/]);
+  await expect(page.getByRole("listitem").filter({ hasText: /-T\d/ })).toHaveText([/KZ-E01-T02 Show the plan list.*Can start.*P1.*Ready/]);
   await page.getByLabel("Readiness").selectOption("Planned, no open dependency");
-  await expect(page.getByRole("main").getByRole("listitem")).toHaveText([/SU-E01-T01/]);
+  await expect(page.getByRole("listitem").filter({ hasText: /-T\d/ })).toHaveText([/SU-E01-T01/]);
 
   await page.getByRole("button", { name: "Clear filters" }).click();
   await page.getByRole("button", { name: "Show finished" }).click();
   await page.getByLabel("Group by").selectOption("Status");
   await expect(page.getByRole("heading", { name: "Done" })).toBeVisible();
-  await expect(page).toHaveURL("/work?status=all&group=status");
+  await expect(page).toHaveURL("/work?view=list&status=all&group=status");
 
   await page.reload();
   await expect(page.getByRole("heading", { name: "Done" })).toBeVisible();
@@ -122,6 +132,64 @@ test("two changes in a row both count", async ({ page }) => {
     choose("Group by", "status");
   });
 
-  await expect(page).toHaveURL("/work?status=all&group=status");
+  await expect(page).toHaveURL("/work?view=list&status=all&group=status");
   await expect(page.getByRole("heading", { name: "Done" })).toBeVisible();
+});
+
+test("Now says what to do next", async ({ page }) => {
+  await page.goto("/");
+  await expect(page).toHaveURL("/work");
+  const inPart = (name: string) => page.getByRole("region", { name }).getByRole("listitem");
+
+  await expect(inPart("Needs the owner")).toHaveText([/KZ-E01-T05.*Decision: Choose the format of the file/]);
+  await expect(inPart("In progress")).toHaveText([/KZ-E01-T05.*Read the list task first.*claude\/KZ-E01-T05-import-plan/]);
+  await expect(inPart("Can start")).toHaveText([/KZ-E01-T02/]);
+  await expect(inPart("Holding others")).toHaveText([/KZ-E01-T02.*Holds 1 item, and 1 waits only/, /KZ-E01-T03/]);
+  await expectNoSidewaysScroll(page);
+
+  await inPart("In progress").getByRole("link", { name: "the list task" }).press("Enter");
+  await expect(page.getByRole("dialog").getByRole("heading", { name: "Show the plan list" })).toBeVisible();
+
+  await page.goto("/work?project=suna");
+  await expect(page.getByRole("region", { name: "In progress" })).toContainText("No item here passes the filters.");
+});
+
+test("Board has a column for each status, and Planned opens by keyboard and by mouse", async ({ page }) => {
+  await page.goto("/work?view=board");
+  const column = (name: string) => page.getByRole("region", { name, exact: true });
+
+  await expect(column("Ready").getByRole("listitem")).toHaveText([/KZ-E01-T02/]);
+  await expect(column("Done").getByRole("listitem")).toHaveText([/KZ-E01-T01/]);
+  await expect(column("Blocked")).toContainText("Nothing is blocked.");
+  await expect(column("Cancelled")).toHaveCount(0);
+  await expect(column("Planned")).toContainText("3");
+  await expect(column("Planned").getByRole("listitem")).toHaveCount(0);
+  await expectNoSidewaysScroll(page);
+
+  await column("Planned").getByRole("button", { name: "Show Planned" }).press("Enter");
+  await expect(column("Planned").getByRole("listitem")).toHaveCount(3);
+  await expectNoSidewaysScroll(page);
+  await column("Planned").getByRole("button", { name: "Hide Planned" }).click();
+  await expect(column("Planned").getByRole("listitem")).toHaveCount(0);
+});
+
+test("another view keeps the filters and the open item", async ({ page }) => {
+  await page.goto("/work?project=kaizen&priority=p2");
+  const views = page.getByRole("navigation", { name: "Views of the work" });
+  await views.getByRole("link", { name: "Board" }).press("Enter");
+  await expect(page).toHaveURL("/work?project=kaizen&priority=p2&view=board");
+  await expect(views.getByRole("link", { name: "Board" })).toHaveAttribute("aria-current", "page");
+  await expect(page.getByRole("region", { name: "Ready" })).toContainText("No item here passes the filters.");
+  await openFilters(page);
+  await expect(page.getByLabel("Project")).toHaveValue("kaizen");
+
+  await page.getByRole("button", { name: "Show Planned" }).click();
+  await page.getByRole("link", { name: /KZ-E01-T03/ }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+
+  // The panel covers the page, so the address of each view must carry the item.
+  const list = await page.locator('nav[aria-label="Views of the work"] a', { hasText: "List" }).getAttribute("href");
+  await page.goto(list!);
+  await expect(page).toHaveURL("/work?project=kaizen&priority=p2&view=list&item=KZ-E01-T03");
+  await expect(page.getByRole("dialog").getByRole("heading", { name: "Edit a plan" })).toBeVisible();
 });

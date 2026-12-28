@@ -3,13 +3,13 @@ import { Progress, ProgressLabel, ProgressValue } from "@fradelli/ui/progress";
 import { StatusBadge } from "@fradelli/ui/status-badge";
 import { memo } from "react";
 import { Link } from "react-router";
-import type { EpicProgress, Project, WorkList as List } from "@/api/work";
+import type { EpicProgress, Project, WorkList } from "@/api/work";
 import { useItemAddress } from "../item-address";
 import { ItemRows } from "../item-row/item-row";
 import { ItemTitleText } from "../item-row/item-title";
 import { STATUS_LABEL, STATUS_TONE } from "../work.constants";
 import type { WorkGrouping } from "../work-filters/work-filters.utils";
-import { groupItems } from "./work-list.utils";
+import { groupItems } from "./item-groups.utils";
 
 function EpicHeading({ epic, headingId }: { epic: EpicProgress; headingId: string }) {
   const getItemAddress = useItemAddress();
@@ -36,10 +36,10 @@ function EpicHeading({ epic, headingId }: { epic: EpicProgress; headingId: strin
   );
 }
 
-type WorkListProps = { list: List; grouping: WorkGrouping; projects: readonly Project[] };
+type ItemGroupsProps = { list: WorkList; grouping: WorkGrouping; projects: readonly Project[] };
 
 /** Every item of the list in groups. It does not draw again when only the open item changes. */
-export const WorkList = memo(function WorkList({ list, grouping, projects }: WorkListProps) {
+export const ItemGroups = memo(function ItemGroups({ list, grouping, projects }: ItemGroupsProps) {
   return (
     <div className="flex flex-col gap-8">
       {groupItems(list, grouping, projects).map((group) => {

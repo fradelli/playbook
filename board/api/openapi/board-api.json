@@ -914,6 +914,224 @@
         }
       }
     },
+    "/api/now": {
+      "get": {
+        "tags": [
+          "Work"
+        ],
+        "summary": "Read what to do next, among the stories and tasks that pass every filter",
+        "operationId": "getNow",
+        "parameters": [
+          {
+            "name": "project",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/WorkItemType"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/WorkItemStatus"
+            }
+          },
+          {
+            "name": "priority",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/WorkItemPriority"
+            }
+          },
+          {
+            "name": "assignee",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/AssigneeFilter"
+            }
+          },
+          {
+            "name": "readiness",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/WorkReadiness"
+            }
+          },
+          {
+            "name": "text",
+            "in": "query",
+            "schema": {
+              "maxLength": 200,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkNowResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/board": {
+      "get": {
+        "tags": [
+          "Work"
+        ],
+        "summary": "Read the stories and tasks that pass every filter, by status",
+        "description": "Without a status in the filters, the answer has every column except the cancelled items.",
+        "operationId": "getBoard",
+        "parameters": [
+          {
+            "name": "project",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/WorkItemType"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/WorkItemStatus"
+            }
+          },
+          {
+            "name": "priority",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/WorkItemPriority"
+            }
+          },
+          {
+            "name": "assignee",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/AssigneeFilter"
+            }
+          },
+          {
+            "name": "readiness",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/WorkReadiness"
+            }
+          },
+          {
+            "name": "text",
+            "in": "query",
+            "schema": {
+              "maxLength": 200,
+              "type": "string"
+            }
+          },
+          {
+            "name": "finishedLimit",
+            "in": "query",
+            "schema": {
+              "maximum": 5000,
+              "minimum": 0,
+              "type": "integer",
+              "format": "int32",
+              "default": 10
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkBoardResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/work-items/{key}": {
       "get": {
         "tags": [
@@ -1181,6 +1399,32 @@
           null
         ]
       },
+      "BoardColumnResponse": {
+        "required": [
+          "status",
+          "total",
+          "items"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "description": "The status of every item in the column.",
+            "$ref": "#/components/schemas/WorkItemStatus"
+          },
+          "total": {
+            "type": "integer",
+            "description": "How many items passed the filters, also the ones that the limit left out.",
+            "format": "int32"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WorkItemSummaryResponse"
+            },
+            "description": "In the order of the work, or the latest first when they are finished."
+          }
+        }
+      },
       "ChangeRoleRequest": {
         "required": [
           "role"
@@ -1393,6 +1637,42 @@
           }
         }
       },
+      "HoldingItemResponse": {
+        "required": [
+          "item",
+          "releases"
+        ],
+        "type": "object",
+        "properties": {
+          "item": {
+            "$ref": "#/components/schemas/WorkItemSummaryResponse"
+          },
+          "releases": {
+            "type": "integer",
+            "description": "How many of the others wait only for this one.",
+            "format": "int32"
+          }
+        }
+      },
+      "OwnerActionResponse": {
+        "required": [
+          "item",
+          "conditions"
+        ],
+        "type": "object",
+        "properties": {
+          "item": {
+            "$ref": "#/components/schemas/WorkItemSummaryResponse"
+          },
+          "conditions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConditionResponse"
+            },
+            "description": "Only the ones that the owner must resolve."
+          }
+        }
+      },
       "PasswordLinkResponse": {
         "required": [
           "url",
@@ -1514,6 +1794,48 @@
           },
           "text": {
             "type": "string"
+          }
+        }
+      },
+      "WorkBoardResponse": {
+        "required": [
+          "columns"
+        ],
+        "type": "object",
+        "properties": {
+          "columns": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BoardColumnResponse"
+            },
+            "description": "In the order of the work."
+          }
+        }
+      },
+      "WorkInProgressResponse": {
+        "required": [
+          "item",
+          "branch",
+          "nextAction"
+        ],
+        "type": "object",
+        "properties": {
+          "item": {
+            "$ref": "#/components/schemas/WorkItemSummaryResponse"
+          },
+          "branch": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The branch of the work."
+          },
+          "nextAction": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Markdown."
           }
         }
       },
@@ -1820,6 +2142,45 @@
             "type": "integer",
             "description": "Finished items that passed the filters and not the limit.",
             "format": "int32"
+          }
+        }
+      },
+      "WorkNowResponse": {
+        "required": [
+          "needsOwner",
+          "inProgress",
+          "canStart",
+          "holding"
+        ],
+        "type": "object",
+        "properties": {
+          "needsOwner": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OwnerActionResponse"
+            },
+            "description": "Open items with a decision, a review, or a check that only the owner can do."
+          },
+          "inProgress": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WorkInProgressResponse"
+            },
+            "description": "Items that someone started."
+          },
+          "canStart": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WorkItemSummaryResponse"
+            },
+            "description": "Ready, with every dependency done and every start condition resolved."
+          },
+          "holding": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HoldingItemResponse"
+            },
+            "description": "Open items that others wait for, the ones with more dependents first."
           }
         }
       },

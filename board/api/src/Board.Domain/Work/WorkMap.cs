@@ -1,6 +1,6 @@
 namespace Board.Domain.Work;
 
-/// <summary>An item without its texts.</summary>
+/// <summary>An item without its long texts.</summary>
 public sealed record WorkMapItem
 {
     public required Guid Id { get; init; }
@@ -29,6 +29,11 @@ public sealed record WorkMapItem
     public DateTimeOffset? FinishedAt { get; init; }
 
     public bool IsArchived { get; init; }
+
+    public string? Branch { get; init; }
+
+    /// <summary>Markdown.</summary>
+    public string? NextAction { get; init; }
 
     /// <summary>Conditions that are not resolved and stop the start.</summary>
     public int OpenStartConditions { get; init; }
@@ -118,6 +123,12 @@ public sealed class WorkMap
 
     public int CountOpenDependents(WorkMapItem item) =>
         GetDependents(item).Count(dependent => !GetStatus(dependent).IsFinal());
+
+    /// <summary>Counts the open items that wait only for this one.</summary>
+    public int CountReleases(WorkMapItem item) =>
+        GetDependents(item).Count(dependent =>
+            !GetStatus(dependent).IsFinal()
+            && GetOpenPrerequisites(dependent).All(prerequisite => prerequisite.Id == item.Id));
 
     /// <summary>Counts the items at the end of each branch, so a story and its tasks do not count twice.</summary>
     public WorkProgress GetProgress(WorkMapItem item)
