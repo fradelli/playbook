@@ -60,7 +60,7 @@ A user can find and read any epic, story, or task in the board as completely as 
 
 ## Result
 
-Implemented, and waiting for the merge.
+Merged in PR #202 (`cedee15`).
 
 - The API lists items, reads one, and reads the ones around it. `WorkMap` holds the rules of what can start and what waits. The Work page has the filters and the List view. Item opens over the list and as a page.
 - Compared with the viewer at `f7aca68`: the same 28 tasks can start, and the 460 prompts are equal, except for the date of the snapshot, which the board does not have.

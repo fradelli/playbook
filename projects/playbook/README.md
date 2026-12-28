@@ -101,7 +101,7 @@ Read [CLAUDE.md](../../CLAUDE.md) first, then [ACTIVE.md](ACTIVE.md).
 | PB-E06-T04 | DONE | — | [Create the board web app with sign-in](epics/E06-playbook-board/T04-create-board-web-app.md) | PB-E06-T03 |
 | PB-E06-T05 | PLANNED | P2 | [Publish the board on the VPS](epics/E06-playbook-board/T05-publish-board-on-vps.md) | PB-E06-T04, Owner finishes the VPS configuration, Owner confirms the board address and the database and backup locations |
 | PB-E06-T06 | DONE | — | [Add the work item tables and the roadmap importer](epics/E06-playbook-board/T06-import-roadmap-into-database.md) | PB-E06-T02 |
-| PB-E06-T07 | PLANNED | P2 | [Add the Work page with its list and items to the board](epics/E06-playbook-board/T07-show-work-items-in-board.md) | PB-E06-T04, PB-E06-T06 |
+| PB-E06-T07 | DONE | — | [Add the Work page with its list and items to the board](epics/E06-playbook-board/T07-show-work-items-in-board.md) | PB-E06-T04, PB-E06-T06 |
 | PB-E06-T08 | PLANNED | P2 | [Add the Library page to the board](epics/E06-playbook-board/T08-show-documents-and-projects.md) | PB-E06-T07 |
 | PB-E06-T09 | PLANNED | P2 | [Add status, priority, and order changes to the board](epics/E06-playbook-board/T09-move-tasks-between-columns.md) | PB-E06-T18 |
 | PB-E06-T10 | PLANNED | P2 | [Add the creation and editing of epics, stories, and tasks](epics/E06-playbook-board/T10-create-and-edit-items.md) | PB-E06-T09, PB-E06-T19 |
