@@ -15,7 +15,7 @@ const SKIPPED_FOLDERS = new Set(["node_modules", ".git", ".next", "dist", "build
 const PALETTE = "red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|slate|gray|zinc|neutral|stone";
 
 const LINE_RULES = [
-  { id: "color-literal", severity: "major", message: "color outside the design system tokens", pattern: /(?<![&\w])#(?:[0-9a-f]{8}|[0-9a-f]{6}|(?=\d*[a-f])[0-9a-f]{3,4})(?![\w-])/gi, skip: /(?:href=["'{`]*|url\(["']?|\b(?:push|replace)\(["'`]|\bhash:\s*["'`])$/, skipLine: /^[^:]*#[\w-]+[^:;]*[{,]\s*(?:[^{}]*\})?\s*$/ },
+  { id: "color-literal", severity: "major", message: "color outside the design system tokens", pattern: /(?<![&\w])#(?:[0-9a-f]{8}|[0-9a-f]{6}|(?=\d*[a-f])[0-9a-f]{3,4})(?![\w-])|(?<=:\s*["']?)#\d{3,4}(?![\w-])/gi, skip: /(?:href=["'{`]*|url\(["']?|\b(?:push|replace)\(["'`]|\bhash:\s*["'`])$/, skipLine: /^[^:]*#[\w-]+[^:;]*\{\s*$/ },
   { id: "color-literal", severity: "major", message: "color outside the design system tokens", pattern: /\b(?:rgba?|hsla?|hwb|oklch|oklab|lch|lab)\(\s*[\d.]+[^)]*\)?/gi },
   { id: "color-palette", severity: "major", message: "color of the Tailwind palette instead of a design system token", pattern: new RegExp(`(?<![\\w-])(?:bg|text|border|ring|outline|fill|stroke|from|via|to|shadow|decoration|accent|caret|divide|placeholder)-(?:[xytrblse]-)?(?:${PALETTE})-\\d{2,3}(?![\\w-])`, "g") },
   { id: "text-size", severity: "major", message: "text size outside the type scale", pattern: /(?<![\w-])text-\[(?:length:[^\]]+|\.?\d[\w.%]*|(?:clamp|calc|min|max)\([^\]]*)\]|\bfont-size\s*:\s*\.?\d[\w.%]*|\bfontSize\s*:\s*["']?\.?\d[\w.%]*/g },
@@ -151,6 +151,27 @@ const ELEMENT_RULES = [
   { id: "tab-order", severity: "major", message: "positive `tabIndex` changes the keyboard order", test: ({ attributes }) => /^["'{\s]*[1-9]/.test(attributes.get("tabIndex") ?? "") },
 ];
 
+/** The call, array, or concatenation that holds a string, so a class list split into several strings is read whole. */
+function classList(masked, source, start, end) {
+  let depth = 0;
+  for (let from = start - 1; from >= 0; from -= 1) {
+    if (/[)\]}]/.test(masked[from])) depth += 1;
+    else if (/[([{]/.test(masked[from])) {
+      if (depth > 0) depth -= 1;
+      else if (masked[from] === "{") break;
+      else {
+        for (let to = from; to < masked.length; to += 1) {
+          if (/[([{]/.test(masked[to])) depth += 1;
+          else if (/[)\]}]/.test(masked[to]) && (depth -= 1) === 0) return source.slice(from, to);
+        }
+        break;
+      }
+    }
+  }
+  const before = masked.slice(0, start).match(/[^{};,=:]*$/)[0].length;
+  return source.slice(start - before, end + masked.slice(end).match(/^[^{};,]*/)[0].length);
+}
+
 export function checkSource(text, path) {
   const source = withoutComments(text);
   const found = [];
@@ -169,9 +190,10 @@ export function checkSource(text, path) {
       for (const rule of CLASS_RULES) if (rule.test(element.attributes.get("className") ?? "")) found.push(finding(rule, element.line, element.source));
     }
     // Class names kept outside the element, in a constant or a .styles.ts file.
+    const masked = source.replace(new RegExp(STRING.source, "g"), blank);
     for (const match of source.matchAll(new RegExp(STRING.source, "g"))) {
       if (elements.some(({ start, end }) => match.index >= start && match.index < end)) continue;
-      for (const rule of CLASS_RULES) if (rule.test(match[0])) found.push(finding(rule, lineAt(source, match.index), match[0]));
+      for (const rule of CLASS_RULES) if (rule.test(match[0]) && rule.test(classList(masked, source, match.index, match.index + match[0].length))) found.push(finding(rule, lineAt(source, match.index), match[0]));
     }
   }
   const order = ["blocker", "major", "minor"];
@@ -204,7 +226,9 @@ export function readTexts(text, messages = {}) {
     for (; end < masked.length && depth >= 0; end += 1) depth += masked[end] === "{" ? 1 : masked[end] === "}" ? -1 : 0;
     return { name: match[1], start: match.index, end, namespace };
   });
-  const names = new Set(["t", ...declarations.map(({ name }) => name)]);
+  // A component can receive the translator under another name: translate={t}.
+  const passed = [...masked.matchAll(/\b(\w+)(?:=\{|:\s*)(\w+)\s*[,})]/g)].filter((match) => match[2] === "t" || declarations.some(({ name }) => name === match[2])).map((match) => match[1]);
+  const names = new Set(["t", "translate", ...passed, ...declarations.map(({ name }) => name)]);
   for (const call of masked.matchAll(/(?<![\w.$])(\w+)(?:\.(?:rich|markup|raw))?\(/g)) {
     if (!names.has(call[1]) || /\bfunction\s+$/.test(masked.slice(0, call.index))) continue;
     const line = lineAt(source, call.index);
@@ -225,7 +249,7 @@ export function readTexts(text, messages = {}) {
   const literal = (index, value) => {
     if (/\p{L}{2}/u.test(value)) texts.push({ line: lineAt(source, index), literal: value.replace(/\s+/g, " ").trim() });
   };
-  for (const match of source.matchAll(/(?<=[\w"'}/]>)([^<>{}]+(?=<\/)|[^<>{}=;()]+(?=<[A-Za-z]|\{))/g)) literal(match.index + match[1].search(/\S|$/), match[1]);
+  for (const match of source.matchAll(/(?<=[\w"'}/]>)([^<>{}]+(?=<\/)|(?!\s*\()[^<>{}=;]+(?=<[A-Za-z]|\{))/g)) literal(match.index + match[1].search(/\S|$/), match[1]);
   for (const match of source.matchAll(/(?<=[\w"'}/]>\s*)\{\s*(["'`])([^"'`$]+)\1\s*\}/g)) literal(match.index, match[2]);
   for (const match of source.matchAll(/\b(?:aria-label|placeholder|title|alt|label)=\{?\s*(["'`])([^"'`$]+)\1/g)) literal(match.index, match[2]);
   const seen = new Set();
@@ -319,9 +343,10 @@ function inspectPage(contrast, colors) {
   for (const element of document.body.querySelectorAll("*")) {
     if (shown(element) && /auto|scroll/.test(getComputedStyle(element).overflowX) && element.scrollWidth > element.clientWidth + 1) result.sidewaysAreas.push(`${label(element)} ${element.scrollWidth} in ${element.clientWidth}`);
   }
-  const isCut = (element) => {
+  const isCut = (element) => [...element.childNodes].some((node) => node.nodeType === Node.TEXT_NODE && node.data.trim() && isNodeCut(element, node));
+  const isNodeCut = (element, node) => {
     const range = document.createRange();
-    range.selectNodeContents(element);
+    range.selectNodeContents(node);
     const text = range.getBoundingClientRect();
     const spare = Number.parseFloat(getComputedStyle(element).fontSize) / 4;
     for (const parent of chain(element)) {
@@ -367,8 +392,10 @@ function inspectPage(contrast, colors) {
   for (const control of document.body.querySelectorAll("a[href], button, input:not([type=hidden]), select, textarea, [role=button], [role=link], [role=checkbox], [role=switch], [role=tab], [role=menuitem]")) {
     if (!shown(control)) continue;
     const labelled = (control.getAttribute("aria-labelledby") ?? "").split(/\s+/).map((id) => document.getElementById(id)?.textContent ?? "").join("");
-    const image = [...control.querySelectorAll("img[alt], [aria-label], svg title")].map((node) => node.getAttribute("alt") || node.getAttribute("aria-label") || node.textContent).join("");
-    const inner = ["SELECT", "TEXTAREA", "INPUT"].includes(control.tagName) ? (/^(?:submit|button|reset)$/.test(control.type) ? control.value : "") : control.textContent;
+    const read = control.cloneNode(true);
+    for (const hidden of read.querySelectorAll("[aria-hidden=true]")) hidden.remove();
+    const image = [...read.querySelectorAll("img[alt], [aria-label], svg title")].map((node) => node.getAttribute("alt") || node.getAttribute("aria-label") || node.textContent).join("");
+    const inner = ["SELECT", "TEXTAREA", "INPUT"].includes(control.tagName) ? (/^(?:submit|button|reset)$/.test(control.type) ? control.value : "") : read.textContent;
     const name = [labelled, control.getAttribute("aria-label"), [...(control.labels ?? [])].map((node) => node.textContent).join(""), inner, image, control.title].some((value) => value?.trim());
     if (!name) result.unnamedControls.push(control.outerHTML.slice(0, 100));
     const box = control.getBoundingClientRect();
@@ -402,8 +429,8 @@ function selectFiles(root, base, paths) {
 }
 
 function readMessages(root) {
-  const folder = join(root, "messages");
-  if (!existsSync(folder)) return {};
+  const folder = ["messages", "src/messages", "src/i18n/messages"].map((path) => join(root, path)).find((path) => existsSync(path));
+  if (!folder) return {};
   return Object.fromEntries(readdirSync(folder).filter((name) => name.endsWith(".json")).map((name) => [name.replace(/\.json$/, ""), JSON.parse(readFileSync(join(folder, name), "utf8"))]));
 }
 
@@ -433,6 +460,7 @@ function run(args) {
 
   if (options.texts) {
     const messages = readMessages(root);
+    if (Object.keys(messages).length === 0) console.log("No messages folder found: the keys below have no text, and a missing message is not reported.");
     for (const file of files) {
       for (const item of readTexts(readFileSync(file, "utf8"), messages)) {
         const values = Object.entries(item.values ?? {}).map(([language, value]) => `${language}: ${value === undefined ? "MISSING" : JSON.stringify(value)}`).join(" | ");

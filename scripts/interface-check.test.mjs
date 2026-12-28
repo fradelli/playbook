@@ -29,10 +29,11 @@ body { margin: 0; background: #fff; color: #222; font: 1rem sans-serif } button 
 <p id="gradient" style="background:linear-gradient(red,blue)">Gradient</p>
 <p id="cut" style="width:60px;overflow:hidden;white-space:nowrap">A long text that is cut</p>
 <div style="width:60px;overflow:hidden;white-space:nowrap"><span id="cut-by-parent">A long text that is cut</span></div>
+<div style="width:300px;overflow:hidden;text-align:right"><button id="ok-hidden-text">Delete<span style="position:absolute;width:1px;height:1px;overflow:hidden;white-space:nowrap"> the plan with a very long name</span></button></div>
 <p id="fixed" style="font-size:16px">Fixed size</p><button id="ok-moving">Grows</button>
 <div id="area" style="width:200px;overflow-y:auto"><div style="width:600px;height:9px"></div></div><div style="width:3000px;height:4px"></div>
 <button id="small" style="min-width:0;min-height:0;width:16px;height:16px;padding:0;font-size:.5rem">x</button><a id="ok-card" href="/x">Card</a>
-<button id="unnamed"><svg width="9" height="9"></svg></button><button id="ok-named" aria-label="Close"><svg width="9" height="9"></svg></button>
+<button id="unnamed"><svg width="9" height="9"></svg></button><button id="icon-text"><span aria-hidden="true">×</span></button><button id="ok-named" aria-label="Close"><svg width="9" height="9"></svg></button>
 <pre id="result" hidden></pre><script>document.getElementById("result").textContent = encodeURIComponent(JSON.stringify(SCRIPT));</script></body></html>`;
 
 // One planted error and its corrected form for each rule.
@@ -69,6 +70,16 @@ describe("source check", () => {
   test("reads font sizes in a style sheet and ignores ids", () => {
     assert.deepEqual(rules("#feed .a {\n  font-size: 11px;\n}", "a.css"), ["text-size"]);
     assert.deepEqual(rules('router.push("#add")'), []);
+  });
+
+  test("reads colors with only digits, and colors in a value of several lines", () => {
+    assert.deepEqual(rules('<Card style={{ color: "#333" }} />'), ["color-literal"]);
+    assert.deepEqual(rules(".a {\n  box-shadow:\n    0 0 1px #fff,\n    0 0 2px #000a;\n}", "a.css"), ["color-literal", "color-literal"]);
+  });
+
+  test("reads a class list split into several strings as one", () => {
+    for (const list of ['cva(["outline-none", "focus-visible:ring-2"])', 'cn("outline-none", "focus-visible:ring-2")', '"outline-none " + "focus-visible:ring-2"']) assert.deepEqual(rules(`const base = ${list};`), [], list);
+    assert.deepEqual(rules('const base = cn("outline-none", "p-2");'), ["focus-hidden"]);
   });
 
   test("reads the class names of a .styles.ts file", () => assert.deepEqual(rules('export const styles = { icon: "animate-spin" };', "a.styles.ts"), ["motion"]));
@@ -124,8 +135,12 @@ describe("screen texts", () => {
     assert.deepEqual(readTexts('function A({ t }) { return t("x"); }').map((item) => item.unresolved), ['t("x")']);
   });
 
+  test("lists the calls of a translator that has another name", () => {
+    assert.deepEqual(readTexts('const a = <Host say={t} />;\nfunction Host({ say }) { return say("x"); }').map((item) => item.unresolved), ['say("x")']);
+  });
+
   test("lists text with punctuation or in braces", () => {
-    assert.deepEqual(readTexts('<p>Hello (now)</p>\n<p>{"In braces"}</p>\n<Field label={"Save me"} />').map((item) => item.literal), ["Hello (now)", "In braces", "Save me"]);
+    assert.deepEqual(readTexts('<p>Hello (now)</p>\n<p>{"In braces"}</p>\n<Field label={"Save me"} />\n<p>Weight (kg) <b>now</b></p>').map((item) => item.literal), ["Hello (now)", "In braces", "Save me", "Weight (kg)", "now"]);
   });
 
   test("lists text written in the code", () => {
@@ -162,7 +177,7 @@ describe("page check", () => {
       assert.deepEqual(ids("cutText"), ["cut", "cut-by-parent"]);
       assert.deepEqual(ids("fixedText"), ["fixed"]);
       assert.deepEqual(ids("smallTargets"), ["small"]);
-      assert.deepEqual(ids("unnamedControls"), ["unnamed"]);
+      assert.deepEqual(ids("unnamedControls"), ["unnamed", "icon-text"]);
     } finally {
       rmSync(folder, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
     }
@@ -202,6 +217,14 @@ describe("command", () => {
     const result = run("--repo", root, "--base", "main");
     assert.match(result.stdout, /src\/new\.tsx:1/);
     assert.doesNotMatch(result.stdout, /old\.tsx/);
+  });
+
+  test("reads the messages of the app, and says when there are none", () => {
+    writeFileSync(join(root, "src", "text.tsx"), 'const t = useTranslations("a");\nt("b");');
+    assert.match(run("--repo", root, "--texts", "src/text.tsx").stdout, /No messages folder found/);
+    mkdirSync(join(root, "src", "i18n", "messages"), { recursive: true });
+    writeFileSync(join(root, "src", "i18n", "messages", "en.json"), "{}");
+    assert.match(run("--repo", root, "--texts", "src/text.tsx").stdout, /text\.tsx:2 {2}a\.b {2}en: MISSING/);
   });
 
   test("fails when nothing was checked", () => {
