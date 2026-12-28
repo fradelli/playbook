@@ -8,6 +8,15 @@
 
 ## Resumption and parallel work
 
+- 2026-12-28: PB-E00-T09 done in the fast track (PR #199, `2ffc161`). It added the folders and the lint of `board/web/` to PB-E06-T04, and the organization of `scripts/` to PB-E06-T17.
+- 2026-12-27: PB-E06-T06 done (PR #195, `e8c88e0`). The owner decides what to fix in the data that its result lists. PB-E06-T04 stays PLANNED until the owner promotes it.
+- 2026-12-27: the owner promoted PB-E06-T06 to READY (P2), and it started on Claude.
+- 2026-12-27: PB-E06-T03 done (PR #191, `5056f25`). PB-E06-T04 and PB-E06-T06 have no open dependency and stay PLANNED until the owner promotes them.
+- 2026-12-27: PB-E06-T02 done (PR #188, `fbabf68`); PR #189 proved the workflow filter. The owner promoted PB-E06-T03 to READY (P2), and it started on Claude.
+- 2026-12-26: PB-E06-T02 started on Claude on `claude/PB-E06-T02-create-board-api-foundation`.
+- 2026-12-26: PB-E06-T01 done (PR #186, `85ea6a4`); the owner approved the board plan and promoted PB-E06-T02 to READY (P2). PB-E06 moves to IN_PROGRESS.
+- 2026-12-26: PB-E02-T18 done (PR #183, `afb4673`); new stories and tasks follow `docs/glossary/glossary.yaml` and the rules W-1 to W-12.
+- 2026-12-26: the owner cancelled PB-E03-T14 and PB-E03-T20, because the board replaces the viewer; PB-E03 has no open task and is done.
 - 2026-12-26: PB-E02-T17 done (PR #176, `b809c0a`); the integration standard lists `fradelli/dotnet-kaizen-api` and its checkout in `kz/`.
 - 2026-12-26: PB-E03-T21 done (PR #181, `9599b10`); each project page shows its summary, brand kit, and design system, and the approved kits live in `brands/`.
 - 2026-12-25: PB-E05-T10 done (PR #164, `488c5c0`); Review runs before Propose, and the owner approved the pipeline for the other repositories. DS-E00-T13 has its dependency done and waits for the owner to promote it.

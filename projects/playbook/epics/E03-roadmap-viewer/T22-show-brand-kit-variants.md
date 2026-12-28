@@ -42,3 +42,5 @@ Show the preferred brand kit for Suna and Kaizen and let viewers choose either e
 ## Result
 
 The viewer selects the preferred editions by default. Both Vivid kits retain their existing URLs.
+
+Merged in [Playbook PR #192](https://github.com/fradelli/playbook/pull/192) as `a2ab623`. CI passed the roadmap check and viewer build. The viewer server served both guides, the 60 preview images, and both ZIP downloads for each project. The Solid and Aurora Padrão ZIP responses matched the supplied archives byte for byte.

@@ -27,11 +27,11 @@ One command copies the whole Markdown roadmap to the database and proves that no
 
 ## Subtasks
 
-- [ ] Create the tables with their constraints.
-- [ ] Split each task into fields, checklist items, and description.
-- [ ] Keep the original Markdown in `item_source`.
-- [ ] Compare the database with the source by ID, status, priority, dependency, checkbox, and condition.
-- [ ] List the data that breaks a server rule, without changing it.
+- [x] Create the tables with their constraints.
+- [x] Split each task into fields, checklist items, and description.
+- [x] Keep the original Markdown in `item_source`.
+- [x] Compare the database with the source by ID, status, priority, dependency, checkbox, and condition.
+- [x] List the data that breaks a server rule, without changing it.
 
 ## Validation
 
@@ -42,10 +42,10 @@ One command copies the whole Markdown roadmap to the database and proves that no
 
 ## Acceptance criteria
 
-- [ ] Every epic and task ID of the source exists once in the database.
-- [ ] Joining the imported parts of a task gives back every line of text in its file.
-- [ ] A failed import leaves the database as it was.
-- [ ] The report names each epic whose status differs from the one computed from its tasks.
+- [x] Every epic and task ID of the source exists once in the database.
+- [x] Joining the imported parts of a task gives back every line of text in its file.
+- [x] A failed import leaves the database as it was.
+- [x] The report names each epic whose status differs from the one computed from its tasks.
 
 ## Out of scope
 
@@ -53,4 +53,11 @@ One command copies the whole Markdown roadmap to the database and proves that no
 
 ## Result
 
-Not started.
+Delivered in PR #195 (`e8c88e0`). `scripts/export-roadmap.mjs` writes the roadmap to a file, and `import-roadmap` copies it to the database; `board/README.md` explains both.
+
+- **Import of `5056f25`:** 51 epics, 448 tasks, 472 dependencies, 27 conditions, and 3,603 checkboxes, with 0 differences. The second import created 0 rows.
+- **Epics with another status:** DS-E00, DS-E02, DS-E04, KZ-E00, KZ-E06, KZ-E07, KZ-E09, KZ-E11, and KZ-E12 become `IN_PROGRESS`; SU-E00 becomes `DONE`.
+- **Other data that breaks a rule:** KZ-E06-T14 and DS-E02-T13 are `BLOCKED` without a pending condition; KZ-E15-T04 started with a condition of unknown state; DS-E00-T03 is `DONE` without a result or with an open condition.
+- **Warning only:** DS-E01-T07, DS-E04-T03, PB-E05-T08, and SU-E02-T01 are `DONE` with an unchecked criterion.
+- **Left to other tasks:** PB-E06-T09 creates `item_event`, and PB-E06-T11 creates `comment`.
+- **Review:** no independent review ran.

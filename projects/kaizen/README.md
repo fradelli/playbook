@@ -67,7 +67,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E00-T26 | DONE | — | [Remove the manual input templates](epics/E00-repository-governance/T26-remove-manual-input-templates.md) | — |
 | KZ-E00-T27 | DONE | — | [Add the repository map and the delivery entry points](epics/E00-repository-governance/T27-add-repository-map-and-delivery-entry-points.md) | PB-E05-T09 |
 | KZ-E00-T28 | READY | P1 | [Update the local playbook path](epics/E00-repository-governance/T28-update-local-playbook-path.md) | — |
-| KZ-E00-T29 | PLANNED | P1 | [Publish the approved Kaizen business rules in the playbook](epics/E00-repository-governance/T29-publish-kaizen-business-rules.md) | PB-E00-T03 |
+| KZ-E00-T29 | DONE | — | [Publish the approved Kaizen business rules in the playbook](epics/E00-repository-governance/T29-publish-kaizen-business-rules.md) | PB-E00-T03 |
 | KZ-E00-T30 | PLANNED | P1 | [Link Kaizen to the playbook business rules](epics/E00-repository-governance/T30-link-kaizen-to-business-rules.md) | KZ-E00-T29 |
 | KZ-E00-T31 | DONE | — | [Require the lint and structure gates for tooling changes](epics/E00-repository-governance/T31-require-lint-and-structure-gates-for-tooling.md) | — |
 | KZ-E01-T01 | DONE | — | [Freeze source snapshot](epics/E01-training-data-migration/T01-freeze-source-snapshot.md) | KZ-E00-T05 |
@@ -190,9 +190,9 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E10-T09 | IN_PROGRESS | P1 | [Complete the adoption of the Mira design system](epics/E10-portfolio-visual-alignment/T09-complete-mira-adoption.md) | KZ-E10-T08 |
 | KZ-E10-T10 | DONE | — | [Install `@fradelli/ui` 0.9.0 from public npm](epics/E10-portfolio-visual-alignment/T10-install-published-ui-release.md) | DS-E04-T03 |
 | KZ-E10-T11 | DONE | — | [Install `@fradelli/ui` 0.10.0](epics/E10-portfolio-visual-alignment/T11-install-ui-0-10-0.md) | DS-E02-T19 |
-| KZ-E10-T12 | READY | P2 | [Replace the Kaizen logo with the approved kit](epics/E10-portfolio-visual-alignment/T12-adopt-approved-brand-kit.md) | — |
-| KZ-E10-T14 | READY | P1 | [Apply the Kaizen Aurora Padrão brand kit](epics/E10-portfolio-visual-alignment/T14-apply-aurora-padrao-brand-kit.md) | — |
+| KZ-E10-T12 | DONE | — | [Replace the Kaizen logo with the approved kit](epics/E10-portfolio-visual-alignment/T12-adopt-approved-brand-kit.md) | — |
 | KZ-E10-T13 | PLANNED | P2 | [Plan the Kaizen desktop sidebar](epics/E10-portfolio-visual-alignment/T13-plan-desktop-sidebar.md) | — |
+| KZ-E10-T14 | READY | P1 | [Apply the Kaizen Aurora Padrão brand kit](epics/E10-portfolio-visual-alignment/T14-apply-aurora-padrao-brand-kit.md) | — |
 | KZ-E11-T01 | DONE | — | [Validate the integrated schedule base](epics/E11-schedule-evolution/T01-validate-integrated-schedule.md) | — |
 | KZ-E11-T02 | DONE | — | [Validate the selection and drag-and-drop POC](epics/E11-schedule-evolution/T02-prototype-calendar-interactions.md) | KZ-E11-T01 |
 | KZ-E11-T03 | DONE | — | [Integrate the approved gestures with persistence](epics/E11-schedule-evolution/T03-persist-calendar-interactions.md) | KZ-E11-T02 |

@@ -58,6 +58,6 @@ Status lives only in the project `README.md`.
 
 ## Closing criteria
 
-- [ ] Every required task is `DONE`.
-- [ ] Kaizen no longer carries the viewer.
-- [ ] The next eligible epic is identified.
+- [x] Every required task is `DONE`.
+- [x] Kaizen no longer carries the viewer.
+- [x] The next eligible epic is identified.

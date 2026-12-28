@@ -51,7 +51,7 @@ PB-E02-T13 placed approved business rules in `projects/<project>/business-rules/
 
 ## Out of scope
 
-- Showing the rules in the viewer, which PB-E03-T20 does.
+- Showing the rules on a page, which PB-E06-T08 does.
 - Writing any product rule.
 
 ## Result

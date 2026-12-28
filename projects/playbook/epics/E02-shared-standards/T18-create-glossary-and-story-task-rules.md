@@ -46,10 +46,10 @@ On 2026-12-26, the owner approved the terms, the format, and the skill, and aske
 
 ## Subtasks
 
-- [ ] Create the glossary and its README.
-- [ ] Add the story and task rules and the templates.
-- [ ] Add the section "Words" to the shared rules.
-- [ ] Create the `review-wording` skill and call it from `plan-task`.
+- [x] Create the glossary and its README.
+- [x] Add the story and task rules and the templates.
+- [x] Add the section "Words" to the shared rules.
+- [x] Create the `review-wording` skill and call it from `plan-task`.
 
 ## Validation
 
@@ -59,11 +59,11 @@ On 2026-12-26, the owner approved the terms, the format, and the skill, and aske
 
 ## Acceptance criteria
 
-- [ ] Every term in `docs/glossary/glossary.yaml` has `id`, `term`, `category`, `definition`, and `status`.
-- [ ] Each rule from W-1 to W-12 has an example to avoid and an example to prefer.
-- [ ] `docs/agents/rules.md` tells the agent to read the glossary before writing a story or task.
-- [ ] `npm run skill:check` passes with `review-wording` marked as available in the catalog.
-- [ ] A `review-wording` run asks the owner before it registers a term.
+- [x] Every term in `docs/glossary/glossary.yaml` has `id`, `term`, `category`, `definition`, and `status`.
+- [x] Each rule from W-1 to W-12 has an example to avoid and an example to prefer.
+- [x] `docs/agents/rules.md` tells the agent to read the glossary before writing a story or task.
+- [x] `npm run skill:check` passes with `review-wording` marked as available in the catalog.
+- [x] A `review-wording` run asks the owner before it registers a term.
 
 ## Out of scope
 
@@ -73,4 +73,9 @@ On 2026-12-26, the owner approved the terms, the format, and the skill, and aske
 
 ## Result
 
-Not started.
+Done on 2026-12-26: [PR #183](https://github.com/fradelli/playbook/pull/183), squash-merged as `afb4673`.
+
+- 34 terms, 12 writing rules, and the `review-wording` skill for Claude and Codex.
+- `roadmap:check`, `skill:check`, 226 tests, and both CI checks passed on the merged head; a YAML parser read the glossary.
+- `review-wording` ran on PB-E06-T02 by reading its workflow. It returned two suggestions, changed no file, and left one glossary change for the owner to decide.
+- No independent review was done, and no script checks the glossary.

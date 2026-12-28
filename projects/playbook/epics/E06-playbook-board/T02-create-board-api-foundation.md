@@ -27,11 +27,11 @@ The board has a C# API that starts, reports its health, and applies its database
 
 ## Subtasks
 
-- [ ] Create the solution with pinned packages.
-- [ ] Add Problem Details errors, request IDs, logs without personal data, and the origin check.
-- [ ] Add the liveness and readiness checks.
-- [ ] Add the `migrate` command, with separate database roles for migrations and for the running API.
-- [ ] Commit the generated OpenAPI contract, and make CI fail when it is out of date.
+- [x] Create the solution with pinned packages.
+- [x] Add Problem Details errors, request IDs, logs without personal data, and the origin check.
+- [x] Add the liveness and readiness checks.
+- [x] Add the `migrate` command, with separate database roles for migrations and for the running API.
+- [x] Commit the generated OpenAPI contract, and make CI fail when it is out of date.
 
 ## Validation
 
@@ -41,10 +41,10 @@ The board has a C# API that starts, reports its health, and applies its database
 
 ## Acceptance criteria
 
-- [ ] A clean clone starts the API with the commands of `board/README.md`.
-- [ ] The readiness check answers 503 when the database is stopped.
-- [ ] Starting the API applies no migration.
-- [ ] A pull request that changes only Markdown does not run the board workflow.
+- [x] A clean clone starts the API with the commands of `board/README.md`.
+- [x] The readiness check answers 503 when the database is stopped.
+- [x] Starting the API applies no migration.
+- [x] A pull request that changes only Markdown does not run the board workflow.
 
 ## Out of scope
 
@@ -52,4 +52,6 @@ The board has a C# API that starts, reports its health, and applies its database
 
 ## Result
 
-Not started.
+Merged in PR #188 (`fbabf68`). A clean clone built the API and started it, and 46 of 46 board tests passed. The Board workflow passed on GitHub. A second `migrate` changed nothing.
+
+PR #189 changed only Markdown, and the Board workflow did not run on it. No independent review ran.

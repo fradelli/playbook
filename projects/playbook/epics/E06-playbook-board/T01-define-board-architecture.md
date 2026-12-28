@@ -30,9 +30,9 @@ On 2026-12-26, the owner approved the C# API, the removal of the Matrix, Map, an
 
 ## Subtasks
 
-- [ ] Write the architecture, the pages, and the data model.
-- [ ] Separate the owner decisions from the proposals.
-- [ ] Plan the delivery tasks.
+- [x] Write the architecture, the pages, and the data model.
+- [x] Separate the owner decisions from the proposals.
+- [x] Plan the delivery tasks.
 
 ## Validation
 
@@ -41,10 +41,15 @@ On 2026-12-26, the owner approved the C# API, the removal of the Matrix, Map, an
 
 ## Acceptance criteria
 
-- [ ] The document names the destination of every section of a task file.
-- [ ] The document lists each open question with a recommendation and the task that needs the answer.
-- [ ] The owner merged the pull request.
+- [x] The document names the destination of every section of a task file.
+- [x] The document lists each open question with a recommendation and the task that needs the answer.
+- [x] The owner merged the pull request.
 
 ## Result
 
-Not started.
+Done on 2026-12-26: [PR #186](https://github.com/fradelli/playbook/pull/186), merged by the owner's authorization as `85ea6a4`. The merge approves the proposals of `docs/decisions/playbook-board.md`.
+
+- `roadmap:check`, `skill:check`, 226 tests, and both CI checks passed on the merged head.
+- The comparison with `viewer/src/data/types.ts` found two gaps: the copyable task prompt has no destination, and the update date of a condition is not kept. The owner decides about the prompt before PB-E06-T07; PB-E06-T06 decides about the date.
+- Open for PB-E06-T05: the board address, the database location, and the backup location.
+- No independent review was done.

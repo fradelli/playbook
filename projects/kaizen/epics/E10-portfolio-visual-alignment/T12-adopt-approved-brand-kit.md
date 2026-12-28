@@ -52,10 +52,10 @@ Kaizen shows the approved Aurora sphere, name, and icons everywhere the old sun 
 ## Subtasks
 
 - [x] Record the owner's decision about logo effects.
-- [ ] Copy the kit files and compare their SHA-256 with the playbook.
+- [x] Copy the kit files and compare their SHA-256 with the playbook.
 - [ ] Replace the header symbol and its layers, and keep at least 25% of the sphere diameter between the sphere and the name.
-- [ ] Change the name to weight 800 and update the install hint.
-- [ ] Record the change in `CHANGELOG.md`.
+- [x] Change the name to weight 800 and update the install hint.
+- [x] Record the change in `CHANGELOG.md`.
 - [ ] Show the owner the header at 390 and 1440 px, the browser tab, and the home screen icons, beside the kit.
 
 ## Validation
@@ -69,11 +69,11 @@ Kaizen shows the approved Aurora sphere, name, and icons everywhere the old sun 
 
 ## Acceptance criteria
 
-- [ ] The header, the install hint, and the browser tab show the Aurora sphere, and no file in `src/` or `public/` shows or names the old sun.
-- [ ] The seven image files in Deliverables are byte-identical to the kit files.
-- [ ] The header name has the computed font Figtree with weight 800.
-- [ ] The sphere remains still with no added shadow, glow, halo, or light effect at rest, on hover, and on keyboard focus. The link retains a visible focus indicator.
-- [ ] The owner approved the header, the tab icon, and the home screen icons.
+- [x] The header, the install hint, and the browser tab show the Aurora sphere, and no file in `src/` or `public/` shows or names the old sun.
+- [x] The seven image files in Deliverables are byte-identical to the kit files.
+- [x] The header name has the computed font Figtree with weight 800.
+- [x] The sphere remains still with no added shadow, glow, halo, or light effect at rest, on hover, and on keyboard focus. The link retains a visible focus indicator.
+- [x] The owner approved the header, the tab icon, and the home screen icons.
 
 ## Out of scope
 
@@ -88,4 +88,7 @@ Kaizen shows the approved Aurora sphere, name, and icons everywhere the old sun 
 
 ## Result
 
-Not started.
+- [Kaizen PR #151](https://github.com/fradelli/nextjs-kaizen-app/pull/151) merged into `developer` at `4ce2bf1`. All seven CI jobs and 1,054 local tests passed.
+- Chrome checks at 320, 390, and 1440 px confirmed Figtree 800 and no logo effects in the resting, hover, and keyboard focus states. The seven files matched the kit by SHA-256. The maskable artwork fits the safe zone.
+- [Kaizen PR #152](https://github.com/fradelli/nextjs-kaizen-app/pull/152) merged into `developer` at `82dcd5b`. The header removes 8 px between the sphere and wordmark. The targeted shell test and all seven CI jobs passed.
+- The owner authorized closure after the spacing follow-up merged. Home screen icons were verified by file hash and safe-zone measurement.

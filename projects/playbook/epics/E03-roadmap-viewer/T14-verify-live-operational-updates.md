@@ -59,4 +59,4 @@ Open viewers converge on valid local changes and explain stale data, disconnecti
 
 ## Result
 
-Not started.
+Cancelled on 2026-12-26 by the owner: the board of [PB-E06](../E06-playbook-board/README.md) replaces the viewer. PB-E06-T12 delivers its live updates.

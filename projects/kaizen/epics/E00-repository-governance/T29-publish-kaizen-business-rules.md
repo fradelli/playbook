@@ -34,10 +34,10 @@ On 2026-12-14 a review listed every Kaizen training rule from the code of fradel
 
 ## Subtasks
 
-- [ ] Record the commit of the approved review and check that its code is still current.
-- [ ] Inventory each source section and check overlap with KZ-E00-T14 and KZ-E00-T15.
-- [ ] Ask the owner what `NUTRITION.md` may publish, and record the answer in the inventory.
-- [ ] Write the index and the area files from approved behavior only.
+- [x] Record the commit of the approved review and check that its code is still current.
+- [x] Inventory each source section and check overlap with KZ-E00-T14 and KZ-E00-T15.
+- [x] Ask the owner what `NUTRITION.md` may publish, and record the answer in the inventory.
+- [x] Write the index and the area files from approved behavior only.
 
 ## Validation
 
@@ -47,10 +47,10 @@ On 2026-12-14 a review listed every Kaizen training rule from the code of fradel
 
 ## Acceptance criteria
 
-- [ ] Every published rule matches an approved owner decision of the recorded review commit, or of the approved schedule rules for the subjects the review leaves out.
-- [ ] Every rule has a `KZ-BR-<NNN>` ID, an explicit anchor, a statement, and at least one example.
-- [ ] `inventory.md` gives each source section a destination or a retention reason.
-- [ ] No published file holds private records, personal context, or credentials.
+- [x] Every published rule matches an approved owner decision of the recorded review commit, or of the approved schedule rules for the subjects the review leaves out.
+- [x] Every rule has a `KZ-BR-<NNN>` ID, an explicit anchor, a statement, and at least one example.
+- [x] `inventory.md` gives each source section a destination or a retention reason.
+- [x] No published file holds private records, personal context, or credentials.
 
 ## Out of scope
 
@@ -60,4 +60,10 @@ On 2026-12-14 a review listed every Kaizen training rule from the code of fradel
 
 ## Result
 
-Not started.
+Done on 2026-12-27 in playbook PR #194 (`2f37451`).
+
+- 89 rules, `KZ-BR-001` to `KZ-BR-089`, in eight area files. GitHub renders every anchor.
+- The inventory covers the 137 items of the review at `8bb11a3` and the Kaizen documents at `c2d509e`.
+- Owner decision on `NUTRITION.md`: publish only three general limits.
+- A separate review compared `KZ-BR-001` to `KZ-BR-086` with their sources, and its findings were corrected.
+- `roadmap:check`, `skill:check`, `git diff --check`, and CI passed. In the full `npm test`, three viewer server tests timed out under load; they passed when run alone.

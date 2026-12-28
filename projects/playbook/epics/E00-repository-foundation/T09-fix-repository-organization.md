@@ -36,13 +36,13 @@ The repository follows its own rules for modules, words, links, and layout befor
 
 ## Subtasks
 
-- [ ] Move the importer files, and change their namespace.
-- [ ] Add the CI job, and run it also when `scripts/` changes.
-- [ ] Include `docs/` in the link check, with a test.
-- [ ] Update the layout and the history in `README.md`.
-- [ ] Replace "maintainer" with "owner" in the rules and standards.
-- [ ] Add the line ending rule for every text file.
-- [ ] Change PB-E06-T04 and PB-E06-T17.
+- [x] Move the importer files, and change their namespace.
+- [x] Add the CI job, and run it also when `scripts/` changes.
+- [x] Include `docs/` in the link check, with a test.
+- [x] Update the layout and the history in `README.md`.
+- [x] Replace "maintainer" with "owner" in the rules and standards.
+- [x] Add the line ending rule for every text file.
+- [x] Change PB-E06-T04 and PB-E06-T17.
 
 ## Validation
 
@@ -53,11 +53,11 @@ The repository follows its own rules for modules, words, links, and layout befor
 
 ## Acceptance criteria
 
-- [ ] `Board.Infrastructure/Work/` holds only the mapping of the work tables.
-- [ ] CI fails when the importer cannot read the file of `scripts/export-roadmap.mjs`.
-- [ ] `npm run roadmap:check` fails on a broken relative link in `docs/`.
-- [ ] `git grep -i maintainer -- docs/agents standards README.md` finds nothing.
-- [ ] `git ls-files --eol` shows no text file without an `eol=lf` rule, except the brand kit variants.
+- [x] `Board.Infrastructure/Work/` holds only the mapping of the work tables.
+- [x] CI fails when the importer cannot read the file of `scripts/export-roadmap.mjs`.
+- [x] `npm run roadmap:check` fails on a broken relative link in `docs/`.
+- [x] `git grep -i maintainer -- docs/agents standards README.md` finds nothing.
+- [x] `git ls-files --eol` shows no text file without an `eol=lf` rule, except the brand kit variants.
 
 ## Out of scope
 
@@ -67,4 +67,10 @@ The repository follows its own rules for modules, words, links, and layout befor
 
 ## Result
 
-Not started.
+Delivered in PR #199 (`2ffc161`), in the fast track.
+
+- **Module:** the importer is in `Board.Infrastructure/Roadmap/`, and `Work/` holds only the mapping.
+- **CI:** the job `Board roadmap import` passed. Locally, its commands imported 51 epics and 452 tasks with 0 differences, and a renamed field made the import exit with code 1.
+- **Checks:** `roadmap:check` with `docs/`, `skill:check`, `npm test` (229), and the board tests (51 unit and 68 integration) passed.
+- **Other tasks:** PB-E06-T04 has the folders and the lint of `board/web/`, and PB-E06-T17 has the organization of `scripts/`.
+- **Review:** no independent review ran.

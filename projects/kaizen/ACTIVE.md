@@ -20,6 +20,8 @@
 
 ## Resumption and parallel work
 
+- 2026-12-27: KZ-E00-T29 done (playbook PR #194, `2f37451`). The rules are in `business-rules/`, and `discrepancies.md` lists the decisions that wait for the owner. KZ-E00-T30 has no open dependency and stays PLANNED until the owner promotes it.
+- 2026-12-27: KZ-E10-T12 done. The brand kit landed in [Kaizen PR #151](https://github.com/fradelli/nextjs-kaizen-app/pull/151), and the spacing follow-up landed in [PR #152](https://github.com/fradelli/nextjs-kaizen-app/pull/152).
 - 2026-12-26: the magic link part of KZ-E15-T04 is merged (dotnet-kaizen-api PR #3, `dc5f1ea`). The task stays open.
 - 2026-12-26: the owner started KZ-E15-T04 from the magic link, before the local Google OAuth client exists.
 - 2026-12-26: KZ-E15-T03 done (dotnet-kaizen-api PR #2, `82692c5`). KZ-E15-T04 still needs the local Google OAuth client from the owner.

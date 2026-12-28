@@ -56,4 +56,4 @@ The viewer lists the business rules of each project by area and opens any rule b
 
 ## Result
 
-Not started.
+Cancelled on 2026-12-26 by the owner: the board of [PB-E06](../E06-playbook-board/README.md) replaces the viewer. PB-E06-T08 shows the business rules in its Documents page.

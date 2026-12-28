@@ -26,10 +26,10 @@ Users with an account created by an administrator can sign in to the board API, 
 
 ## Subtasks
 
-- [ ] Choose the Argon2id library, and record its version, parameters, and license.
-- [ ] Add sessions, one-use links, and limits by address and username.
-- [ ] Check the role on every operation.
-- [ ] Refuse to disable or demote the last administrator.
+- [x] Choose the Argon2id library, and record its version, parameters, and license.
+- [x] Add sessions, one-use links, and limits by address and username.
+- [x] Check the role on every operation.
+- [x] Refuse to disable or demote the last administrator.
 
 ## Validation
 
@@ -40,11 +40,11 @@ Users with an account created by an administrator can sign in to the board API, 
 
 ## Acceptance criteria
 
-- [ ] Every operation other than health, sign-in, and link use answers 401 without a session.
-- [ ] A `reader` receives 403 on every write.
-- [ ] An unknown username and a wrong password receive the same answer.
-- [ ] Disabling an account ends its open sessions.
-- [ ] A link sets a password once.
+- [x] Every operation other than health, sign-in, and link use answers 401 without a session.
+- [x] A `reader` receives 403 on every write.
+- [x] An unknown username and a wrong password receive the same answer.
+- [x] Disabling an account ends its open sessions.
+- [x] A link sets a password once.
 
 ## Out of scope
 
@@ -52,4 +52,10 @@ Users with an account created by an administrator can sign in to the board API, 
 
 ## Result
 
-Not started.
+Merged in PR #191 (`5056f25`). 89 of 89 board tests passed in a clean clone, and the Board workflow passed on GitHub. `board/docs/authentication.md` has the Argon2id library, its version, parameters, and license.
+
+- Ending the own session is the only write that a `reader` may do.
+- Enabling a disabled account was added, so that disabling by mistake can be undone.
+- Failing on purpose can stop the sign-in of one username for up to 15 minutes; open sessions keep working.
+- PB-E06-T05 must set `Access__RateLimitSecret` on the server.
+- No independent review ran.

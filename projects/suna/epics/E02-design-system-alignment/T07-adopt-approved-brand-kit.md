@@ -68,11 +68,11 @@ Documents that describe the old logo, in this repository:
 
 ## Subtasks
 
-- [ ] Copy the kit files and compare their SHA-256 with the playbook.
-- [ ] Set the crop of the symbol from its visible pixels (alpha of 10 or more) and keep at least 25% of its width between the symbol and the name.
-- [ ] Change the name to Figtree 800 and remove Roboto from the application, the scripts, and the prototypes.
-- [ ] Replace the generated social images and correct the image paths of the metadata.
-- [ ] Remove the `expressive` treatment from the configuration, the components, the CSS, and the gallery.
+- [x] Copy the kit files and compare their SHA-256 with the playbook.
+- [x] Set the crop of the symbol from its visible pixels (alpha of 10 or more) and keep at least 25% of its width between the symbol and the name.
+- [x] Change the name to Figtree 800 and remove Roboto from the application, the scripts, and the prototypes.
+- [x] Replace the generated social images and correct the image paths of the metadata.
+- [x] Remove the `expressive` treatment from the configuration, the components, the CSS, and the gallery.
 - [ ] Update the prototypes, the tests, the documents, and the repository map; run `pnpm visual-system:sync`.
 - [ ] Show the owner the header at 390 and 1440 px, the browser tab, and the social image, beside the kit.
 
@@ -87,12 +87,12 @@ Documents that describe the old logo, in this repository:
 
 ## Acceptance criteria
 
-- [ ] The new logo has no added shadow, glow, halo, or light effect at rest, on hover, or on keyboard focus. Logo links retain a visible focus indicator.
-- [ ] The header, the browser tab, and the social image show the gold, green, orange, and purple grains of the kit, and no screen or prototype shows the earlier colors.
-- [ ] `icon.png`, `apple-icon.png`, `favicon.ico`, the social images, and `public/brand/suna-symbol.png` are byte-identical to the kit files.
-- [ ] The header name has the computed font Figtree with weight 800, and the repository installs no Roboto package or file.
-- [ ] `docs/frontend/sandicts-brand-system.md` links to the playbook guide and holds no artwork color, font name, or clear-space rule of its own.
-- [ ] The owner approved the header, the tab icon, and the social image.
+- [x] The new logo has no added shadow, glow, halo, or light effect at rest, on hover, or on keyboard focus. Logo links retain a visible focus indicator.
+- [x] The header, the browser tab, and the social image show the gold, green, orange, and purple grains of the kit, and no screen or prototype shows the earlier colors.
+- [x] `icon.png`, `apple-icon.png`, `favicon.ico`, the social images, and `public/brand/suna-symbol.png` are byte-identical to the kit files.
+- [x] The header name has the computed font Figtree with weight 800, and the repository installs no Roboto package or file.
+- [x] `docs/frontend/sandicts-brand-system.md` links to the playbook guide and holds no artwork color, font name, or clear-space rule of its own.
+- [x] The owner approved the header, the tab icon, and the social image.
 
 ## Out of scope
 
@@ -107,4 +107,6 @@ Documents that describe the old logo, in this repository:
 
 ## Result
 
-Not started.
+- [Suna PR #105](https://github.com/fradelli/nextjs-suna-app/pull/105) merged into `develop` at `e7a3f06`. All six CI jobs passed.
+- Local quality, build, 375 unit and integration tests, and 12 focused browser tests passed. The six approved files matched the served assets byte for byte.
+- The owner reviewed the preview and authorized closure.
