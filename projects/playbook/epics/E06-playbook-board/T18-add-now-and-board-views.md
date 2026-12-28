@@ -52,7 +52,7 @@ A user sees what to do next and where each task is, without leaving the Work pag
 
 ## Result
 
-Implemented, and waiting for the merge.
+Merged in PR #204 (`ccd623a`).
 
 - Work opens on Now, with four parts: what needs the owner, what is in progress, what can start, and what holds others. Board has one column for each status, read-only. The filters start closed on a phone.
 - Compared with the viewer at `df64382`: the same 5 tasks in progress, the same 28 that can start, the same 115 that hold others with the same counts, and the same number of tasks in each of the five columns.
