@@ -112,7 +112,7 @@ Families are navigation in this catalog, not extra discovery directories or mand
 | Maintenance | `update-roadmap`, `review-delivery` | Roadmap edits or observed process friction need attention |
 | Stack work | `build-interface`, `change-component`, `bootstrap-csharp-api`, `create-endpoint`, `add-integration`, `add-logging`, `change-database` | The repository map matches the change type |
 
-Catalog availability remains authoritative. A family does not make its planned skills available. `reuse-components` is a helper of `plan-change` and `implement-change`, and it is required when interface code changes. `review-interface` runs on request and at the end of `build-interface`, and reports without changing code. `clarify-decisions` and `define-rules` are conditional helpers inside briefing/refinement or a later stage with a newly discovered gap. They return evidence to that stage instead of adding mandatory interviews to every task.
+Catalog availability remains authoritative. A family does not make its planned skills available. `reuse-components` is a helper of `plan-change` and `implement-change`, and it is required when interface code changes. `review-interface` runs on request, at the end of `build-interface`, and as the experience lens of `review-pull-request`, and reports without changing code. `clarify-decisions` and `define-rules` are conditional helpers inside briefing/refinement or a later stage with a newly discovered gap. They return evidence to that stage instead of adding mandatory interviews to every task.
 
 
 ## Skill template

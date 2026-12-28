@@ -10,7 +10,7 @@ The owner asks to review a screen, its texts, or its accessibility, or interface
 
 ## Do not use when
 
-The request is to correct the problems (`implement-change`), to find components before writing code (`reuse-components`), or to judge a whole pull request (`review-pull-request`).
+The request is to correct the problems (`implement-change`), to find components before writing code (`reuse-components`), or to judge a whole pull request (`review-pull-request`, which calls this skill for its experience lens).
 
 ## Inputs
 
