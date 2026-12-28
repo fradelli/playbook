@@ -1047,7 +1047,8 @@
         "tags": [
           "Work"
         ],
-        "summary": "Change the place of an open item among the ones of its priority",
+        "summary": "Change the place of an open item, and its status and priority with it",
+        "description": "Everything changes or nothing does. The place is among the open items of the priority.",
         "operationId": "changeWorkItemOrder",
         "parameters": [
           {
@@ -2104,6 +2105,43 @@
               "string"
             ],
             "description": "The ID of an open item of the same priority. Null means every item of that priority."
+          },
+          "status": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Moves the item to another open status too. Null keeps the current one.",
+                "$ref": "#/components/schemas/WorkItemStatus"
+              }
+            ]
+          },
+          "priority": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Changes the priority too. Null keeps the current one.",
+                "$ref": "#/components/schemas/WorkItemPriority"
+              }
+            ]
+          },
+          "raisesDependencies": {
+            "type": "boolean",
+            "description": "Raises the open dependencies that have a lower priority, instead of refusing the change."
+          },
+          "block": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Needed to block an item that has no open condition.",
+                "$ref": "#/components/schemas/BlockRequest"
+              }
+            ]
           },
           "version": {
             "type": "integer",

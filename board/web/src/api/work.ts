@@ -82,9 +82,10 @@ export function changeWorkItem(key: string, version: number, change: ItemChange)
       );
     }
     case "order": {
-      const { side, nextTo } = change;
+      const { side, nextTo, status, priority, raisesDependencies, block } = change;
+      const body = { version, side, nextTo, status, priority, raisesDependencies, block };
 
-      return readAnswer(client.PUT("/api/work-items/{key}/order", { params, body: { version, side, nextTo } }));
+      return readAnswer(client.PUT("/api/work-items/{key}/order", { params, body }));
     }
     case "details": {
       const { assigneeUsername, branch, nextAction } = change;

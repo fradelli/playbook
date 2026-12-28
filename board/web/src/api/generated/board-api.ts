@@ -266,7 +266,10 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** Change the place of an open item among the ones of its priority */
+        /**
+         * Change the place of an open item, and its status and priority with it
+         * @description Everything changes or nothing does. The place is among the open items of the priority.
+         */
         put: operations["changeWorkItemOrder"];
         post?: never;
         delete?: never;
@@ -506,6 +509,11 @@ export interface components {
             side: components["schemas"]["OrderSide"];
             /** @description The ID of an open item of the same priority. Null means every item of that priority. */
             nextTo?: null | string;
+            status?: null | components["schemas"]["WorkItemStatus"];
+            priority?: null | components["schemas"]["WorkItemPriority"];
+            /** @description Raises the open dependencies that have a lower priority, instead of refusing the change. */
+            raisesDependencies?: boolean;
+            block?: null | components["schemas"]["BlockRequest"];
             /** Format: int32 */
             version: number;
         };

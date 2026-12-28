@@ -8,7 +8,7 @@ import {
   AlertDialogTitle,
 } from "@fradelli/ui/alert-dialog";
 import { Button } from "@fradelli/ui/button";
-import { type ReactNode, useCallback, useMemo, useRef, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ApiError } from "@/api/client";
 import { changeWorkItem, getWorkItem, type ItemChange, type WorkItemSummary } from "@/api/work";
 import { STATUS_LABEL } from "../work.constants";
@@ -23,7 +23,11 @@ type Step = {
   /** Null when the API refused the change and there is nothing to ask. */
   need: Need | null;
   text: string;
+  onEnd?: (hasChanged: boolean) => void;
 };
+
+/** How long the views show which item moved. */
+const MOVED_TIME = 4000;
 
 function describeNeed(need: Need, item: WorkItemSummary, itemKeys: readonly string[] = []): string {
   switch (need) {
@@ -52,9 +56,16 @@ export function ItemChangesProvider({ canChange, children }: ItemChangesProvider
   const [revision, setRevision] = useState(0);
   const [step, setStep] = useState<Step | null>(null);
   const [message, setMessage] = useState("");
+  const [moved, setMoved] = useState<{ key: string } | null>(null);
   const lastKey = useRef<string | null>(null);
   // Two changes in a row start from the same loaded item, and the first one already made a new version.
   const ownVersions = useRef(new Map<string, number>());
+
+  useEffect(() => {
+    const timer = setTimeout(() => setMoved(null), MOVED_TIME);
+
+    return () => clearTimeout(timer);
+  }, [moved]);
 
   /** Returns null after a success, or the refusal. */
   const send = useCallback(async (item: WorkItemSummary, change: ItemChange) => {
@@ -66,6 +77,10 @@ export function ItemChangesProvider({ canChange, children }: ItemChangesProvider
       ownVersions.current.set(summary.key, summary.version);
       setMessage(describeChange(summary, change));
       setRevision((current) => current + 1);
+
+      if (change.kind !== "details") {
+        setMoved({ key: summary.key });
+      }
 
       return null;
     } catch (error) {
@@ -91,11 +106,12 @@ export function ItemChangesProvider({ canChange, children }: ItemChangesProvider
 
   /** Sends the change. When the API asks for something, the dialog asks for it. */
   const attempt = useCallback(
-    async (item: WorkItemSummary, change: ItemChange, currentNeed: Need | null) => {
+    async (item: WorkItemSummary, change: ItemChange, currentNeed: Need | null, onEnd?: Step["onEnd"]) => {
       const refusal = await send(item, change);
 
       if (!refusal) {
         setStep(null);
+        onEnd?.(true);
 
         return null;
       }
@@ -104,7 +120,7 @@ export function ItemChangesProvider({ canChange, children }: ItemChangesProvider
 
       if (need && need !== currentNeed) {
         const itemKeys = refusal.error instanceof ApiError ? refusal.error.itemKeys : [];
-        setStep({ item, change, need, text: describeNeed(need, item, itemKeys) });
+        setStep({ item, change, need, text: describeNeed(need, item, itemKeys), onEnd });
 
         return null;
       }
@@ -117,6 +133,7 @@ export function ItemChangesProvider({ canChange, children }: ItemChangesProvider
       }
 
       setStep({ item: refusal.current, change, need: null, text: refusal.text });
+      onEnd?.(false);
 
       return null;
     },
@@ -124,14 +141,14 @@ export function ItemChangesProvider({ canChange, children }: ItemChangesProvider
   );
 
   const start = useCallback(
-    (item: WorkItemSummary, change: ItemChange) => {
+    (item: WorkItemSummary, change: ItemChange, onEnd?: Step["onEnd"]) => {
       const need = getFirstNeed(item, change);
       lastKey.current = item.key;
 
       if (need) {
-        setStep({ item, change, need, text: describeNeed(need, item) });
+        setStep({ item, change, need, text: describeNeed(need, item), onEnd });
       } else {
-        void attempt(item, change, null);
+        void attempt(item, change, null, onEnd);
       }
     },
     [attempt],
@@ -145,12 +162,21 @@ export function ItemChangesProvider({ canChange, children }: ItemChangesProvider
   }, []);
 
   const value = useMemo(
-    () => ({ canChange, revision, start, save, recoverFocus }),
-    [canChange, revision, start, save, recoverFocus],
+    () => ({ canChange, revision, moved: moved?.key ?? null, start, save, recoverFocus }),
+    [canChange, revision, moved, start, save, recoverFocus],
   );
 
   const submit = (values: object) =>
-    step ? attempt(step.item, { ...step.change, ...values } as ItemChange, step.need) : Promise.resolve(null);
+    step ? attempt(step.item, { ...step.change, ...values } as ItemChange, step.need, step.onEnd) : Promise.resolve(null);
+
+  const cancel = () => {
+    setStep(null);
+
+    // A refusal without a question already ended.
+    if (step?.need) {
+      step.onEnd?.(false);
+    }
+  };
 
   return (
     <ItemChangesContext value={value}>
@@ -158,7 +184,7 @@ export function ItemChangesProvider({ canChange, children }: ItemChangesProvider
       <p role="status" className="sr-only">
         {message}
       </p>
-      <AlertDialog open={step !== null} onOpenChange={(isOpen) => !isOpen && setStep(null)}>
+      <AlertDialog open={step !== null} onOpenChange={(isOpen) => !isOpen && cancel()}>
         <AlertDialogContent
           onCloseAutoFocus={(event) => {
             event.preventDefault();

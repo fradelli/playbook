@@ -83,7 +83,7 @@ export function describeChange(item: WorkItemSummary, change: ItemChange): strin
     case "priority":
       return `${item.key} has the priority ${item.priority?.toUpperCase()}.`;
     case "order":
-      return `${item.key} has a new place in ${item.priority?.toUpperCase()}.`;
+      return `${item.key} has a new place in ${STATUS_LABEL[item.status]}, with the priority ${item.priority?.toUpperCase()}.`;
     case "details":
       return `${item.key} is saved.`;
   }

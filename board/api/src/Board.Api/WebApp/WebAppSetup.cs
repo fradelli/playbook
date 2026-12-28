@@ -12,8 +12,18 @@ internal static class WebAppSetup
     private const string HashedFiles = "/assets";
 
     // The page has no inline script or style, so a text that reaches the HTML cannot run.
+    /// <summary>
+    /// The three style sheets that <c>@dnd-kit/dom</c> adds while a person drags a card. The policy accepts exactly these
+    /// texts, so an update of the package can need new values. The browser tests fail when one is missing.
+    /// </summary>
+    private const string DragStyles =
+        "'sha256-SfDhpoUh8n8QBrLBdpPf5XpqLkR4s4xgJpta7uPOpvY=' "
+        + "'sha256-P3zrZWkaCzrI/B9T0+WLFRTTY8rvTIfnbvP5TBI9Vgo=' "
+        + "'sha256-YYLJe/bgx7gKdFc8dp3EM3/S8hpKeZs7JyhfBoZYPuk='";
+
     private const string ContentPolicy =
-        "default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
+        "default-src 'self'; style-src 'self' " + DragStyles + "; img-src 'self' data:; object-src 'none'; "
+        + "base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
 
     private static readonly PathString[] _apiPaths = ["/api", "/health", "/openapi"];
 

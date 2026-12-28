@@ -59,7 +59,8 @@ public sealed class WorkChangesController(ChangeWorkItem change, ReadWorkItem it
 
     [Consumes("application/json")]
     [HttpPut("work-items/{key}/order", Name = "changeWorkItemOrder")]
-    [EndpointSummary("Change the place of an open item among the ones of its priority")]
+    [EndpointSummary("Change the place of an open item, and its status and priority with it")]
+    [EndpointDescription("Everything changes or nothing does. The place is among the open items of the priority.")]
     [ProducesResponseType<WorkItemResponse>(StatusCodes.Status200OK, "application/json")]
     [ProducesResponseType<ApiProblem>(StatusCodes.Status400BadRequest, "application/problem+json")]
     [ProducesResponseType<ApiProblem>(StatusCodes.Status404NotFound, "application/problem+json")]
@@ -70,7 +71,7 @@ public sealed class WorkChangesController(ChangeWorkItem change, ReadWorkItem it
         ChangeOrderRequest body,
         CancellationToken cancellationToken) =>
         await ToAnswerAsync(
-            await change.PlaceAsync(GetTarget(key, body), body.Side, body.NextTo, cancellationToken),
+            await change.PlaceAsync(GetTarget(key, body), body.ToChange(), cancellationToken),
             cancellationToken);
 
     [Consumes("application/json")]

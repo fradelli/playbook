@@ -129,7 +129,7 @@ PB-E06-T11 creates `comment`, PB-E06-T09 creates `item_event` without `token_id`
 5. **Blocked:** a task enters `BLOCKED` only with a pending condition that has a reason and an action.
 6. **Done:** a task enters `DONE` only with a result and no pending `completion` condition. A story enters `DONE` only when its tasks are `DONE` or `CANCELLED`. An unchecked criterion shows a warning.
 7. **Priority:** every open story and task has one, from `P0` to `P3`, and a finished one has none. An open task never depends on an open task of lower priority; raising one offers to raise the others in the same change.
-8. **Order:** a list sorts by priority, then by `position`. Dragging changes the order inside one priority.
+8. **Order:** a list sorts by priority, then by `position`. Dragging puts a card in any place of an open column. The card keeps its priority when the place allows it, and otherwise takes the closest one, which the board shows before the drop. Finished items sort by their end date.
 9. **Dependencies:** a cycle is refused, also when two users add its halves at the same time.
 10. **Removal:** items are archived, never deleted.
 

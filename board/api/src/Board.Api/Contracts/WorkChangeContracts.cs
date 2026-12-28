@@ -20,6 +20,8 @@ public sealed record BlockRequest
     /// <summary>What someone must do. Markdown.</summary>
     [Required, MaxLength(2000)]
     public required string Action { get; init; }
+
+    internal BlockReason ToReason() => new(Reason.Trim(), Action.Trim());
 }
 
 public sealed record ChangeStatusRequest : VersionedRequest
@@ -45,7 +47,7 @@ public sealed record ChangeStatusRequest : VersionedRequest
         Priority = Priority,
         RaisesDependencies = RaisesDependencies,
         Result = Result,
-        Block = Block is null ? null : new BlockReason(Block.Reason.Trim(), Block.Action.Trim()),
+        Block = Block?.ToReason(),
     };
 }
 
@@ -64,6 +66,28 @@ public sealed record ChangeOrderRequest : VersionedRequest
     /// <summary>The ID of an open item of the same priority. Null means every item of that priority.</summary>
     [MaxLength(50)]
     public string? NextTo { get; init; }
+
+    /// <summary>Moves the item to another open status too. Null keeps the current one.</summary>
+    public WorkItemStatus? Status { get; init; }
+
+    /// <summary>Changes the priority too. Null keeps the current one.</summary>
+    public WorkItemPriority? Priority { get; init; }
+
+    /// <summary>Raises the open dependencies that have a lower priority, instead of refusing the change.</summary>
+    public bool RaisesDependencies { get; init; }
+
+    /// <summary>Needed to block an item that has no open condition.</summary>
+    public BlockRequest? Block { get; init; }
+
+    internal OrderChange ToChange() => new()
+    {
+        Side = Side,
+        NextToKey = NextTo,
+        Status = Status,
+        Priority = Priority,
+        RaisesDependencies = RaisesDependencies,
+        Block = Block?.ToReason(),
+    };
 }
 
 /// <summary>Replaces the three details. A null one becomes empty.</summary>

@@ -186,6 +186,113 @@ public sealed class WorkChangeTests(PostgresFixture postgres)
     }
 
     [Fact]
+    public async Task Place_takes_the_status_and_the_priority_with_it_in_one_change()
+    {
+        await using var board = await StartAsync();
+        var a = await board.AddAsync(WorkItemStatus.InProgress, WorkItemPriority.P1);
+        var b = await board.AddAsync(WorkItemStatus.InProgress, WorkItemPriority.P1);
+        var c = await board.AddAsync(WorkItemStatus.InProgress, WorkItemPriority.P2);
+        var moved = await board.AddAsync(WorkItemStatus.Ready, WorkItemPriority.P2);
+        var done = await board.AddAsync(WorkItemStatus.Done, null);
+
+        await board.ChangeAsync(
+            moved,
+            "order",
+            new { version = 1, status = "in_progress", priority = "p1", side = "after", nextTo = a });
+        Assert.Equal([a, moved, b, c], await ReadOrderAsync());
+
+        // A finished item opens again in its place.
+        await board.ChangeAsync(
+            done,
+            "order",
+            new { version = 1, status = "in_progress", priority = "p2", side = "before", nextTo = c });
+        Assert.Equal([a, moved, b, done, c], await ReadOrderAsync());
+
+        // The only item of a priority has no other one to stand next to.
+        await board.ChangeAsync(c, "order", new { version = 1, priority = "p0", side = "before" });
+        Assert.Equal([c, a, moved, b, done], await ReadOrderAsync());
+
+        var change = Assert.Single((await board.ReadAsync($"work-items/{moved}/history")).EnumerateArray());
+        Assert.Equal(
+            ["status ready>in_progress", "priority p2>p1", $"order >after {a}"],
+            change.GetProperty("changes").EnumerateArray().Select(field =>
+                $"{field.GetProperty("field").GetString()} {field.GetProperty("from").GetString()}"
+                + $">{field.GetProperty("to").GetString()}"));
+
+        async Task<List<string>> ReadOrderAsync() =>
+            [
+                .. (await board.ReadAsync("board?status=in_progress")).GetProperty("columns")[0].GetProperty("items")
+                    .EnumerateArray().Select(entry => entry.GetProperty("key").GetString()!),
+            ];
+    }
+
+    [Fact]
+    public async Task Refused_place_changes_nothing()
+    {
+        await using var board = await StartAsync();
+        var first = await board.AddAsync(WorkItemStatus.Ready, WorkItemPriority.P2);
+        var last = await board.AddAsync(WorkItemStatus.Ready, WorkItemPriority.P1);
+        var waiting = await board.AddAsync(WorkItemStatus.Planned, WorkItemPriority.P2, dependsOn: [first]);
+        var done = await board.AddAsync(WorkItemStatus.Done, null);
+
+        (string Key, object Body, string Code)[] cases =
+        [
+            (waiting, new { version = 1, status = "ready", side = "after", nextTo = first }, "dependencies_not_done"),
+            (waiting, new { version = 1, priority = "p1", side = "after", nextTo = last }, "dependencies_have_lower_priority"),
+            (first, new { version = 1, priority = "p3", side = "after" }, "dependents_have_higher_priority"),
+            (last, new { version = 1, status = "in_progress", side = "after", nextTo = first }, "other_priority"),
+            (last, new { version = 1, status = "blocked", side = "after" }, "block_reason_needed"),
+            (last, new { version = 1, status = "done", side = "after" }, "finished_has_no_priority"),
+            (done, new { version = 1, status = "ready", side = "after" }, "priority_needed"),
+        ];
+
+        foreach (var (key, body, code) in cases)
+        {
+            await board.AssertRefusalAsync(key, "order", body, code);
+            var summary = (await board.ReadAsync($"work-items/{key}")).GetProperty("summary");
+            Assert.Equal(1, summary.GetProperty("version").GetInt32());
+            Assert.Equal(0, (await board.ReadAsync($"work-items/{key}/history")).GetArrayLength());
+        }
+
+        var blocked = await board.ChangeAsync(
+            last,
+            "order",
+            new { version = 1, status = "blocked", side = "after", block = new { reason = "No server", action = "Buy it" } });
+        Assert.Equal("No server", blocked.GetProperty("conditions")[0].GetProperty("reason").GetString());
+
+        await board.ChangeAsync(
+            waiting,
+            "order",
+            new { version = 1, priority = "p1", side = "after", nextTo = last, raisesDependencies = true });
+        Assert.Equal(
+            "p1",
+            (await board.ReadAsync($"work-items/{first}")).GetProperty("summary").GetProperty("priority").GetString());
+    }
+
+    [Fact]
+    public async Task Of_two_places_from_the_same_version_one_succeeds_and_the_other_conflicts()
+    {
+        await using var board = await StartAsync();
+        var key = await board.AddAsync(WorkItemStatus.Planned, WorkItemPriority.P1);
+        var other = await board.AddAsync(WorkItemStatus.Ready, WorkItemPriority.P1);
+
+        var answers = await Task.WhenAll(
+            board.TryChangeAsync(key, "order", new { version = 1, status = "ready", side = "after", nextTo = other }),
+            board.TryChangeAsync(key, "order", new { version = 1, status = "in_progress", side = "before", nextTo = other }));
+
+        try
+        {
+            Assert.Equal(
+                [HttpStatusCode.OK, HttpStatusCode.Conflict],
+                answers.Select(answer => answer.StatusCode).Order());
+        }
+        finally
+        {
+            Array.ForEach(answers, answer => answer.Dispose());
+        }
+    }
+
+    [Fact]
     public async Task Details_change_together_and_only_a_working_account_receives_an_item()
     {
         await using var board = await StartAsync();

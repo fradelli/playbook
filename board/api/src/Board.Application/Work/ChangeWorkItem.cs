@@ -60,23 +60,7 @@ public sealed class ChangeWorkItem(
                     item.RecordResult(result);
                 }
 
-                if (change is { Status: WorkItemStatus.Blocked, Block: { } block })
-                {
-                    changes.Add(new Condition(
-                        Guid.CreateVersion7(now),
-                        item.Id,
-                        sourceKey: null,
-                        new ConditionContent(
-                            ConditionKind.External,
-                            ConditionStage.Start,
-                            ConditionState.Pending,
-                            block.Reason,
-                            block.Action,
-                            Responsible: null,
-                            now),
-                        []));
-                }
-
+                AddCondition(item, change, now);
                 item.Move(change.Status, priority, now);
                 Record(
                     item,
@@ -136,70 +120,106 @@ public sealed class ChangeWorkItem(
             },
             cancellationToken);
 
-    /// <param name="target">The item.</param>
-    /// <param name="side">Where the item goes.</param>
-    /// <param name="nextToKey">The other item, or null to go before or after every item of the same priority.</param>
-    /// <param name="cancellationToken">Cancels the operation.</param>
+    /// <summary>
+    /// Puts an open item in its place among the ones of its priority. The status and the priority can change with it,
+    /// and then either everything changes or nothing does.
+    /// </summary>
     public Task<Result<string>> PlaceAsync(
         ChangeTarget target,
-        OrderSide side,
-        string? nextToKey,
+        OrderChange change,
         CancellationToken cancellationToken) =>
         ChangeAsync(
             target,
             async (map, entry, item) =>
             {
-                if (map.GetStatus(entry).IsFinal())
+                ArgumentNullException.ThrowIfNull(change);
+
+                var current = map.GetStatus(entry);
+                var status = change.Status ?? current;
+
+                if (status.IsFinal())
                 {
                     return WorkErrors.FinishedHasNoPriority;
                 }
 
-                var current = WorkOrder.ByPriority(map.Items.Where(other =>
+                var move = new StatusChange { Status = status, Block = change.Block };
+
+                if (status != current && FindRefusal(map, entry, item, move) is { } refusal)
+                {
+                    return refusal;
+                }
+
+                if ((change.Priority ?? entry.Priority) is not { } priority)
+                {
+                    return WorkErrors.PriorityNeeded;
+                }
+
+                if (priority != entry.Priority
+                    && await PrioritizeAsync(map, entry, priority, change.RaisesDependencies, target, cancellationToken)
+                        is { } priorityRefusal)
+                {
+                    return priorityRefusal;
+                }
+
+                var peers = WorkOrder.ByPriority(map.Items.Where(other =>
                     !other.IsArchived
                     && other.Type != WorkItemType.Epic
-                    && other.Priority == entry.Priority
+                    && other.Priority == priority
                     && !map.GetStatus(other).IsFinal())).ToList();
-                var others = current.Where(other => other.Id != entry.Id).ToList();
-                var index = side == OrderSide.Before ? 0 : others.Count;
+                var others = peers.Where(other => other.Id != entry.Id).ToList();
+                var index = change.Side == OrderSide.Before ? 0 : others.Count;
 
-                if (nextToKey is not null)
+                if (change.NextToKey is { } nextTo)
                 {
                     var anchor = others.FindIndex(other =>
-                        string.Equals(other.Key, nextToKey, StringComparison.OrdinalIgnoreCase));
+                        string.Equals(other.Key, nextTo, StringComparison.OrdinalIgnoreCase));
 
                     if (anchor < 0)
                     {
                         return WorkErrors.OtherPriority;
                     }
 
-                    index = side == OrderSide.Before ? anchor : anchor + 1;
+                    index = change.Side == OrderSide.Before ? anchor : anchor + 1;
                 }
 
-                if (index == current.IndexOf(entry))
+                // An item that comes from another priority is not among its peers yet.
+                var staysInPlace = index == peers.IndexOf(entry);
+
+                if (staysInPlace && status == current)
                 {
                     return null;
                 }
 
-                if (FindPosition(others, index) is { } position)
+                if (status != current)
                 {
-                    item.PlaceAt(position);
+                    var now = clock.GetUtcNow();
+                    AddCondition(item, move, now);
+                    item.Move(status, priority, now);
                 }
                 else
                 {
-                    others.Insert(index, entry);
-                    var positions = others.Index().ToDictionary(
-                        other => other.Item.Id,
-                        other => (other.Index + 1) * PositionStep);
-
-                    // The other items only make room, so their version stays and nobody receives a conflict.
-                    foreach (var other in await changes.GetForChangeAsync(positions.Keys, cancellationToken))
-                    {
-                        other.PlaceAt(positions[other.Id]);
-                    }
+                    item.Prioritize(priority);
                 }
 
-                var place = $"{ToText(side)} {nextToKey?.ToUpperInvariant() ?? "all"}";
-                Record(item, target, ItemEventKind.Order, [new FieldChange(ItemField.Order, null, place)]);
+                if (!staysInPlace)
+                {
+                    await PlaceAsync(item, entry, others, index, cancellationToken);
+                }
+
+                var place = $"{ToText(change.Side)} {change.NextToKey?.ToUpperInvariant() ?? "all"}";
+                Record(
+                    item,
+                    target,
+                    ItemEventKind.Order,
+                    [
+                        new FieldChange(ItemField.Status, ToText(current), ToText(status)),
+                        new FieldChange(ItemField.Priority, ToText(entry.Priority), ToText(priority)),
+                        new FieldChange(
+                            ItemField.Condition,
+                            null,
+                            status == WorkItemStatus.Blocked && status != current ? change.Block?.Reason : null),
+                        new FieldChange(ItemField.Order, null, staysInPlace ? null : place),
+                    ]);
 
                 return null;
             },
@@ -408,6 +428,59 @@ public sealed class ChangeWorkItem(
         }
 
         return found;
+    }
+
+    /// <summary>Keeps why a blocked item cannot go on, and what someone must do.</summary>
+    private void AddCondition(WorkItem item, StatusChange change, DateTimeOffset now)
+    {
+        if (change is { Status: WorkItemStatus.Blocked, Block: { } block })
+        {
+            changes.Add(new Condition(
+                Guid.CreateVersion7(now),
+                item.Id,
+                sourceKey: null,
+                new ConditionContent(
+                    ConditionKind.External,
+                    ConditionStage.Start,
+                    ConditionState.Pending,
+                    block.Reason,
+                    block.Action,
+                    Responsible: null,
+                    now),
+                []));
+        }
+    }
+
+    /// <summary>Gives the item the position of the index among the others.</summary>
+    private async Task PlaceAsync(
+        WorkItem item,
+        WorkMapItem entry,
+        List<WorkMapItem> others,
+        int index,
+        CancellationToken cancellationToken)
+    {
+        if (others.Count == 0)
+        {
+            return;
+        }
+
+        if (FindPosition(others, index) is { } position)
+        {
+            item.PlaceAt(position);
+
+            return;
+        }
+
+        others.Insert(index, entry);
+        var positions = others.Index().ToDictionary(
+            other => other.Item.Id,
+            other => (other.Index + 1) * PositionStep);
+
+        // The other items only make room, so their version stays and nobody receives a conflict.
+        foreach (var other in await changes.GetForChangeAsync(positions.Keys, cancellationToken))
+        {
+            other.PlaceAt(positions[other.Id]);
+        }
     }
 
     /// <summary>Returns a free position for the index, or null when the neighbors leave no room.</summary>

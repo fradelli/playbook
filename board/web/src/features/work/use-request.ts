@@ -4,7 +4,7 @@ type Answer<T> = { load: () => Promise<T>; revision: number; data: T | null; err
 
 /**
  * Loads data when the component opens and when `load` or `revision` changes, so `load` needs `useCallback`. While a new
- * answer is on its way, `data` keeps the previous one.
+ * answer is on its way, `data` keeps the previous one, and `isStale` says that it answers another question.
  */
 export function useRequest<T>(load: () => Promise<T>, revision = 0) {
   const [answer, setAnswer] = useState<Answer<T> | null>(null);
@@ -28,7 +28,8 @@ export function useRequest<T>(load: () => Promise<T>, revision = 0) {
     setAttempt((count) => count + 1);
   }, []);
 
+  const isStale = answer !== null && answer.load !== load;
   const isLoading = answer?.load !== load || answer.revision !== revision;
 
-  return { data: answer?.data ?? null, error: isLoading ? null : answer.error, isLoading, retry };
+  return { data: answer?.data ?? null, error: isLoading ? null : answer.error, isLoading, isStale, retry };
 }

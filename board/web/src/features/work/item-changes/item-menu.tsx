@@ -12,26 +12,27 @@ import { EllipsisVertical } from "@fradelli/ui/lucide-icons";
 import type { WorkItemSummary } from "@/api/work";
 import { PRIORITY_LABEL, STATUS_LABEL, STATUSES } from "../work.constants";
 import { isFinished } from "../work.utils";
-import { getNeighbors, PRIORITIES } from "./item-changes.utils";
+import { PRIORITIES } from "./item-changes.utils";
 import { useItemChanges } from "./item-changes-context";
 
 type ItemMenuProps = {
   item: WorkItemSummary;
-  /** The items of the column, to move this one up or down among them. */
-  items: readonly WorkItemSummary[];
+  /** The closest item of the same priority above, to change places with. */
+  previous: string | null;
+  /** The closest one below. */
+  next: string | null;
 };
 
 /** Every change that dragging makes, for the keyboard and for a touch screen. */
-export function ItemMenu({ item, items }: ItemMenuProps) {
+export function ItemMenu({ item, previous, next }: ItemMenuProps) {
   const { start } = useItemChanges();
-  const { previous, next } = getNeighbors(items, item);
   const level = item.priority?.toUpperCase();
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
         render={
-          <Button variant="ghost" size="icon-sm" aria-label={`Change ${item.key}`} className="ml-auto">
+          <Button variant="ghost" size="icon-sm" aria-label={`Change ${item.key}`} className="ml-auto" data-no-drag>
             <EllipsisVertical aria-hidden="true" />
           </Button>
         }
