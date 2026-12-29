@@ -66,21 +66,8 @@ function PanelContent({ itemKey, projects }: { itemKey: string; projects: readon
 
 /** Shows one item over the page, so the list stays where it was. */
 export function ItemPanel({ itemKey, projects, onClose }: ItemPanelProps) {
-  const isOpen = itemKey !== null;
-
-  // The sheet gives the focus back only to an HTML element, and an epic of the Map is a link of a drawing.
-  useEffect(() => {
-    const opener = document.activeElement;
-
-    return () => {
-      if (isOpen && opener instanceof SVGElement) {
-        opener.focus({ preventScroll: true });
-      }
-    };
-  }, [isOpen]);
-
   return (
-    <Sheet open={isOpen} onOpenChange={(willOpen) => !willOpen && onClose()}>
+    <Sheet open={itemKey !== null} onOpenChange={(willOpen) => !willOpen && onClose()}>
       <SheetContent closeLabel="Close the item" className="w-full sm:max-w-2xl">
         {itemKey !== null && <PanelContent itemKey={itemKey} projects={projects} />}
       </SheetContent>
