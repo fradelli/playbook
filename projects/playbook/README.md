@@ -113,7 +113,7 @@ Read [CLAUDE.md](../../CLAUDE.md) first, then [ACTIVE.md](ACTIVE.md).
 | PB-E06-T16 | PLANNED | P2 | [Move the roadmap to the board](epics/E06-playbook-board/T16-move-roadmap-to-board.md) | PB-E06-T05, PB-E06-T08, PB-E06-T12, PB-E06-T15, PB-E06-T21, PB-E06-T22, PB-E06-T23, PB-E06-T24, PB-E06-T25, Owner authorizes the freeze and the move |
 | PB-E06-T17 | PLANNED | P2 | [Remove the roadmap Markdown and the viewer](epics/E06-playbook-board/T17-remove-roadmap-markdown.md) | PB-E06-T16, Owner confirms that the board replaced the Markdown in daily use |
 | PB-E06-T18 | DONE | — | [Add the Now and Board views to the Work page](epics/E06-playbook-board/T18-add-now-and-board-views.md) | PB-E06-T07 |
-| PB-E06-T19 | PLANNED | P2 | [Add the Map view to the Work page](epics/E06-playbook-board/T19-add-map-view.md) | PB-E06-T18 |
+| PB-E06-T19 | DONE | — | [Add the Map view to the Work page](epics/E06-playbook-board/T19-add-map-view.md) | PB-E06-T18 |
 | PB-E06-T20 | PLANNED | P2 | [Add the old IDs and the conversion files to the roadmap import](epics/E06-playbook-board/T20-add-former-ids-and-conversion-files.md) | PB-E06-T07 |
 | PB-E06-T21 | PLANNED | P2 | [Define the new epics, stories, and tasks of Suna](epics/E06-playbook-board/T21-define-suna-reorganization.md) | PB-E06-T20 |
 | PB-E06-T22 | PLANNED | P2 | [Define the new epics, stories, and tasks of Kaizen](epics/E06-playbook-board/T22-define-kaizen-reorganization.md) | PB-E06-T21 |

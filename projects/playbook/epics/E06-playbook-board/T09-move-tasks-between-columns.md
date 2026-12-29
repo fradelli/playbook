@@ -59,7 +59,7 @@ A member can move a task between columns and change its priority or order, and t
 
 ## Result
 
-The changes and the dragging merged in PR #205 (`1098ed1`). The uniform cards are implemented, and wait for the merge.
+The changes and the dragging merged in PR #205 (`1098ed1`). The uniform cards are implemented and merged.
 
 - A member changes the status, priority, order, assignee, branch, and next action. The Board view has dragging and a menu on each card, and Item has the same changes in fields.
 - A card goes to any place of an open column. The outline shows the place before the drop, and the priority when the place changes it.

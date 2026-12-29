@@ -57,7 +57,7 @@ On 2026-12-28 the owner chose to keep the Map. Only Kaizen has `Phases` and `Map
 
 ## Result
 
-The Map view is implemented, and waits for the merge.
+The Map view merged in PR #207 (`6bef70f`).
 
 - The import reads the phases of a project and the place of each epic from `OVERVIEW.md`, and its report compares them.
 - `GET /api/map` answers with the phases, areas, epics, and links of one project. A prerequisite moves to the earliest phase that waits for it, as in the viewer.

@@ -8,6 +8,10 @@
 
 ## Resumption and parallel work
 
+- 2026-12-29: PB-E06-T19 done (PR #207, `6bef70f`). PB-E06-T10 has no open dependency and stays PLANNED until the owner promotes it.
+- 2026-12-29: the owner promoted PB-E06-T19, and it started on Claude.
+- 2026-12-29: PB-E06-T09 done (PRs #205 and #206, `1f7922d`).
+- 2026-12-28: the owner reopened PB-E06-T09 for the uniform cards of the board.
 - 2026-12-28: PB-E06-T09 done (PR #205, `1098ed1`).
 - 2026-12-28: the owner promoted PB-E06-T09, and it started on Claude.
 - 2026-12-28: PB-E06-T18 done (PR #204, `ccd623a`).
