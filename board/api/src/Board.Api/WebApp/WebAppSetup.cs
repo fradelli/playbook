@@ -21,8 +21,11 @@ internal static class WebAppSetup
         + "'sha256-P3zrZWkaCzrI/B9T0+WLFRTTY8rvTIfnbvP5TBI9Vgo=' "
         + "'sha256-YYLJe/bgx7gKdFc8dp3EM3/S8hpKeZs7JyhfBoZYPuk='";
 
+    /// <summary>The style sheet that the <c>Select</c> of <c>@fradelli/ui</c> adds when its list opens. The same rules apply.</summary>
+    private const string SelectStyle = "'sha256-kLmvWqfziFavKtqHqRsb90f006UAK2Dmd0It5Iz2KFA='";
+
     private const string ContentPolicy =
-        "default-src 'self'; style-src 'self' " + DragStyles + "; img-src 'self' data:; object-src 'none'; "
+        "default-src 'self'; style-src 'self' " + DragStyles + " " + SelectStyle + "; img-src 'self' data:; object-src 'none'; "
         + "base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
 
     private static readonly PathString[] _apiPaths = ["/api", "/health", "/openapi"];

@@ -9,7 +9,7 @@ type SelectFieldProps<T extends string> = {
   onChange: (value: T) => void;
 };
 
-/** A choice that applies at once, outside a form. */
+/** A choice in a panel, a confirmation, or an item, with the list of the browser, which opens over a native dialog. */
 export function SelectField<T extends string>({ label, value, options, onChange }: SelectFieldProps<T>) {
   const id = useId();
 

@@ -1,7 +1,9 @@
 import { Alert, AlertDescription } from "@fradelli/ui/alert";
 import { AlertDialogCancel, AlertDialogFooter } from "@fradelli/ui/alert-dialog";
 import { Button } from "@fradelli/ui/button";
+import { LoadingRegion } from "@fradelli/ui/loading-region";
 import { PendingButton } from "@fradelli/ui/pending-button";
+import { Skeleton } from "@fradelli/ui/skeleton";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { type FormEvent, type ReactNode, useCallback, useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
@@ -94,7 +96,15 @@ export function ResultForm({ item, onSubmit }: { item: WorkItemSummary; onSubmit
     return <LoadError subject="The item" onRetry={retry} />;
   }
 
-  return data ? <LoadedResultForm item={data} onSubmit={onSubmit} /> : <p role="status">Loading the item…</p>;
+  if (!data) {
+    return (
+      <LoadingRegion label="Loading the item">
+        <Skeleton className="h-40 w-full" />
+      </LoadingRegion>
+    );
+  }
+
+  return <LoadedResultForm item={data} onSubmit={onSubmit} />;
 }
 
 export function BlockForm({ onSubmit }: { onSubmit: Submit }) {

@@ -121,3 +121,4 @@ Read [CLAUDE.md](../../CLAUDE.md) first, then [ACTIVE.md](ACTIVE.md).
 | PB-E06-T23 | PLANNED | P2 | [Define the new epics, stories, and tasks of the design system](epics/E06-playbook-board/T23-define-design-system-reorganization.md) | PB-E06-T21 |
 | PB-E06-T24 | PLANNED | P2 | [Define the new epics, stories, and tasks of the playbook](epics/E06-playbook-board/T24-define-playbook-reorganization.md) | PB-E06-T21 |
 | PB-E06-T25 | PLANNED | P2 | [Define the new epics, stories, and tasks of the portfolio](epics/E06-playbook-board/T25-define-portfolio-reorganization.md) | PB-E06-T21 |
+| PB-E06-T26 | READY | P1 | [Use the design system components in the board pages](epics/E06-playbook-board/T26-use-design-system-components.md) | PB-E06-T09 |

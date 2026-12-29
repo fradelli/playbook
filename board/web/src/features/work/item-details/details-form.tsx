@@ -1,6 +1,9 @@
 import { Alert, AlertDescription } from "@fradelli/ui/alert";
 import { Button } from "@fradelli/ui/button";
+import { Card } from "@fradelli/ui/card";
+import { LoadingRegion } from "@fradelli/ui/loading-region";
 import { PendingButton } from "@fradelli/ui/pending-button";
+import { Skeleton } from "@fradelli/ui/skeleton";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, FormProvider, useForm } from "react-hook-form";
 import { listAssignees, type WorkItem } from "@/api/work";
@@ -44,7 +47,11 @@ export function DetailsForm({ item, onClose }: DetailsFormProps) {
   }
 
   if (!accounts) {
-    return <p role="status">Loading the accounts…</p>;
+    return (
+      <LoadingRegion label="Loading the accounts">
+        <Skeleton className="h-40 w-full" />
+      </LoadingRegion>
+    );
   }
 
   // The current assignee may have lost the right to receive items, and still stays until someone changes it.
@@ -60,34 +67,31 @@ export function DetailsForm({ item, onClose }: DetailsFormProps) {
 
   return (
     <FormProvider {...methods}>
-      <form
-        noValidate
-        aria-label="Details"
-        onSubmit={(event) => void submit(event)}
-        className="grid gap-4 rounded-md border border-border p-4"
-      >
-        {errors.root && (
-          <Alert role="alert" variant="destructive">
-            <AlertDescription>{errors.root.message}</AlertDescription>
-          </Alert>
-        )}
-        <Controller
-          name="assigneeUsername"
-          render={({ field }) => (
-            <SelectField label="Assignee" value={field.value as string} options={options} onChange={field.onChange} />
+      <Card surface="solid">
+        <form noValidate aria-label="Details" onSubmit={(event) => void submit(event)} className="grid gap-4">
+          {errors.root && (
+            <Alert role="alert" variant="destructive">
+              <AlertDescription>{errors.root.message}</AlertDescription>
+            </Alert>
           )}
-        />
-        <TextField name="branch" label="Branch" autoComplete="off" spellCheck={false} />
-        <TextareaField name="nextAction" label="Next action" description="Markdown works." />
-        <div className="flex flex-wrap gap-2">
-          <PendingButton type="submit" pending={isSubmitting} pendingLabel="Saving">
-            Save details
-          </PendingButton>
-          <Button variant="outline" onClick={onClose}>
-            Cancel
-          </Button>
-        </div>
-      </form>
+          <Controller
+            name="assigneeUsername"
+            render={({ field }) => (
+              <SelectField label="Assignee" value={field.value as string} options={options} onChange={field.onChange} />
+            )}
+          />
+          <TextField name="branch" label="Branch" autoComplete="off" spellCheck={false} />
+          <TextareaField name="nextAction" label="Next action" description="Markdown works." />
+          <div className="flex flex-wrap gap-2">
+            <PendingButton type="submit" pending={isSubmitting} pendingLabel="Saving">
+              Save details
+            </PendingButton>
+            <Button variant="outline" onClick={onClose}>
+              Cancel
+            </Button>
+          </div>
+        </form>
+      </Card>
     </FormProvider>
   );
 }
