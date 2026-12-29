@@ -5,6 +5,7 @@ import { Link } from "react-router";
 import { ApiError } from "@/api/client";
 import { getWorkItem, type Project } from "@/api/work";
 import { getItemPageAddress } from "../item-address";
+import { useItemChanges } from "../item-changes/item-changes-context";
 import { ItemDetails } from "../item-details/item-details";
 import { ItemDetailsSkeleton } from "../item-details/item-skeleton";
 import { ItemTitleText } from "../item-row/item-title";
@@ -21,9 +22,11 @@ type ItemPanelProps = {
 function PanelContent({ itemKey, projects }: { itemKey: string; projects: readonly Project[] }) {
   const title = useRef<HTMLHeadingElement>(null);
   const isFirstItem = useRef(true);
+  const { revision } = useItemChanges();
   const load = useCallback(() => getWorkItem(itemKey), [itemKey]);
-  const { data, error, isLoading, retry } = useRequest(load);
-  const item = isLoading ? null : data;
+  const { data, error, isLoading, retry } = useRequest(load, revision);
+  // After a change, the same item stays on the screen until the new one arrives.
+  const item = isLoading && data?.summary.key !== itemKey.toUpperCase() ? null : data;
 
   // A link inside the panel disappears with the item that had it, so the focus goes to the title of the next one.
   useEffect(() => {
@@ -47,7 +50,7 @@ function PanelContent({ itemKey, projects }: { itemKey: string; projects: readon
           </Button>
         )}
       </SheetHeader>
-      {isLoading && <ItemDetailsSkeleton />}
+      {isLoading && !item && <ItemDetailsSkeleton />}
       {error instanceof ApiError && error.code === "work_item_not_found" ? (
         <p role="alert">No item has the ID {itemKey}.</p>
       ) : (

@@ -1,7 +1,10 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using Board.Domain.Access;
 using Board.Domain.Work;
 using Board.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace Board.Infrastructure.Work;
@@ -107,5 +110,37 @@ internal sealed class ItemSourceConfiguration : IEntityTypeConfiguration<ItemSou
         builder.HasKey(source => source.WorkItemId);
         builder.HasOne<WorkItem>().WithOne().HasForeignKey<ItemSource>(source => source.WorkItemId);
         builder.Property(source => source.WorkItemId).ValueGeneratedNever();
+    }
+}
+
+internal sealed class ItemEventConfiguration : IEntityTypeConfiguration<ItemEvent>
+{
+    private static readonly JsonSerializerOptions _json = new(JsonSerializerDefaults.Web)
+    {
+        Converters = { new JsonStringEnumConverter(JsonNamingPolicy.SnakeCaseLower, allowIntegerValues: false) },
+    };
+
+    public void Configure(EntityTypeBuilder<ItemEvent> builder)
+    {
+        builder.HasIndex(entry => new { entry.WorkItemId, entry.CreatedAt });
+        builder.HasOne<WorkItem>().WithMany()
+            .HasForeignKey(entry => entry.WorkItemId)
+            .OnDelete(DeleteBehavior.Restrict);
+        builder.HasOne<Account>().WithMany()
+            .HasForeignKey(entry => entry.ActorId)
+            .OnDelete(DeleteBehavior.Restrict);
+        builder.Property(entry => entry.Id).ValueGeneratedNever();
+        builder.Property(entry => entry.Kind).HasConversion<SnakeCaseEnumConverter<ItemEventKind>>();
+
+        // An event never changes, so a comparison by reference is enough.
+        builder.Property(entry => entry.Changes)
+            .HasColumnType("jsonb")
+            .HasConversion(
+                changes => JsonSerializer.Serialize(changes, _json),
+                text => JsonSerializer.Deserialize<List<FieldChange>>(text, _json)!,
+                new ValueComparer<IReadOnlyList<FieldChange>>(
+                    (left, right) => ReferenceEquals(left, right),
+                    changes => changes.Count,
+                    changes => changes));
     }
 }

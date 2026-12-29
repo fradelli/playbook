@@ -74,6 +74,7 @@ internal sealed record ProjectResponse(
 /// <param name="WaitsFor">The dependencies that are not done.</param>
 /// <param name="OpenConditions">Conditions that are not resolved.</param>
 /// <param name="OpenDependents">How many open items depend on this one.</param>
+/// <param name="Version">A change of the item sends it back.</param>
 internal sealed record WorkItemSummaryResponse(
     [property: Required] string Key,
     [property: Required] WorkItemType Type,
@@ -86,7 +87,8 @@ internal sealed record WorkItemSummaryResponse(
     [property: Required] bool CanStart,
     [property: Required] IReadOnlyList<string> WaitsFor,
     [property: Required] int OpenConditions,
-    [property: Required] int OpenDependents)
+    [property: Required] int OpenDependents,
+    [property: Required] int Version)
 {
     public static WorkItemSummaryResponse From(WorkMap map, WorkMapItem item)
     {
@@ -104,7 +106,8 @@ internal sealed record WorkItemSummaryResponse(
             map.CanStart(item),
             status.IsFinal() ? [] : [.. map.GetOpenPrerequisites(item).Select(other => other.Key)],
             status.IsFinal() ? 0 : item.OpenStartConditions + item.OpenCompletionConditions,
-            map.CountOpenDependents(item));
+            map.CountOpenDependents(item),
+            item.Version);
     }
 }
 
@@ -191,6 +194,7 @@ internal sealed record TaskPromptResponse(
 /// <param name="DependsOn">Done or not.</param>
 /// <param name="Dependents">The items that depend on this one.</param>
 /// <param name="Repository">Where the item is delivered, such as <c>fradelli/playbook</c>.</param>
+/// <param name="AssigneeUsername">Null when the item has no assignee.</param>
 /// <param name="Branch">The branch of the work.</param>
 /// <param name="NextAction">Markdown.</param>
 /// <param name="Objective">Markdown.</param>
@@ -208,6 +212,7 @@ internal sealed record WorkItemResponse(
     [property: Required] IReadOnlyList<WorkItemSummaryResponse> DependsOn,
     [property: Required] IReadOnlyList<WorkItemSummaryResponse> Dependents,
     string? Repository,
+    string? AssigneeUsername,
     string? Branch,
     string? NextAction,
     string? Objective,
@@ -231,6 +236,7 @@ internal sealed record WorkItemResponse(
             ToSummaries(map.GetPrerequisites(entry)),
             ToSummaries(map.GetDependents(entry)),
             rows.Repository,
+            entry.AssigneeUsername,
             item.Branch,
             item.NextAction,
             item.Objective,
@@ -319,7 +325,7 @@ internal sealed record WorkNowResponse(
 
 /// <param name="Status">The status of every item in the column.</param>
 /// <param name="Total">How many items passed the filters, also the ones that the limit left out.</param>
-/// <param name="Items">In the order of the work, or the latest first when they are finished.</param>
+/// <param name="Items">By priority and position, or the latest first when they are finished.</param>
 internal sealed record BoardColumnResponse(
     [property: Required] WorkItemStatus Status,
     [property: Required] int Total,

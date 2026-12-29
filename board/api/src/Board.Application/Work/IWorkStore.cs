@@ -15,6 +15,10 @@ public sealed record WorkItemRows(
     IReadOnlyList<ChecklistItem> Checklist,
     IReadOnlyList<Condition> Conditions);
 
+/// <param name="Event">What changed.</param>
+/// <param name="ActorName">The current name of the account.</param>
+public sealed record ItemEventEntry(ItemEvent Event, string ActorName);
+
 public interface IWorkStore
 {
     /// <summary>Returns the projects in use, by name.</summary>
@@ -25,6 +29,9 @@ public interface IWorkStore
 
     /// <summary>Returns the conditions that are not resolved, by item.</summary>
     Task<ILookup<Guid, Condition>> LoadOpenConditionsAsync(CancellationToken cancellationToken);
+
+    /// <summary>Returns the history of an item, the latest change first.</summary>
+    Task<IReadOnlyList<ItemEventEntry>> ListEventsAsync(Guid id, CancellationToken cancellationToken);
 
     Task<WorkItemRows> GetAsync(Guid id, CancellationToken cancellationToken);
 }

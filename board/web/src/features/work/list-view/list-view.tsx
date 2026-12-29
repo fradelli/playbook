@@ -2,6 +2,7 @@ import { Button } from "@fradelli/ui/button";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@fradelli/ui/empty";
 import { useCallback } from "react";
 import { listWorkItems, type Project, type WorkQuery } from "@/api/work";
+import { useItemChanges } from "../item-changes/item-changes-context";
 import { LoadError } from "../load-error";
 import { useRequest } from "../use-request";
 import { ViewSkeleton } from "../view-skeleton";
@@ -29,8 +30,9 @@ export function ListView({
   onShowFinished,
   onShowAllFinished,
 }: ListViewProps) {
+  const { revision } = useItemChanges();
   const load = useCallback(() => listWorkItems(JSON.parse(query) as WorkQuery), [query]);
-  const { data: list, error, isLoading, retry } = useRequest(load);
+  const { data: list, error, isLoading, retry } = useRequest(load, revision);
 
   if (error !== null) {
     return <LoadError subject="The work" onRetry={retry} />;

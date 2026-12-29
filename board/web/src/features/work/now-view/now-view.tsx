@@ -4,6 +4,7 @@ import { getNow, type Project, type WorkQuery } from "@/api/work";
 import { InlineMarkdown } from "@/components/shared/markdown/markdown";
 import { useItemAddress } from "../item-address";
 import { ItemRow } from "../item-row/item-row";
+import { useItemChanges } from "../item-changes/item-changes-context";
 import { LoadError } from "../load-error";
 import { useRequest } from "../use-request";
 import { ViewSkeleton } from "../view-skeleton";
@@ -23,8 +24,9 @@ type NowViewProps = {
 /** Answers what to do next. */
 export function NowView({ query, isFiltered, projects }: NowViewProps) {
   const getItemAddress = useItemAddress();
+  const { revision } = useItemChanges();
   const load = useCallback(() => getNow(JSON.parse(query) as WorkQuery), [query]);
-  const { data, error, isLoading, retry } = useRequest(load);
+  const { data, error, isLoading, retry } = useRequest(load, revision);
 
   if (error !== null) {
     return <LoadError subject="The work" onRetry={retry} />;

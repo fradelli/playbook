@@ -10,8 +10,16 @@ internal static class WorkOrder
         .ThenBy(item => item.Priority)
         .ThenByDescending(map.CanStart)
         .ThenByDescending(map.CountOpenDependents)
-        .ThenBy(item => item.Project, StringComparer.Ordinal)
         .ThenBy(item => item.Position)
+        .ThenBy(item => item.Project, StringComparer.Ordinal)
+        .ThenBy(item => item.Key, StringComparer.Ordinal);
+
+    /// <summary>The order that people choose. An epic has no priority, so it comes after the items that have one.</summary>
+    public static IOrderedEnumerable<WorkMapItem> ByPriority(IEnumerable<WorkMapItem> items) => items
+        .OrderBy(item => item.Priority is null)
+        .ThenBy(item => item.Priority)
+        .ThenBy(item => item.Position)
+        .ThenBy(item => item.Project, StringComparer.Ordinal)
         .ThenBy(item => item.Key, StringComparer.Ordinal);
 
     /// <summary>

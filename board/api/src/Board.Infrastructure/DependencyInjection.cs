@@ -1,6 +1,7 @@
 using Board.Application.Access;
 using Board.Application.Health;
 using Board.Application.Roadmap;
+using Board.Application.Transactions;
 using Board.Application.Work;
 using Board.Infrastructure.Access;
 using Board.Infrastructure.Persistence;
@@ -35,6 +36,8 @@ public static class DependencyInjection
         services.AddScoped<ReadWorkItem>();
         services.AddScoped<ReadNow>();
         services.AddScoped<ReadBoard>();
+        services.AddScoped<IWorkChangeStore, WorkChangeStore>();
+        services.AddScoped<ChangeWorkItem>();
 
         return services.AddAccess();
     }
@@ -47,7 +50,7 @@ public static class DependencyInjection
         services.AddSingleton<IPasswordHasher, Argon2PasswordHasher>();
         services.AddSingleton<ExpiredDataCleaner>();
         services.AddHostedService(provider => provider.GetRequiredService<ExpiredDataCleaner>());
-        services.AddScoped<IAccessTransaction, AccessTransaction>();
+        services.AddScoped<ITransaction, Transaction>();
         services.AddScoped<IAccountStore, AccountStore>();
         services.AddScoped<ILinkStore, LinkStore>();
         services.AddScoped<IRateLimiter, RateLimiter>();

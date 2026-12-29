@@ -22,7 +22,7 @@ public sealed class ListWorkItems(IWorkStore store)
         var matches = query.Filter(map).ToList();
         var finished = matches.Where(item => map.GetStatus(item).IsFinal()).ToList();
         var shown = WorkOrder.ByEnd(finished).Take(query.FinishedLimit).ToList();
-        List<WorkMapItem> items = [.. OrderOpen(matches.Except(finished)), .. shown];
+        List<WorkMapItem> items = [.. WorkOrder.ByPriority(matches.Except(finished)), .. shown];
 
         return new WorkList(
             map,
@@ -34,11 +34,4 @@ public sealed class ListWorkItems(IWorkStore store)
             ],
             finished.Count - shown.Count);
     }
-
-    // An epic has no priority, so it comes after the items that have one.
-    private static IEnumerable<WorkMapItem> OrderOpen(IEnumerable<WorkMapItem> items) => items
-        .OrderBy(item => item.Priority is null)
-        .ThenBy(item => item.Priority)
-        .ThenBy(item => item.Project, StringComparer.Ordinal)
-        .ThenBy(item => item.Position);
 }

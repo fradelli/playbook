@@ -19,6 +19,7 @@ import {
   type WorkFilters as Filters,
   writeFilters,
 } from "@/features/work/work-filters/work-filters.utils";
+import { WorkChanges } from "../work-changes/work-changes";
 
 const NO_PROJECTS: readonly Project[] = [];
 
@@ -70,46 +71,48 @@ export function WorkPage() {
   );
 
   return (
-    <ItemAddressContext value={getItemAddress}>
-      <title>Work · Fradelli board</title>
-      <div className="mb-4 flex flex-wrap items-center gap-x-6 gap-y-2">
-        <h1 className="font-heading text-2xl font-semibold">Work</h1>
-        <ViewSwitch address={address} view={view} />
-      </div>
-      <div className="mb-6 flex flex-col gap-3">
-        <SearchField text={filters.text} onChange={searchText} onOpenItem={(key) => change("item", key)} />
-        <WorkFilters
-          filters={filters}
-          grouping={view === "list" ? grouping : null}
-          projects={projects ?? NO_PROJECTS}
-          onChange={changeFilters}
-          onGroupingChange={(value) => change("group", value === "epic" ? null : value)}
-        />
-      </div>
+    <WorkChanges>
+      <ItemAddressContext value={getItemAddress}>
+        <title>Work · Fradelli board</title>
+        <div className="mb-4 flex flex-wrap items-center gap-x-6 gap-y-2">
+          <h1 className="font-heading text-2xl font-semibold">Work</h1>
+          <ViewSwitch address={address} view={view} />
+        </div>
+        <div className="mb-6 flex flex-col gap-3">
+          <SearchField text={filters.text} onChange={searchText} onOpenItem={(key) => change("item", key)} />
+          <WorkFilters
+            filters={filters}
+            grouping={view === "list" ? grouping : null}
+            projects={projects ?? NO_PROJECTS}
+            onChange={changeFilters}
+            onGroupingChange={(value) => change("group", value === "epic" ? null : value)}
+          />
+        </div>
 
-      {view === "now" && <NowView query={query} isFiltered={isFiltered(filters)} projects={projects ?? NO_PROJECTS} />}
-      {view === "board" && (
-        <BoardView
-          query={query}
-          isFiltered={isFiltered(filters)}
-          onShowAllFinished={() => change("finished", "all")}
-        />
-      )}
-      {view === "list" && (
-        <ListView
-          query={query}
-          grouping={grouping}
+        {view === "now" && <NowView query={query} isFiltered={isFiltered(filters)} projects={projects ?? NO_PROJECTS} />}
+        {view === "board" && (
+          <BoardView
+            query={query}
+            isFiltered={isFiltered(filters)}
+            onShowAllFinished={() => change("finished", "all")}
+          />
+        )}
+        {view === "list" && (
+          <ListView
+            query={query}
+            grouping={grouping}
+            projects={projects ?? NO_PROJECTS}
+            showsFinished={filters.status !== "open"}
+            onShowFinished={() => changeFilters({ status: "all" })}
+            onShowAllFinished={() => change("finished", "all")}
+          />
+        )}
+        <ItemPanel
+          itemKey={address.get("item")}
           projects={projects ?? NO_PROJECTS}
-          showsFinished={filters.status !== "open"}
-          onShowFinished={() => changeFilters({ status: "all" })}
-          onShowAllFinished={() => change("finished", "all")}
+          onClose={() => change("item", null)}
         />
-      )}
-      <ItemPanel
-        itemKey={address.get("item")}
-        projects={projects ?? NO_PROJECTS}
-        onClose={() => change("item", null)}
-      />
-    </ItemAddressContext>
+      </ItemAddressContext>
+    </WorkChanges>
   );
 }

@@ -45,6 +45,8 @@ internal sealed class WorkStore(BoardDbContext context) : IWorkStore
                 item.ParentId,
                 item.AssigneeId,
                 AssigneeName = assignee == null ? null : assignee.DisplayName,
+                AssigneeUsername = assignee == null ? null : assignee.Username,
+                item.Version,
                 item.FinishedAt,
                 item.ArchivedAt,
                 item.Branch,
@@ -66,6 +68,8 @@ internal sealed class WorkStore(BoardDbContext context) : IWorkStore
                     ParentId = row.ParentId,
                     AssigneeId = row.AssigneeId,
                     AssigneeName = row.AssigneeName,
+                    AssigneeUsername = row.AssigneeUsername,
+                    Version = row.Version,
                     FinishedAt = row.FinishedAt,
                     IsArchived = row.ArchivedAt is not null,
                     Branch = row.Branch,
@@ -83,6 +87,14 @@ internal sealed class WorkStore(BoardDbContext context) : IWorkStore
             .OrderBy(condition => condition.Id)
             .ToListAsync(cancellationToken))
         .ToLookup(condition => condition.WorkItemId);
+
+    public async Task<IReadOnlyList<ItemEventEntry>> ListEventsAsync(Guid id, CancellationToken cancellationToken) =>
+        await (
+            from entry in context.Set<ItemEvent>().AsNoTracking()
+            join account in context.Set<Account>() on entry.ActorId equals account.Id
+            where entry.WorkItemId == id
+            orderby entry.CreatedAt descending, entry.Id descending
+            select new ItemEventEntry(entry, account.DisplayName)).ToListAsync(cancellationToken);
 
     public async Task<WorkItemRows> GetAsync(Guid id, CancellationToken cancellationToken)
     {

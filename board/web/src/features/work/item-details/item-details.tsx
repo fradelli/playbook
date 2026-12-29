@@ -9,10 +9,14 @@ import { InlineMarkdown, Markdown, type ResolveLink } from "@/components/shared/
 import { CopyPrompt } from "../copy-prompt/copy-prompt";
 import { useItemAddress } from "../item-address";
 import { ItemDependencies } from "../item-dependencies/item-dependencies";
+import { useItemChanges } from "../item-changes/item-changes-context";
+import { ItemControls } from "../item-changes/item-controls";
+import { ItemHistory } from "../item-history/item-history";
 import { ItemRows } from "../item-row/item-row";
 import { ItemTitleText } from "../item-row/item-title";
 import { PRIORITY_LABEL, STATUS_LABEL, STATUS_TONE, TYPE_LABEL } from "../work.constants";
 import { createLinkResolver, describeReadiness, getCheckpointPath } from "../work.utils";
+import { DetailsForm } from "./details-form";
 import { ItemConditions } from "./item-conditions";
 import { type HeadingLevel, ItemSection } from "./item-section";
 
@@ -44,6 +48,9 @@ type ItemDetailsProps = {
 export function ItemDetails({ item, projects, headingLevel }: ItemDetailsProps) {
   const { summary, parent, prompt, description, result, objective, nextAction } = item;
   const [isDrawn, setIsDrawn] = useState(false);
+  const [isEditing, setIsEditing] = useState(false);
+  const [showsHistory, setShowsHistory] = useState(false);
+  const canChange = useItemChanges().canChange && summary.type !== "epic" && !item.isArchived;
   const getItemAddress = useItemAddress();
   const resolveLink = useMemo(
     () => createLinkResolver(item.sourcePath, projects, getItemAddress),
@@ -55,7 +62,8 @@ export function ItemDetails({ item, projects, headingLevel }: ItemDetailsProps) 
   const hasDependencies = item.dependsOn.length + item.dependents.length > 0;
   const facts = [
     ["Project", projects.find((project) => project.slug === summary.project)?.name ?? summary.project],
-    ["Priority", summary.priority && PRIORITY_LABEL[summary.priority]],
+    // The control below already shows it.
+    ["Priority", !canChange && summary.priority && PRIORITY_LABEL[summary.priority]],
     ["Assignee", summary.type === "epic" ? null : (summary.assignee ?? "Nobody")],
     ["Repository", item.repository],
     ["Branch", item.branch],
@@ -96,6 +104,15 @@ export function ItemDetails({ item, projects, headingLevel }: ItemDetailsProps) 
             </div>
           ))}
         </dl>
+        {canChange && <ItemControls item={summary} />}
+        {canChange &&
+          (isEditing ? (
+            <DetailsForm item={item} onClose={() => setIsEditing(false)} />
+          ) : (
+            <Button variant="outline" className="self-start" onClick={() => setIsEditing(true)}>
+              Edit assignee, branch, and next action
+            </Button>
+          ))}
       </div>
 
       {prompt && <CopyPrompt prompt={prompt} />}
@@ -153,6 +170,19 @@ export function ItemDetails({ item, projects, headingLevel }: ItemDetailsProps) 
       {result && (
         <ItemSection title="Result" level={headingLevel}>
           <Markdown source={result} resolveLink={resolveLink} headingOffset={headingLevel - 1} />
+        </ItemSection>
+      )}
+      {summary.type !== "epic" && (
+        <ItemSection title="History" level={headingLevel}>
+          <Button
+            variant="outline"
+            className="self-start"
+            aria-expanded={showsHistory}
+            onClick={() => setShowsHistory((current) => !current)}
+          >
+            {showsHistory ? "Hide history" : "Show history"}
+          </Button>
+          {showsHistory && <ItemHistory itemKey={summary.key} version={summary.version} />}
         </ItemSection>
       )}
     </div>

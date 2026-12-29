@@ -1,4 +1,5 @@
 using Board.Application.Results;
+using Board.Application.Transactions;
 using Board.Domain.Access;
 
 namespace Board.Application.Access;
@@ -8,7 +9,7 @@ public sealed class ManageAccounts(
     IAccountStore accounts,
     ISessionStore sessions,
     LinkIssuer issuer,
-    IAccessTransaction transaction,
+    ITransaction transaction,
     TimeProvider clock)
 {
     /// <param name="username">In the form of <see cref="Username"/>.</param>

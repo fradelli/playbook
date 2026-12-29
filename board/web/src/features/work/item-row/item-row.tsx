@@ -1,7 +1,7 @@
 import { Badge } from "@fradelli/ui/badge";
 import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup } from "@fradelli/ui/item";
 import { StatusBadge } from "@fradelli/ui/status-badge";
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { Link } from "react-router";
 import type { WorkItemSummary } from "@/api/work";
 import { useItemAddress } from "../item-address";
@@ -18,24 +18,28 @@ function describeWait(item: WorkItemSummary): string {
     .join(" · ");
 }
 
-type ItemRowProps = {
+type ItemRowProps = Omit<ComponentProps<typeof Item>, "children"> & {
   item: WorkItemSummary;
   /** For a list where every item has the same status. */
   hideStatus?: boolean;
   /** What the list says about the item besides the usual. */
   children?: ReactNode;
+  /** A control after the badges. */
+  action?: ReactNode;
 };
 
 /** One item in a list, with what a person needs to choose it. */
-export function ItemRow({ item, hideStatus = false, children }: ItemRowProps) {
+export function ItemRow({ item, hideStatus = false, children, action, ...row }: ItemRowProps) {
   const getItemAddress = useItemAddress();
   const wait = describeWait(item);
 
   return (
-    <Item role="listitem" variant="outline" size="sm">
+    <Item {...row} role="listitem" variant="outline" size="sm" data-item-key={item.key}>
       <ItemContent className="min-w-0 basis-64">
         <Link
           to={getItemAddress(item.key)}
+          // The browser would drag the address instead of the card.
+          draggable={false}
           className="rounded-sm text-sm break-words hover:underline focus-visible:outline-2 focus-visible:outline-focus-ring"
         >
           <span className="font-mono text-xs text-muted-foreground">{item.key}</span>{" "}
@@ -48,11 +52,12 @@ export function ItemRow({ item, hideStatus = false, children }: ItemRowProps) {
         )}
         {children}
       </ItemContent>
-      <ItemActions className="flex-wrap">
+      <ItemActions className={action ? "grow flex-wrap" : "flex-wrap"}>
         {item.canStart && <Badge variant="success">Can start</Badge>}
         {item.type !== "task" && <Badge variant="outline">{TYPE_LABEL[item.type]}</Badge>}
         {item.priority && <Badge variant="secondary">{item.priority.toUpperCase()}</Badge>}
         {!hideStatus && <StatusBadge label={STATUS_LABEL[item.status]} tone={STATUS_TONE[item.status]} />}
+        {action}
       </ItemActions>
     </Item>
   );

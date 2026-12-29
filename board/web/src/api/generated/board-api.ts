@@ -204,6 +204,97 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/assignees": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List the accounts that can receive an item, by name */
+        get: operations["listAssignees"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/work-items/{key}/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Move an item to another status
+         * @description A refusal names the rule in its code, and the items that cause it in itemKeys.
+         */
+        put: operations["changeWorkItemStatus"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/work-items/{key}/priority": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Change the priority of an open item */
+        put: operations["changeWorkItemPriority"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/work-items/{key}/order": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Change the place of an open item, and its status and priority with it
+         * @description Everything changes or nothing does. The place is among the open items of the priority.
+         */
+        put: operations["changeWorkItemOrder"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/work-items/{key}/details": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Replace the assignee, the branch, and the next action */
+        put: operations["changeWorkItemDetails"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/projects": {
         parameters: {
             query?: never;
@@ -312,6 +403,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/work-items/{key}/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read who changed what in one item, the latest change first */
+        get: operations["getWorkItemHistory"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -362,9 +470,21 @@ export interface components {
             errors?: null | {
                 [key: string]: string[];
             };
+            /** @description The IDs of the items that cause the refusal, when a rule names them. */
+            itemKeys?: null | string[];
         };
         /** @enum {unknown} */
         AssigneeFilter: "me" | "nobody" | null;
+        AssigneeResponse: {
+            username: string;
+            displayName: string;
+        };
+        BlockRequest: {
+            /** @description Why the item cannot go on. Markdown. */
+            reason: string;
+            /** @description What someone must do. Markdown. */
+            action: string;
+        };
         BoardColumnResponse: {
             /** @description The status of every item in the column. */
             status: components["schemas"]["WorkItemStatus"];
@@ -373,11 +493,50 @@ export interface components {
              * @description How many items passed the filters, also the ones that the limit left out.
              */
             total: number;
-            /** @description In the order of the work, or the latest first when they are finished. */
+            /** @description By priority and position, or the latest first when they are finished. */
             items: components["schemas"]["WorkItemSummaryResponse"][];
+        };
+        /** @description Replaces the three details. A null one becomes empty. */
+        ChangeDetailsRequest: {
+            assigneeUsername?: null | string;
+            branch?: null | string;
+            /** @description Markdown. */
+            nextAction?: null | string;
+            /** Format: int32 */
+            version: number;
+        };
+        ChangeOrderRequest: {
+            side: components["schemas"]["OrderSide"];
+            /** @description The ID of an open item of the same priority. Null means every item of that priority. */
+            nextTo?: null | string;
+            status?: null | components["schemas"]["WorkItemStatus"];
+            priority?: null | components["schemas"]["WorkItemPriority"];
+            /** @description Raises the open dependencies that have a lower priority, instead of refusing the change. */
+            raisesDependencies?: boolean;
+            block?: null | components["schemas"]["BlockRequest"];
+            /** Format: int32 */
+            version: number;
+        };
+        ChangePriorityRequest: {
+            priority: components["schemas"]["WorkItemPriority"];
+            /** @description Raises the open dependencies that have a lower priority, instead of refusing the change. */
+            raisesDependencies?: boolean;
+            /** Format: int32 */
+            version: number;
         };
         ChangeRoleRequest: {
             role: components["schemas"]["AccountRole"];
+        };
+        ChangeStatusRequest: {
+            status: components["schemas"]["WorkItemStatus"];
+            priority?: null | components["schemas"]["WorkItemPriority"];
+            /** @description Raises the open dependencies that have a lower priority, instead of refusing the change. */
+            raisesDependencies?: boolean;
+            /** @description Markdown. Needed when the item becomes done and has no result yet. */
+            result?: null | string;
+            block?: null | components["schemas"]["BlockRequest"];
+            /** Format: int32 */
+            version: number;
         };
         ChecklistEntryResponse: {
             kind: components["schemas"]["ChecklistKind"];
@@ -447,6 +606,14 @@ export interface components {
              */
             total: number;
         };
+        FieldChangeResponse: {
+            /** @description What changed. */
+            field: components["schemas"]["ItemField"];
+            /** @description The value before, or null when there was none. */
+            from: null | string;
+            /** @description The value after, or null when it was removed. */
+            to: null | string;
+        };
         HealthResponse: {
             /** @description Always `ok`. A failure answers with Problem Details. */
             status: string;
@@ -459,6 +626,25 @@ export interface components {
              */
             releases: number;
         };
+        /** @enum {unknown} */
+        ItemEventKind: "status" | "priority" | "order" | "details";
+        ItemEventResponse: {
+            /** @description The operation that made the change. */
+            kind: components["schemas"]["ItemEventKind"];
+            /** @description The name of the account that made it. */
+            actor: string;
+            /**
+             * Format: date-time
+             * @description When it happened.
+             */
+            createdAt: string;
+            /** @description Only what became different. */
+            changes: components["schemas"]["FieldChangeResponse"][];
+        };
+        /** @enum {unknown} */
+        ItemField: "status" | "priority" | "result" | "order" | "assignee" | "branch" | "next_action" | "condition";
+        /** @enum {unknown} */
+        OrderSide: "before" | "after";
         OwnerActionResponse: {
             item: components["schemas"]["WorkItemSummaryResponse"];
             /** @description Only the ones that the owner must resolve. */
@@ -539,6 +725,8 @@ export interface components {
             dependents: components["schemas"]["WorkItemSummaryResponse"][];
             /** @description Where the item is delivered, such as `fradelli/playbook`. */
             repository: null | string;
+            /** @description Null when the item has no assignee. */
+            assigneeUsername: null | string;
             /** @description The branch of the work. */
             branch: null | string;
             /** @description Markdown. */
@@ -591,6 +779,11 @@ export interface components {
              * @description How many open items depend on this one.
              */
             openDependents: number;
+            /**
+             * Format: int32
+             * @description A change of the item sends it back.
+             */
+            version: number;
         };
         /** @enum {unknown} */
         WorkItemType: "epic" | "story" | "task";
@@ -1257,6 +1450,413 @@ export interface operations {
             };
         };
     };
+    listAssignees: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssigneeResponse"][];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+        };
+    };
+    changeWorkItemStatus: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChangeStatusRequest"];
+                "application/*+json": components["schemas"]["ChangeStatusRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkItemResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+        };
+    };
+    changeWorkItemPriority: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChangePriorityRequest"];
+                "application/*+json": components["schemas"]["ChangePriorityRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkItemResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+        };
+    };
+    changeWorkItemOrder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChangeOrderRequest"];
+                "application/*+json": components["schemas"]["ChangeOrderRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkItemResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+        };
+    };
+    changeWorkItemDetails: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChangeDetailsRequest"];
+                "application/*+json": components["schemas"]["ChangeDetailsRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkItemResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+        };
+    };
     listProjects: {
         parameters: {
             query?: never;
@@ -1540,6 +2140,55 @@ export interface operations {
                 };
                 content: {
                     "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+        };
+    };
+    getWorkItemHistory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemEventResponse"][];
                 };
             };
             /** @description Unauthorized */

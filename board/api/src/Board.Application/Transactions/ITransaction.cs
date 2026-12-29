@@ -1,6 +1,6 @@
-namespace Board.Application.Access;
+namespace Board.Application.Transactions;
 
-public interface IAccessTransaction
+public interface ITransaction
 {
     /// <summary>
     /// Saves and commits the changes of <paramref name="work"/>, also when it returns an expected error.

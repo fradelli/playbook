@@ -28,4 +28,7 @@ internal sealed record ApiProblem
 
     /// <summary>Messages by field, only when the code is <c>validation_error</c>.</summary>
     public IDictionary<string, string[]>? Errors { get; init; }
+
+    /// <summary>The IDs of the items that cause the refusal, when a rule names them.</summary>
+    public IReadOnlyList<string>? ItemKeys { get; init; }
 }

@@ -135,6 +135,22 @@
       "source": "KZ-E01-T05"
     },
     {
+      "id": "KZ-E01-T06",
+      "epic": "KZ-E01",
+      "project": "kaizen",
+      "repository": "fradelli/kaizen",
+      "title": "Print a plan",
+      "status": "planned",
+      "priority": "p3",
+      "dependsOn": [],
+      "conditions": [],
+      "branch": null,
+      "nextAction": null,
+      "path": "projects/kaizen/epics/E01-plans/T06-task.md",
+      "markdown": "# Print a plan\n\n",
+      "source": "KZ-E01-T06"
+    },
+    {
       "id": "SU-E01-T01",
       "epic": "SU-E01",
       "project": "suna",

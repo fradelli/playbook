@@ -16,6 +16,8 @@
     "api:generate": "openapi-typescript ../api/openapi/board-api.json --output src/api/generated/board-api.ts"
   },
   "dependencies": {
+    "@dnd-kit/dom": "0.5.4",
+    "@dnd-kit/react": "0.5.4",
     "@fontsource-variable/figtree": "6.0.0",
     "@fontsource/ibm-plex-sans": "6.0.1",
     "@fradelli/ui": "0.11.0",

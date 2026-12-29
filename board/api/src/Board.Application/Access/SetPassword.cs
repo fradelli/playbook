@@ -1,5 +1,6 @@
 using Board.Application.Errors;
 using Board.Application.Results;
+using Board.Application.Transactions;
 using Board.Domain.Access;
 
 namespace Board.Application.Access;
@@ -11,7 +12,7 @@ public sealed class SetPassword(
     ISessionStore sessions,
     IPasswordHasher passwords,
     IRateLimiter limiter,
-    IAccessTransaction transaction,
+    ITransaction transaction,
     TimeProvider clock)
 {
     public const int PasswordMinimumLength = 12;
