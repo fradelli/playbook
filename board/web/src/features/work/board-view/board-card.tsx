@@ -5,7 +5,7 @@ import type { WorkItemPriority, WorkItemStatus, WorkItemSummary } from "@/api/wo
 import { useSortableCard } from "@/components/shared/sortable/use-sortable-card";
 import { useItemChanges } from "../item-changes/item-changes-context";
 import { ItemMenu } from "../item-changes/item-menu";
-import { ItemRow } from "../item-row/item-row";
+import { CardFrame } from "./card-frame";
 
 type BoardCardProps = {
   item: WorkItemSummary;
@@ -63,24 +63,24 @@ function MovableCard({ item, status, index, previous, next, newPriority }: Board
   );
 
   return (
-    <ItemRow
+    <CardFrame
       ref={setElement}
       item={item}
-      hideStatus
       data-held={held}
       data-moved={isMoved}
       action={action}
-      className="relative cursor-grab [-webkit-touch-callout:none] transition-shadow duration-500 data-[held=keyboard]:ring-2 data-[held=keyboard]:ring-focus-ring data-[held=pointer]:border-dashed data-[held=pointer]:border-primary data-[held=pointer]:*:invisible data-[moved=true]:ring-2 data-[moved=true]:ring-primary"
-    >
-      {newPriority && (
-        <span
-          data-by={held}
-          className="text-xs font-semibold data-[by=pointer]:visible data-[by=pointer]:absolute data-[by=pointer]:inset-0 data-[by=pointer]:grid data-[by=pointer]:place-items-center"
-        >
-          Becomes {newPriority.toUpperCase()}
-        </span>
-      )}
-    </ItemRow>
+      className="cursor-grab [-webkit-touch-callout:none] transition-shadow duration-500 data-[held=keyboard]:ring-2 data-[held=keyboard]:ring-focus-ring data-[held=pointer]:border-dashed data-[held=pointer]:border-primary data-[held=pointer]:*:invisible data-[moved=true]:ring-2 data-[moved=true]:ring-primary"
+      notice={
+        newPriority && (
+          <span
+            data-by={held}
+            className="text-xs font-semibold data-[by=pointer]:visible data-[by=pointer]:absolute data-[by=pointer]:inset-0 data-[by=pointer]:grid data-[by=pointer]:place-items-center"
+          >
+            Becomes {newPriority.toUpperCase()}
+          </span>
+        )
+      }
+    />
   );
 }
 
@@ -88,14 +88,14 @@ function MovableCard({ item, status, index, previous, next, newPriority }: Board
 export const BoardCard = memo(function BoardCard(props: BoardCardProps) {
   const { canChange } = useItemChanges();
 
-  return canChange ? <MovableCard {...props} /> : <ItemRow item={props.item} hideStatus />;
+  return canChange ? <MovableCard {...props} /> : <CardFrame item={props.item} />;
 });
 
 /** The copy of the card that follows the pointer. */
 export function HeldCard({ item }: { item: WorkItemSummary }) {
   return (
     <div aria-hidden="true" className="cursor-grabbing rounded-md bg-surface shadow-lg">
-      <ItemRow item={item} hideStatus />
+      <CardFrame item={item} />
     </div>
   );
 }

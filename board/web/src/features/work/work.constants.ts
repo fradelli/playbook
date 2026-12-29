@@ -37,3 +37,20 @@ export const CONDITION_LABEL: Record<Condition["kind"], string> = {
   manual_validation: "Manual check",
   external: "External condition",
 };
+
+/** One color for each project, by its slug. A project without one keeps the neutral tag, until its color enters here. */
+export const PROJECT_COLOR: Record<string, string> = {
+  kaizen: "border-category-cyan-border bg-category-cyan-subtle text-category-cyan-100",
+  suna: "border-category-orange-border bg-category-orange-subtle text-category-orange-100",
+  "design-system": "border-category-indigo-border bg-category-indigo-subtle text-category-indigo-100",
+  playbook: "border-category-magenta-border bg-category-magenta-subtle text-category-magenta-100",
+  portfolio: "border-category-lime-border bg-category-lime-subtle text-category-lime-100",
+};
+
+/** Tones of one color, the strongest for what comes first. No project uses this color. */
+export const PRIORITY_COLOR: Record<WorkItemPriority, string> = {
+  p0: "border-transparent bg-category-red text-category-red-foreground",
+  p1: "border-transparent bg-category-red-border text-foreground",
+  p2: "border-category-red-border bg-category-red-subtle text-foreground",
+  p3: "border-transparent bg-category-red-subtle text-category-red-100",
+};

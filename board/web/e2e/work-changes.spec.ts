@@ -60,6 +60,8 @@ const keysOf = async (page: Page, name: string) =>
 const outline = (page: Page) => page.locator("[data-held=pointer]");
 
 test("the mouse puts a task between two others, and the place stays", async ({ page }) => {
+  // Every card fits, so a card held near the edge of the window does not scroll the page under the pointer.
+  await page.setViewportSize({ width: page.viewportSize()!.width, height: 1400 });
   await page.getByRole("button", { name: "Show Planned" }).click();
   const planned = await keysOf(page, "Planned");
   expect(planned).toEqual(["SU-E01-T01", "KZ-E01-T03", "KZ-E01-T04", "KZ-E01-T06"]);
@@ -163,6 +165,14 @@ test("a finger holds a card to drag it, and a quick swipe only scrolls", async (
   await expect(outline(page)).toHaveCount(0);
   await touch("touchEnd");
 
+  // The page goes on moving for a moment after a swipe.
+  const isStill = () =>
+    page.evaluate(async () => {
+      const before = window.scrollY;
+      await new Promise((resolve) => setTimeout(resolve, 200));
+      return window.scrollY === before;
+    });
+  await expect.poll(isStill).toBe(true);
   await page.evaluate(() => window.scrollTo(0, 0));
   await touch("touchStart", x, y);
   await expect(outline(page)).toBeVisible();
