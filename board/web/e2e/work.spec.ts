@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { ADMIN, chooseOption, expectNoSidewaysScroll, failOnPageErrors, signIn } from "./support.ts";
+import { ADMIN, chooseOption, chosenOption, expectNoSidewaysScroll, failOnPageErrors, signIn } from "./support.ts";
 
 // session.spec.ts runs first and sets the password of the administrator.
 failOnPageErrors();
@@ -149,7 +149,7 @@ test("a filter works by keyboard, and its list shows the longest option in full"
   await page.keyboard.press("End");
   await expect(longest).toBeFocused();
   await page.keyboard.press("Enter");
-  await expect(filter).toHaveText("Planned, no open dependency");
+  await expect(chosenOption(page, "Readiness")).toHaveText("Planned, no open dependency");
   await expect(filter).toBeFocused();
   await expect(page).toHaveURL("/work?view=list&readiness=planned_without_open_dependency");
 
@@ -157,7 +157,7 @@ test("a filter works by keyboard, and its list shows the longest option in full"
   await expect(longest).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("listbox")).toHaveCount(0);
-  await expect(filter).toHaveText("Planned, no open dependency");
+  await expect(chosenOption(page, "Readiness")).toHaveText("Planned, no open dependency");
 });
 
 test("the panel says when no item has the ID", async ({ page }) => {
@@ -231,7 +231,7 @@ test("another view keeps the filters and the open item", async ({ page }) => {
   await expect(views.getByRole("link", { name: "Board" })).toHaveAttribute("aria-current", "page");
   await expect(page.getByRole("region", { name: "Ready" })).toContainText("No item here passes the filters.");
   await openFilters(page);
-  await expect(page.getByRole("combobox", { name: "Project" })).toHaveText("Kaizen");
+  await expect(chosenOption(page, "Project")).toHaveText("Kaizen");
 
   await page.getByRole("button", { name: "Show Planned" }).click();
   await page.getByRole("link", { name: /KZ-E01-T03/ }).click();

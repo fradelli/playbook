@@ -34,7 +34,7 @@ export function NowSection({ title, description, emptyText, rows }: NowSectionPr
       {rows.length > 0 ? (
         <ItemGroup className="gap-2">{isExpanded ? rows : rows.slice(0, FIRST_ITEMS)}</ItemGroup>
       ) : (
-        <Empty className="border">
+        <Empty className="border border-border">
           <EmptyHeader>
             <EmptyDescription>{emptyText}</EmptyDescription>
           </EmptyHeader>

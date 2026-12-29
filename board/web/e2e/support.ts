@@ -23,6 +23,10 @@ export const chooseOption = async (page: Page, label: string, option: string) =>
   await expect(page.getByRole("listbox")).toHaveCount(0);
 };
 
+/** The option that a list of the design system shows. Its icon also holds a text, which the page does not show. */
+export const chosenOption = (page: Page, label: string) =>
+  page.getByRole("combobox", { name: label }).locator("[data-slot=select-value]");
+
 /** Fails a test when the page logs an error. The content policy of the API blocks inline code. A blocked file or an exception shows as a console error. */
 export function failOnPageErrors() {
   test.beforeEach(({ page }, { annotations }) => {

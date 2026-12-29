@@ -27,7 +27,7 @@ On 2026-12-29 the owner saw that the filters open the list of the browser, asked
 
 ## Decisions
 
-- The panel and the confirmation keep `NativeSelect`. `Sheet` and `AlertDialog` of `@fradelli/ui` 0.11.0 open a native modal `<dialog>`, and `Select` puts its list in the `body`, behind it and without clicks. `SelectContent` has no option to change the place.
+- The panel and the confirmation keep `NativeSelect`. `Sheet` and `AlertDialog` of `@fradelli/ui` 0.11.0 open a native modal `<dialog>`, and `Select` puts its list in the `body`, behind it and without clicks, as a browser check confirmed. `SelectContent` has no option to change the place.
 - The board column keeps its own box. `Card` changes the border under the pointer, and the column uses the border to show where a dragged card goes.
 
 ## Inputs
