@@ -1,4 +1,5 @@
 import { Button } from "@fradelli/ui/button";
+import { DragCopy, dragItemClassName } from "@fradelli/ui/drag-and-drop";
 import { GripVertical } from "@fradelli/ui/lucide-icons";
 import { memo, useCallback, useEffect, useMemo, useRef } from "react";
 import type { WorkItemPriority, WorkItemStatus, WorkItemSummary } from "@/api/work";
@@ -69,7 +70,7 @@ function MovableCard({ item, status, index, previous, next, newPriority }: Board
       data-held={held}
       data-moved={isMoved}
       action={action}
-      className="cursor-grab [-webkit-touch-callout:none] transition-shadow duration-500 data-[held=keyboard]:ring-2 data-[held=keyboard]:ring-focus-ring data-[held=pointer]:border-dashed data-[held=pointer]:border-primary data-[held=pointer]:*:invisible data-[moved=true]:ring-2 data-[moved=true]:ring-primary"
+      className={`${dragItemClassName} transition-shadow duration-500 data-[moved=true]:ring-2 data-[moved=true]:ring-primary`}
       notice={
         newPriority && (
           <span
@@ -94,8 +95,8 @@ export const BoardCard = memo(function BoardCard(props: BoardCardProps) {
 /** The copy of the card that follows the pointer. */
 export function HeldCard({ item }: { item: WorkItemSummary }) {
   return (
-    <div aria-hidden="true" className="cursor-grabbing rounded-md bg-surface shadow-lg">
+    <DragCopy>
       <CardFrame item={item} />
-    </div>
+    </DragCopy>
   );
 }

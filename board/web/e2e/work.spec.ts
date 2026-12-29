@@ -93,7 +93,7 @@ test("the drawing shows more items with more levels, and its items open", async 
   await page.getByRole("button", { name: "Show drawing" }).click();
   const drawing = page.getByRole("region", { name: "Drawing of the dependencies" }).getByRole("link");
   await expect(drawing).toHaveCount(3);
-  await page.getByLabel("Levels").selectOption("2");
+  await chooseOption(page, "Levels", "2");
   await expect(drawing).toHaveCount(4);
   await expectNoSidewaysScroll(page);
 

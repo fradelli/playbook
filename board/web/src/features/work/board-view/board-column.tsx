@@ -1,5 +1,6 @@
 import { Badge } from "@fradelli/ui/badge";
 import { Button } from "@fradelli/ui/button";
+import { dropTargetClassName } from "@fradelli/ui/drag-and-drop";
 import { ItemGroup } from "@fradelli/ui/item";
 import { useId, useMemo } from "react";
 import type { BoardColumn as Column, WorkItemStatus } from "@/api/work";
@@ -46,7 +47,7 @@ export function BoardColumn({ column, isFiltered, isOpen, onToggle, held, onShow
       aria-labelledby={id}
       data-open={isOpen}
       data-target={visible.some(({ item }) => item.key === held)}
-      className="flex min-w-0 flex-col gap-3 rounded-lg border border-border bg-surface p-3 transition-colors data-[target=true]:border-primary md:min-w-56 md:flex-1 md:data-[open=false]:min-w-32 md:data-[open=false]:flex-none"
+      className={`${dropTargetClassName} flex min-w-0 flex-col gap-3 rounded-lg border border-border bg-surface p-3 md:min-w-56 md:flex-1 md:data-[open=false]:min-w-32 md:data-[open=false]:flex-none`}
     >
       <div className="flex flex-wrap items-center gap-2">
         <h2 id={id} className="font-heading text-base font-semibold">

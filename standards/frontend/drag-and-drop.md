@@ -5,6 +5,7 @@ Applies to every screen of a Fradelli project where a person drags something. Th
 ## Library
 
 - Use `@dnd-kit/react` with `@dnd-kit/dom`, at an exact version, because the package is still before 1.0. Do not use the drag events of the browser or the older `@dnd-kit/core`.
+- Use `DragProvider`, `DRAG_TRANSITION`, `dragItemClassName`, `dropTargetClassName`, and `DragCopy` of `@fradelli/ui/drag-and-drop`, from 0.12.0. They hold the gestures, the motion, and the look of this page, so do not configure the sensors again. The Kaizen schedule still has its own copy of the same values until it updates the package.
 - Start from the closest example: a list or columns of cards from `board/web/src/components/shared/sortable/` of the playbook, and a time grid from `schedule-interactions` of Kaizen.
 - Move the sortable lists to `@fradelli/ui` when a second product needs them, under the [component admission](https://github.com/fradelli/design-system/blob/main/docs/governance/component-admission.md) of the design system. Do not copy them.
 

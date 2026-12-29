@@ -1,7 +1,7 @@
 import { useDragDropManager } from "@dnd-kit/react";
 import { useSortable } from "@dnd-kit/react/sortable";
+import { DRAG_TRANSITION } from "@fradelli/ui/drag-and-drop";
 import { useCallback, useEffect, useRef } from "react";
-import { TRANSITION } from "./sortable.constants";
 
 type SortableCard = { id: string; list: string; index: number; isDisabled?: boolean };
 
@@ -18,7 +18,7 @@ export function useSortableCard({ id, list, index, isDisabled = false }: Sortabl
     index,
     group: list,
     disabled: isDisabled,
-    transition: TRANSITION,
+    transition: DRAG_TRANSITION,
     // The page keeps the order, so the package does not move the elements by itself.
     plugins: [],
   });

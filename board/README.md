@@ -145,8 +145,7 @@ Every request that can change state needs an `Origin` header equal to `App__Orig
 | Text of several lines with label and error | `textarea-field` | Item |
 | Lists whose cards a person drags to a place | `sortable` | Work, Board view |
 | Page with nothing to show, or an error | `page-message` | Item |
-| Filter of a page | `filter-field`, in `features/work/work-filters/` | Work |
-| Choice in an item or a confirmation. The item also opens in a panel, and the list of `Select` would open behind it | `select-field` | Item |
+| Choice in a list, with a label | `select-field` | Work, Item |
 | Text of an item, with lists, tables, and links | `markdown` | Item |
 | Page without a session | `public-page` | Sign-in |
 

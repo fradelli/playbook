@@ -6,7 +6,7 @@ import { isFinished } from "../work.utils";
 import { PRIORITIES } from "./item-changes.utils";
 import { useItemChanges } from "./item-changes-context";
 
-/** The same changes as the menu of a card. A native select also works inside the panel, where a menu would stay behind. */
+/** The same changes as the menu of a card. */
 export function ItemControls({ item }: { item: WorkItemSummary }) {
   const { start } = useItemChanges();
 
