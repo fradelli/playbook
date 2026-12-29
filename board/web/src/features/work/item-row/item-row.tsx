@@ -6,70 +6,51 @@ import { Link } from "react-router";
 import type { WorkItemSummary } from "@/api/work";
 import { useItemAddress } from "../item-address";
 import { STATUS_LABEL, STATUS_TONE, TYPE_LABEL } from "../work.constants";
-import { count, describeWaitsFor } from "../work.utils";
+import { describeNote } from "../work.utils";
+import { ItemKey } from "./item-key";
 import { ItemTitleText } from "./item-title";
-
-function describeWait(item: WorkItemSummary): string {
-  const keys = describeWaitsFor(item);
-  const { openConditions } = item;
-
-  return [keys && `Waits for ${keys}`, openConditions > 0 && count(openConditions, "open condition")]
-    .filter(Boolean)
-    .join(" · ");
-}
+import { PriorityBadge } from "./priority-badge";
 
 type ItemRowProps = Omit<ComponentProps<typeof Item>, "children"> & {
   item: WorkItemSummary;
-  /** For a list where every item has the same status. */
-  hideStatus?: boolean;
   /** What the list says about the item besides the usual. */
   children?: ReactNode;
-  /** A control after the badges. */
-  action?: ReactNode;
 };
 
 /** One item in a list, with what a person needs to choose it. */
-export function ItemRow({ item, hideStatus = false, children, action, ...row }: ItemRowProps) {
+export function ItemRow({ item, children, ...row }: ItemRowProps) {
   const getItemAddress = useItemAddress();
-  const wait = describeWait(item);
+  const note = describeNote(item);
 
   return (
     <Item {...row} role="listitem" variant="outline" size="sm" data-item-key={item.key}>
       <ItemContent className="min-w-0 basis-64">
         <Link
           to={getItemAddress(item.key)}
-          // The browser would drag the address instead of the card.
-          draggable={false}
           className="rounded-sm text-sm break-words hover:underline focus-visible:outline-2 focus-visible:outline-focus-ring"
         >
-          <span className="font-mono text-xs text-muted-foreground">{item.key}</span>{" "}
+          <ItemKey item={item} />{" "}
           <ItemTitleText title={item.title} />
         </Link>
-        {(wait || item.assignee) && (
-          <ItemDescription className="line-clamp-none break-words">
-            {[wait, item.assignee && `Assigned to ${item.assignee}`].filter(Boolean).join(" · ")}
-          </ItemDescription>
-        )}
+        {note && <ItemDescription className="line-clamp-none break-words">{note}</ItemDescription>}
         {children}
       </ItemContent>
-      <ItemActions className={action ? "grow flex-wrap" : "flex-wrap"}>
-        {item.canStart && <Badge variant="success">Can start</Badge>}
+      <ItemActions className="flex-wrap">
         {item.type !== "task" && <Badge variant="outline">{TYPE_LABEL[item.type]}</Badge>}
-        {item.priority && <Badge variant="secondary">{item.priority.toUpperCase()}</Badge>}
-        {!hideStatus && <StatusBadge label={STATUS_LABEL[item.status]} tone={STATUS_TONE[item.status]} />}
-        {action}
+        {item.priority && <PriorityBadge priority={item.priority} />}
+        <StatusBadge label={STATUS_LABEL[item.status]} tone={STATUS_TONE[item.status]} />
       </ItemActions>
     </Item>
   );
 }
 
-type ItemRowsProps = { items: readonly WorkItemSummary[]; hideStatus?: boolean };
+type ItemRowsProps = { items: readonly WorkItemSummary[] };
 
-export function ItemRows({ items, hideStatus }: ItemRowsProps) {
+export function ItemRows({ items }: ItemRowsProps) {
   return (
     <ItemGroup className="gap-2">
       {items.map((item) => (
-        <ItemRow key={item.key} item={item} hideStatus={hideStatus} />
+        <ItemRow key={item.key} item={item} />
       ))}
     </ItemGroup>
   );

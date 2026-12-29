@@ -148,6 +148,8 @@ Every request that can change state needs an `Origin` header equal to `App__Orig
 | Text of an item, with lists, tables, and links | `markdown` | Item |
 | Page without a session | `public-page` | Sign-in |
 
+A new project gets its color in `PROJECT_COLOR`, in `src/features/work/work.constants.ts`: a category color of `@fradelli/ui` that no other project uses, and not red, which is the color of the priorities. Until then its tag is neutral.
+
 ## Database
 
 | Role | Used by | May |

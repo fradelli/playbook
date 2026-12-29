@@ -74,3 +74,17 @@ export function describeReadiness(item: WorkItemSummary): string | null {
 
   return item.status === "planned" ? "Nothing holds it. It becomes ready when the owner decides." : null;
 }
+
+/** What a list says about an item under its title: what it waits for, and who has it. */
+export function describeNote(item: WorkItemSummary): string {
+  const keys = describeWaitsFor(item);
+  const { openConditions, assignee } = item;
+
+  return [
+    keys && `Waits for ${keys}`,
+    openConditions > 0 && count(openConditions, "open condition"),
+    assignee && `Assigned to ${assignee}`,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+}

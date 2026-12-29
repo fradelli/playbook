@@ -10,7 +10,7 @@ depends_on: [PB-E06-T18]
 
 ## Objective
 
-A member can move a task between columns and change its priority or order, and the change stays saved.
+A member can move a task between columns and change its priority or order, and the change stays saved. Every card shows its project and its priority at a glance.
 
 ## Inputs
 
@@ -23,6 +23,7 @@ A member can move a task between columns and change its priority or order, and t
 - An `item_event` for each change.
 - Dragging to any place of a column with mouse, touch, and keyboard, a menu on each card of the Board view, and the same actions on Item.
 - A shared standard for drag and drop.
+- Cards of one height: the ID as a tag in the color of the project, the title under it in at most two lines, and the priority in four tones of one color.
 
 ## Subtasks
 
@@ -32,6 +33,8 @@ A member can move a task between columns and change its priority or order, and t
 - [x] Ask for the reason and action when a task enters `BLOCKED`, and for the result when it enters `DONE`.
 - [x] Drag with the library and gestures of the Kaizen schedule, and show the place before the drop.
 - [x] Show the history on Item.
+- [x] Give each project a color and each priority a tone, and use them in Now, Board, List, and Item.
+- [x] Remove the "Can start" label from cards and rows, because the column and the status already say it.
 
 ## Validation
 
@@ -39,6 +42,7 @@ A member can move a task between columns and change its priority or order, and t
 - `npm run roadmap:check`, `npm run skill:check`, and `npm test` pass.
 - Tests cover every allowed and refused move, and two writes at the same time on one task.
 - Browser tests move a task to the top, the middle, and the end of a column with the mouse, with touch, and with the keyboard, and reload.
+- A browser test compares the height of cards with short and long texts.
 
 ## Acceptance criteria
 
@@ -55,7 +59,7 @@ A member can move a task between columns and change its priority or order, and t
 
 ## Result
 
-Merged in PR #205 (`1098ed1`).
+The changes and the dragging merged in PR #205 (`1098ed1`). The uniform cards are implemented, and wait for the merge.
 
 - A member changes the status, priority, order, assignee, branch, and next action. The Board view has dragging and a menu on each card, and Item has the same changes in fields.
 - A card goes to any place of an open column. The outline shows the place before the drop, and the priority when the place changes it.
@@ -65,7 +69,10 @@ Merged in PR #205 (`1098ed1`).
 - An old version receives 409. The page says what the item is now, and a form keeps the typed text.
 - `item_event` keeps who changed what and when. The running API can add to it, and cannot edit or delete it.
 - The Board and List views now sort by priority and then by position, also between projects, as rule 8 says.
-- 61 unit, 121 integration, 72 web, and 48 browser tests passed.
+- Every card has the same height. A longer title ends in "…" after two lines, and a longer note after one; the open item shows both in full.
+- Kaizen is cyan, Suna orange, the design system indigo, the playbook magenta, and the portfolio lime. The priorities are tones of red, from a full P0 to a faint P3. The colors come from `@fradelli/ui`, and the text of each tag says the same without the color.
+- The label "Can start" left the cards and rows. The section of Now and the filter keep the name.
+- 61 unit, 121 integration, 73 web, and 50 browser tests passed.
 - A task blocked in the board returns to Ready or In progress only after its condition is resolved, and PB-E06-T11 adds that. Until then it can go to Planned or Cancelled.
 - The board lets a member start a planned task directly when no rule stops it. Only the owner's rule in `docs/agents/rules.md` asks for `READY` first.
 - An import still overwrites what changed in the board.

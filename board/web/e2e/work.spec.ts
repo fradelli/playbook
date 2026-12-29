@@ -26,7 +26,7 @@ test("the list filters, groups, and keeps both in the address", async ({ page })
 
   await openFilters(page);
   await page.getByLabel("Readiness").selectOption("Can start");
-  await expect(page.getByRole("listitem").filter({ hasText: /-T\d/ })).toHaveText([/KZ-E01-T02 Show the plan list.*Can start.*P1.*Ready/]);
+  await expect(page.getByRole("listitem").filter({ hasText: /-T\d/ })).toHaveText([/KZ-E01-T02 Show the plan list.*P1.*Ready/]);
   await page.getByLabel("Readiness").selectOption("Planned, no open dependency");
   await expect(page.getByRole("listitem").filter({ hasText: /-T\d/ })).toHaveText([/KZ-E01-T06/, /SU-E01-T01/]);
 
@@ -171,6 +171,27 @@ test("Board has a column for each status, and Planned opens by keyboard and by m
   await expectNoSidewaysScroll(page);
   await column("Planned").getByRole("button", { name: "Hide Planned" }).click();
   await expect(column("Planned").getByRole("listitem")).toHaveCount(0);
+});
+
+test("every card has the same height, whatever its text", async ({ page }) => {
+  await page.route("**/api/board**", async (route) => {
+    const response = await route.fetch();
+    const board = await response.json();
+    const [short, long] = board.columns[0].items;
+    short.title = "Short";
+    long.title = "A title that is much longer than two lines of a narrow column, so the card has to cut it somewhere";
+    long.waitsFor = ["KZ-E01-T02", "KZ-E01-T03", "KZ-E01-T04"];
+    await route.fulfill({ response, json: board });
+  });
+  await page.goto("/work?view=board");
+  await page.getByRole("button", { name: "Show Planned" }).click();
+  await expect(page.getByText("Short", { exact: true })).toBeVisible();
+
+  const cards = await page.locator("[data-item-key]").all();
+  const boxes = await Promise.all(cards.map((card) => card.boundingBox()));
+  expect(new Set(boxes.map((box) => Math.round(box!.height))).size).toBe(1);
+  await expect(page.getByRole("region", { name: "Ready", exact: true })).not.toContainText("Can start");
+  await expectNoSidewaysScroll(page);
 });
 
 test("another view keeps the filters and the open item", async ({ page }) => {

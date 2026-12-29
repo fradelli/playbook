@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import type { WorkItemSummary } from "@/api/work";
-import { createLinkResolver, describeReadiness, isItemKey } from "./work.utils";
+import { createLinkResolver, describeNote, describeReadiness, isItemKey } from "./work.utils";
 
 test.each([
   ["KZ-E06-T36", true],
@@ -41,22 +41,30 @@ describe("createLinkResolver", () => {
   );
 });
 
-test("describeReadiness says what holds an open item", () => {
-  const item: WorkItemSummary = {
-    key: "KZ-1",
-    type: "task",
-    project: "kaizen",
-    title: "One",
-    status: "ready",
-    canStart: true,
-    waitsFor: [],
-    openConditions: 0,
-    openDependents: 0, version: 1,
-    priority: "p2",
-    epicKey: "KZ-9",
-    assignee: null,
-  };
+const item: WorkItemSummary = {
+  key: "KZ-1",
+  type: "task",
+  project: "kaizen",
+  title: "One",
+  status: "ready",
+  canStart: true,
+  waitsFor: [],
+  openConditions: 0,
+  openDependents: 0,
+  version: 1,
+  priority: "p2",
+  epicKey: "KZ-9",
+  assignee: null,
+};
 
+test("describeNote says what an item waits for and who has it", () => {
+  expect(describeNote(item)).toBe("");
+  expect(describeNote({ ...item, waitsFor: ["KZ-2"], openConditions: 2, assignee: "Ana" })).toBe(
+    "Waits for KZ-2 · 2 open conditions · Assigned to Ana",
+  );
+});
+
+test("describeReadiness says what holds an open item", () => {
   expect(describeReadiness(item)).toBe("It can start now.");
   expect(describeReadiness({ ...item, openConditions: 1 })).toBe("It can start, and has 1 open condition before it ends.");
   expect(describeReadiness({ ...item, canStart: false, waitsFor: ["KZ-2", "KZ-3"] })).toBe("It waits for KZ-2, KZ-3.");
