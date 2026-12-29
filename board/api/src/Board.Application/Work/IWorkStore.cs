@@ -24,6 +24,9 @@ public interface IWorkStore
     /// <summary>Returns the projects in use, by name.</summary>
     Task<IReadOnlyList<Project>> ListProjectsAsync(CancellationToken cancellationToken);
 
+    /// <summary>Returns the phases of a project in use, in order, or null when there is no such project.</summary>
+    Task<IReadOnlyList<Phase>?> ListPhasesAsync(string project, CancellationToken cancellationToken);
+
     /// <summary>Reads every item, also the archived ones, because a dependency can point to them.</summary>
     Task<WorkMap> LoadMapAsync(CancellationToken cancellationToken);
 

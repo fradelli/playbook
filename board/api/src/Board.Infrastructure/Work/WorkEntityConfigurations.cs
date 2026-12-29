@@ -19,6 +19,18 @@ internal sealed class ProjectConfiguration : IEntityTypeConfiguration<Project>
     }
 }
 
+internal sealed class PhaseConfiguration : IEntityTypeConfiguration<Phase>
+{
+    public void Configure(EntityTypeBuilder<Phase> builder)
+    {
+        builder.HasIndex(phase => new { phase.ProjectId, phase.Position }).IsUnique();
+        builder.HasOne<Project>().WithMany()
+            .HasForeignKey(phase => phase.ProjectId)
+            .OnDelete(DeleteBehavior.Restrict);
+        builder.Property(phase => phase.Id).ValueGeneratedNever();
+    }
+}
+
 internal sealed class RepositoryConfiguration : IEntityTypeConfiguration<Repository>
 {
     public void Configure(EntityTypeBuilder<Repository> builder)
@@ -40,6 +52,8 @@ internal sealed class WorkItemConfiguration : IEntityTypeConfiguration<WorkItem>
         {
             table.HasCheckConstraint("ck_work_item_epic_has_no_parent", "(type = 'epic') = (parent_id IS NULL)");
             table.HasCheckConstraint("ck_work_item_epic_has_no_status", "(type = 'epic') = (status IS NULL)");
+            table.HasCheckConstraint("ck_work_item_only_epic_has_phase", "type = 'epic' OR phase_id IS NULL");
+            table.HasCheckConstraint("ck_work_item_area_has_phase", "area IS NULL OR phase_id IS NOT NULL");
         });
         builder.HasIndex(item => item.Key).IsUnique();
         builder.HasIndex(item => new { item.ProjectId, item.Status, item.Priority, item.Position });
@@ -47,10 +61,14 @@ internal sealed class WorkItemConfiguration : IEntityTypeConfiguration<WorkItem>
             .HasForeignKey(item => item.ProjectId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        // With the project in the key, a parent and its child always belong to the same one.
+        // With the project in the key, a parent and its child, or a phase and its epic, always belong to the same one.
         builder.HasOne<WorkItem>().WithMany()
             .HasForeignKey(item => new { item.ParentId, item.ProjectId })
             .HasPrincipalKey(item => new { item.Id, item.ProjectId })
+            .OnDelete(DeleteBehavior.Restrict);
+        builder.HasOne<Phase>().WithMany()
+            .HasForeignKey(item => new { item.PhaseId, item.ProjectId })
+            .HasPrincipalKey(phase => new { phase.Id, phase.ProjectId })
             .OnDelete(DeleteBehavior.Restrict);
         builder.HasOne<Repository>().WithMany()
             .HasForeignKey(item => item.RepositoryId)

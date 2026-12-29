@@ -14,6 +14,26 @@ export const isItemKey = (text: string): boolean => /^[a-z]{2}-(\d+|e\d+(-t\d+)?
 export const count = (amount: number, singular: string, plural = `${singular}s`): string =>
   `${amount} ${amount === 1 ? singular : plural}`;
 
+/** Breaks a text into lines, because the text of a drawing does not wrap by itself. The last line may be cut. */
+export function wrapText(text: string, length: number, limit: number): string[] {
+  const words = text.replaceAll("`", "").split(/\s+/);
+  const lines: string[] = [];
+
+  while (lines.length < limit - 1 && words.length > 0) {
+    let line = "";
+
+    while (words[0] && `${line} ${words[0]}`.trim().length <= length) {
+      line = `${line} ${words.shift()}`.trim();
+    }
+
+    lines.push(line);
+  }
+
+  const rest = words.join(" ");
+
+  return [...lines, rest.length > length ? `${rest.slice(0, length - 1).trimEnd()}…` : rest].filter(Boolean);
+}
+
 /** The file that the branch and the next action of an imported item came from. */
 export const getCheckpointPath = (project: string): string => `projects/${project}/ACTIVE.md`;
 

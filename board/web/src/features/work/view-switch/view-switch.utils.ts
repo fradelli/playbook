@@ -1,11 +1,12 @@
 /** Each view shows the same filters in another layout. */
-export type WorkView = "now" | "board" | "list";
+export type WorkView = "now" | "board" | "list" | "map";
 
 /** The first one is what Work opens. */
 export const VIEWS: readonly { value: WorkView; label: string }[] = [
   { value: "now", label: "Now" },
   { value: "board", label: "Board" },
   { value: "list", label: "List" },
+  { value: "map", label: "Map" },
 ];
 
 export const readView = (address: URLSearchParams): WorkView =>

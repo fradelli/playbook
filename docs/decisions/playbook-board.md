@@ -54,7 +54,7 @@ Work has one set of filters and four views. A view changes the layout, never the
 | Now | What do I do next? | What needs the user, what is in progress, what can start, and which open tasks release the most others |
 | Board | Where is each task? | Columns by status. Planned starts collapsed with its count, Done shows only recent tasks, and Cancelled stays out. Every card has the same height, with the ID in the color of its project and the priority in a tone of red |
 | List | What exists? | Every item that passes the filters, grouped by epic with its progress, or by status or project |
-| Map | How far is the project? | The epics of one project by area and phase, with the links between them |
+| Map | How far is the project? | The epics of one project by area and phase, with the links between them. It always has every epic, and the filters mark the ones that pass. A project without phases shows a message |
 
 Work opens on Now. An item opens in a panel over the view, and also has its own page. Its dependencies can be drawn over several levels.
 

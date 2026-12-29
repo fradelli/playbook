@@ -369,6 +369,42 @@ namespace Board.Infrastructure.Persistence.Migrations
                     b.ToTable("item_source", "board");
                 });
 
+            modelBuilder.Entity("Board.Domain.Work.Phase", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("Milestone")
+                        .HasColumnType("text")
+                        .HasColumnName("milestone");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("name");
+
+                    b.Property<int>("Position")
+                        .HasColumnType("integer")
+                        .HasColumnName("position");
+
+                    b.Property<Guid>("ProjectId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("project_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_phase");
+
+                    b.HasAlternateKey("Id", "ProjectId")
+                        .HasName("ak_phase_id_project_id");
+
+                    b.HasIndex("ProjectId", "Position")
+                        .IsUnique()
+                        .HasDatabaseName("ix_phase_project_id_position");
+
+                    b.ToTable("phase", "board");
+                });
+
             modelBuilder.Entity("Board.Domain.Work.Project", b =>
                 {
                     b.Property<Guid>("Id")
@@ -447,6 +483,10 @@ namespace Board.Infrastructure.Persistence.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("archived_at");
 
+                    b.Property<string>("Area")
+                        .HasColumnType("text")
+                        .HasColumnName("area");
+
                     b.Property<Guid?>("AssigneeId")
                         .HasColumnType("uuid")
                         .HasColumnName("assignee_id");
@@ -483,6 +523,10 @@ namespace Board.Infrastructure.Persistence.Migrations
                     b.Property<Guid?>("ParentId")
                         .HasColumnType("uuid")
                         .HasColumnName("parent_id");
+
+                    b.Property<Guid?>("PhaseId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("phase_id");
 
                     b.Property<int>("Position")
                         .HasColumnType("integer")
@@ -550,14 +594,21 @@ namespace Board.Infrastructure.Persistence.Migrations
                     b.HasIndex("ParentId", "ProjectId")
                         .HasDatabaseName("ix_work_item_parent_id_project_id");
 
+                    b.HasIndex("PhaseId", "ProjectId")
+                        .HasDatabaseName("ix_work_item_phase_id_project_id");
+
                     b.HasIndex("ProjectId", "Status", "Priority", "Position")
                         .HasDatabaseName("ix_work_item_project_id_status_priority_position");
 
                     b.ToTable("work_item", "board", t =>
                         {
+                            t.HasCheckConstraint("ck_work_item_area_has_phase", "area IS NULL OR phase_id IS NOT NULL");
+
                             t.HasCheckConstraint("ck_work_item_epic_has_no_parent", "(type = 'epic') = (parent_id IS NULL)");
 
                             t.HasCheckConstraint("ck_work_item_epic_has_no_status", "(type = 'epic') = (status IS NULL)");
+
+                            t.HasCheckConstraint("ck_work_item_only_epic_has_phase", "type = 'epic' OR phase_id IS NULL");
                         });
                 });
 
@@ -668,6 +719,16 @@ namespace Board.Infrastructure.Persistence.Migrations
                         .HasConstraintName("fk_item_source_work_item_work_item_id");
                 });
 
+            modelBuilder.Entity("Board.Domain.Work.Phase", b =>
+                {
+                    b.HasOne("Board.Domain.Work.Project", null)
+                        .WithMany()
+                        .HasForeignKey("ProjectId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_phase_project_project_id");
+                });
+
             modelBuilder.Entity("Board.Domain.Work.Repository", b =>
                 {
                     b.HasOne("Board.Domain.Work.Project", null)
@@ -705,6 +766,13 @@ namespace Board.Infrastructure.Persistence.Migrations
                         .HasPrincipalKey("Id", "ProjectId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .HasConstraintName("fk_work_item_work_item_parent_id_project_id");
+
+                    b.HasOne("Board.Domain.Work.Phase", null)
+                        .WithMany()
+                        .HasForeignKey("PhaseId", "ProjectId")
+                        .HasPrincipalKey("Id", "ProjectId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_work_item_phase_phase_id_project_id");
                 });
 #pragma warning restore 612, 618
         }

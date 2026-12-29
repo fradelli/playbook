@@ -11,6 +11,7 @@ internal sealed class RoadmapWriter
     private readonly BoardDbContext _context;
     private readonly DateTimeOffset _now;
     private readonly Dictionary<string, Project> _projects;
+    private readonly Dictionary<(Guid ProjectId, int Position), Phase> _phases;
     private readonly Dictionary<(Guid ProjectId, string FullName), Repository> _repositories;
     private readonly Dictionary<string, WorkItem> _items;
     private readonly Dictionary<Guid, ItemSource> _sources;
@@ -23,6 +24,7 @@ internal sealed class RoadmapWriter
         BoardDbContext context,
         DateTimeOffset now,
         Dictionary<string, Project> projects,
+        Dictionary<(Guid ProjectId, int Position), Phase> phases,
         Dictionary<(Guid ProjectId, string FullName), Repository> repositories,
         Dictionary<string, WorkItem> items,
         Dictionary<Guid, ItemSource> sources,
@@ -33,6 +35,7 @@ internal sealed class RoadmapWriter
         _context = context;
         _now = now;
         _projects = projects;
+        _phases = phases;
         _repositories = repositories;
         _items = items;
         _sources = sources;
@@ -55,6 +58,8 @@ internal sealed class RoadmapWriter
             context,
             now,
             await context.Set<Project>().ToDictionaryAsync(project => project.Slug, cancellationToken),
+            await context.Set<Phase>()
+                .ToDictionaryAsync(phase => (phase.ProjectId, phase.Position), cancellationToken),
             await context.Set<Repository>()
                 .ToDictionaryAsync(repository => (repository.ProjectId, repository.FullName), cancellationToken),
             await context.Set<WorkItem>().ToDictionaryAsync(item => item.Key, cancellationToken),
@@ -81,6 +86,8 @@ internal sealed class RoadmapWriter
             WriteTask(task, file.Commit);
         }
 
+        RemovePhases(file);
+
         // A dependency can point to any task, so the links come after all of them.
         var tasksWithNewLinks = file.Tasks.Where(task => WriteLinks(task) && !Created.Contains(task.Id));
         Changed.AddRange(tasksWithNewLinks.Select(task => task.Id).Except(Changed).ToList());
@@ -105,6 +112,39 @@ internal sealed class RoadmapWriter
             _projects.Add(source.Slug, project);
             _context.Add(project);
         }
+
+        foreach (var (index, (name, milestone)) in source.Phases.Index())
+        {
+            var key = (project.Id, Position: index + 1);
+
+            if (_phases.TryGetValue(key, out var phase))
+            {
+                phase.Change(name, milestone);
+            }
+            else
+            {
+                phase = new Phase(Guid.CreateVersion7(), project.Id, key.Position, name, milestone);
+                _phases.Add(key, phase);
+                _context.Add(phase);
+            }
+        }
+    }
+
+    /// <summary>An epic that the file does not have can still be in a phase that the file no longer has.</summary>
+    private void RemovePhases(RoadmapFile file)
+    {
+        var amounts = file.Projects.ToDictionary(project => _projects[project.Slug].Id, project => project.Phases.Count);
+        var removed = _phases.Values
+            .Where(phase => amounts.TryGetValue(phase.ProjectId, out var amount) && phase.Position > amount)
+            .ToDictionary(phase => phase.Id);
+
+        foreach (var item in _items.Values.Where(item => item.PhaseId is { } id && removed.ContainsKey(id)))
+        {
+            item.LeavePhase();
+            item.MarkChanged(_now);
+        }
+
+        _context.RemoveRange(removed.Values);
     }
 
     private void WriteEpic(RoadmapEpic epic, string commit)
@@ -113,6 +153,8 @@ internal sealed class RoadmapWriter
         var content = new WorkItemContent
         {
             Title = epic.Title,
+            Area = epic.Area,
+            PhaseId = epic.Phase is { } phase ? _phases[(_projects[epic.Project].Id, phase)].Id : null,
             Position = RoadmapId.GetPosition(epic.Id),
             Objective = text.Objective,
             Description = text.Description,

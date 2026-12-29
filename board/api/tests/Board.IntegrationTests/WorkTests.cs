@@ -101,6 +101,48 @@ public sealed class WorkTests(PostgresFixture postgres)
     }
 
     [Theory]
+    [InlineData("", "SU-E01:Offline:2:True KZ-E01::2:True")]
+    [InlineData("&priority=p2", "SU-E01:Offline:2:True KZ-E01::2:False")]
+    [InlineData("&text=kz-e01-t03", "SU-E01:Offline:2:False KZ-E01::2:True")]
+    public async Task Map_has_the_epics_of_a_project_and_the_ones_that_it_waits_for(string filters, string epics)
+    {
+        await using var factory = await postgres.CreateApiAsync();
+        using var client = new AccessClient(factory);
+        var (reader, session) = await client.CreateSignedInAsync("reader", AccountRole.Reader);
+        await SeedAsync(factory, reader);
+        await PlaceSunaAsync(factory);
+
+        var map = await ReadAsync(client, session, $"map?project=suna{filters}");
+
+        Assert.Equal("1:Start 2:Release", string.Join(' ', map.GetProperty("phases").EnumerateArray().Select(phase =>
+            $"{phase.GetProperty("position").GetInt32()}:{phase.GetProperty("name").GetString()}")));
+        Assert.Equal("Offline", Assert.Single(map.GetProperty("areas").EnumerateArray()).GetString());
+        Assert.Equal(epics, string.Join(' ', map.GetProperty("epics").EnumerateArray().Select(entry =>
+            $"{entry.GetProperty("epic").GetProperty("key").GetString()}:{entry.GetProperty("area").GetString()}"
+            + $":{entry.GetProperty("phase").GetInt32()}:{entry.GetProperty("passesFilters").GetBoolean()}")));
+        var link = Assert.Single(map.GetProperty("links").EnumerateArray());
+        Assert.Equal(("KZ-E01", "SU-E01"), (link.GetProperty("from").GetString(), link.GetProperty("to").GetString()));
+    }
+
+    [Fact]
+    public async Task Map_of_a_project_without_phases_is_empty_and_of_an_unknown_one_answers_404()
+    {
+        await using var factory = await postgres.CreateApiAsync();
+        using var client = new AccessClient(factory);
+        var (reader, session) = await client.CreateSignedInAsync("reader", AccountRole.Reader);
+        await SeedAsync(factory, reader);
+
+        var map = await ReadAsync(client, session, "map?project=kaizen");
+        Assert.Equal(0, map.GetProperty("phases").GetArrayLength());
+        Assert.Equal(0, map.GetProperty("epics").GetArrayLength());
+
+        using var response = await client.SendAsync(HttpMethod.Get, "/api/map?project=other", session);
+        await ErrorTests.AssertProblem(response, HttpStatusCode.NotFound, "project_not_found");
+    }
+
+    [Theory]
+    [InlineData("map")]
+    [InlineData("map?project=kaizen&status=waiting")]
     [InlineData("now?status=waiting")]
     [InlineData("board?finishedLimit=-1")]
     [InlineData("work-items?status=waiting")]
@@ -257,6 +299,17 @@ public sealed class WorkTests(PostgresFixture postgres)
         await context.Set<WorkItem>().Where(item => item.Id == fourth.Id).ExecuteUpdateAsync(
             update => update.SetProperty(item => item.AssigneeId, assignee),
             Cancellation);
+    }
+
+    private static async Task PlaceSunaAsync(ApiFactory factory)
+    {
+        await using var scope = factory.Services.CreateAsyncScope();
+        var context = scope.ServiceProvider.GetRequiredService<BoardDbContext>();
+        var epic = await context.Set<WorkItem>().SingleAsync(item => item.Key == "SU-E01", Cancellation);
+        var release = new Phase(Guid.CreateVersion7(), epic.ProjectId, 2, "Release", null);
+        context.AddRange(new Phase(Guid.CreateVersion7(), epic.ProjectId, 1, "Start", "It opens"), release);
+        epic.Change(epic.GetContent() with { Area = "Offline", PhaseId = release.Id });
+        await context.SaveChangesAsync(Cancellation);
     }
 
     private static WorkItem Create(

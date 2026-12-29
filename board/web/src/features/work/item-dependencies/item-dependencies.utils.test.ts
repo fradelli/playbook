@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { placeItems, splitTitle } from "./item-dependencies.utils";
+import { placeItems } from "./item-dependencies.utils";
 
 const place = (keys: string[], links: [string, string][]) =>
   placeItems({
@@ -30,10 +30,4 @@ test("an item stays at the right of everything that it waits for", () => {
 test("items of one column do not overlap, and a cycle ends", () => {
   expect(new Set([...place(["KZ-1", "KZ-2"], []).positions.values()].map(({ y }) => y)).size).toBe(2);
   expect(place(["KZ-1", "KZ-2"], [["KZ-1", "KZ-2"], ["KZ-2", "KZ-1"]]).positions.size).toBe(2);
-});
-
-test("a long title takes two lines and an ellipsis", () => {
-  expect(splitTitle("Add `x`")).toEqual(["Add x"]);
-  expect(splitTitle("one two three four", 9)).toEqual(["one two", "three fo…"]);
-  expect(splitTitle("incomprehensibilities", 9)).toEqual(["incompre…"]);
 });

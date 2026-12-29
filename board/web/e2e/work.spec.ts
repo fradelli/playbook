@@ -194,6 +194,44 @@ test("every card has the same height, whatever its text", async ({ page }) => {
   await expectNoSidewaysScroll(page);
 });
 
+test("Map asks for a project, and an epic opens by mouse and by keyboard", async ({ page }) => {
+  await page.goto("/work?view=map");
+  await expect(page.getByText("Choose a project")).toBeVisible();
+  await page.getByRole("list", { name: "Projects" }).getByRole("button", { name: "Kaizen" }).click();
+  await expect(page).toHaveURL("/work?view=map&project=kaizen");
+
+  const map = page.getByRole("region", { name: "Map of the project" });
+  const epic = map.getByRole("link", { name: "KZ-E01 · Training plans. In progress, 1 of 6 done. Daily use · Training" });
+  const title = page.getByRole("dialog").getByRole("heading", { name: "Training plans" });
+  await expect(map.getByText("Foundation")).toBeVisible();
+  await epic.click();
+  await expect(title).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(epic).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(title).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expectNoSidewaysScroll(page);
+
+  const { scrollWidth, clientWidth } = await map.evaluate(({ scrollWidth, clientWidth }) => ({ scrollWidth, clientWidth }));
+  expect(scrollWidth > clientWidth).toBe(page.viewportSize()!.width < 452);
+});
+
+test("Map marks the epics outside the filters, and says when a project has no phases", async ({ page }) => {
+  await page.goto("/work?view=map&project=kaizen&text=nothing");
+  await expect(page.getByRole("status").first()).toContainText("0 of 1 epic pass the filters");
+  await expect(page.getByRole("link", { name: /^KZ-E01 .*Outside the filters$/ })).toBeVisible();
+
+  await page.goto("/work?view=map&project=suna");
+  await expect(page.getByText("No phases yet")).toBeVisible();
+  await expect(page.getByRole("region", { name: "Map of the project" })).toHaveCount(0);
+  await page.getByRole("link", { name: "Show the epics in List" }).click();
+  await expect(page).toHaveURL("/work?view=list&project=suna");
+
+  await page.goto("/work?view=map&project=other");
+  await expect(page.getByText("Project not found")).toBeVisible();
+});
+
 test("another view keeps the filters and the open item", async ({ page }) => {
   await page.goto("/work?project=kaizen&priority=p2");
   const views = page.getByRole("navigation", { name: "Views of the work" });

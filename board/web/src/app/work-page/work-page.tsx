@@ -5,11 +5,12 @@ import { BoardView } from "@/features/work/board-view/board-view";
 import { type GetItemAddress, ItemAddressContext } from "@/features/work/item-address";
 import { ItemPanel } from "@/features/work/item-panel/item-panel";
 import { ListView } from "@/features/work/list-view/list-view";
+import { MapView } from "@/features/work/map-view/map-view";
 import { NowView } from "@/features/work/now-view/now-view";
 import { SearchField } from "@/features/work/search-field/search-field";
 import { useRequest } from "@/features/work/use-request";
 import { ViewSwitch } from "@/features/work/view-switch/view-switch";
-import { readView } from "@/features/work/view-switch/view-switch.utils";
+import { getViewAddress, readView } from "@/features/work/view-switch/view-switch.utils";
 import { WorkFilters } from "@/features/work/work-filters/work-filters";
 import {
   isFiltered,
@@ -105,6 +106,15 @@ export function WorkPage() {
             showsFinished={filters.status !== "open"}
             onShowFinished={() => changeFilters({ status: "all" })}
             onShowAllFinished={() => change("finished", "all")}
+          />
+        )}
+        {view === "map" && (
+          <MapView
+            project={filters.project === "all" ? null : filters.project}
+            query={query}
+            projects={projects ?? NO_PROJECTS}
+            listAddress={getViewAddress(address, "list")}
+            onChooseProject={(project) => changeFilters({ project })}
           />
         )}
         <ItemPanel

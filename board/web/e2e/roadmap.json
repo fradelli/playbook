@@ -1,16 +1,27 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "commit": "0000000",
   "projects": [
     {
       "slug": "kaizen",
       "prefix": "KZ",
-      "name": "Kaizen"
+      "name": "Kaizen",
+      "phases": [
+        {
+          "name": "Foundation",
+          "milestone": "Plans are saved"
+        },
+        {
+          "name": "Daily use",
+          "milestone": null
+        }
+      ]
     },
     {
       "slug": "suna",
       "prefix": "SU",
-      "name": "Suna"
+      "name": "Suna",
+      "phases": []
     }
   ],
   "epics": [
@@ -20,6 +31,8 @@
       "title": "Training plans",
       "status": "in_progress",
       "result": "Half",
+      "area": "Training",
+      "phase": 2,
       "path": "projects/kaizen/epics/E01-plans/README.md",
       "markdown": "# KZ-E01 — Training plans\n",
       "source": "KZ-E01"
@@ -30,6 +43,8 @@
       "title": "Offline app",
       "status": "in_progress",
       "result": "Half",
+      "area": null,
+      "phase": null,
       "path": "projects/suna/epics/E01-plans/README.md",
       "markdown": "# SU-E01 — Offline app\n",
       "source": "SU-E01"

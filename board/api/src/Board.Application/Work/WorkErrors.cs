@@ -8,6 +8,9 @@ public static class WorkErrors
     public static ApplicationError ItemNotFound { get; } =
         new(ErrorKind.NotFound, "work_item_not_found", "No item has this ID.");
 
+    public static ApplicationError ProjectNotFound { get; } =
+        new(ErrorKind.NotFound, "project_not_found", "No project has this name.");
+
     public static ApplicationError VersionConflict { get; } =
         new(ErrorKind.Conflict, "version_conflict", "The item changed after the caller read it.");
 
