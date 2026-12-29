@@ -1,8 +1,9 @@
-import { Accessibility, type DragDropManager, Feedback } from "@dnd-kit/dom";
+import type { DragDropManager } from "@dnd-kit/dom";
 import { isSortable } from "@dnd-kit/dom/sortable";
-import { DragDropProvider, DragOverlay, useDragDropManager, useDragDropMonitor } from "@dnd-kit/react";
+import { DragOverlay, useDragDropManager, useDragDropMonitor } from "@dnd-kit/react";
+import { DragProvider } from "@fradelli/ui/drag-and-drop";
 import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { INSTRUCTIONS, SENSORS } from "./sortable.constants";
+import { MESSAGES } from "./sortable.constants";
 import { getNextPlace, type Place } from "./sortable.utils";
 
 type Gestures = {
@@ -25,14 +26,6 @@ type SortableListsProps = Gestures & {
 };
 
 const isByKeyboard = (manager: DragDropManager) => manager.dragOperation.activatorEvent instanceof KeyboardEvent;
-
-/** One list for every render: the package registers its plugins again when they change. */
-const PLUGINS = [
-  // The live region below says each place, so the package only gives the instructions.
-  Accessibility.configure({ screenReaderInstructions: { draggable: INSTRUCTIONS }, announcements: {} }),
-  // By keyboard the card itself moves, and no copy follows a pointer.
-  Feedback.configure({ feedback: (_source, manager) => (isByKeyboard(manager) ? "none" : "default") }),
-];
 
 function getCards(manager: DragDropManager, list: string) {
   const { source } = manager.dragOperation;
@@ -143,13 +136,8 @@ export function SortableLists({ children, renderHeld, placeText, onEnd, ...gestu
   const [isCanceled, setIsCanceled] = useState(false);
 
   return (
-    <DragDropProvider
-      sensors={SENSORS}
-      plugins={(defaults) => [
-        ...defaults.filter((plugin) => plugin !== Accessibility && plugin !== Feedback),
-        ...PLUGINS,
-      ]}
-    >
+    // The handle is only for the keyboard, which moves the card itself, so no copy follows a pointer.
+    <DragProvider messages={MESSAGES} pointerArea="item" keyboardFeedback="none">
       <SortableGestures
         {...gestures}
         onEnd={(id, wasCanceled) => {
@@ -164,6 +152,6 @@ export function SortableLists({ children, renderHeld, placeText, onEnd, ...gestu
       <DragOverlay>
         {({ id, manager }) => (manager && isByKeyboard(manager) ? null : renderHeld(String(id)))}
       </DragOverlay>
-    </DragDropProvider>
+    </DragProvider>
   );
 }

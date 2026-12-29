@@ -1,4 +1,4 @@
-import { expect, type Page, test } from "@playwright/test";
+import { expect, type Locator, type Page, test } from "@playwright/test";
 
 export const ADMIN = { username: "e2e.admin", displayName: "Administrator with a rather long name for a phone", password: "correct horse battery" };
 
@@ -17,8 +17,10 @@ export const expectNoSidewaysScroll = async (page: Page) => {
 };
 
 /** Chooses in a list of the design system, which is not a native select. */
-export const chooseOption = async (page: Page, label: string, option: string) => {
-  await page.getByRole("combobox", { name: label }).click();
+export const chooseOption = async (scope: Page | Locator, label: string, option: string) => {
+  // The list opens in the body, outside the panel or the confirmation that has the field.
+  const page = "page" in scope ? scope.page() : scope;
+  await scope.getByRole("combobox", { name: label }).click();
   await page.getByRole("option", { name: option, exact: true }).click();
   await expect(page.getByRole("listbox")).toHaveCount(0);
 };

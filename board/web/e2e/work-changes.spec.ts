@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { ADMIN, expectNoSidewaysScroll, failOnPageErrors, signIn } from "./support.ts";
+import { ADMIN, chooseOption, expectNoSidewaysScroll, failOnPageErrors, signIn } from "./support.ts";
 
 // session.spec.ts runs first and sets the password of the administrator. work.spec.ts reads the same items, so each
 // test here leaves them as it found them.
@@ -116,6 +116,8 @@ test("a closed column opens under the card, and a refused drop returns it", asyn
   await expect(dialog).toContainText("It waits for KZ-E01-T03.");
   await page.keyboard.press("Escape");
   await expect(column(page, "Planned").getByText("KZ-E01-T04")).toBeVisible();
+  // It covers the page until the motion of its entry ends.
+  await expect(dialog).toHaveCount(0);
 
   // Done asks for the result. Without it the card returns too.
   await hold(page, "KZ-E01-T02", column(page, "Done").getByRole("heading"), "bottom");
@@ -225,7 +227,7 @@ test("Done asks for the result, and the item opens again with a priority", async
   await expect(column(page, "Done").getByText("KZ-E01-T02")).toBeVisible();
 
   await choose(page, "KZ-E01-T02", "Ready");
-  await dialog.getByLabel("Priority").selectOption("P1, next");
+  await chooseOption(dialog, "Priority", "P1, next");
   await dialog.getByRole("button", { name: "Open again" }).click();
   await expect(column(page, "Ready").getByText("KZ-E01-T02")).toBeVisible();
   await expect(card(page, "KZ-E01-T02")).toContainText("P1");
@@ -235,7 +237,7 @@ test("a conflict keeps the typed text, and the history says who changed what", a
   await page.getByRole("link", { name: /KZ-E01-T02/ }).click();
   const panel = page.getByRole("dialog").filter({ hasText: "Open as a page" });
   await panel.getByRole("button", { name: "Edit assignee, branch, and next action" }).click();
-  await panel.getByLabel("Assignee").selectOption({ value: ADMIN.username });
+  await chooseOption(panel, "Assignee", `${ADMIN.displayName} (${ADMIN.username})`);
   await panel.getByLabel("Branch").fill("claude/list");
 
   // Another person changes the item meanwhile.
@@ -254,6 +256,7 @@ test("a conflict keeps the typed text, and the history says who changed what", a
   await expect(panel.getByLabel("Branch")).toHaveValue("claude/list");
   await panel.getByRole("button", { name: "Save details" }).click();
   await expect(panel.getByRole("definition").filter({ hasText: "claude/list" })).toBeVisible();
+  await expect(panel.getByRole("button", { name: "Edit assignee, branch, and next action" })).toBeFocused();
 
   await panel.getByRole("button", { name: "Show history" }).click();
   const latest = panel.getByRole("region", { name: "History" }).getByRole("listitem").first();
@@ -262,16 +265,37 @@ test("a conflict keeps the typed text, and the history says who changed what", a
   await expect(latest).toContainText(`Assignee: nobody → ${ADMIN.displayName}`);
   await expectNoSidewaysScroll(page);
 
-  await panel.getByLabel("Status").selectOption("In progress");
+  await chooseOption(panel, "Status", "In progress");
   await expect(latest).toContainText("Status: Ready → In progress");
-  await panel.getByLabel("Status").selectOption("Ready");
+  await chooseOption(panel, "Status", "Ready");
   await expect(latest).toContainText("Status: In progress → Ready");
 
   await panel.getByRole("button", { name: "Edit assignee, branch, and next action" }).click();
-  await panel.getByLabel("Assignee").selectOption("Nobody");
+  await chooseOption(panel, "Assignee", "Nobody");
   await panel.getByLabel("Branch").fill("");
   await panel.getByRole("button", { name: "Save details" }).click();
   await expect(panel.getByRole("definition").filter({ hasText: "Nobody" })).toBeVisible();
+});
+
+test("Escape closes only the top one of a list, a confirmation, and the panel", async ({ page }) => {
+  await page.getByRole("link", { name: /KZ-E01-T02/ }).click();
+  const panel = page.getByRole("dialog").filter({ hasText: "Open as a page" });
+  await expect(page.locator("[data-slot=sheet-backdrop]")).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  const status = panel.getByRole("combobox", { name: "Status" });
+  await status.click();
+  await expect(page.getByRole("listbox")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("listbox")).toHaveCount(0);
+  await expect(status).toBeFocused();
+
+  await chooseOption(panel, "Status", "Blocked");
+  await expect(page.getByRole("alertdialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("alertdialog")).toHaveCount(0);
+  await expect(status).toBeFocused();
+
+  await page.keyboard.press("Escape");
+  await expect(panel).toHaveCount(0);
 });
 
 test("Blocked asks for the reason and the action, and the item shows them", async ({ page }, { project }) => {

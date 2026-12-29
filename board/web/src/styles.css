@@ -1,7 +1,7 @@
 /* Components, colors, and tokens come from @fradelli/ui, which has only a dark theme. */
 @import "tailwindcss";
 @import "@fradelli/ui/styles.css";
-@source "../node_modules/@fradelli/ui/dist/components";
+@source "../node_modules/@fradelli/ui/dist";
 
 :root {
   /* The design system reads its fonts from these two names. */
