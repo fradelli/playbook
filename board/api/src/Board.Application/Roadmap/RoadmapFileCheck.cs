@@ -3,7 +3,7 @@ namespace Board.Application.Roadmap;
 /// <summary>Finds what makes a file impossible to import. The data that only breaks a rule is imported.</summary>
 public static class RoadmapFileCheck
 {
-    private const int SupportedVersion = 1;
+    private const int SupportedVersion = 2;
 
     public static IReadOnlyList<string> FindErrors(RoadmapFile file)
     {
@@ -14,7 +14,7 @@ public static class RoadmapFileCheck
             return [$"The file has the schema version {file.SchemaVersion}, and this version reads {SupportedVersion}."];
         }
 
-        var projects = file.Projects.Select(project => project.Slug).ToHashSet();
+        var projects = file.Projects.ToDictionary(project => project.Slug, project => project.Phases.Count);
         var epics = file.Epics.DistinctBy(epic => epic.Id).ToDictionary(epic => epic.Id);
         var tasks = file.Tasks.Select(task => task.Id).ToHashSet();
         var errors = new List<string>();
@@ -29,8 +29,14 @@ public static class RoadmapFileCheck
             .Where(id => !RoadmapId.IsValid(id))
             .Select(id => $"{id} is not an ID of the roadmap."));
         errors.AddRange(file.Epics
-            .Where(epic => !projects.Contains(epic.Project))
+            .Where(epic => !projects.ContainsKey(epic.Project))
             .Select(epic => $"{epic.Id} belongs to an unknown project: {epic.Project}."));
+        errors.AddRange(file.Epics
+            .Where(epic => epic.Phase is { } phase && (phase < 1 || phase > projects.GetValueOrDefault(epic.Project)))
+            .Select(epic => $"{epic.Id} is in the phase {epic.Phase}, which its project does not have."));
+        errors.AddRange(file.Epics
+            .Where(epic => epic is { Area: not null, Phase: null })
+            .Select(epic => $"{epic.Id} has an area and no phase."));
 
         foreach (var task in file.Tasks)
         {

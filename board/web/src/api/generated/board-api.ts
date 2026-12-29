@@ -369,6 +369,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/map": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read the epics of one project by area and phase, with the links between them
+         * @description The project is required. The other filters mark the epics that pass, and take none out.
+         */
+        get: operations["getMap"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/work-items/{key}": {
         parameters: {
             query?: never;
@@ -643,6 +663,19 @@ export interface components {
         };
         /** @enum {unknown} */
         ItemField: "status" | "priority" | "result" | "order" | "assignee" | "branch" | "next_action" | "condition";
+        MapEpicResponse: {
+            /** @description An epic of the project, or one of another project that it waits for. */
+            epic: components["schemas"]["EpicProgressResponse"];
+            /** @description Null in a prerequisite. */
+            area: null | string;
+            /**
+             * Format: int32
+             * @description The position of the phase that shows the epic. Null when nothing says it.
+             */
+            phase: null | number;
+            /** @description True when the epic or one of its items passes every filter. */
+            passesFilters: boolean;
+        };
         /** @enum {unknown} */
         OrderSide: "before" | "after";
         OwnerActionResponse: {
@@ -658,6 +691,27 @@ export interface components {
              * @description When the link stops working.
              */
             expiresAt: string;
+        };
+        PhaseResponse: {
+            /**
+             * Format: int32
+             * @description The order of the phase, from 1.
+             */
+            position: number;
+            /** @description The name of the phase. */
+            name: string;
+            /** @description What is true when the phase ends. */
+            milestone: null | string;
+        };
+        ProjectMapResponse: {
+            /** @description In order. Empty in a project without a Map, which then has nothing else here. */
+            phases: components["schemas"]["PhaseResponse"][];
+            /** @description In the order in which they start. */
+            areas: string[];
+            /** @description The epics of the project by position, and then the ones of other projects. */
+            epics: components["schemas"]["MapEpicResponse"][];
+            /** @description One for each pair of epics with a dependency between their items. */
+            links: components["schemas"]["DependencyResponse"][];
         };
         ProjectResponse: {
             slug: string;
@@ -2044,6 +2098,70 @@ export interface operations {
             };
             /** @description Unauthorized */
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+        };
+    };
+    getMap: {
+        parameters: {
+            query?: {
+                project?: string;
+                type?: components["schemas"]["WorkItemType"];
+                status?: components["schemas"]["WorkItemStatus"];
+                priority?: components["schemas"]["WorkItemPriority"];
+                assignee?: components["schemas"]["AssigneeFilter"];
+                readiness?: components["schemas"]["WorkReadiness"];
+                text?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProjectMapResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiProblem"];
+                };
+            };
+            /** @description Not Found */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

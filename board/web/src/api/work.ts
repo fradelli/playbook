@@ -19,6 +19,8 @@ export type WorkItemDependencies = Schemas["WorkItemDependenciesResponse"];
 export type WorkNow = Schemas["WorkNowResponse"];
 export type BoardColumn = Schemas["BoardColumnResponse"];
 export type WorkBoard = Schemas["WorkBoardResponse"];
+export type ProjectMap = Schemas["ProjectMapResponse"];
+export type MapEpic = Schemas["MapEpicResponse"];
 export type Assignee = Schemas["AssigneeResponse"];
 export type ItemEvent = Schemas["ItemEventResponse"];
 export type FieldChange = Schemas["FieldChangeResponse"];
@@ -47,6 +49,10 @@ export const getNow = (query: Omit<WorkQuery, "finishedLimit">): Promise<WorkNow
 /** Reads the stories and tasks by status. */
 export const getBoard = (query: WorkQuery): Promise<WorkBoard> =>
   readAnswer(client.GET("/api/board", { params: { query } }));
+
+/** Reads the epics of one project by area and phase. The other filters only mark the epics that pass. */
+export const getMap = (query: Omit<WorkQuery, "finishedLimit">): Promise<ProjectMap> =>
+  readAnswer(client.GET("/api/map", { params: { query } }));
 
 /** Finds an item by its ID, in upper or lower case. */
 export const getWorkItem = (key: string): Promise<WorkItem> =>

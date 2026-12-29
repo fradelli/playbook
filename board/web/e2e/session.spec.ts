@@ -32,7 +32,8 @@ test("a link sets the password once", async ({ page }) => {
   await page.getByLabel("New password").fill(ADMIN.password);
   await page.getByLabel("Repeat the password").fill(ADMIN.password);
   await page.getByRole("button", { name: "Set password" }).click();
-  await expect(page.getByText("Your password is set.")).toBeVisible();
+  // The first write to an API that just started is slow, and every other test needs this password.
+  await expect(page.getByText("Your password is set.")).toBeVisible({ timeout: 20_000 });
 
   await page.goto(link);
   await page.getByLabel("New password").fill(ADMIN.password);

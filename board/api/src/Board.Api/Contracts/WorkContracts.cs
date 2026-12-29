@@ -342,3 +342,50 @@ internal sealed record WorkBoardResponse([property: Required] IReadOnlyList<Boar
                 [.. column.Items.Select(item => WorkItemSummaryResponse.From(board.Map, item))])),
         ]);
 }
+
+/// <param name="Position">The order of the phase, from 1.</param>
+/// <param name="Name">The name of the phase.</param>
+/// <param name="Milestone">What is true when the phase ends.</param>
+internal sealed record PhaseResponse(
+    [property: Required] int Position,
+    [property: Required] string Name,
+    string? Milestone);
+
+/// <param name="Epic">An epic of the project, or one of another project that it waits for.</param>
+/// <param name="Area">Null in a prerequisite.</param>
+/// <param name="Phase">The position of the phase that shows the epic. Null when nothing says it.</param>
+/// <param name="PassesFilters">True when the epic or one of its items passes every filter.</param>
+internal sealed record MapEpicResponse(
+    [property: Required] EpicProgressResponse Epic,
+    string? Area,
+    int? Phase,
+    [property: Required] bool PassesFilters);
+
+/// <param name="Phases">In order. Empty in a project without a Map, which then has nothing else here.</param>
+/// <param name="Areas">In the order in which they start.</param>
+/// <param name="Epics">The epics of the project by position, and then the ones of other projects.</param>
+/// <param name="Links">One for each pair of epics with a dependency between their items.</param>
+internal sealed record ProjectMapResponse(
+    [property: Required] IReadOnlyList<PhaseResponse> Phases,
+    [property: Required] IReadOnlyList<string> Areas,
+    [property: Required] IReadOnlyList<MapEpicResponse> Epics,
+    [property: Required] IReadOnlyList<DependencyResponse> Links)
+{
+    public static ProjectMapResponse From(WorkProjectMap result)
+    {
+        var (map, phases, layout, matches) = result;
+        var keys = layout.Epics.ToDictionary(placed => placed.Epic.Id, placed => placed.Epic.Key);
+
+        return new ProjectMapResponse(
+            [.. phases.Select(phase => new PhaseResponse(phase.Position, phase.Name, phase.Milestone))],
+            layout.Areas,
+            [
+                .. layout.Epics.Select(placed => new MapEpicResponse(
+                    EpicProgressResponse.From(map, placed.Epic),
+                    placed.Area,
+                    placed.Phase,
+                    matches.Contains(placed.Epic.Id))),
+            ],
+            [.. layout.Links.Select(link => new DependencyResponse(keys[link.ToId], keys[link.FromId]))]);
+    }
+}

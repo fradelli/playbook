@@ -80,7 +80,7 @@ export const isFiltered = (filters: WorkFilters): boolean =>
   Object.entries(DEFAULT_FILTERS).some(([name, value]) => filters[name as keyof WorkFilters] !== value);
 
 function getFinishedLimit(address: URLSearchParams, status: WorkFilters["status"], view: WorkView) {
-  if (view === "now") {
+  if (view === "now" || view === "map") {
     return undefined;
   }
 
@@ -97,7 +97,7 @@ function getFinishedLimit(address: URLSearchParams, status: WorkFilters["status"
 
 /**
  * Turns the address into the question for the API. An open list asks for no finished item, only for their number. The
- * board always has a Done column, with a few of them. Now never has a finished item.
+ * board always has a Done column, with a few of them. Now never has a finished item, and the map always has every epic.
  */
 export function toQuery(address: URLSearchParams, view: WorkView): WorkQuery {
   const { project, status, type, priority, assignee, readiness, text } = readFilters(address);

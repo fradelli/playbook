@@ -36,6 +36,7 @@ public static class DependencyInjection
         services.AddScoped<ReadWorkItem>();
         services.AddScoped<ReadNow>();
         services.AddScoped<ReadBoard>();
+        services.AddScoped<ReadProjectMap>();
         services.AddScoped<IWorkChangeStore, WorkChangeStore>();
         services.AddScoped<ChangeWorkItem>();
 

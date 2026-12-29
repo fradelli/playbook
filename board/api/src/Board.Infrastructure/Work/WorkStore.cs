@@ -14,6 +14,21 @@ internal sealed class WorkStore(BoardDbContext context) : IWorkStore
             .OrderBy(project => project.Name)
             .ToListAsync(cancellationToken);
 
+    public async Task<IReadOnlyList<Phase>?> ListPhasesAsync(string project, CancellationToken cancellationToken)
+    {
+        var id = await context.Set<Project>().AsNoTracking()
+            .Where(row => row.Slug == project && row.ArchivedAt == null)
+            .Select(row => (Guid?)row.Id)
+            .SingleOrDefaultAsync(cancellationToken);
+
+        return id is null
+            ? null
+            : await context.Set<Phase>().AsNoTracking()
+                .Where(phase => phase.ProjectId == id)
+                .OrderBy(phase => phase.Position)
+                .ToListAsync(cancellationToken);
+    }
+
     public async Task<WorkMap> LoadMapAsync(CancellationToken cancellationToken)
     {
         // The links are read first. An item is never deleted, so each end of a link is among the items read later.
@@ -32,6 +47,8 @@ internal sealed class WorkStore(BoardDbContext context) : IWorkStore
             join project in context.Set<Project>() on item.ProjectId equals project.Id
             join account in context.Set<Account>() on item.AssigneeId equals account.Id into assignees
             from assignee in assignees.DefaultIfEmpty()
+            join phaseRow in context.Set<Phase>() on item.PhaseId equals phaseRow.Id into phases
+            from phase in phases.DefaultIfEmpty()
             select new
             {
                 item.Id,
@@ -43,6 +60,8 @@ internal sealed class WorkStore(BoardDbContext context) : IWorkStore
                 item.Priority,
                 item.Position,
                 item.ParentId,
+                item.Area,
+                Phase = phase == null ? null : (int?)phase.Position,
                 item.AssigneeId,
                 AssigneeName = assignee == null ? null : assignee.DisplayName,
                 AssigneeUsername = assignee == null ? null : assignee.Username,
@@ -66,6 +85,8 @@ internal sealed class WorkStore(BoardDbContext context) : IWorkStore
                     Priority = row.Priority,
                     Position = row.Position,
                     ParentId = row.ParentId,
+                    Area = row.Area,
+                    Phase = row.Phase,
                     AssigneeId = row.AssigneeId,
                     AssigneeName = row.AssigneeName,
                     AssigneeUsername = row.AssigneeUsername,

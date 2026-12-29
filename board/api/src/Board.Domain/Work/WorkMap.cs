@@ -22,6 +22,12 @@ public sealed record WorkMapItem
 
     public Guid? ParentId { get; init; }
 
+    /// <summary>The area of an epic. Null when it is a prerequisite.</summary>
+    public string? Area { get; init; }
+
+    /// <summary>The position of the phase of an epic, as it was written. <see cref="ProjectMap"/> may show another.</summary>
+    public int? Phase { get; init; }
+
     public Guid? AssigneeId { get; init; }
 
     public string? AssigneeName { get; init; }

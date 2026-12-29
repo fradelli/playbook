@@ -8,8 +8,8 @@ import { useItemAddress } from "../item-address";
 import { LoadError } from "../load-error";
 import { useRequest } from "../use-request";
 import { STATUS_LABEL } from "../work.constants";
-import { count } from "../work.utils";
-import { NODE, placeItems, splitTitle } from "./item-dependencies.utils";
+import { count, wrapText } from "../work.utils";
+import { NODE, placeItems } from "./item-dependencies.utils";
 
 const LEVELS = ["1", "2", "3", "4", "5", "6"] as const;
 
@@ -70,7 +70,7 @@ function Drawing({ center, data }: { center: string; data: WorkItemDependencies 
             <text x={x + 12} y={y + 24} className="fill-foreground font-mono text-xs font-semibold">
               {item.key}
             </text>
-            {splitTitle(item.title).map((line, position) => (
+            {wrapText(item.title, 34, 2).map((line, position) => (
               <text key={position} x={x + 12} y={y + 44 + position * 16} className="fill-foreground text-xs">
                 {line}
               </text>

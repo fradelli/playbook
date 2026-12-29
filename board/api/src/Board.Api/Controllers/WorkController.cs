@@ -60,6 +60,29 @@ public sealed class WorkController(ReadWorkItem item) : ControllerBase
         Ok(WorkBoardResponse.From(
             await board.ReadAsync(filters.ToQuery(AccountId, finishedLimit), cancellationToken)));
 
+    [HttpGet("map", Name = "getMap")]
+    [EndpointSummary("Read the epics of one project by area and phase, with the links between them")]
+    [EndpointDescription("The project is required. The other filters mark the epics that pass, and take none out.")]
+    [ProducesResponseType<ProjectMapResponse>(StatusCodes.Status200OK, "application/json")]
+    [ProducesResponseType<ApiProblem>(StatusCodes.Status400BadRequest, "application/problem+json")]
+    [ProducesResponseType<ApiProblem>(StatusCodes.Status404NotFound, "application/problem+json")]
+    public async Task<IActionResult> GetMap(
+        [FromServices] ReadProjectMap map,
+        [FromQuery] WorkFilters filters,
+        CancellationToken cancellationToken)
+    {
+        if (string.IsNullOrWhiteSpace(filters.Project))
+        {
+            ModelState.AddModelError("project", "The map needs a project.");
+
+            return ValidationProblem();
+        }
+
+        var result = await map.ReadAsync(filters.Project, filters.ToQuery(AccountId), cancellationToken);
+
+        return result.IsSuccess ? Ok(ProjectMapResponse.From(result.Value)) : this.ToProblem(result.Error);
+    }
+
     [HttpGet("work-items/{key}", Name = "getWorkItem")]
     [EndpointSummary("Read one epic, story, or task")]
     [ProducesResponseType<WorkItemResponse>(StatusCodes.Status200OK, "application/json")]

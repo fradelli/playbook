@@ -2,10 +2,11 @@
 // The data comes from buildRoadmapData, so there is no second Markdown parser.
 // Usage: node scripts/export-roadmap.mjs <file>   run it at the repository root.
 import { execFileSync } from "node:child_process";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildRoadmapData } from "./build-roadmap-view.mjs";
+import { parseMapTables } from "./roadmap-map.mjs";
 
 const toLf = (text) => text.replace(/\r\n?/g, "\n");
 const optional = (text) => (text ? toLf(text) : null);
@@ -17,6 +18,21 @@ function git(root, ...args) {
 function readCommit(root) {
   const commit = git(root, "rev-parse", "HEAD");
   return git(root, "status", "--porcelain", "--", "projects") ? `${commit}-dirty` : commit;
+}
+
+// The phases of a project in order, and the place of each epic as the tables say it. The board moves the
+// prerequisites when it draws the Map. roadmap:check reports a wrong row, and here it gives no place.
+function readMap(root, project) {
+  const path = resolve(root, "projects", project, "OVERVIEW.md");
+  const tables = existsSync(path) ? parseMapTables(readFileSync(path, "utf8")) : null;
+  if (!tables) return { phases: [], places: new Map() };
+  const positions = new Map(tables.phases.map(({ id }, index) => [id, index + 1]));
+  const places = new Map();
+  for (const { epic, area, phase, kind } of tables.rows) {
+    if (places.has(epic) || !positions.has(phase)) continue;
+    places.set(epic, { area: kind === "product" ? area : null, phase: positions.get(phase) });
+  }
+  return { phases: tables.phases.map(({ name, milestone }) => ({ name, milestone: milestone || null })), places };
 }
 
 const exportCondition = (condition) => ({
@@ -34,18 +50,26 @@ const exportCondition = (condition) => ({
 export function exportRoadmap(root = process.cwd(), commit = readCommit(root)) {
   const data = buildRoadmapData(root);
   const checkpoints = new Map(data.active.filter((block) => block.task).map((block) => [block.task, block]));
+  const maps = new Map(data.projects.map(({ id }) => [id, readMap(root, id)]));
   const readSource = (path) => toLf(readFileSync(resolve(root, path), "utf8"));
 
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     commit,
-    projects: data.projects.map(({ id, prefix, name }) => ({ slug: id, prefix: prefix.replace(/-$/, ""), name })),
+    projects: data.projects.map(({ id, prefix, name }) => ({
+      slug: id,
+      prefix: prefix.replace(/-$/, ""),
+      name,
+      phases: maps.get(id).phases,
+    })),
     epics: data.epics.map((epic) => ({
       id: epic.id,
       project: epic.project,
       title: epic.title,
       status: epic.status.toLowerCase(),
       result: toLf(epic.result),
+      area: maps.get(epic.project).places.get(epic.id)?.area ?? null,
+      phase: maps.get(epic.project).places.get(epic.id)?.phase ?? null,
       path: epic.path,
       markdown: toLf(epic.markdown),
       source: readSource(epic.path),
