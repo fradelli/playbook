@@ -116,6 +116,8 @@ test("a closed column opens under the card, and a refused drop returns it", asyn
   await expect(dialog).toContainText("It waits for KZ-E01-T03.");
   await page.keyboard.press("Escape");
   await expect(column(page, "Planned").getByText("KZ-E01-T04")).toBeVisible();
+  // It covers the page until the motion of its entry ends.
+  await expect(dialog).toHaveCount(0);
 
   // Done asks for the result. Without it the card returns too.
   await hold(page, "KZ-E01-T02", column(page, "Done").getByRole("heading"), "bottom");
