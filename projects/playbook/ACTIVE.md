@@ -8,6 +8,8 @@
 
 ## Resumption and parallel work
 
+- 2026-12-28: PB-E06-T09 done (PR #205, `1098ed1`).
+- 2026-12-28: the owner promoted PB-E06-T09, and it started on Claude.
 - 2026-12-28: PB-E06-T18 done (PR #204, `ccd623a`).
 - 2026-12-28: the owner promoted PB-E06-T18, and it started on Claude.
 - 2026-12-28: PB-E06-T07 done (PR #202, `cedee15`). PB-E06-T08, PB-E06-T18, and PB-E06-T20 have no open dependency and stay PLANNED until the owner promotes them.

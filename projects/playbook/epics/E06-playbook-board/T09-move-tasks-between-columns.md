@@ -55,7 +55,7 @@ A member can move a task between columns and change its priority or order, and t
 
 ## Result
 
-Implemented, and waiting for the merge.
+Merged in PR #205 (`1098ed1`).
 
 - A member changes the status, priority, order, assignee, branch, and next action. The Board view has dragging and a menu on each card, and Item has the same changes in fields.
 - A card goes to any place of an open column. The outline shows the place before the drop, and the priority when the place changes it.
