@@ -20,6 +20,7 @@
 
 ## Resumption and parallel work
 
+- 2026-12-29: KZ-E06-T49 done (Kaizen PR #160, `25e8533`; planning in playbook PR #210). The real workout routes and saving were not checked in the browser.
 - 2026-12-28: KZ-E00, KZ-E06, KZ-E07, KZ-E09, KZ-E11, and KZ-E12 move to IN_PROGRESS, because the status of an epic follows its tasks.
 - 2026-12-27: KZ-E00-T29 done (playbook PR #194, `2f37451`). The rules are in `business-rules/`, and `discrepancies.md` lists the decisions that wait for the owner. KZ-E00-T30 has no open dependency and stays PLANNED until the owner promotes it.
 - 2026-12-27: KZ-E10-T12 done. The brand kit landed in [Kaizen PR #151](https://github.com/fradelli/nextjs-kaizen-app/pull/151), and the spacing follow-up landed in [PR #152](https://github.com/fradelli/nextjs-kaizen-app/pull/152).

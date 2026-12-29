@@ -42,9 +42,9 @@ The owner approved the first release of the workout atlas. The supplied Kaizen a
 
 ## Subtasks
 
-- [ ] Match stable exercise identifiers to muscle groups and check each visible region against the atlas catalog.
-- [ ] Derive the weighted summary from the existing working sets and cover changes to the draft in tests.
-- [ ] Reuse the display and its text alternative in both locations.
+- [x] Match stable exercise identifiers to muscle groups and check each visible region against the atlas catalog.
+- [x] Derive the weighted summary from the existing working sets and cover changes to the draft in tests.
+- [x] Reuse the display and its text alternative in both locations.
 - [ ] Check both entry routes, small screens, keyboard access, recovery and the existing save flow.
 
 ## Validation
@@ -56,12 +56,12 @@ The owner approved the first release of the workout atlas. The supplied Kaizen a
 ## Acceptance criteria
 
 - [ ] A browser check shows the front and back views in the dedicated running and paused workout on both routes.
-- [ ] Unit tests show that two confirmed sets add two equivalent sets to a primary group and one to a secondary group.
-- [ ] Unit tests exclude warm-ups, invalid measures, skipped exercises and duplicate contributions.
-- [ ] Draft tests reproduce the expected distribution after editing, removing, reopening and restoring sets.
-- [ ] A test with an unmapped exercise shows partial coverage without assigning it to a muscle.
+- [x] Unit tests show that two confirmed sets add two equivalent sets to a primary group and one to a secondary group.
+- [x] Unit tests exclude warm-ups, invalid measures, skipped exercises and duplicate contributions.
+- [x] Draft tests reproduce the expected distribution after editing, removing, reopening and restoring sets.
+- [x] A test with an unmapped exercise shows partial coverage without assigning it to a muscle.
 - [ ] A browser check shows the same breakdown at completion without changing the totals in kilograms, feedback, unfinished-exercise warning or saving behavior.
-- [ ] Keyboard and narrow-screen checks show readable text totals and reachable actions when the illustration is unavailable.
+- [x] Keyboard and narrow-screen checks show readable text totals and reachable actions when the illustration is unavailable.
 
 ## Out of scope
 
@@ -69,4 +69,11 @@ The program editor, monthly reports, recommendations, changes to persistence, pu
 
 ## Result
 
-Not started.
+Delivered on 2026-12-29 in [Kaizen PR #160](https://github.com/fradelli/nextjs-kaizen-app/pull/160) (`25e8533`), with every CI job green. The Fradelli review of the final commit had no blocking finding. During the workout, two thumbnails beside the totals open the full map in a dialog, as the owner chose.
+
+The browser checks used synthetic data on a temporary page. They covered a partly finished workout at 320, 390, and 1366 px, and a paused workout, an unmapped exercise, and a missing image at 320 px.
+
+The owner closed the task with these checks not run, so their items stay unchecked:
+
+- Both real workout routes with a database.
+- Saving a workout in the browser, draft recovery after a reload, and the unfinished-exercise warning.
