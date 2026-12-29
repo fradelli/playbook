@@ -17,7 +17,8 @@ export function SelectField<T extends string>({ label, value, options, onChange 
     <Field className="w-full min-w-0 sm:w-auto">
       <FieldLabel htmlFor={id}>{label}</FieldLabel>
       <Select value={value} onValueChange={(next) => next !== null && onChange(next)}>
-        <SelectTrigger id={id} className="w-full min-w-0 sm:min-w-28">
+        {/* An empty value is also a choice here, such as "Nobody", so it does not look like a missing one. */}
+        <SelectTrigger id={id} className="w-full min-w-0 data-placeholder:text-foreground sm:min-w-28">
           <SelectValue className="min-w-0">
             {() => <span className="truncate">{options.find((option) => option.value === value)?.label}</span>}
           </SelectValue>

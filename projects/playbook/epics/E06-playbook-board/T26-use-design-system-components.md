@@ -50,10 +50,10 @@ On 2026-12-29 the owner saw that the filters open the list of the browser, asked
 
 ## Subtasks
 
-- [ ] Change the filters of Work to `Select`.
-- [ ] Change the other places of the table.
-- [ ] Change the browser tests that need a native select.
-- [ ] Install `@fradelli/ui` 0.12.0, and take the drag settings from it.
+- [x] Change the filters of Work to `Select`.
+- [x] Change the other places of the table.
+- [x] Change the browser tests that need a native select.
+- [x] Install `@fradelli/ui` 0.12.0, and take the drag settings from it.
 
 ## Validation
 
@@ -63,12 +63,12 @@ On 2026-12-29 the owner saw that the filters open the list of the browser, asked
 
 ## Acceptance criteria
 
-- [ ] Every filter of Work opens the list of the design system, and the longest option is not cut.
-- [ ] A filter opens, changes, and closes by keyboard.
-- [ ] Each place of the table uses its component.
-- [ ] The selects of the item, in its page and in the panel, and of the confirmation open the list of the design system over the panel and the confirmation.
-- [ ] Escape closes only the list, the confirmation, or the panel on top.
-- [ ] A card moves by mouse, touch, and keyboard as before.
+- [x] Every filter of Work opens the list of the design system, and the longest option is not cut.
+- [x] A filter opens, changes, and closes by keyboard.
+- [x] Each place of the table uses its component.
+- [x] The selects of the item, in its page and in the panel, and of the confirmation open the list of the design system over the panel and the confirmation.
+- [x] Escape closes only the list, the confirmation, or the panel on top.
+- [x] A card moves by mouse, touch, and keyboard as before.
 
 ## Out of scope
 
@@ -76,4 +76,10 @@ On 2026-12-29 the owner saw that the filters open the list of the browser, asked
 
 ## Result
 
-Not started.
+Delivered in two parts. The first is merged, and the second waits for the merge.
+
+- **First part** ([playbook#208](https://github.com/fradelli/playbook/pull/208)): the filters use `Select`, and the other places of the table use their component.
+- **Design system** ([design-system#56](https://github.com/fradelli/design-system/pull/56)): `Sheet`, `AlertDialog`, and `Popover` use Base UI, and `@fradelli/ui/drag-and-drop` holds the shared drag settings. Version 0.12.0 is on public npm.
+- **Second part** ([playbook#211](https://github.com/fradelli/playbook/pull/211)): the board installs 0.12.0, every choice uses `Select`, and the board view takes its drag settings from the package.
+
+**Left for later:** the update of Kaizen to 0.12.0, by a decision of the owner.

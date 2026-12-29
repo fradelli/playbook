@@ -254,6 +254,7 @@ test("a conflict keeps the typed text, and the history says who changed what", a
   await expect(panel.getByLabel("Branch")).toHaveValue("claude/list");
   await panel.getByRole("button", { name: "Save details" }).click();
   await expect(panel.getByRole("definition").filter({ hasText: "claude/list" })).toBeVisible();
+  await expect(panel.getByRole("button", { name: "Edit assignee, branch, and next action" })).toBeFocused();
 
   await panel.getByRole("button", { name: "Show history" }).click();
   const latest = panel.getByRole("region", { name: "History" }).getByRole("listitem").first();
@@ -277,6 +278,7 @@ test("a conflict keeps the typed text, and the history says who changed what", a
 test("Escape closes only the top one of a list, a confirmation, and the panel", async ({ page }) => {
   await page.getByRole("link", { name: /KZ-E01-T02/ }).click();
   const panel = page.getByRole("dialog").filter({ hasText: "Open as a page" });
+  await expect(page.locator("[data-slot=sheet-backdrop]")).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
   const status = panel.getByRole("combobox", { name: "Status" });
   await status.click();
   await expect(page.getByRole("listbox")).toBeVisible();

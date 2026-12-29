@@ -156,6 +156,15 @@ export function ItemChangesProvider({ canChange, children }: ItemChangesProvider
 
   const recoverFocus = useCallback(() => {
     if (lastKey.current && document.activeElement === document.body) {
+      // The page behind an open panel or confirmation can take the focus, but a person cannot see it there.
+      const modals = document.querySelectorAll<HTMLElement>(":is([role=dialog], [role=alertdialog])[data-open]");
+
+      if (modals.length > 0) {
+        modals[modals.length - 1]?.focus();
+
+        return;
+      }
+
       const row = document.querySelector<HTMLElement>(`[data-item-key="${CSS.escape(lastKey.current)}"] a`);
       (row ?? document.querySelector<HTMLElement>("[data-board]"))?.focus();
     }

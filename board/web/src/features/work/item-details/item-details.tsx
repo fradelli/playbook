@@ -2,7 +2,8 @@ import { Badge } from "@fradelli/ui/badge";
 import { Button } from "@fradelli/ui/button";
 import { Checkbox } from "@fradelli/ui/checkbox";
 import { StatusBadge } from "@fradelli/ui/status-badge";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { Link } from "react-router";
 import type { ChecklistEntry, Project, WorkItem } from "@/api/work";
 import { InlineMarkdown, Markdown, type ResolveLink } from "@/components/shared/markdown/markdown";
@@ -49,6 +50,7 @@ export function ItemDetails({ item, projects, headingLevel }: ItemDetailsProps) 
   const { summary, parent, prompt, description, result, objective, nextAction } = item;
   const [isDrawn, setIsDrawn] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
+  const editButton = useRef<HTMLButtonElement>(null);
   const [showsHistory, setShowsHistory] = useState(false);
   const canChange = useItemChanges().canChange && summary.type !== "epic" && !item.isArchived;
   const getItemAddress = useItemAddress();
@@ -57,6 +59,13 @@ export function ItemDetails({ item, projects, headingLevel }: ItemDetailsProps) 
     [item.sourcePath, projects, getItemAddress],
   );
   const readiness = describeReadiness(summary);
+
+  /** The form has the focus and disappears, so the button that opened it takes the focus back. */
+  const closeForm = () => {
+    flushSync(() => setIsEditing(false));
+    editButton.current?.focus();
+  };
+
   const subtasks = item.checklist.filter((entry) => entry.kind === "subtask");
   const criteria = item.checklist.filter((entry) => entry.kind === "criterion");
   const hasDependencies = item.dependsOn.length + item.dependents.length > 0;
@@ -107,9 +116,9 @@ export function ItemDetails({ item, projects, headingLevel }: ItemDetailsProps) 
         {canChange && <ItemControls item={summary} />}
         {canChange &&
           (isEditing ? (
-            <DetailsForm item={item} onClose={() => setIsEditing(false)} />
+            <DetailsForm item={item} onClose={closeForm} />
           ) : (
-            <Button variant="outline" className="self-start" onClick={() => setIsEditing(true)}>
+            <Button ref={editButton} variant="outline" className="self-start" onClick={() => setIsEditing(true)}>
               Edit assignee, branch, and next action
             </Button>
           ))}
