@@ -151,6 +151,7 @@ test("a filter works by keyboard, and its list shows the longest option in full"
   await page.keyboard.press("Enter");
   await expect(chosenOption(page, "Readiness")).toHaveText("Planned, no open dependency");
   await expect(filter).toBeFocused();
+  expect(await filter.evaluate((field) => field.scrollWidth <= field.clientWidth)).toBe(true);
   await expect(page).toHaveURL("/work?view=list&readiness=planned_without_open_dependency");
 
   await filter.press("Enter");

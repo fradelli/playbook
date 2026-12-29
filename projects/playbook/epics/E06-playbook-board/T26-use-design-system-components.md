@@ -28,6 +28,7 @@ On 2026-12-29 the owner saw that the filters open the list of the browser, asked
 ## Decisions
 
 - The panel and the confirmation keep `NativeSelect`. `Sheet` and `AlertDialog` of `@fradelli/ui` 0.11.0 open a native modal `<dialog>`, and `Select` puts its list in the `body`, behind it and without clicks, as a browser check confirmed. `SelectContent` has no option to change the place.
+- The page of an item keeps `NativeSelect` too, because it shows the same component as the panel.
 - The board column keeps its own box. `Card` changes the border under the pointer, and the column uses the border to show where a dragged card goes.
 
 ## Inputs
@@ -60,11 +61,11 @@ On 2026-12-29 the owner saw that the filters open the list of the browser, asked
 - [ ] Every filter of Work opens the list of the design system, and the longest option is not cut.
 - [ ] A filter opens, changes, and closes by keyboard.
 - [ ] Each place of the table uses its component.
-- [ ] The selects of the panel and of the confirmation still work.
+- [ ] The selects of the item, in its page and in the panel, and of the confirmation still work.
 
 ## Out of scope
 
-- `Select` inside `Sheet` and `AlertDialog`: it needs a change in `@fradelli/ui` first.
+- `Select` in the item, `Sheet`, and `AlertDialog`: it needs a change in `@fradelli/ui` first.
 
 ## Result
 

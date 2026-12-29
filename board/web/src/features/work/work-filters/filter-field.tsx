@@ -19,9 +19,11 @@ export function FilterField<T extends string>({ label, value, options, onChange 
   return (
     <Field className="w-full min-w-0 sm:w-auto">
       <FieldLabel htmlFor={id}>{label}</FieldLabel>
-      <Select items={options} value={value} onValueChange={(next) => next !== null && onChange(next)}>
+      <Select value={value} onValueChange={(next) => next !== null && onChange(next)}>
         <SelectTrigger id={id} className="w-full min-w-0 sm:min-w-28">
-          <SelectValue />
+          <SelectValue className="min-w-0">
+            {() => <span className="truncate">{options.find((option) => option.value === value)?.label}</span>}
+          </SelectValue>
         </SelectTrigger>
         {/* An option can be longer than the current one, which gives the field its width. */}
         <SelectContent align="start" alignItemWithTrigger={false} className="w-auto min-w-(--anchor-width) max-w-(--available-width)">
