@@ -15,6 +15,11 @@ internal static class RoadmapComparison
     {
         var projects = await context.Set<Project>().AsNoTracking()
             .ToDictionaryAsync(project => project.Id, cancellationToken);
+        var phases = (await context.Set<Phase>().AsNoTracking()
+                .OrderBy(phase => phase.Position)
+                .ToListAsync(cancellationToken))
+            .ToLookup(phase => projects[phase.ProjectId].Slug);
+        var phasePositions = phases.SelectMany(group => group).ToDictionary(phase => phase.Id, phase => phase.Position);
         var repositories = await context.Set<Repository>().AsNoTracking()
             .ToDictionaryAsync(repository => repository.Id, repository => repository.FullName, cancellationToken);
         var sources = await context.Set<ItemSource>().AsNoTracking()
@@ -42,11 +47,23 @@ internal static class RoadmapComparison
         var differences = new List<string>();
         var byKey = items.ToDictionary(item => item.Key);
 
+        foreach (var project in file.Projects)
+        {
+            Check(
+                project.Slug,
+                "phases",
+                string.Join('\n', project.Phases.Select((phase, index) => $"{index + 1} {phase}")),
+                string.Join('\n', phases[project.Slug].Select(phase =>
+                    $"{phase.Position} {new RoadmapPhase(phase.Name, phase.Milestone)}")));
+        }
+
         foreach (var epic in file.Epics)
         {
             Compare(epic.Id, WorkItemType.Epic, epic.Project, epic.Title, epic.Path, epic.Markdown, epic.Source, item =>
             {
                 Check(epic.Id, "result", epic.Result, item.Result);
+                Check(epic.Id, "area", epic.Area, item.Area);
+                Check(epic.Id, "phase", epic.Phase, item.PhaseId is { } phase ? phasePositions[phase] : null);
             });
         }
 
@@ -88,8 +105,13 @@ internal static class RoadmapComparison
         IReadOnlyList<ImportCount> counts =
         [
             new("Projects", file.Projects.Count, projects.Count),
+            new("Phases", file.Projects.Sum(project => project.Phases.Count), phasePositions.Count),
             new("Epics", file.Epics.Count, items.Count(item => item.Type == WorkItemType.Epic)),
             new("Tasks", file.Tasks.Count, items.Count(item => item.Type == WorkItemType.Task)),
+            new(
+                "Epics with an area",
+                file.Epics.Count(epic => epic.Area is not null),
+                items.Count(item => item.Area is not null)),
             new("Dependencies", file.Tasks.Sum(task => task.DependsOn.Distinct().Count()), links.Sum(group => group.Count())),
             new("Conditions", file.Tasks.Sum(task => task.Conditions.Count), conditions.Sum(group => group.Count())),
             new("Subtasks", CountEntries(ChecklistKind.Subtask), CountRows(ChecklistKind.Subtask)),

@@ -9,6 +9,12 @@ public sealed record WorkItemContent
 
     public Guid? RepositoryId { get; init; }
 
+    /// <summary>The part of the product that an epic belongs to. Without one, the Map shows it as a prerequisite.</summary>
+    public string? Area { get; init; }
+
+    /// <summary>Only an epic has one, and an epic with an area always does.</summary>
+    public Guid? PhaseId { get; init; }
+
     /// <summary>Null only in an epic: see <see cref="EpicStatus"/>.</summary>
     public WorkItemStatus? Status { get; init; }
 
@@ -63,6 +69,10 @@ public sealed class WorkItem
     public Guid? ParentId { get; private set; }
 
     public Guid? RepositoryId { get; private set; }
+
+    public string? Area { get; private set; }
+
+    public Guid? PhaseId { get; private set; }
 
     public string Title { get; private set; } = string.Empty;
 
@@ -150,6 +160,13 @@ public sealed class WorkItem
         NextAction = nextAction;
     }
 
+    /// <summary>Takes an epic out of a phase that will no longer exist.</summary>
+    public void LeavePhase()
+    {
+        Area = null;
+        PhaseId = null;
+    }
+
     public void Archive(DateTimeOffset now) => ArchivedAt = now;
 
     public void Restore() => ArchivedAt = null;
@@ -159,6 +176,8 @@ public sealed class WorkItem
         Title = Title,
         ParentId = ParentId,
         RepositoryId = RepositoryId,
+        Area = Area,
+        PhaseId = PhaseId,
         Status = Status,
         Priority = Priority,
         Position = Position,
@@ -174,6 +193,8 @@ public sealed class WorkItem
         Title = content.Title;
         ParentId = content.ParentId;
         RepositoryId = content.RepositoryId;
+        Area = content.Area;
+        PhaseId = content.PhaseId;
         Status = content.Status;
         Priority = content.Priority;
         Position = content.Position;

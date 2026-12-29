@@ -44,17 +44,3 @@ export function placeItems({ items, dependencies }: Pick<WorkItemDependencies, "
     height: ROW * Math.max(1, ...sizes.values()) + MARGIN,
   };
 }
-
-/** Cuts a title in two lines, because the text of a drawing does not wrap by itself. */
-export function splitTitle(title: string, length = 34): string[] {
-  const words = title.replaceAll("`", "").split(/\s+/);
-  let first = "";
-
-  while (words[0] && `${first} ${words[0]}`.trim().length <= length) {
-    first = `${first} ${words.shift()}`.trim();
-  }
-
-  const rest = words.join(" ");
-
-  return [first, rest.length > length ? `${rest.slice(0, length - 1).trimEnd()}…` : rest].filter(Boolean);
-}

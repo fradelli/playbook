@@ -135,10 +135,13 @@ test("the keyboard picks up a card and drops it in a place", async ({ page }) =>
   await page.keyboard.press("ArrowDown");
   await expect(page.getByText("KZ-E01-T02 in In progress, place 2 of 2.", { exact: true })).toBeAttached();
   await expect(handle).toBeFocused();
+  // The card moves before the API answers, and a reload would cancel the change.
+  const saved = page.waitForResponse((response) => response.request().method() === "PUT" && response.ok());
   await page.keyboard.press("Space");
   await expect.poll(() => keysOf(page, "In progress")).toEqual(["KZ-E01-T05", "KZ-E01-T02"]);
   await expect(page.locator("[data-held]")).toHaveCount(0);
 
+  await saved;
   await page.reload();
   await expect.poll(() => keysOf(page, "In progress")).toEqual(["KZ-E01-T05", "KZ-E01-T02"]);
   await handle.press("Space");

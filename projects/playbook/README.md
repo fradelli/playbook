@@ -95,6 +95,7 @@ Read [CLAUDE.md](../../CLAUDE.md) first, then [ACTIVE.md](ACTIVE.md).
 | PB-E05-T14 | DONE | — | [Create backend mapping and migration planning skills](epics/E05-delivery-pipeline/T14-create-backend-planning-skills.md) | PB-E05-T02, PB-E05-T03 |
 | PB-E05-T15 | DONE | — | [Add the fast track and sync main after a merge](epics/E05-delivery-pipeline/T15-add-fast-track-and-main-sync.md) | — |
 | PB-E05-T16 | DONE | — | [Add a React frontend review checklist](epics/E05-delivery-pipeline/T16-add-react-frontend-review-checklist.md) | — |
+| PB-E05-T27 | READY | P1 | [Add the creative prompt skills to Fradelli](epics/E05-delivery-pipeline/T27-add-creative-prompt-skills.md) | — |
 | PB-E06-T01 | DONE | — | [Define the board architecture and data model](epics/E06-playbook-board/T01-define-board-architecture.md) | — |
 | PB-E06-T02 | DONE | — | [Create the board API foundation](epics/E06-playbook-board/T02-create-board-api-foundation.md) | PB-E06-T01 |
 | PB-E06-T03 | DONE | — | [Add accounts and password sign-in to the board API](epics/E06-playbook-board/T03-add-accounts-and-password-sign-in.md) | PB-E06-T02 |
@@ -113,7 +114,7 @@ Read [CLAUDE.md](../../CLAUDE.md) first, then [ACTIVE.md](ACTIVE.md).
 | PB-E06-T16 | PLANNED | P2 | [Move the roadmap to the board](epics/E06-playbook-board/T16-move-roadmap-to-board.md) | PB-E06-T05, PB-E06-T08, PB-E06-T12, PB-E06-T15, PB-E06-T21, PB-E06-T22, PB-E06-T23, PB-E06-T24, PB-E06-T25, Owner authorizes the freeze and the move |
 | PB-E06-T17 | PLANNED | P2 | [Remove the roadmap Markdown and the viewer](epics/E06-playbook-board/T17-remove-roadmap-markdown.md) | PB-E06-T16, Owner confirms that the board replaced the Markdown in daily use |
 | PB-E06-T18 | DONE | — | [Add the Now and Board views to the Work page](epics/E06-playbook-board/T18-add-now-and-board-views.md) | PB-E06-T07 |
-| PB-E06-T19 | PLANNED | P2 | [Add the Map view to the Work page](epics/E06-playbook-board/T19-add-map-view.md) | PB-E06-T18 |
+| PB-E06-T19 | DONE | — | [Add the Map view to the Work page](epics/E06-playbook-board/T19-add-map-view.md) | PB-E06-T18 |
 | PB-E06-T20 | PLANNED | P2 | [Add the old IDs and the conversion files to the roadmap import](epics/E06-playbook-board/T20-add-former-ids-and-conversion-files.md) | PB-E06-T07 |
 | PB-E06-T21 | PLANNED | P2 | [Define the new epics, stories, and tasks of Suna](epics/E06-playbook-board/T21-define-suna-reorganization.md) | PB-E06-T20 |
 | PB-E06-T22 | PLANNED | P2 | [Define the new epics, stories, and tasks of Kaizen](epics/E06-playbook-board/T22-define-kaizen-reorganization.md) | PB-E06-T21 |

@@ -17,6 +17,7 @@ public sealed class RoadmapImportTests(PostgresFixture postgres)
         SELECT coalesce(string_agg(entry, E'\n' ORDER BY entry), '') FROM (
             SELECT row(t.*)::text AS entry FROM board.project t
             UNION ALL SELECT row(t.*)::text FROM board.repository t
+            UNION ALL SELECT row(t.*)::text FROM board.phase t
             UNION ALL SELECT row(t.*)::text FROM board.work_item t
             UNION ALL SELECT row(t.*)::text FROM board.checklist_item t
             UNION ALL SELECT row(t.*)::text FROM board.item_link t
@@ -35,6 +36,7 @@ public sealed class RoadmapImportTests(PostgresFixture postgres)
         Assert.True(exitCode == 0, report);
         Assert.StartsWith("# Roadmap import\n\nSaved. Commit `abc`.", report, StringComparison.Ordinal);
         Assert.Contains("| Tasks | 2 | 2 |", report, StringComparison.Ordinal);
+        Assert.Contains("| Phases | 2 | 2 |", report, StringComparison.Ordinal);
         Assert.Contains("KZ-E01: READY in the roadmap, IN_PROGRESS in the board", report, StringComparison.Ordinal);
         Assert.Contains("- kaizen: Look at the logs.", report, StringComparison.Ordinal);
 
@@ -53,6 +55,12 @@ public sealed class RoadmapImportTests(PostgresFixture postgres)
             Assert.Null(second.CreatedAt);
             Assert.Equal(1, second.Version);
 
+            var phases = await context.Set<Phase>().OrderBy(phase => phase.Position).ToListAsync(Cancellation);
+            Assert.Equal(
+                [(1, "Foundation", "It opens"), (2, "Daily use", null)],
+                phases.Select(phase => (phase.Position, phase.Name, phase.Milestone)));
+            Assert.Equal(("Training", phases[1].Id), (epic.Area, epic.PhaseId));
+
             var link = Assert.Single(await context.Set<ItemLink>().ToListAsync(Cancellation));
             Assert.Equal((second.Id, first.Id), (link.FromId, link.ToId));
 
@@ -68,6 +76,40 @@ public sealed class RoadmapImportTests(PostgresFixture postgres)
         Assert.Equal(0, exitCode);
         Assert.Contains("- New rows: 0\n- New items: 0\n- Changed items: 0\n", report, StringComparison.Ordinal);
         Assert.Equal(before, await ReadAsync(factory));
+    }
+
+    [Fact]
+    public async Task A_phase_that_left_the_roadmap_leaves_the_database_with_its_epics()
+    {
+        await using var factory = await postgres.CreateApiAsync();
+        var file = CreateFile();
+        var gone = file["epics"]![0]!.DeepClone();
+        gone["id"] = "KZ-E02";
+        gone["markdown"] = "# KZ-E02 — Epic";
+        file["epics"]!.AsArray().Add(gone);
+        var (exitCode, report) = await ImportAsync(factory, file);
+        Assert.True(exitCode == 0, report);
+
+        file = CreateFile();
+        file["projects"]![0]!["phases"]!.AsArray().RemoveAt(1);
+        file["epics"]![0]!["area"] = null;
+        file["epics"]![0]!["phase"] = 1;
+        (exitCode, report) = await ImportAsync(factory, file);
+
+        Assert.True(exitCode == 0, report);
+        Assert.Contains("## Changed items: 1\n\n- KZ-E01\n", report, StringComparison.Ordinal);
+        Assert.Contains("## Archived items: 1\n\n- KZ-E02\n", report, StringComparison.Ordinal);
+
+        await using var scope = factory.Services.CreateAsyncScope();
+        var context = scope.ServiceProvider.GetRequiredService<BoardDbContext>();
+        var phase = Assert.Single(await context.Set<Phase>().ToListAsync(Cancellation));
+        var epics = await context.Set<WorkItem>()
+            .Where(item => item.Type == WorkItemType.Epic)
+            .OrderBy(item => item.Key)
+            .ToListAsync(Cancellation);
+        Assert.Equal(
+            [(null, phase.Id), (null, null)],
+            epics.Select(epic => (epic.Area, epic.PhaseId)));
     }
 
     [Fact]
@@ -242,13 +284,16 @@ public sealed class RoadmapImportTests(PostgresFixture postgres)
 
         return new JsonObject
         {
-            ["schemaVersion"] = 1,
+            ["schemaVersion"] = 2,
             ["commit"] = "abc",
             ["projects"] = new JsonArray(new JsonObject
             {
                 ["slug"] = "kaizen",
                 ["prefix"] = "KZ",
                 ["name"] = "Kaizen",
+                ["phases"] = new JsonArray(
+                    new JsonObject { ["name"] = "Foundation", ["milestone"] = "It opens" },
+                    new JsonObject { ["name"] = "Daily use", ["milestone"] = null }),
             }),
             ["epics"] = new JsonArray(new JsonObject
             {
@@ -257,6 +302,8 @@ public sealed class RoadmapImportTests(PostgresFixture postgres)
                 ["title"] = "Epic",
                 ["status"] = "ready",
                 ["result"] = "Half",
+                ["area"] = "Training",
+                ["phase"] = 2,
                 ["path"] = "e.md",
                 ["markdown"] = "# KZ-E01 — Epic\n\n## Closing criteria\n\n- [ ] Works.",
                 ["source"] = "source",

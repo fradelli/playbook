@@ -1652,6 +1652,120 @@
         }
       }
     },
+    "/api/map": {
+      "get": {
+        "tags": [
+          "Work"
+        ],
+        "summary": "Read the epics of one project by area and phase, with the links between them",
+        "description": "The project is required. The other filters mark the epics that pass, and take none out.",
+        "operationId": "getMap",
+        "parameters": [
+          {
+            "name": "project",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/WorkItemType"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/WorkItemStatus"
+            }
+          },
+          {
+            "name": "priority",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/WorkItemPriority"
+            }
+          },
+          {
+            "name": "assignee",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/AssigneeFilter"
+            }
+          },
+          {
+            "name": "readiness",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/WorkReadiness"
+            }
+          },
+          {
+            "name": "text",
+            "in": "query",
+            "schema": {
+              "maxLength": 200,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectMapResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/work-items/{key}": {
       "get": {
         "tags": [
@@ -2527,6 +2641,40 @@
           "condition"
         ]
       },
+      "MapEpicResponse": {
+        "required": [
+          "epic",
+          "area",
+          "phase",
+          "passesFilters"
+        ],
+        "type": "object",
+        "properties": {
+          "epic": {
+            "description": "An epic of the project, or one of another project that it waits for.",
+            "$ref": "#/components/schemas/EpicProgressResponse"
+          },
+          "area": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Null in a prerequisite."
+          },
+          "phase": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "The position of the phase that shows the epic. Null when nothing says it.",
+            "format": "int32"
+          },
+          "passesFilters": {
+            "type": "boolean",
+            "description": "True when the epic or one of its items passes every filter."
+          }
+        }
+      },
       "OrderSide": {
         "enum": [
           "before",
@@ -2567,6 +2715,71 @@
             "type": "string",
             "description": "When the link stops working.",
             "format": "date-time"
+          }
+        }
+      },
+      "PhaseResponse": {
+        "required": [
+          "position",
+          "name",
+          "milestone"
+        ],
+        "type": "object",
+        "properties": {
+          "position": {
+            "type": "integer",
+            "description": "The order of the phase, from 1.",
+            "format": "int32"
+          },
+          "name": {
+            "type": "string",
+            "description": "The name of the phase."
+          },
+          "milestone": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "What is true when the phase ends."
+          }
+        }
+      },
+      "ProjectMapResponse": {
+        "required": [
+          "phases",
+          "areas",
+          "epics",
+          "links"
+        ],
+        "type": "object",
+        "properties": {
+          "phases": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PhaseResponse"
+            },
+            "description": "In order. Empty in a project without a Map, which then has nothing else here."
+          },
+          "areas": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "In the order in which they start."
+          },
+          "epics": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MapEpicResponse"
+            },
+            "description": "The epics of the project by position, and then the ones of other projects."
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DependencyResponse"
+            },
+            "description": "One for each pair of epics with a dependency between their items."
           }
         }
       },

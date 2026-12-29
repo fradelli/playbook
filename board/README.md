@@ -2,7 +2,7 @@
 
 The web app that replaces the roadmap Markdown. The [decision document](../docs/decisions/playbook-board.md) has its architecture, data model, and rules, and [PB-E06](../projects/playbook/epics/E06-playbook-board/README.md) has its tasks.
 
-Today it has accounts, the sign-in, the list of accounts for administrators, and a command that copies the roadmap to the database, and the pages that show it: Work shows the epics, stories, and tasks as what to do now, as a board, or as a list, and Item shows one of them. A member changes the status, priority, order, and details of a story or a task, and the item keeps the history. No page creates an item yet. The roadmap still lives in Markdown, and the copy can be thrown away.
+Today it has accounts, the sign-in, the list of accounts for administrators, and a command that copies the roadmap to the database, and the pages that show it: Work shows the epics, stories, and tasks as what to do now, as a board, as a list, or as a map, and Item shows one of them. A member changes the status, priority, order, and details of a story or a task, and the item keeps the history. No page creates an item yet. The roadmap still lives in Markdown, and the copy can be thrown away.
 
 ## Requirements
 
@@ -64,6 +64,7 @@ The command reads the database again before it saves, and prints a report. With 
 
 - **Another import:** it updates by `key` and creates no copy. It overwrites what changed in the board, and archives an imported item that left the roadmap.
 - **Data that breaks a rule:** the report lists it, and the import keeps it as it is.
+- **Map:** the phases of a project, and the area and phase of an epic, come from `OVERVIEW.md` as it says them. `ProjectMap` moves each prerequisite to the earliest phase that waits for it when a page reads the map.
 - **Checkboxes:** only the ones in Subtasks and in the criteria become `checklist_item`. The ones in other sections stay in the text of `description`.
 
 ## Changes to an item
@@ -149,7 +150,7 @@ Every request that can change state needs an `Origin` header equal to `App__Orig
 | Text of an item, with lists, tables, and links | `markdown` | Item |
 | Page without a session | `public-page` | Sign-in |
 
-A new project gets its color in `PROJECT_COLOR`, in `src/features/work/work.constants.ts`: a category color of `@fradelli/ui` that no other project uses, and not red, which is the color of the priorities. Until then its tag is neutral.
+A new project gets its color in `PROJECT_COLOR` and `PROJECT_LINE_COLOR`, in `src/features/work/work.constants.ts`: a category color of `@fradelli/ui` that no other project uses, and not red, which is the color of the priorities. Until then its tag is neutral.
 
 ## Database
 

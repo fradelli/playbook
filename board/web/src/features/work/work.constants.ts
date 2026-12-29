@@ -47,6 +47,15 @@ export const PROJECT_COLOR: Record<string, string> = {
   portfolio: "border-category-lime-border bg-category-lime-subtle text-category-lime-100",
 };
 
+/** The color of `PROJECT_COLOR` for the lines of a drawing. */
+export const PROJECT_LINE_COLOR: Record<string, string> = {
+  kaizen: "text-category-cyan",
+  suna: "text-category-orange",
+  "design-system": "text-category-indigo",
+  playbook: "text-category-magenta",
+  portfolio: "text-category-lime",
+};
+
 /** Tones of one color, the strongest for what comes first. No project uses this color. */
 export const PRIORITY_COLOR: Record<WorkItemPriority, string> = {
   p0: "border-transparent bg-category-red text-category-red-foreground",

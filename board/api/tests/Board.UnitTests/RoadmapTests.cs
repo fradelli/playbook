@@ -121,7 +121,14 @@ public sealed class RoadmapTests
             CreateTask("KZ-E01-T03") with { DependsOn = ["KZ-E01-T03", "KZ-E01-T08"] });
         var errors = RoadmapFileCheck.FindErrors(file with
         {
-            Epics = [.. file.Epics, file.Epics[0] with { Id = "KZ-E02", Project = "other" }],
+            Epics =
+            [
+                .. file.Epics,
+                file.Epics[0] with { Id = "KZ-E02", Project = "other" },
+                file.Epics[0] with { Id = "KZ-E03", Area = "Training", Phase = 2 },
+                file.Epics[0] with { Id = "KZ-E04", Area = "Training" },
+                file.Epics[0] with { Id = "KZ-E05", Phase = 1 },
+            ],
         });
 
         Assert.Equal(
@@ -129,13 +136,15 @@ public sealed class RoadmapTests
                 "KZ-E01-T01 appears 2 times.",
                 "KZ-1 is not an ID of the roadmap.",
                 "KZ-E02 belongs to an unknown project: other.",
+                "KZ-E03 is in the phase 2, which its project does not have.",
+                "KZ-E04 has an area and no phase.",
                 "KZ-E01-T02 has no epic KZ-E09 in the project kaizen.",
                 "KZ-E01-T03 depends on KZ-E01-T03, which is itself or does not exist.",
                 "KZ-E01-T03 depends on KZ-E01-T08, which is itself or does not exist.",
             ],
             errors);
         Assert.Empty(RoadmapFileCheck.FindErrors(CreateFile(CreateTask("KZ-E01-T01"))));
-        Assert.Single(RoadmapFileCheck.FindErrors(file with { SchemaVersion = 2 }));
+        Assert.Single(RoadmapFileCheck.FindErrors(file with { SchemaVersion = 1 }));
     }
 
     [Fact]
@@ -189,10 +198,10 @@ public sealed class RoadmapTests
     }
 
     private static RoadmapFile CreateFile(params RoadmapTask[] tasks) => new(
-        1,
+        2,
         "abc",
-        [new("kaizen", "KZ", "Kaizen")],
-        [new("KZ-E01", "kaizen", "Epic", WorkItemStatus.InProgress, "", "e.md", "# Epic", "# Epic")],
+        [new("kaizen", "KZ", "Kaizen", [new("Foundation", null)])],
+        [new("KZ-E01", "kaizen", "Epic", WorkItemStatus.InProgress, "", null, null, "e.md", "# Epic", "# Epic")],
         tasks,
         []);
 

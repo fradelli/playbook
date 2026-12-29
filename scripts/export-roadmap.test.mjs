@@ -14,12 +14,31 @@ const files = {
     "| ID | Status | Epic | Result |",
     "| --- | --- | --- | --- |",
     "| KZ-E01 | READY | [First epic](epics/E01-x/README.md) | Half |",
+    "| KZ-E02 | PLANNED | [Second epic](epics/E02-y/README.md) | None |",
     "",
     "| ID | Status | Priority | Task | Depends on |",
     "| --- | --- | --- | --- | --- |",
     "| KZ-E01-T01 | DONE | — | [First](epics/E01-x/T01-a.md) | — |",
     "| KZ-E01-T02 | IN_PROGRESS | P1 | [Second](epics/E01-x/T02-b.md) | KZ-E01-T01 |",
   ].join("\r\n"),
+  "projects/kaizen/OVERVIEW.md": [
+    "# Kaizen",
+    "",
+    "## Phases",
+    "",
+    "| Phase | Name | Milestone |",
+    "| --- | --- | --- |",
+    "| a | Foundation | It opens |",
+    "| b | Daily use | |",
+    "",
+    "## Map",
+    "",
+    "| Epic | Area | Phase | Kind |",
+    "| --- | --- | --- | --- |",
+    "| KZ-E01 | Training | b | product |",
+    "| KZ-E02 | — | a | prerequisite |",
+  ].join("\r\n"),
+  "projects/kaizen/epics/E02-y/README.md": "# KZ-E02 — Second epic\n",
   "projects/kaizen/ACTIVE.md": [
     "# Active task",
     "",
@@ -64,7 +83,14 @@ test("writes every field that the board imports, with LF and lower case values",
   const [first, second] = roadmap.tasks.toSorted((a, b) => a.id.localeCompare(b.id));
 
   assert.equal(roadmap.commit, "abc");
-  assert.deepEqual(roadmap.projects.find(({ slug }) => slug === "kaizen"), { slug: "kaizen", prefix: "KZ", name: "Kaizen" });
+  assert.deepEqual(roadmap.projects.find(({ slug }) => slug === "kaizen"), {
+    slug: "kaizen",
+    prefix: "KZ",
+    name: "Kaizen",
+    phases: [{ name: "Foundation", milestone: "It opens" }, { name: "Daily use", milestone: null }],
+  });
+  assert.deepEqual(roadmap.projects.find(({ slug }) => slug === "suna")?.phases ?? [], []);
+  assert.deepEqual(roadmap.epics.map(({ id, area, phase }) => [id, area, phase]), [["KZ-E01", "Training", 2], ["KZ-E02", null, 1]]);
   assert.deepEqual(
     [roadmap.epics[0].id, roadmap.epics[0].title, roadmap.epics[0].status, roadmap.epics[0].result],
     ["KZ-E01", "First epic", "ready", "Half"],

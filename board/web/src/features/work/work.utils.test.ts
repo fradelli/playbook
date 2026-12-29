@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import type { WorkItemSummary } from "@/api/work";
-import { createLinkResolver, describeNote, describeReadiness, isItemKey } from "./work.utils";
+import { createLinkResolver, describeNote, describeReadiness, isItemKey, wrapText } from "./work.utils";
 
 test.each([
   ["KZ-E06-T36", true],
@@ -72,4 +72,11 @@ test("describeReadiness says what holds an open item", () => {
     "It waits for KZ-2, KZ-3, KZ-4 and 1 more.",
   );
   expect(describeReadiness({ ...item, canStart: false, status: "done" })).toBeNull();
+});
+
+test("a long text is cut in the last line, and inline code loses its marks", () => {
+  expect(wrapText("Add `x`", 34, 2)).toEqual(["Add x"]);
+  expect(wrapText("one two three four", 9, 2)).toEqual(["one two", "three fo…"]);
+  expect(wrapText("one two three four", 9, 3)).toEqual(["one two", "three", "four"]);
+  expect(wrapText("incomprehensibilities", 9, 2)).toEqual(["incompre…"]);
 });
