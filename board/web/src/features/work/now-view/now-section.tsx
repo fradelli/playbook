@@ -1,5 +1,6 @@
 import { Badge } from "@fradelli/ui/badge";
 import { Button } from "@fradelli/ui/button";
+import { Empty, EmptyDescription, EmptyHeader } from "@fradelli/ui/empty";
 import { ItemGroup } from "@fradelli/ui/item";
 import { type ReactNode, useId, useState } from "react";
 
@@ -33,7 +34,11 @@ export function NowSection({ title, description, emptyText, rows }: NowSectionPr
       {rows.length > 0 ? (
         <ItemGroup className="gap-2">{isExpanded ? rows : rows.slice(0, FIRST_ITEMS)}</ItemGroup>
       ) : (
-        <p className="rounded-md border border-dashed border-border p-3 text-sm text-muted-foreground">{emptyText}</p>
+        <Empty className="border">
+          <EmptyHeader>
+            <EmptyDescription>{emptyText}</EmptyDescription>
+          </EmptyHeader>
+        </Empty>
       )}
       {rows.length > FIRST_ITEMS && (
         <Button

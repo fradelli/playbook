@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { ADMIN, expectNoSidewaysScroll, failOnPageErrors, signIn } from "./support.ts";
+import { ADMIN, chooseOption, expectNoSidewaysScroll, failOnPageErrors, signIn } from "./support.ts";
 
 // session.spec.ts runs first and sets the password of the administrator.
 failOnPageErrors();
@@ -25,14 +25,14 @@ test("the list filters, groups, and keeps both in the address", async ({ page })
   await expectNoSidewaysScroll(page);
 
   await openFilters(page);
-  await page.getByLabel("Readiness").selectOption("Can start");
+  await chooseOption(page, "Readiness", "Can start");
   await expect(page.getByRole("listitem").filter({ hasText: /-T\d/ })).toHaveText([/KZ-E01-T02 Show the plan list.*P1.*Ready/]);
-  await page.getByLabel("Readiness").selectOption("Planned, no open dependency");
+  await chooseOption(page, "Readiness", "Planned, no open dependency");
   await expect(page.getByRole("listitem").filter({ hasText: /-T\d/ })).toHaveText([/KZ-E01-T06/, /SU-E01-T01/]);
 
   await page.getByRole("button", { name: "Clear filters" }).click();
   await page.getByRole("button", { name: "Show finished" }).click();
-  await page.getByLabel("Group by").selectOption("Status");
+  await chooseOption(page, "Group by", "Status");
   await expect(page.getByRole("heading", { name: "Done" })).toBeVisible();
   await expect(page).toHaveURL("/work?view=list&status=all&group=status");
 
@@ -121,19 +121,48 @@ test("the prompt is copied, or shown when the browser refuses", async ({ page })
 });
 
 test("two changes in a row both count", async ({ page }) => {
+  await page.goto("/work?view=list&project=kaizen");
+  await expect(page.getByRole("button", { name: "Show finished" })).toBeVisible();
   await page.evaluate(() => {
-    const choose = (label: string, value: string) => {
-      const name = [...document.querySelectorAll("label")].find((element) => element.textContent === label);
-      const select = name?.control as HTMLSelectElement;
-      select.value = value;
-      select.dispatchEvent(new Event("change", { bubbles: true }));
-    };
-    choose("Status", "all");
-    choose("Group by", "status");
+    const press = (name: string) =>
+      [...document.querySelectorAll("button")].find((button) => button.textContent === name)!.click();
+    press("Clear filters");
+    press("Show finished");
   });
 
-  await expect(page).toHaveURL("/work?view=list&status=all&group=status");
-  await expect(page.getByRole("heading", { name: "Done" })).toBeVisible();
+  await expect(page).toHaveURL("/work?view=list&status=all");
+});
+
+test("a filter works by keyboard, and its list shows the longest option in full", async ({ page }) => {
+  await openFilters(page);
+  const filter = page.getByRole("combobox", { name: "Readiness" });
+  await filter.press("Enter");
+  const longest = page.getByRole("option", { name: "Planned, no open dependency" });
+  await expect(longest).toBeVisible();
+  const isCut = await page.getByRole("listbox").evaluate((list) => {
+    const popup = list.closest("[data-slot=select-content]")!;
+    return popup.scrollWidth > popup.clientWidth;
+  });
+  expect(isCut).toBe(false);
+  await expectNoSidewaysScroll(page);
+
+  await page.keyboard.press("End");
+  await expect(longest).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(filter).toHaveText("Planned, no open dependency");
+  await expect(filter).toBeFocused();
+  await expect(page).toHaveURL("/work?view=list&readiness=planned_without_open_dependency");
+
+  await filter.press("Enter");
+  await expect(longest).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("listbox")).toHaveCount(0);
+  await expect(filter).toHaveText("Planned, no open dependency");
+});
+
+test("the panel says when no item has the ID", async ({ page }) => {
+  await page.goto("/work?item=KZ-E99");
+  await expect(page.getByRole("dialog").getByRole("alert")).toHaveText("No item has the ID KZ-E99.");
 });
 
 test("Now says what to do next", async ({ page }) => {
@@ -202,7 +231,7 @@ test("another view keeps the filters and the open item", async ({ page }) => {
   await expect(views.getByRole("link", { name: "Board" })).toHaveAttribute("aria-current", "page");
   await expect(page.getByRole("region", { name: "Ready" })).toContainText("No item here passes the filters.");
   await openFilters(page);
-  await expect(page.getByLabel("Project")).toHaveValue("kaizen");
+  await expect(page.getByRole("combobox", { name: "Project" })).toHaveText("Kaizen");
 
   await page.getByRole("button", { name: "Show Planned" }).click();
   await page.getByRole("link", { name: /KZ-E01-T03/ }).click();

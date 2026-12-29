@@ -136,7 +136,7 @@ Every request that can change state needs an `Origin` header equal to `App__Orig
 - Each component has a folder with its name. Its schema, constants, and pure functions stay next to it.
 - Before creating a block, look in `components/shared/` and in the [design system](https://github.com/fradelli/design-system).
 - A new page enters the routes in `app/app.tsx` and the list in `app/app-layout/app-layout.constants.ts`, with the role that it needs.
-- The content policy blocks inline scripts and styles and other origins, so fonts come from packages. It accepts three exact styles of `@dnd-kit/dom`; after an update of the package, compare `DragStyles` in `WebAppSetup.cs` with it.
+- The content policy blocks inline scripts and styles and other origins, so fonts come from packages. It accepts three exact styles of `@dnd-kit/dom` and one of `@base-ui/react`, which `Select` uses; after an update of a package, compare `DragStyles` and `SelectStyle` in `WebAppSetup.cs` with it.
 
 | Need | Component | Example |
 | --- | --- | --- |
@@ -144,7 +144,8 @@ Every request that can change state needs an `Origin` header equal to `App__Orig
 | Text of several lines with label and error | `textarea-field` | Item |
 | Lists whose cards a person drags to a place | `sortable` | Work, Board view |
 | Page with nothing to show, or an error | `page-message` | Item |
-| Choice that applies at once, outside a form | `select-field` | Work |
+| Filter of a page | `filter-field`, in `features/work/work-filters/` | Work |
+| Choice in a panel or a confirmation, where the list of `Select` would open behind the dialog | `select-field` | Item |
 | Text of an item, with lists, tables, and links | `markdown` | Item |
 | Page without a session | `public-page` | Sign-in |
 

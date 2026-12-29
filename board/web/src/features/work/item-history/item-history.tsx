@@ -1,3 +1,6 @@
+import { Item, ItemContent, ItemGroup } from "@fradelli/ui/item";
+import { LoadingRegion } from "@fradelli/ui/loading-region";
+import { Skeleton } from "@fradelli/ui/skeleton";
 import { useCallback } from "react";
 import { getWorkItemHistory } from "@/api/work";
 import { LoadError } from "../load-error";
@@ -22,7 +25,11 @@ export function ItemHistory({ itemKey, version }: ItemHistoryProps) {
   }
 
   if (!data) {
-    return <p role="status">Loading the history…</p>;
+    return (
+      <LoadingRegion label="Loading the history">
+        <Skeleton className="h-20 w-full" />
+      </LoadingRegion>
+    );
   }
 
   if (data.length === 0) {
@@ -30,20 +37,22 @@ export function ItemHistory({ itemKey, version }: ItemHistoryProps) {
   }
 
   return (
-    <ol className="flex flex-col gap-3 text-sm">
+    <ItemGroup className="gap-2">
       {data.map((event) => (
-        <li key={`${event.createdAt} ${event.kind}`} className="flex flex-col gap-1 rounded-md border border-border p-3">
-          <span className="text-xs text-muted-foreground">
-            <span className="font-semibold text-foreground">{event.actor}</span>,{" "}
-            <time dateTime={event.createdAt}>{DATE.format(new Date(event.createdAt))}</time>
-          </span>
-          {event.changes.map((change) => (
-            <span key={change.field} className="break-words">
-              {describeFieldChange(change)}
+        <Item key={`${event.createdAt} ${event.kind}`} role="listitem" variant="outline" size="sm">
+          <ItemContent className="min-w-0">
+            <span className="text-xs text-muted-foreground">
+              <span className="font-semibold text-foreground">{event.actor}</span>,{" "}
+              <time dateTime={event.createdAt}>{DATE.format(new Date(event.createdAt))}</time>
             </span>
-          ))}
-        </li>
+            {event.changes.map((change) => (
+              <span key={change.field} className="break-words">
+                {describeFieldChange(change)}
+              </span>
+            ))}
+          </ItemContent>
+        </Item>
       ))}
-    </ol>
+    </ItemGroup>
   );
 }

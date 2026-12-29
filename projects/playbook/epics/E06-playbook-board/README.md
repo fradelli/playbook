@@ -56,6 +56,7 @@ The [decision document](../../../../docs/decisions/playbook-board.md) has the ar
 | [PB-E06-T23](T23-define-design-system-reorganization.md) | PB-E06-T21 | The owner approved the new organization of the design system |
 | [PB-E06-T24](T24-define-playbook-reorganization.md) | PB-E06-T21 | The owner approved the new organization of the playbook |
 | [PB-E06-T25](T25-define-portfolio-reorganization.md) | PB-E06-T21 | The owner approved the new organization of the portfolio |
+| [PB-E06-T26](T26-use-design-system-components.md) | PB-E06-T09 | The pages use the design system wherever it has the component |
 
 Status lives only in the project `README.md`.
 
@@ -64,13 +65,13 @@ Status lives only in the project `README.md`.
 | Phase | Tasks | Ends when |
 | --- | --- | --- |
 | Base | T01 to T05 | A user signs in to the published board, and a backup was restored |
-| Read | T06 to T08, T18, T19 | The board shows everything that the viewer shows and the owner kept |
+| Read | T06 to T08, T18, T19, T26 | The board shows everything that the viewer shows and the owner kept |
 | Edit | T09 to T13 | Two users change the roadmap at the same time without losing data |
 | Reorganize | T20 to T25 | The owner approved the new epics, stories, and tasks of every project |
 | Agents | T14, T15 | A test task goes from start to finish without editing Markdown |
 | Move | T16, T17 | The board is the only source, and the old files are gone |
 
-T05 waits for the VPS. It does not hold T06 to T15 or T18 to T25, which run on the local stack.
+T05 waits for the VPS. It does not hold T06 to T15 or T18 to T26, which run on the local stack.
 
 ## Closing criteria
 

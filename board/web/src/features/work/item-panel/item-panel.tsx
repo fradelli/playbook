@@ -1,3 +1,4 @@
+import { Alert, AlertDescription } from "@fradelli/ui/alert";
 import { Button } from "@fradelli/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@fradelli/ui/sheet";
 import { useCallback, useEffect, useRef } from "react";
@@ -52,7 +53,9 @@ function PanelContent({ itemKey, projects }: { itemKey: string; projects: readon
       </SheetHeader>
       {isLoading && !item && <ItemDetailsSkeleton />}
       {error instanceof ApiError && error.code === "work_item_not_found" ? (
-        <p role="alert">No item has the ID {itemKey}.</p>
+        <Alert role="alert" variant="destructive">
+          <AlertDescription>No item has the ID {itemKey}.</AlertDescription>
+        </Alert>
       ) : (
         error !== null && <LoadError subject="The item" onRetry={retry} />
       )}

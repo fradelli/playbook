@@ -1,8 +1,8 @@
 import { Button } from "@fradelli/ui/button";
 import { useId, useState } from "react";
 import type { Project } from "@/api/work";
-import { SelectField } from "@/components/shared/select-field/select-field";
 import { STATUS_LABEL, STATUSES } from "../work.constants";
+import { FilterField } from "./filter-field";
 import { countFilters, DEFAULT_FILTERS, isFiltered, type WorkFilters as Filters, type WorkGrouping } from "./work-filters.utils";
 
 type WorkFiltersProps = {
@@ -42,13 +42,13 @@ export function WorkFilters({ filters, grouping, projects, onChange, onGroupingC
         data-open={isOpen}
         className="hidden grid-cols-2 items-end gap-3 data-[open=true]:grid sm:flex sm:flex-wrap sm:data-[open=true]:flex"
       >
-        <SelectField
+        <FilterField
           label="Project"
           value={filters.project}
           options={[{ value: "all", label: "All projects" }, ...projectOptions]}
           onChange={(project) => onChange({ project })}
         />
-        <SelectField
+        <FilterField
           label="Status"
           value={filters.status}
           options={[
@@ -58,7 +58,7 @@ export function WorkFilters({ filters, grouping, projects, onChange, onGroupingC
           ]}
           onChange={(status) => onChange({ status })}
         />
-        <SelectField
+        <FilterField
           label="Readiness"
           value={filters.readiness}
           options={[
@@ -68,7 +68,7 @@ export function WorkFilters({ filters, grouping, projects, onChange, onGroupingC
           ]}
           onChange={(readiness) => onChange({ readiness })}
         />
-        <SelectField
+        <FilterField
           label="Priority"
           value={filters.priority}
           options={[
@@ -80,7 +80,7 @@ export function WorkFilters({ filters, grouping, projects, onChange, onGroupingC
           ]}
           onChange={(priority) => onChange({ priority })}
         />
-        <SelectField
+        <FilterField
           label="Type"
           value={filters.type}
           options={[
@@ -91,7 +91,7 @@ export function WorkFilters({ filters, grouping, projects, onChange, onGroupingC
           ]}
           onChange={(type) => onChange({ type })}
         />
-        <SelectField
+        <FilterField
           label="Assignee"
           value={filters.assignee}
           options={[
@@ -102,7 +102,7 @@ export function WorkFilters({ filters, grouping, projects, onChange, onGroupingC
           onChange={(assignee) => onChange({ assignee })}
         />
         {grouping && (
-          <SelectField
+          <FilterField
             label="Group by"
             value={grouping}
             options={[
