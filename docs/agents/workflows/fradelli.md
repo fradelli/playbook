@@ -6,7 +6,7 @@ Find the next justified step of an assigned task, run its skill, and verify the 
 
 ## Use when
 
-The owner starts, resumes, or asks about a Fradelli task, pull request, or idea.
+The owner starts, resumes, or asks about a Fradelli task, pull request, or idea, or asks for a prompt for an image, an image edit, or a video.
 
 ## Do not use when
 
@@ -17,6 +17,18 @@ Only status needs updating (`update-roadmap`), or the owner requests one specifi
 The caller's request, repository path, stopping point, decisions and authorization; [shared rules](../rules.md) if not already loaded; the selected task and Inputs; its ACTIVE block. Resolve another repository's playbook path through its CLAUDE.md Playbook section from the main worktree.
 
 ## Steps
+
+### 0. Answer a creative prompt request
+
+When the owner asks for a prompt for an image, an image edit, or a video, choose the skill below, read its workflow, and return its output unchanged. Skip the steps after this one: the request needs no task, branch, or stage report. A request to change the code of a product is not a creative prompt request.
+
+| Request | Route |
+| --- | --- |
+| A new image from an idea or a reference style | `write-image-prompt` |
+| A change to an existing image, or the final frame of a video | `write-image-edit-prompt` |
+| A video from an idea or from a first frame | `write-video-prompt` |
+
+A separate agent context may not receive an image attached to the conversation. The caller sends its file path, or runs the skill in the conversation that holds the image. Never describe an image you did not see.
 
 ### 1. Locate the task and evidence
 
@@ -53,11 +65,11 @@ Check the stage's done condition with evidence. After a class stage, add its lin
 
 ## Done when
 
-The requested stopping point is reached with evidence, or an explicit owner decision or inaccessible prerequisite prevents the next step. Report unfinished work as unfinished.
+The creative prompt is delivered, the requested stopping point is reached with evidence, or an explicit owner decision or inaccessible prerequisite prevents the next step. Report unfinished work as unfinished.
 
 ## Output
 
-A concise report per stage: task and canonical status; stage and skill (or contract fallback); reason; evidence; next action and who acts. Report the execution mode once: native agent, generic subagent with the Fradelli definition, or current-context fallback. Claim delegation only after a tool confirms it.
+For a creative prompt, only the output of its skill. Otherwise, a concise report per stage: task and canonical status; stage and skill (or contract fallback); reason; evidence; next action and who acts. Report the execution mode once: native agent, generic subagent with the Fradelli definition, or current-context fallback. Claim delegation only after a tool confirms it.
 
 ## Stop and ask
 
