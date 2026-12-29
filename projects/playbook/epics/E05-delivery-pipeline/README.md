@@ -21,12 +21,15 @@ Claude and Codex plan, refine, and deliver any task through the same ordered ski
 
 - 2026-12-03, owner: public mattpocock/skills material may be copied or adapted with its license preserved. Private references remain structural only. Preparation skills and the routing optimization are delivered under PB-E05-T03, related to PB-E05-T09.
 
+- 2026-12-29, owner: Fradelli also writes prompts for images, image edits, and videos. The three source skills keep their full content, in Portuguese, under new names.
+
 ## Scope
 
 - The stage contract, the skill catalog, the repository map, and their check by script.
 - Skills that write a brief, plan, refine, deliver, review, and finish a task.
 - An orchestrator that finds the stage of a task, names its skill, and proposes changes to skills.
 - Skills for interfaces, for the design system, and for C# APIs.
+- Skills that write prompts for images, image edits, and videos, outside the delivery stages.
 - One pilot delivery in Kaizen, then the other repositories.
 
 ## Out of scope
@@ -55,6 +58,7 @@ Claude and Codex plan, refine, and deliver any task through the same ordered ski
 | [PB-E05-T14](T14-create-backend-planning-skills.md) | PB-E05-T02, PB-E05-T03 | Backend feature maps and migration plans precede application changes |
 | [PB-E05-T15](T15-add-fast-track-and-main-sync.md) | — | The owner can plan and implement urgent work at once, and the main checkout is synced after every playbook merge |
 | [PB-E05-T16](T16-add-react-frontend-review-checklist.md) | — | React reviews apply the shared checklist |
+| [PB-E05-T27](T27-add-creative-prompt-skills.md) | — | Claude and Codex write image, image edit, and video prompts through Fradelli |
 
 KZ-E00-T27 prepares the pilot, KZ-E12-T22 is the pilot, and DS-E00-T13 and SU-E00-T04 bring the other repositories in. Status lives only in the project `README.md`.
 
