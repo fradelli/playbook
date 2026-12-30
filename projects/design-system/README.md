@@ -48,7 +48,7 @@ Imported on 2026-11-23 by [PB-E01-T01](../playbook/epics/E01-project-migration/T
 | DS-E01-T08 | IN_PROGRESS | P1 | [Publish to public npm without a stored token](epics/E01-package-contract/T08-publish-to-npm-without-token.md) | — |
 | DS-E02-T01 | DONE | — | [Fix the menu shortcut highlight](epics/E02-component-quality/T01-fix-menu-shortcut-highlight.md) | — |
 | DS-E02-T02 | DONE | — | [Require accessible close labels](epics/E02-component-quality/T02-require-accessible-close-labels.md) | — |
-| DS-E02-T03 | READY | P2 | [Resolve the dark variant and CSS layers](epics/E02-component-quality/T03-resolve-dark-variant-and-css-layers.md) | — |
+| DS-E02-T03 | DONE | — | [Resolve the dark variant and CSS layers](epics/E02-component-quality/T03-resolve-dark-variant-and-css-layers.md) | — |
 | DS-E02-T04 | DONE | — | [Add semantic tokens for pastel colors](epics/E02-component-quality/T04-add-semantic-pastel-tokens.md) | — |
 | DS-E02-T05 | READY | P2 | [Complete stories and standardize naming](epics/E02-component-quality/T05-complete-stories-and-naming.md) | — |
 | DS-E02-T06 | PLANNED | P3 | [Evaluate visual regression testing](epics/E02-component-quality/T06-evaluate-visual-regression.md) | DS-E02-T05 |

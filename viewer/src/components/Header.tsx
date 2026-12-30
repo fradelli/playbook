@@ -145,12 +145,7 @@ export function Header({ tab, data, live }: { tab: string; data: RoadmapData | n
           <ul className="flex gap-1 px-1 py-1">
             {TABS.map((item) => (
               <li key={item.id}>
-                <NavigationItem
-                  href={item.href}
-                  size="sm"
-                  aria-current={item.id === tab ? "page" : undefined}
-                  className="aria-[current=page]:bg-surface-interactive aria-[current=page]:text-foreground"
-                >
+                <NavigationItem href={item.href} size="sm" aria-current={item.id === tab ? "page" : undefined}>
                   {item.label}
                 </NavigationItem>
               </li>

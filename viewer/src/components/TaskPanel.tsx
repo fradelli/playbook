@@ -46,7 +46,7 @@ function PanelToasts() {
   const { toasts } = useToastManager();
   const anchor = useRef<HTMLSpanElement>(null);
   const [dialog, setDialog] = useState<HTMLElement | null>(null);
-  useEffect(() => setDialog(anchor.current?.closest("dialog") ?? null), []);
+  useEffect(() => setDialog(anchor.current?.closest<HTMLElement>('[role="dialog"]') ?? null), []);
   return (
     <>
       <span ref={anchor} hidden />
@@ -303,31 +303,31 @@ function TaskDetails({ task }: { task: Task }) {
   );
 }
 
+// Runs when the panel leaves the page. The design system then gives the focus back in the same frame, so the
+// next frame shows whether it found a place for it.
+function AfterClose({ run }: { run: () => void }) {
+  const latest = useRef(run);
+  useLayoutEffect(() => {
+    latest.current = run;
+  });
+  useEffect(() => () => void window.requestAnimationFrame(() => latest.current()), []);
+  return null;
+}
+
 // taskId comes from the URL. A task that leaves the roadmap while selected keeps the panel open and says so.
 export function TaskPanel({ taskId, onClose, fallbackFocus }: { taskId: string | null; onClose: () => void; fallbackFocus?: () => void }) {
   const { index } = useRoadmapContext();
   const task = taskId ? index.tasksById.get(taskId) : undefined;
   const missingClose = useRef<HTMLButtonElement>(null);
   const restoreMissingFocus = useRef(false);
-  const dialogAnchor = useRef<HTMLSpanElement>(null);
-  const fallback = useRef(fallbackFocus);
-  useLayoutEffect(() => {
-    fallback.current = fallbackFocus;
-  });
-  useEffect(() => {
-    const dialog = dialogAnchor.current?.closest("dialog");
-    const afterClose = () => {
-      // Native close fires after outside controls become focusable again.
-      if (!restoreMissingFocus.current) return;
-      restoreMissingFocus.current = false;
-      if (!document.activeElement || document.activeElement === document.body) {
-        if (fallback.current) fallback.current();
-        else document.querySelector<HTMLElement>("main")?.focus();
-      }
-    };
-    dialog?.addEventListener("close", afterClose);
-    return () => dialog?.removeEventListener("close", afterClose);
-  }, []);
+  const returnMissingFocus = () => {
+    if (!restoreMissingFocus.current) return;
+    restoreMissingFocus.current = false;
+    if (!document.activeElement || document.activeElement === document.body) {
+      if (fallbackFocus) fallbackFocus();
+      else document.querySelector<HTMLElement>("main")?.focus();
+    }
+  };
   useEffect(() => {
     if (taskId && !task) missingClose.current?.focus();
   }, [taskId, task]);
@@ -342,7 +342,7 @@ export function TaskPanel({ taskId, onClose, fallbackFocus }: { taskId: string |
       }}
     >
       <SheetContent side="right" closeLabel="Close the task panel" className="w-full max-w-none sm:max-w-xl">
-        <span ref={dialogAnchor} hidden />
+        <AfterClose run={returnMissingFocus} />
         <ToastProvider toastManager={panelToasts}>
           {task ? (
             <TaskDetails task={task} />

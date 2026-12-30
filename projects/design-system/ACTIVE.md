@@ -14,6 +14,7 @@
 
 ## Resumption and parallel work
 
+- 2026-12-30: DS-E02-T03 done (PR #64, `a947c3c`). `0.14.0` is on GitHub Packages and public npm (PR #65, `4c0e21a`), and the board and the viewer use it.
 - 2026-12-29: DS-E00-T04 done (PR #61, `f267fbf`) and DS-E00-T09 done (PR #62, `0f51f8e`). DS-E00-T05 and DS-E01-T05 are READY.
 - 2026-12-29: DS-E02-T03 delivered the theme (PR #59, `b5df465`). It stays READY for the CSS layers.
 - 2026-12-29: `0.13.0` is on GitHub Packages and public npm (PR #63, `0eef3fc`). The anonymous install check of the run failed because npm served the version about 90 seconds after its last attempt; a later anonymous install resolved `0.13.0`.

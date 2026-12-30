@@ -4,7 +4,7 @@
    documents. */
 @import "tailwindcss";
 @import "@fradelli/ui/styles.css";
-@source "../node_modules/@fradelli/ui/dist/components";
+@source "../node_modules/@fradelli/ui/dist";
 
 :root {
   color-scheme: dark;
