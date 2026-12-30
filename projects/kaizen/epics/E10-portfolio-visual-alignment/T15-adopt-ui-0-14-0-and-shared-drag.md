@@ -1,0 +1,114 @@
+---
+id: KZ-E10-T15
+epic: KZ-E10
+project: kaizen
+repository: fradelli/nextjs-kaizen-app
+depends_on: [KZ-E06-T31, DS-E02-T25]
+---
+
+# Change every drag in Kaizen to the design system standard
+
+## Objective
+
+Kaizen runs on the exact newest `@fradelli/ui`, with the fix of DS-E02-T25, and a person drags workouts, exercises, sets, activities, and tasks with the same gestures and the same look.
+
+## Context
+
+- Kaizen uses `0.10.0`. The schedule and the training lists each configure `@dnd-kit` on their own, with different keys and no shared look.
+- `0.12.0` moves `Sheet`, `AlertDialog`, and `Popover` to Base UI and adds `@fradelli/ui/drag-and-drop`; `0.13.0` adds the opening and closing motion; `0.14.0` lets the classes of the application win. `0.11.0` only adds colors.
+- **Blocking finding, read in the code of `0.14.0`:** `DragProvider` ignores a pointer press on anything inside `[role="dialog"]`. The running workout opens inside a `Dialog` (`training-workout-overlay`), so a mouse or a finger could not drag its exercises and sets. DS-E02-T25 fixes it.
+- `pnpm` refuses a version less than 24 hours old, so install the version of DS-E02-T25 one day after its release.
+- The worktree `kz/kaizen-PB-E06-T26`, branch `claude/KZ-E10-T09-adopt-ui-0-12-0`, holds an uncommitted start of the schedule change in three files. It is not tested.
+
+## Decisions
+
+- 2026-12-30, owner: finish the single workout screen with its current drag, then update the design system and change every drag in one separate task.
+- 2026-12-30, owner: the implementation starts after the workout screen is in `developer` and the owner approves this plan.
+- 2026-12-30, owner: approved this plan, with these answers:
+  - The design system fixes the drag inside a dialog first, in DS-E02-T25. Kaizen adds no local sensor.
+  - Space on the number of a set picks it up, and Enter or a click opens its menu. Alt+↑/↓ stays as a shortcut.
+  - The menus of a workout, an exercise, and a set get "Mover para cima" and "Mover para baixo".
+  - The priority is P1.
+  - The uncommitted change in `kz/kaizen-PB-E06-T26` is reused, and that worktree is removed after the merge.
+
+## Inputs
+
+- `fradelli/design-system: CHANGELOG.md` — sections `0.11.0` to the installed version.
+- `fradelli/design-system: src/components/drag-and-drop/` — `index.tsx` and `drag-sensors.ts`, the module to adopt.
+- `fradelli/playbook: standards/frontend/drag-and-drop.md` — gestures, preview, access, and tests.
+- `fradelli/playbook: board/web/src/components/shared/sortable/` — the closest example of a sortable list.
+- `package.json`, `pnpm-lock.yaml`, and `pnpm-workspace.yaml` — the version and its `minimumReleaseAgeExclude` entry.
+- `src/features/training/ui/components/sortable-list/`, `sortable-row/`, and their users `program-editor/` and `workout-exercises/` — the training drag.
+- `src/features/training/ui/components/training-workout-overlay/` — the dialog around the running workout.
+- `src/features/schedule/ui/components/` — `schedule-interactions/`, `schedule-activity-card/`, `schedule-reservation-card/`, `schedule-card/`, and `todo-task-row/`.
+- `training-activity-controls.tsx`, `calendar-day-count.tsx`, and `foundations-sheet-example.tsx` — the uses of `Popover` and `Sheet`. No screen uses `AlertDialog`, and no use relies on the native `onCancel`, `[open]`, or `data-state`.
+- `docs/product/telas/guia-de-estilo.md`, `docs/product/telas/componentes-shadcn.md`, and `docs/product/telas/planos.md` — the drag pattern, the version in use, and the behavior of the workout screen.
+
+## Expected behavior
+
+| Input | Workouts, exercises, and sets | Schedule and tasks |
+| --- | --- | --- |
+| Mouse | Drag the handle after 6 px | Unchanged: drag the card or the row after 6 px |
+| Touch | Hold the handle for 250 ms; a swipe that starts on it scrolls | Unchanged: hold for 250 ms |
+| Space | Picks up; arrows move by one place; Space, Enter, or Tab drops; Escape cancels | Unchanged, with the Shift shortcuts of the schedule |
+| Enter | Opens the menu of a set; does nothing on a handle without a menu | Unchanged: opens the editor |
+| Alt+↑/↓ | Moves one place at once, as today; does nothing while an item is held | Not used |
+
+- The held item leaves a dashed outline in its place, a copy with its name follows the pointer, and the other items make room in 250 ms, or without motion for a person who prefers less. The schedule keeps its own preview of the time.
+- A screen reader hears the start, each new place such as "Série 2, posição 3 de 4", the drop, and the cancel. After a drop, the focus stays on the handle.
+- Dragging in the workout still works only while creating, while editing without starting, or after "Editar" during a run.
+
+## Deliverables
+
+- `package.json` and `pnpm-lock.yaml` on the new exact version, and no `@fradelli/ui` entry in `minimumReleaseAgeExclude`.
+- `SortableList` and `SortableRow` on `DragProvider`, `DragCopy`, `DRAG_TRANSITION`, and `dragItemClassName`, without `touch-none` and without their own accessibility plugin. They stay in Kaizen, because the design system has no sortable list.
+- `schedule-interactions` on `DragProvider`, without `schedule-interactions.constants.ts`, and with the shared look in the cards and in `todo-task-row`.
+- New and changed texts in `messages/pt-BR.json` and `messages/en.json`.
+- Updated unit tests, new cases in `tests/browser/`, the three documents of Inputs, and an entry in `CHANGELOG.md`.
+
+## Subtasks
+
+- [ ] Record a baseline on `developer`: `pnpm run ci`, `pnpm test:browser`, and screenshots at 1280 and 375 px.
+- [ ] Install the exact version and remove the old age exception.
+- [ ] Check the two `Popover` uses, one of them under a tooltip, and the `Sheet` example: open, Escape, focus return, and close when the focus leaves.
+- [ ] Make tests wait for `Dialog`, `Select`, `DropdownMenu`, `Tooltip`, and `Accordion` to appear and to leave. Do not turn the motion off to pass a test.
+- [ ] Review each `className` on `DialogContent` and on a `Button` with `tone`. Start with `schedule-panel`, `exercise-picker-filters`, `training-activity-modal`, and `workout-muscle-atlas`, whose widths and heights now apply in more sizes. Restore the safe area at the bottom where a class replaced it, and remove each `!` that is no longer needed, as in `training-set-row`.
+- [ ] Change the training lists. Prove first, in the running workout, that a set and an exercise move by mouse, touch, and keyboard with nested lists and a copy; then finish the look.
+- [ ] Change the schedule and the tasks, and keep the time preview, the resize edges, and the keyboard steps. Put the outline in `schedule-card.module.css`, because that file wins over the Tailwind classes of the package.
+- [ ] Add the menu actions and the place announcements.
+- [ ] Update the documents and `CHANGELOG.md`.
+
+## Validation
+
+- `pnpm run ci` and `pnpm test:browser` pass.
+- `rg -n "PointerSensor|KeyboardSensor|Accessibility.configure|DragDropProvider" src -g '!*.test.*'` finds nothing.
+- Browser tests cover the training lists by mouse, touch, and keyboard: first, middle, and last place, Escape, and a reload after saving. One case runs inside the workout dialog.
+- Manual check at 1280 and 375 px, on a throwaway local database: program, workout before and during a run, schedule, tasks, exercise picker, muscle map, and confirmation dialogs. On touch, a swipe that starts on a handle scrolls. Repeat one drag with reduced motion.
+
+## Acceptance criteria
+
+- [ ] `package.json` pins `@fradelli/ui` to one exact version that includes DS-E02-T25.
+- [ ] In a running workout after "Editar", a set and an exercise change places by mouse, by touch, and by keyboard, and keep the new place after a reload.
+- [ ] On the number of a set, Enter opens the menu, Space picks the set up, and Alt+↑ moves it up.
+- [ ] Workouts, exercises, sets, schedule cards, and tasks show the same dashed outline while a person drags them with a pointer.
+- [ ] Every gesture and keyboard test of the schedule that passed in the baseline passes.
+
+## Out of scope
+
+- New places to drag, such as an exercise to another workout or a task to a new position in its list.
+- Changing when a running workout can be edited.
+- Moving `SortableList` to the design system.
+- The remaining Mira adoption, which stays in KZ-E10-T09.
+
+## Risks
+
+- KZ-E10-T09 changes the same training and schedule components. Do not run the two at the same time.
+- `@dnd-kit` is before 1.0. Keep `0.5.4`, which the package accepts, in this task.
+
+## Rollback
+
+Revert the pull request. The task changes no data and no database schema.
+
+## Result
+
+Not started.

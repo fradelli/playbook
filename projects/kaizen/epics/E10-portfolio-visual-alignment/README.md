@@ -21,6 +21,7 @@ it does not authorize recreating generic styles locally when an export is missin
 | [KZ-E10-T12](T12-adopt-approved-brand-kit.md) | — | Kaizen shows the approved Aurora sphere, name, and icons |
 | [KZ-E10-T14](T14-apply-aurora-padrao-brand-kit.md) | — | The app uses the Kaizen Aurora Padrão artwork across existing brand surfaces. |
 | [KZ-E10-T13](T13-plan-desktop-sidebar.md) | — | A plan for the desktop sidebar, the institutional home header, and the existing mobile navigation |
+| [KZ-E10-T15](T15-adopt-ui-0-14-0-and-shared-drag.md) | KZ-E06-T31, DS-E02-T25 | Kaizen runs on the `@fradelli/ui` version that drags inside a dialog, and every drag has the same gestures and look |
 
 ## Limits
 
