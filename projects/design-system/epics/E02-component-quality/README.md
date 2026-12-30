@@ -52,6 +52,7 @@ Existing components are accessible, consistent, and fully cataloged before and d
 | [DS-E02-T22](T22-add-decorative-vivid-shade.md) | — | A decorative vivid shade for every category color, kept out of components |
 | [DS-E02-T23](T23-fix-select-reopen-race.md) | — | Select stories that reopen the listbox without a race |
 | [DS-E02-T24](T24-add-ghost-fields.md) | — | Text fields without a border at rest |
+| [DS-E02-T25](T25-fix-drag-inside-dialog.md) | Maintainer merges the version PR | Items of a list inside a dialog move by mouse and touch |
 
 Status lives only in the project `README.md`.
 
