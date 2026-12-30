@@ -14,6 +14,9 @@
 
 ## Resumption and parallel work
 
+- 2026-12-29: DS-E00-T04 done (PR #61, `f267fbf`) and DS-E00-T09 done (PR #62, `0f51f8e`). DS-E00-T05 and DS-E01-T05 are READY.
+- 2026-12-29: DS-E02-T03 delivered the theme (PR #59, `b5df465`). It stays READY for the CSS layers.
+- 2026-12-29: `0.13.0` is on GitHub Packages and public npm (PR #63, `0eef3fc`). The anonymous install check of the run failed because npm served the version about 90 seconds after its last attempt; a later anonymous install resolved `0.13.0`.
 - 2026-12-28: DS-E00, DS-E02, and DS-E04 move to IN_PROGRESS, because the status of an epic follows its tasks. DS-E00-T03 has its result.
 - 2026-12-26: DS-E02-T23 done (PR #55, `3b0d860`; playbook PR #180). The Select stories wait for the Select to reopen, so `Inside Dialog` no longer fails at random.
 - 2026-12-26: DS-E02-T22 done (PR #53, `cb83dd0`; playbook PR #179) and published as `0.11.0`. The 17 category colors have a decorative `vivid` shade that components do not use.

@@ -33,11 +33,11 @@ Make the README, the Mira catalog, the ADR statuses, and the admission table mat
 
 ## Subtasks
 
-- [ ] List every public subpath in the README, or point to a generated list.
-- [ ] Fix the Kaizen repository link.
-- [ ] Update the catalog rows for existing components.
-- [ ] Mark ADR 0002 as superseded in part by ADR 0006 and update ADR 0003 and 0004 statuses without rewriting their decisions.
-- [ ] Align the `StatusBadge` row with the package.
+- [x] List every public subpath in the README, or point to a generated list.
+- [x] Fix the Kaizen repository link.
+- [x] Update the catalog rows for existing components.
+- [x] Mark ADR 0002 as superseded in part by ADR 0006 and update ADR 0003 and 0004 statuses without rewriting their decisions.
+- [x] Align the `StatusBadge` row with the package.
 
 ## Validation
 
@@ -46,9 +46,15 @@ Make the README, the Mira catalog, the ADR statuses, and the admission table mat
 
 ## Acceptance criteria
 
-- [ ] `README.md`, the Mira catalog, and the admission table list every component exported by `package.json` as present, and none lists a non-exported component as present.
-- [ ] ADR 0002 is marked superseded in part by ADR 0006, and ADR 0003 and 0004 no longer say publication is pending.
+- [x] `README.md`, the Mira catalog, and the admission table list every component exported by `package.json` as present, and none lists a non-exported component as present.
+- [x] ADR 0002 is marked superseded in part by ADR 0006, and ADR 0003 and 0004 no longer say publication is pending.
 
 ## Result
 
-Not started.
+Done on 2026-12-29: [design system PR #61](https://github.com/fradelli/design-system/pull/61), merged into `main` as `f267fbf`.
+
+- Catalog: ten exported components were marked absent, and six of their rows were joined in one line above the title. A comparison with the `exports` of `package.json` finds no difference now.
+- README: its list already had every public component subpath. The Kaizen link was corrected, and the Sandicts link too, because it had an old repository name.
+- ADR 0002, 0003, and 0004: only the status line changed. ADR 0002 also names ADR 0011, which replaces the native dialog and popover.
+- Admission guide: `StatusBadge` is admitted.
+- `npm run ci` passed in GitHub CI. No Changeset: the components did not change.
