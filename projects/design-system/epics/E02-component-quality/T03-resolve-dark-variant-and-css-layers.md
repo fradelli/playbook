@@ -32,9 +32,9 @@ Make the dark-only theme independent of the operating system preference and let 
 ## Subtasks
 
 - [x] Choose between defining the dark variant and folding `dark:` values into the base classes.
-- [ ] Move generic and unlayered rules into `fradelli-ui.*` layers.
-- [ ] Decide whether body and global motion rules stay in the package.
-- [ ] Add a Changeset.
+- [x] Move generic and unlayered rules into layers of the package.
+- [x] Decide whether body and global motion rules stay in the package.
+- [x] Add a Changeset.
 
 ## Validation
 
@@ -44,11 +44,15 @@ Make the dark-only theme independent of the operating system preference and let 
 ## Acceptance criteria
 
 - [x] Component appearance does not depend on the operating system theme.
-- [ ] A consumer `className` overrides package styles without `!important`.
+- [x] A consumer `className` overrides package styles without `!important`.
 
 ## Result
 
-In part. The theme is done; the CSS layers are open.
+Done on 2026-12-30, in two pull requests of the design system.
 
-- 2026-12-29: [design system PR #59](https://github.com/fradelli/design-system/pull/59), merged into `main` as `b5df465` and published in `0.13.0`. `@custom-variant dark (&)` makes the `dark:` classes always apply. Seven stories, compared by pixel, look the same with the system in light and dark modes, and nothing changes on a dark system.
-- Open: move the generic and unlayered rules into `fradelli-ui.*` layers, decide on the global body and motion rules, and add the Changeset of that change.
+- 2026-12-29: [PR #59](https://github.com/fradelli/design-system/pull/59), merged into `main` as `b5df465` and published in `0.13.0`. `@custom-variant dark (&)` makes the `dark:` classes always apply. Seven stories, compared by pixel, look the same with the system in light and dark modes, and nothing changes on a dark system.
+- 2026-12-30: [PR #64](https://github.com/fradelli/design-system/pull/64), merged into `main` as `a947c3c` and published in `0.14.0` on GitHub Packages and public npm. A class of the application replaces the style of a component without `!important`, and a story tests it on five components.
+- Different from the deliverable: component styles are in `components.fradelli-ui`, a sublayer of the Tailwind layer, and not in `fradelli-ui.*`. A separate layer would need every application to declare the order before it imports Tailwind. The variables and `color-scheme` on `:root` have no layer.
+- Decision on the global rules, in [ADR 0012](https://github.com/fradelli/design-system/blob/main/docs/decisions/0012-css-layers-and-global-rules.md): the `body` style and the motion reset stay in the package. The focus outline stays above the classes of the application, and `fd-focus-managed` turns it off.
+- Comparison with `main` before the merge: 138 stories at 1280 and 390 pixels, at rest, with the pointer, and with the focus, have the same computed styles. The pull request lists the small differences.
+- Before Kaizen and Suna update, check the classes that had no effect: in Kaizen, `confirm-dialog`, `training-activity-modal`, and `schedule-panel`; in Suna, the exit dialog of the player profile.

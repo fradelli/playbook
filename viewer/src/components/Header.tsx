@@ -55,9 +55,10 @@ function GlobalSearch({ data }: { data: RoadmapData | null }) {
   const input = useRef<HTMLInputElement>(null);
   const hits = useMemo(() => searchHits(data, query), [data, query]);
 
-  // "/" anywhere outside a field focuses the search.
+  // "/" anywhere outside a field focuses the search, except while a panel covers the page.
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
+      if (document.querySelector('[data-slot="sheet-content"]')) return;
       const tag = (document.activeElement as HTMLElement | null)?.tagName;
       if (event.key === "/" && !["INPUT", "SELECT", "TEXTAREA"].includes(tag ?? "")) {
         event.preventDefault();
@@ -145,12 +146,7 @@ export function Header({ tab, data, live }: { tab: string; data: RoadmapData | n
           <ul className="flex gap-1 px-1 py-1">
             {TABS.map((item) => (
               <li key={item.id}>
-                <NavigationItem
-                  href={item.href}
-                  size="sm"
-                  aria-current={item.id === tab ? "page" : undefined}
-                  className="aria-[current=page]:bg-surface-interactive aria-[current=page]:text-foreground"
-                >
+                <NavigationItem href={item.href} size="sm" aria-current={item.id === tab ? "page" : undefined}>
                   {item.label}
                 </NavigationItem>
               </li>
