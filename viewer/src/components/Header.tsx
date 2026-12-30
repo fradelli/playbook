@@ -55,9 +55,10 @@ function GlobalSearch({ data }: { data: RoadmapData | null }) {
   const input = useRef<HTMLInputElement>(null);
   const hits = useMemo(() => searchHits(data, query), [data, query]);
 
-  // "/" anywhere outside a field focuses the search.
+  // "/" anywhere outside a field focuses the search, except while a panel covers the page.
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
+      if (document.querySelector('[data-slot="sheet-content"]')) return;
       const tag = (document.activeElement as HTMLElement | null)?.tagName;
       if (event.key === "/" && !["INPUT", "SELECT", "TEXTAREA"].includes(tag ?? "")) {
         event.preventDefault();
