@@ -27,12 +27,12 @@ Imported on 2026-11-23 by [PB-E01-T01](../playbook/epics/E01-project-migration/T
 | DS-E00-T01 | DONE | — | [Create the roadmap system](epics/E00-repository-governance/T01-create-roadmap-system.md) | — |
 | DS-E00-T02 | READY | P2 | [Ignore local agent artifacts](epics/E00-repository-governance/T02-ignore-local-agent-artifacts.md) | — |
 | DS-E00-T03 | DONE | — | [Migrate agent governance to Claude](epics/E00-repository-governance/T03-migrate-agent-governance-to-claude.md) | DS-E00-T01 |
-| DS-E00-T04 | READY | P2 | [Update stale documentation](epics/E00-repository-governance/T04-update-stale-documentation.md) | — |
-| DS-E00-T05 | PLANNED | P2 | [Reorganize documentation for Claude](epics/E00-repository-governance/T05-reorganize-documentation-for-claude.md) | DS-E00-T03, DS-E00-T04 |
+| DS-E00-T04 | DONE | — | [Update stale documentation](epics/E00-repository-governance/T04-update-stale-documentation.md) | — |
+| DS-E00-T05 | READY | P2 | [Reorganize documentation for Claude](epics/E00-repository-governance/T05-reorganize-documentation-for-claude.md) | DS-E00-T03, DS-E00-T04 |
 | DS-E00-T06 | READY | P2 | [Streamline the quality gates](epics/E00-repository-governance/T06-streamline-quality-gates.md) | — |
 | DS-E00-T07 | CANCELLED | — | [Validate the roadmap by script](epics/E00-repository-governance/T07-validate-roadmap-by-script.md) | DS-E00-T01 |
 | DS-E00-T08 | DONE | — | [Point the repository to the playbook](epics/E00-repository-governance/T08-point-repository-to-playbook.md) | PB-E01-T01 |
-| DS-E00-T09 | READY | P2 | [Raise the dependency audit gate to moderate](epics/E00-repository-governance/T09-raise-dependency-audit-gate.md) | — |
+| DS-E00-T09 | DONE | — | [Raise the dependency audit gate to moderate](epics/E00-repository-governance/T09-raise-dependency-audit-gate.md) | — |
 | DS-E00-T10 | READY | P3 | [Type-check the repository scripts](epics/E00-repository-governance/T10-type-check-repository-scripts.md) | — |
 | DS-E00-T11 | DONE | — | [Run CI on the version pull request without manual approval](epics/E00-repository-governance/T11-run-ci-on-version-pull-request.md) | — |
 | DS-E00-T12 | READY | P3 | [Add the breaking change checklist to the release review](epics/E00-repository-governance/T12-add-breaking-change-checklist.md) | PB-E02-T09 |
@@ -42,7 +42,7 @@ Imported on 2026-11-23 by [PB-E01-T01](../playbook/epics/E01-project-migration/T
 | DS-E01-T02 | READY | P2 | [Derive export lists from one source](epics/E01-package-contract/T02-derive-export-lists-from-one-source.md) | — |
 | DS-E01-T03 | PLANNED | P2 | [Generate the Tailwind theme from tokens](epics/E01-package-contract/T03-generate-theme-from-tokens.md) | DS-E03-T02 |
 | DS-E01-T04 | READY | P2 | [Enable coverage with thresholds](epics/E01-package-contract/T04-enable-coverage-thresholds.md) | — |
-| DS-E01-T05 | PLANNED | P3 | [Plan the development dependency major upgrades](epics/E01-package-contract/T05-plan-development-dependency-upgrades.md) | DS-E00-T09 |
+| DS-E01-T05 | READY | P3 | [Plan the development dependency major upgrades](epics/E01-package-contract/T05-plan-development-dependency-upgrades.md) | DS-E00-T09 |
 | DS-E01-T06 | DONE | — | [Publish the package for installation without a token](epics/E01-package-contract/T06-install-without-token.md) | — |
 | DS-E01-T07 | DONE | — | [Make the public npm release rerunnable](epics/E01-package-contract/T07-make-public-npm-release-rerunnable.md) | — |
 | DS-E01-T08 | IN_PROGRESS | P1 | [Publish to public npm without a stored token](epics/E01-package-contract/T08-publish-to-npm-without-token.md) | — |

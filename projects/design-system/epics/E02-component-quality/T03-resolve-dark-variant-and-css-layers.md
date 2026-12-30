@@ -31,7 +31,7 @@ Make the dark-only theme independent of the operating system preference and let 
 
 ## Subtasks
 
-- [ ] Choose between defining the dark variant and folding `dark:` values into the base classes.
+- [x] Choose between defining the dark variant and folding `dark:` values into the base classes.
 - [ ] Move generic and unlayered rules into `fradelli-ui.*` layers.
 - [ ] Decide whether body and global motion rules stay in the package.
 - [ ] Add a Changeset.
@@ -43,9 +43,12 @@ Make the dark-only theme independent of the operating system preference and let 
 
 ## Acceptance criteria
 
-- [ ] Component appearance does not depend on the operating system theme.
+- [x] Component appearance does not depend on the operating system theme.
 - [ ] A consumer `className` overrides package styles without `!important`.
 
 ## Result
 
-Not started.
+In part. The theme is done; the CSS layers are open.
+
+- 2026-12-29: [design system PR #59](https://github.com/fradelli/design-system/pull/59), merged into `main` as `b5df465` and published in `0.13.0`. `@custom-variant dark (&)` makes the `dark:` classes always apply. Seven stories, compared by pixel, look the same with the system in light and dark modes, and nothing changes on a dark system.
+- Open: move the generic and unlayered rules into `fradelli-ui.*` layers, decide on the global body and motion rules, and add the Changeset of that change.
