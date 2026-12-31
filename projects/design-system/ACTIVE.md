@@ -14,6 +14,7 @@
 
 ## Resumption and parallel work
 
+- 2026-12-30: DS-E02-T25 done (PR #66, `c994b03`) and DS-E00-T15 done (PR #67, `699b781`). `0.14.1` is on GitHub Packages and public npm (PR #68, `db27690`). KZ-E10-T15 can install it from 2026-12-31 at 22:55 in Brasília and still waits for KZ-E06-T31.
 - 2026-12-30: DS-E02-T03 done (PR #64, `a947c3c`). `0.14.0` is on GitHub Packages and public npm (PR #65, `4c0e21a`), and the board and the viewer use it.
 - 2026-12-29: DS-E00-T04 done (PR #61, `f267fbf`) and DS-E00-T09 done (PR #62, `0f51f8e`). DS-E00-T05 and DS-E01-T05 are READY.
 - 2026-12-29: DS-E02-T03 delivered the theme (PR #59, `b5df465`). It stays READY for the CSS layers.

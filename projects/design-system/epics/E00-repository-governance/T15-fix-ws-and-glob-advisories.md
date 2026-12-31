@@ -35,9 +35,9 @@ depends_on: []
 
 ## Subtasks
 
-- [ ] Reproduce the failure on the lockfile of `main`.
-- [ ] Refresh `ws` and move the override.
-- [ ] Check that Storybook still builds and still documents the component properties, which is where the plugin uses `glob`.
+- [x] Reproduce the failure on the lockfile of `main`.
+- [x] Refresh `ws` and move the override.
+- [x] Check that Storybook still builds and still documents the component properties, which is where the plugin uses `glob`.
 
 ## Validation
 
@@ -46,9 +46,9 @@ depends_on: []
 
 ## Acceptance criteria
 
-- [ ] `npm run audit` reports no vulnerability at the `moderate` level on `main`.
-- [ ] The CI run of the merge commit passes.
-- [ ] The diff changes only `package.json` and `package-lock.json`.
+- [x] `npm run audit` reports no vulnerability at the `moderate` level on `main`.
+- [x] The CI run of the merge commit passes.
+- [x] The diff changes only `package.json` and `package-lock.json`.
 
 ## Out of scope
 
@@ -57,4 +57,11 @@ depends_on: []
 
 ## Result
 
-Not started.
+Done on 2026-12-30: [design system PR #67](https://github.com/fradelli/design-system/pull/67), merged into `main` as `699b781`; planning in playbook PR #220 (`3815b51`).
+
+- `ws` 8.23.1 to 8.23.4 by a lockfile refresh. The existing `glob` override moved from 14.0.6 to 15.0.20, with `minimatch` 11.0.31, `path-scurry` 4.1.8, and `@isaacs/nonrecursive-glob-match` 1.1.14, which it requires.
+- The audit went from 3 moderate and 1 high vulnerability to 0.
+- Storybook builds and has the same number of component property records (202) as before.
+- GitHub CI passed `npm run ci` on the pull request and on the merge commit.
+- Rejected: `npm audit fix --force`, which would downgrade `@storybook/react-vite` to 10.1.7.
+- No Changeset: development dependencies only. The override can go when the Storybook plugin no longer uses `glob`; its 0.9.1 release does not.
