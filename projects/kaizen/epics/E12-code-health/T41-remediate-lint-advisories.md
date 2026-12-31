@@ -34,10 +34,10 @@ Make `pnpm audit --audit-level=moderate` pass on `developer` again, without mixi
 
 ## Subtasks
 
-- [ ] Reproduce the audit failure from `developer`.
-- [ ] Change the override and refresh only the lockfile entries it needs.
-- [ ] Run the audit, lint, and the other gates.
-- [ ] After the merge, update Kaizen #161 from `developer`.
+- [x] Reproduce the audit failure from `developer`.
+- [x] Change the override and refresh only the lockfile entries it needs.
+- [x] Run the audit, lint, and the other gates.
+- [x] After the merge, update Kaizen #161 from `developer`.
 
 ## Validation
 
@@ -47,9 +47,9 @@ Make `pnpm audit --audit-level=moderate` pass on `developer` again, without mixi
 
 ## Acceptance criteria
 
-- [ ] `developer` passes the Dependency audit check.
-- [ ] The diff changes only `pnpm-workspace.yaml`, `pnpm-lock.yaml`, and `CHANGELOG.md`.
-- [ ] Kaizen #161 passes the Dependency audit check after the update, without carrying the fix.
+- [x] `developer` passes the Dependency audit check.
+- [x] The diff changes only `pnpm-workspace.yaml`, `pnpm-lock.yaml`, and `CHANGELOG.md`.
+- [x] Kaizen #161 passes the Dependency audit check after the update, without carrying the fix.
 
 ## Out of scope
 
@@ -57,4 +57,7 @@ Make `pnpm audit --audit-level=moderate` pass on `developer` again, without mixi
 
 ## Result
 
-Not started.
+Done on 2026-12-31: [Kaizen PR #162](https://github.com/fradelli/nextjs-kaizen-app/pull/162), squash-merged into `developer` as `25924e7`; all seven CI checks passed. Planning in playbook PR #223.
+
+- `pnpm audit --audit-level=moderate` reports no known vulnerabilities. Lint, types, format, structure, and the CI scripts passed locally.
+- Kaizen #161 passes the Dependency audit check after the update from `developer`, without a dependency change of its own.

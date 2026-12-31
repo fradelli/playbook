@@ -32,9 +32,9 @@ Give each muscle of the exercise catalog one name and one group, and add the mus
 
 ## Subtasks
 
-- [ ] Give each muscle one name and one group.
-- [ ] Add the inferred muscles and mark their rule.
-- [ ] Refuse wrong muscle data in `pnpm data:check`.
+- [x] Give each muscle one name and one group.
+- [x] Add the inferred muscles and mark their rule.
+- [x] Refuse wrong muscle data in `pnpm data:check`.
 
 ## Validation
 
@@ -42,8 +42,8 @@ Give each muscle of the exercise catalog one name and one group, and add the mus
 
 ## Acceptance criteria
 
-- [ ] `pnpm data:check` refuses a muscle that is repeated in an exercise, uses a former name, or belongs to two groups.
-- [ ] Every inferred entry names its rule and has no research source.
+- [x] `pnpm data:check` refuses a muscle that is repeated in an exercise, uses a former name, or belongs to two groups.
+- [x] Every inferred entry names its rule and has no research source.
 
 ## Out of scope
 
@@ -52,4 +52,7 @@ Give each muscle of the exercise catalog one name and one group, and add the mus
 
 ## Result
 
-Not started.
+Done on 2026-12-31 in [Kaizen PR #161](https://github.com/fradelli/nextjs-kaizen-app/pull/161), squash-merged into `developer` as `99f022c`, together with KZ-E06-T31.
+
+- `pnpm data:check` passes, and its tests refuse a repeated muscle, a former name, and a muscle in two groups.
+- The catalog has 721 inferred entries. Each one names its rule, and none has a research source.
