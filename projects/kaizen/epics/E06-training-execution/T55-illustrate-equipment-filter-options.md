@@ -25,9 +25,9 @@ Add only an illustration beside each existing equipment filter option when users
 
 ## Subtasks
 
-- [ ] Inventory the options the picker actually displays. Record aliases, variants and any equipment-free option. Estimate the artwork count from these options rather than the raw catalog size.
-- [ ] Define a consistent perspective, framing, contrast and graphite palette aligned with the design system. Review representative free weights, machines and accessories at row size before producing the rest.
-- [ ] Create original local artwork for every distinct visible equipment type. Document justified asset reuse. Pair each image with its visible label and existing selection state.
+- [x] Inventory the options the picker actually displays. Record aliases, variants and any equipment-free option. Estimate the artwork count from these options rather than the raw catalog size.
+- [x] Define a consistent perspective, framing, contrast and graphite palette aligned with the design system. Review representative free weights, machines and accessories at row size before producing the rest.
+- [x] Create original local artwork for every distinct visible equipment type. Document justified asset reuse. Pair each image with its visible label and existing selection state.
 
 ## Validation
 
@@ -35,7 +35,7 @@ Compare every row with its inventory entry on narrow and wide screens. Test both
 
 ## Acceptance criteria
 
-- [ ] A coverage test checks every displayed equipment ID against an existing asset or a documented non-equipment state.
+- [x] A coverage test checks every displayed equipment ID against an existing asset or a documented non-equipment state.
 - [ ] Visual review distinguishes similar equipment at actual row size without clipping or displacing labels.
 - [ ] With images blocked, each option remains selectable, its name is announced once with the correct state and filtered results match the baseline.
 
@@ -45,4 +45,6 @@ Exclude muscle thumbnails, individual exercise images, catalog expansion and cha
 
 ## Result
 
-Not started.
+Delivered on 2026-12-31 in [Kaizen PR #167](https://github.com/fradelli/nextjs-kaizen-app/pull/167) (`007ccc7`). All seven CI checks passed. The picker maps 179 equipment IDs to local 48 px SVGs. The category and search views use the same artwork. Similar variants share silhouettes at this scale. The owner requested further visual refinement after delivery.
+
+Closed at the owner’s request. Unchecked items reflect validation still outstanding, including a full screen reader pass with images blocked.
