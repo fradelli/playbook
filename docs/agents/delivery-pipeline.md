@@ -92,6 +92,7 @@ A skill is `available` when its workflow and both entry points exist and pass th
 | `add-integration` | Call an external service | Integration code in a C# API | available | PB-E05-T13 |
 | `add-logging` | Make operations observable | Log code in a C# API | available | PB-E05-T13 |
 | `change-database` | Change stored data | Schema and migration in a C# API | available | PB-E05-T13 |
+| `fradelli-mascot` | Preserve the official mascot in scenes and edits | Reference-based mascot images and prompts | available | PB-E05-T27 |
 | `write-image-prompt` | Turn an idea into an image prompt | The image generation prompt | available | PB-E05-T27 |
 | `write-image-edit-prompt` | Turn an image and a change into an edit prompt | The image edit prompt | available | PB-E05-T27 |
 | `write-video-prompt` | Turn an image or an idea into a video prompt | The video generation prompt | available | PB-E05-T27 |
@@ -113,7 +114,7 @@ Families are navigation in this catalog, not extra discovery directories or mand
 | Verification and closure | `verify-change`, `open-pull-request`, `review-pull-request`, `finish-task` | Evidence, PR, review, or merged work needs the next step |
 | Maintenance | `update-roadmap`, `review-delivery` | Roadmap edits or observed process friction need attention |
 | Stack work | `build-interface`, `change-component`, `bootstrap-csharp-api`, `create-endpoint`, `add-integration`, `add-logging`, `change-database` | The repository map matches the change type |
-| Creative prompts | `write-image-prompt`, `write-image-edit-prompt`, `write-video-prompt` | The owner asks for a prompt for an image, an image edit, or a video |
+| Creative requests | `fradelli-mascot`, `write-image-prompt`, `write-image-edit-prompt`, `write-video-prompt` | The owner asks for a mascot image or a prompt for an image, an image edit, or a video |
 
 Catalog availability remains authoritative. A family does not make its planned skills available. `reuse-components` is a helper of `plan-change` and `implement-change`, and it is required when interface code changes. `clarify-decisions` and `define-rules` are conditional helpers inside briefing/refinement or a later stage with a newly discovered gap. They return evidence to that stage instead of adding mandatory interviews to every task. The creative prompt skills run outside the delivery stages and need no task.
 

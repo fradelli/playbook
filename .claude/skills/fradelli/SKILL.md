@@ -1,6 +1,6 @@
 ---
 name: fradelli
-description: Run the Fradelli agent for an idea, task ID, pull request, or a prompt for an image, image edit, or video.
+description: Run the Fradelli agent for an idea, task ID, pull request, official mascot image, or a prompt for an image, image edit, or video.
 argument-hint: "<task ID> | <pull request number> | <idea> | <image or video prompt request>"
 context: fork
 agent: fradelli

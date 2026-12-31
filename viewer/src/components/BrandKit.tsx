@@ -30,6 +30,11 @@ export function BrandKit({ brand }: { brand: Brand }) {
   const kitPath = variant ? `/brands/${brand.id}/${variant.folder}` : `/brands/${brand.id}`;
   const archiveName = variant ? `${variant.folder.split("/").at(-1)}.zip` : `${brand.id}-brand-kit.zip`;
   const fileUrl = (path: string) => `${kitPath}/${path}`;
+  const mascot = artwork.assets.filter(({ path }) => path.startsWith("mascot/v1/"));
+  const collections = [
+    { folder: "mascot/v1/", title: "Identity and scenes", portrait: false },
+    { folder: "mascot/v1/footvolley/", title: "Footvolley", portrait: true },
+  ];
   const [layout, setLayout] = useState<Layout>("horizontal");
   const [background, setBackground] = useState<Background>("dark");
   const [size, setSize] = useState<Size>("fit");
@@ -148,6 +153,43 @@ export function BrandKit({ brand }: { brand: Brand }) {
         </Card>
       ) : null}
 
+      {mascot.length > 0 && (
+        <Card size="sm" surface="solid">
+          <CardHeader>
+            <CardTitle><h3>Institutional mascot · v1</h3></CardTitle>
+          </CardHeader>
+          <CardContent className="flex flex-col gap-3">
+            <p className="text-sm">Use Portrait and Cover together with the master prompt. Check Turnaround for side and back views.</p>
+            <div className="flex flex-wrap gap-2">
+              <Button asChild variant="outline" size="sm"><a href={fileUrl("mascot/v1/README.md")}>Identity guide</a></Button>
+              <Button asChild variant="outline" size="sm"><a href={fileUrl("mascot/v1/master-prompt.txt")}>Master prompt</a></Button>
+            </div>
+            {collections.map(({ folder, title, portrait }) => {
+              const images = mascot.filter(({ path }) => path.slice(0, path.lastIndexOf("/") + 1) === folder);
+              if (!images.length) return null;
+              return (
+                <section key={folder} className="flex flex-col gap-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <h4 className="text-sm font-medium">{title}</h4>
+                    {portrait && <Button asChild variant="outline" size="sm"><a href={fileUrl(folder + "README.md")}>Scene prompts</a></Button>}
+                  </div>
+                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+                    {images.map(({ path }) => {
+                      const name = path.slice(folder.length, -4).replaceAll("-", " ");
+                      return (
+                        <a key={path} href={fileUrl(path)} download className="flex flex-col gap-2 text-sm" aria-label={`Download ${name}`}>
+                          <img src={fileUrl(path)} loading="lazy" alt="" className={`w-full rounded-md bg-muted object-contain ${portrait ? "aspect-[2/3]" : "aspect-video"}`} />
+                          <span className="flex items-center gap-2 capitalize"><Download className="size-4" aria-hidden="true" />{name}</span>
+                        </a>
+                      );
+                    })}
+                  </div>
+                </section>
+              );
+            })}
+          </CardContent>
+        </Card>
+      )}
       <div className="grid gap-3 lg:grid-cols-3">
         {GROUPS.map((group) => (
           <Card key={group.folder} size="sm" surface="solid" className="min-w-0">

@@ -122,9 +122,11 @@ export function brandFiles(root, id) {
   return kitFiles(join(root, "brands", id));
 }
 
+const mascotFile = /^mascot\/v1\/(?:(?:portrait|cover|turnaround|presentation|heart|peek|step)\.png|README\.md|master-prompt\.txt|footvolley\/(?:(?:shark|chest-reception|header|bicycle-kick)\.png|README\.md))$/;
+
 function kitFiles(folder) {
   if (!existsSync(folder)) return [];
-  return files(folder).filter((path) => path === "README.md" || /^(?:exports|nextjs|sources)\/.+\.(?:png|svg|ico)$/.test(path));
+  return files(folder).filter((path) => path === "README.md" || mascotFile.test(path) || /^(?:exports|nextjs|sources)\/.+\.(?:png|svg|ico)$/.test(path));
 }
 
 function readBrand(root, id) {
@@ -146,7 +148,7 @@ export function isBrandFile(root, id, path) {
 
 function artwork(folder) {
   return kitFiles(folder)
-    .filter((path) => path.startsWith("exports/") && path.endsWith(".png"))
+    .filter((path) => (path.startsWith("exports/") || mascotFile.test(path)) && path.endsWith(".png"))
     .map((path) => ({ path, ...pngSize(readFileSync(join(folder, path))) }));
 }
 
