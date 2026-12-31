@@ -4,7 +4,6 @@ epic: KZ-E12
 project: kaizen
 repository: fradelli/nextjs-kaizen-app
 depends_on: []
-external: [The single workout screen of branch claude/KZ-E06-T52-correct-catalog-muscles is in developer]
 ---
 
 # Add React Hook Form and shared field errors to Kaizen
@@ -25,6 +24,8 @@ Kaizen has one way to build a form, in which each wrong field shows its reason b
 
 - 2026-12-30, owner: approved the recommendations below and the order of the form tasks.
 
+- 2026-12-31, owner: the equipment environments leave the exercise picker (KZ-E06-T58), and their form was the second one of this task. The form of a scheduled task replaces it, moved from KZ-E12-T40.
+
 1. An error shows below its field. After a failed save, a summary above the form lists each error, and choosing one goes to its field.
 2. A field is checked when the person leaves it, then on each key while it is wrong. Saving checks everything.
 3. The save button stays available when a field is wrong, and pressing it shows what is wrong.
@@ -36,8 +37,9 @@ Kaizen has one way to build a form, in which each wrong field shows its reason b
 - `docs/product/telas/guia-de-estilo.md` — the rule of `Field`, which groups label, control, help, and error.
 - `src/features/nutrition/ui/components/nutrition-plan-editor/nutrition-plan-editor.tsx` — `focusFirst`, the closest behavior in the app today.
 - `src/features/schedule/ui/components/tag-editor/tag-editor.tsx` — first form to migrate.
-- `src/features/training/ui/components/exercise-picker/components/exercise-picker-environment/exercise-picker-environment.tsx` — second form to migrate: the name of an environment.
-- `src/features/schedule/application/schedule-command.ts` and `src/features/training/application/exercise-picker-preferences.ts` — the server rules of both forms.
+- `src/features/schedule/ui/components/reservation-editor/reservation-editor.tsx` — second form to migrate: the dates and times of a scheduled task.
+- `src/features/schedule/ui/schedule-intent.ts` — the interval rules of the second form and their error codes.
+- `src/features/schedule/application/schedule-command.ts` — the server rules of both forms.
 - `src/components/shared/select-field/select-field.tsx` and `src/components/shared/action-message/action-message.tsx` — shared controls and messages to reuse.
 
 ## Expected behavior
@@ -78,6 +80,7 @@ Kaizen has one way to build a form, in which each wrong field shows its reason b
 
 - [ ] In both forms, leaving a required field empty marks that field and shows the reason, with no request to the server.
 - [ ] Saving with an error moves the focus to the first wrong field.
+- [ ] In the form of a scheduled task, an end before the start marks the end time, and correcting either time clears the error.
 - [ ] Two server issues on one field count as one field in the summary.
 - [ ] `docs/decisions/FORMS.md` says when a form uses React Hook Form and when a control does not.
 

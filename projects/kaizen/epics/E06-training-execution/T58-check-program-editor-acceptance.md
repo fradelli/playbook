@@ -31,7 +31,8 @@ Prove, fix, or decide each acceptance item of the program editor that Kaizen PR 
 
 ## Subtasks
 
-- [ ] Ask the owner whether Ambiente, Recentes, and Frequentes stay in the picker.
+- [x] Ask the owner whether Ambiente stays in the picker. On 2026-12-31 the owner decided to remove it (Kaizen PR #165).
+- [ ] Ask the owner whether Recentes and Frequentes stay in the picker.
 - [ ] Ask the owner whether saving for the next workouts lists the sets added only today. On 2026-12-30 the owner chose one question per save.
 - [ ] Ask the owner whether the program page shows a muscle summary. `cycleTotals` in `workout-exercises.utils.ts` calculates it, but no screen uses it. Register a task to show it, or remove the function.
 - [ ] Run scenarios 3, 4, and 10 to 15 of `PLANOS-DE-TREINO.md`, and correct the ones that a later decision replaced.

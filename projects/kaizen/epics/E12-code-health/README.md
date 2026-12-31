@@ -55,7 +55,7 @@ Application code aligned with the target architecture, with boundaries, validati
 | [KZ-E12-T33](T33-store-workout-data-in-checked-columns.md) | KZ-E12-T25, KZ-E12-T26 | The database checks names, doses, and guidance, and each is stored in one place |
 | [KZ-E12-T34](T34-remove-old-workout-record-tables.md) | KZ-E12-T26 | Workout records live only in the activity tables |
 | [KZ-E12-T35](T35-change-warm-up-and-workout-texts.md) | KZ-E12-T31 | The interface says "Aquecimento" for a warm-up and "Treino" for a workout of the program |
-| [KZ-E12-T36](T36-add-form-foundation.md) | The single workout screen of branch claude/KZ-E06-T52-correct-catalog-muscles is in developer | One way to build a form, with the error at the field before saving |
+| [KZ-E12-T36](T36-add-form-foundation.md) | — | One way to build a form, with the error at the field before saving |
 | [KZ-E12-T37](T37-show-field-errors-in-program-and-workout.md) | KZ-E12-T36, KZ-E06-T31, KZ-E10-T15 | The workout screen says which field is wrong and why, instead of a count |
 | [KZ-E12-T38](T38-show-field-errors-in-running-workout.md) | KZ-E12-T37, KZ-E06-T54 is in developer, KZ-E10-T16 is in developer | Recording, correcting, and finishing a workout point to the field |
 | [KZ-E12-T39](T39-migrate-nutrition-forms.md) | KZ-E12-T36, KZ-E10-T16 is in developer | The nutrition forms use the shared field errors |
