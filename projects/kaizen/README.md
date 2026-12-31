@@ -203,7 +203,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E11-T06 | PLANNED | P3 | [Define the schedule interaction extensions](epics/E11-schedule-evolution/T06-define-calendar-extension-rules.md) | — |
 | KZ-E11-T07 | PLANNED | P3 | [Detail recurrence and time records](epics/E11-schedule-evolution/T07-plan-recurrence-and-time-records.md) | — |
 | KZ-E11-T08 | PLANNED | P3 | [Define overlap presentation and the grouper](epics/E11-schedule-evolution/T08-define-overlap-presentation.md) | — |
-| KZ-E11-T09 | PLANNED | P1 | [Rebuild the activity editor with automatic saving](epics/E11-schedule-evolution/T09-rebuild-activity-editor.md) | KZ-E11-T03, DS-E02-T24 |
+| KZ-E11-T09 | PLANNED | P1 | [Rebuild the activity editor with automatic saving](epics/E11-schedule-evolution/T09-rebuild-activity-editor.md) | KZ-E11-T03, KZ-E12-T36, DS-E02-T24 |
 | KZ-E11-T10 | PLANNED | P2 | [Repeat common activities](epics/E11-schedule-evolution/T10-repeat-activities.md) | KZ-E11-T09 |
 | KZ-E11-T11 | PLANNED | P3 | [Copy, cut, and duplicate activities](epics/E11-schedule-evolution/T11-copy-and-duplicate-activities.md) | KZ-E11-T10 |
 | KZ-E11-T12 | DONE | — | [Keep the items of an edited or deleted schedule block](epics/E11-schedule-evolution/T12-keep-items-of-edited-blocks.md) | — |
@@ -214,9 +214,9 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E12-T05 | PLANNED | P2 | [Replace text error messages with typed codes](epics/E12-code-health/T05-replace-text-errors-with-typed-codes.md) | KZ-E12-T04 |
 | KZ-E12-T06 | PLANNED | P2 | [Remove the duplicate refresh after mutations](epics/E12-code-health/T06-remove-duplicate-refresh-after-mutations.md) | — |
 | KZ-E12-T07 | PLANNED | P2 | [Split the workout repository and move the rules to the domain](epics/E12-code-health/T07-split-training-repository.md) | KZ-E12-T05 |
-| KZ-E12-T08 | PLANNED | P2 | [Decide the global state and form pattern](epics/E12-code-health/T08-decide-state-and-form-patterns.md) | — |
+| KZ-E12-T08 | PLANNED | P2 | [Decide the global state pattern](epics/E12-code-health/T08-decide-state-and-form-patterns.md) | — |
 | KZ-E12-T09 | PLANNED | P2 | [Migrate the schedule caches and the workout draft to the approved store](epics/E12-code-health/T09-migrate-client-caches-to-approved-store.md) | KZ-E12-T08 |
-| KZ-E12-T10 | PLANNED | P2 | [Migrate the activity form to the approved pattern](epics/E12-code-health/T10-migrate-activity-form-to-approved-pattern.md) | KZ-E12-T04, KZ-E12-T08 |
+| KZ-E12-T10 | PLANNED | P2 | [Migrate the activity form to the approved pattern](epics/E12-code-health/T10-migrate-activity-form-to-approved-pattern.md) | KZ-E12-T36, KZ-E10-T16 is in developer |
 | KZ-E12-T11 | PLANNED | P2 | [Tighten the strict TypeScript options](epics/E12-code-health/T11-tighten-typescript-strictness.md) | KZ-E12-T07 |
 | KZ-E12-T12 | READY | P2 | [Create E2E tests for the critical journeys](epics/E12-code-health/T12-create-critical-e2e-tests.md) | KZ-E12-T02 |
 | KZ-E12-T13 | PLANNED | P2 | [Standardize imports and the folder structure of the features](epics/E12-code-health/T13-standardize-imports-and-feature-folders.md) | KZ-E12-T09 |
@@ -242,6 +242,11 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E12-T33 | PLANNED | P3 | [Change workout names, doses, and exercise guidance to checked columns](epics/E12-code-health/T33-store-workout-data-in-checked-columns.md) | KZ-E12-T25, KZ-E12-T26 |
 | KZ-E12-T34 | PLANNED | P3 | [Remove the old workout record tables](epics/E12-code-health/T34-remove-old-workout-record-tables.md) | KZ-E12-T26 |
 | KZ-E12-T35 | PLANNED | P3 | [Change the warm-up and workout texts in the interface](epics/E12-code-health/T35-change-warm-up-and-workout-texts.md) | KZ-E12-T31 |
+| KZ-E12-T36 | PLANNED | P1 | [Add React Hook Form and shared field errors to Kaizen](epics/E12-code-health/T36-add-form-foundation.md) | The single workout screen of branch claude/KZ-E06-T52-correct-catalog-muscles is in developer |
+| KZ-E12-T37 | PLANNED | P1 | [Change the program and workout editing to show each field error before saving](epics/E12-code-health/T37-show-field-errors-in-program-and-workout.md) | KZ-E12-T36, KZ-E06-T31, KZ-E10-T15 |
+| KZ-E12-T38 | PLANNED | P2 | [Change the running workout and its completion to show what is missing in each field](epics/E12-code-health/T38-show-field-errors-in-running-workout.md) | KZ-E12-T37, KZ-E06-T54 is in developer, KZ-E10-T16 is in developer |
+| KZ-E12-T39 | PLANNED | P2 | [Migrate the nutrition forms to React Hook Form](epics/E12-code-health/T39-migrate-nutrition-forms.md) | KZ-E12-T36, KZ-E10-T16 is in developer |
+| KZ-E12-T40 | PLANNED | P2 | [Migrate the task and name forms of the schedule to React Hook Form](epics/E12-code-health/T40-migrate-schedule-forms.md) | KZ-E12-T36, KZ-E10-T15 |
 | KZ-E13-T01 | DONE | — | [Remove the background from the Kaizen browser icon](epics/E13-installable-web-app/T01-remove-icon-background.md) | Owner sends the Kaizen icon files with a transparent background |
 | KZ-E13-T02 | DONE | — | [Show an install hint on mobile](epics/E13-installable-web-app/T02-show-install-hint-on-mobile.md) | KZ-E13-T01 |
 | KZ-E14-T01 | DONE | — | [Map every Kaizen area for offline use](epics/E14-progressive-web-app/T01-map-offline-areas.md) | — |

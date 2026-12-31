@@ -3,7 +3,7 @@ id: KZ-E11-T09
 epic: KZ-E11
 project: kaizen
 repository: fradelli/nextjs-kaizen-app
-depends_on: [KZ-E11-T03, DS-E02-T24]
+depends_on: [KZ-E11-T03, KZ-E12-T36, DS-E02-T24]
 ---
 
 # Rebuild the activity editor with automatic saving
@@ -36,6 +36,10 @@ Owner, 2026-11-29:
 - Fields look like loose text (ghost).
 - No calendar integration now. The panel and the data are prepared for Google and Outlook.
 
+Owner, 2026-12-30:
+
+- The panel uses React Hook Form and the shared field errors of KZ-E12-T36. A wrong value is not saved: it stays in its field with the reason.
+
 Proposal, to confirm with the owner before building the menu:
 
 - A color chosen for the activity wins over the tag color, and the menu offers to return to the tag color.
@@ -48,6 +52,7 @@ Proposal, to confirm with the owner before building the menu:
 - `src/features/schedule/ui/components/schedule-interactions/schedule-interactions.tsx` — drop and selection, from KZ-E11-T03.
 - `src/features/schedule/application/schedule-command.ts` — commands.
 - `src/features/schedule/data/schedule-writer.ts` — writes and receipts.
+- `fradelli/playbook: standards/frontend/react-hook-form.md` and `docs/decisions/FORMS.md` — the form standard and its use in Kaizen; KZ-E12-T36 creates the second file.
 - `prisma/models/agenda.prisma` — activity model and revisions.
 - `docs/product/telas/agenda-regras-de-produto.md` — product rules; update them with the decisions above.
 - `src/features/schedule/ui/components/todo-group/components/todo-group-menu/` — the context menu of a list, to reuse its pattern.
@@ -85,6 +90,7 @@ Proposal, to confirm with the owner before building the menu:
 
 - [ ] The panel has no Save, Cancel, Delete, or Add button, and a reload shows every change made.
 - [ ] Typing a title writes at most once per pause and continues while a write is pending; a draft with no title stores nothing.
+- [ ] An end before the start shows the reason at its field and saves nothing.
 - [ ] Undo reverses an edit, a drag, and a deletion, and a conflict never overwrites a newer revision.
 - [ ] The context menu changes the color and deletes without opening the editor, and a right click never starts a drag.
 - [ ] An activity from 10:10 to 10:50 and an all-day activity of three days keep their values after a reload.
