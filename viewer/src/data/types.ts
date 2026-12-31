@@ -117,6 +117,7 @@ type BrandArtwork = {
 };
 
 export type Brand = BrandArtwork & {
+  mascot?: { master: string; scenes: Record<string, string> };
   id: string;
   name: string;
   meaning: string;
