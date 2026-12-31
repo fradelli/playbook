@@ -27,7 +27,7 @@ A screen that a person creates, reads, edits, runs, and finishes in is one mount
 
 ## One place builds each component
 
-Screens share a component when one file decides its parts, their order, and their behavior. When each screen passes the marker, the title, and the menu to a shared frame, the screens still build it separately, and one gets a feature that the others lack.
+Screens share a component when one file decides its parts, their order, and their behavior. When each screen passes the marker, the title, and the menu to a shared frame, the screens still build it separately, and one gets a feature that the others lack. Pass data, such as the name, the kind, and the function of each action. The component decides the icon, the text, and the order.
 
 ## Search order
 
@@ -44,7 +44,8 @@ Stop at the first step that answers the need.
 
 - Use the component as it is. Choose among its variants, tones, and sizes; do not restyle it on one screen.
 - When another feature owns it, extract the common part to the shared components folder and make both screens use it. Do not copy the code, and do not import from one feature into another.
-- An extraction keeps the look and behavior of the screen that already had the component, and its tests pass.
+- An extraction keeps the look and behavior of the screen that already had the component, and its tests pass. Its texts move with it.
+- Remove the components, types, hooks, and texts that the change leaves without use.
 - Follow the pattern in full: sizes, spacing, icon size, states, tooltips, keyboard shortcuts, and accessible names.
 - Controls of the same kind in one list have the same size and align in one column.
 - When the existing pattern does not fit, ask the owner before creating a second one. When the pattern itself should change, change it for every screen that uses it.
@@ -61,7 +62,7 @@ The change plan and the delivery report have one row per interface element:
 
 `Decision` is `reused`, `extracted`, or `new`. `new` needs a reason and the places searched.
 
-For each shared component, the delivery report names the files that build it. More than one file needs a reason.
+For each shared component, the delivery report names the files that build it. More than one file needs a reason. When the component existed before, the report also says which sizes, positions, and texts changed, from a measurement before and after the code.
 
 For each action that should keep the screen, the delivery report has one row, measured in a browser with [the continuity probe](../../docs/agents/references/screen-continuity.js):
 
@@ -85,7 +86,8 @@ A reviewer reports as a finding:
 - reuse that violates the design system, accessibility, or product interaction rules;
 - a sibling screen with a different layout or components without a reason;
 - a component, style, or interaction rebuilt when an equivalent exists;
-- a shared component that more than one file builds, without a reason;
+- a shared component that more than one file builds, without a reason, including files that pass it ready icons or menus;
+- a component, text, or hook that the change left without use;
 - an action that replaces a screen that should stay, or a claim of one screen without a measured row;
 - a `new` element without a reason;
 - a shared component without its row in the pattern table.

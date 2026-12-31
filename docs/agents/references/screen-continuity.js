@@ -5,7 +5,13 @@ window.screenContinuity = {
   start(...selectors) {
     const visible = (element) => element.getClientRects().length > 0;
     const name = (element) => (element.getAttribute("aria-label") ?? element.textContent).trim();
-    const position = () => ({ address: location.pathname + location.search, scroll: scrollY });
+    const position = () => ({
+      address: location.pathname + location.search,
+      scroll: scrollY,
+      height: document.documentElement.scrollHeight,
+    });
+    const describe = (element) =>
+      `${element.tagName.toLowerCase()} ${element.dataset.slot ?? ""} "${name(element).slice(0, 40)}"`;
     const main = () => document.querySelector("main") ?? document.body;
     const outline = () =>
       [...main().querySelectorAll("h1, h2, h3, button")].filter(visible).map(name).join(" | ");
@@ -14,9 +20,11 @@ window.screenContinuity = {
     const missing = kept.filter(([, element]) => !element).map(([selector]) => selector);
     if (missing.length) throw new Error(`Not on the page: ${missing.join(", ")}`);
     const moments = [outline()];
-    let loading = false;
+    const busy = '[aria-busy="true"], [data-slot*="skeleton"]';
+    const loading = new Set();
     const observer = new MutationObserver(() => {
-      loading ||= !!document.querySelector('[aria-busy="true"], [data-slot*="skeleton"]');
+      for (const element of document.querySelectorAll(busy))
+        if (loading.size < 30) loading.add(describe(element));
       const now = outline();
       if (now !== moments.at(-1) && moments.length < 30) moments.push(now);
     });
@@ -27,7 +35,7 @@ window.screenContinuity = {
         kept: Object.fromEntries(kept.map(([selector, element]) => [selector, element.isConnected])),
         before,
         after: position(),
-        loading,
+        loading: [...loading],
         moments,
       };
     };
