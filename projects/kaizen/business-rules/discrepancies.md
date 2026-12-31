@@ -6,7 +6,6 @@ Differences between the Kaizen code and the [approved rules](README.md), and dec
 
 | Rule | Source | Current behavior | Proposed behavior | Owner decision |
 | --- | --- | --- | --- | --- |
-| [KZ-BR-002](programs.md#kz-br-002), [KZ-BR-023](exercises-and-sets.md#kz-br-023), [KZ-BR-014](workouts-and-warm-ups.md#kz-br-014) | Program editor | No screen creates a program or changes its exercises, sets, or order | Create and change programs in an editor | 2026-12-15: approved; KZ-E06-T31 |
 | [KZ-BR-002](programs.md#kz-br-002) | Program import | Programs still come from files of the repository | No import | 2026-12-27: approved; KZ-E06-T34, KZ-E12-T26 |
 | [KZ-BR-003](programs.md#kz-br-003) | Imported programs | An imported program can have no name | Every program has a name | 2026-12-27: approved; KZ-E06-T34 |
 | [KZ-BR-001](programs.md#kz-br-001), [KZ-BR-040](workout-recording.md#kz-br-040) | `src/lib/security/workspace.ts` | The server always uses one fixed workspace, with no sign-in | The workspace of the signed-in user | 2026-12-27: approved; KZ-E17-T04, KZ-E17-T05 |
