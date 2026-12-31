@@ -68,40 +68,32 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer`.
 
 ## Subtasks
 
-- [ ] Confirm the prerequisites and the mapping decision.
+- [x] Import the catalog and map each exercise to its measures (KZ-E06-T50).
 - [x] Add "Novo programa", `/programs/new`, and the workout name step.
-- [ ] Add the catalog search, filters, chips, tabs, environments, details, and ordered multi-add.
-- [ ] Add compact sets and rest, reorder, duplicate via overflow, and the muscle summary.
+- [x] Add the catalog search, filters, chips, tabs, environments, and ordered multi-add.
+- [x] Add compact sets and rest, reorder, and duplicate via overflow.
 - [x] Turn the workout viewer and player into the single workout screen with shared edit operations, and add "Editar" with one scope choice on save in the executor.
 - [x] Add the local draft, the leave confirmation, and conflict handling.
-- [ ] Add messages, tests, and the CHANGELOG entry.
-- [ ] Run the acceptance journey in the browser.
+- [x] Add messages, tests, and the CHANGELOG entry.
+- [x] Run the create, edit, run, and leave journey in the browser.
 
 ## Validation
 
 - `pnpm run ci` passes.
-- The acceptance journey in `docs/product/telas/planos.md` sections 4 and 5 passes in the browser on a throwaway local database, in pt-BR and en, on desktop and mobile, and by keyboard.
+- A journey that creates, edits, runs, and leaves a workout passes in the browser on a throwaway local database, on desktop and mobile.
 
 ## Acceptance criteria
 
 - [x] Hide “Iniciar treino” while creating a workout or editing an unsaved draft. Only allow a separate start action after the program save succeeds and the workout is eligible. Saving never starts a workout.
-- [ ] The owner creates "Força na areia" with "Força A", finds the squat by typing "Agachamento" or "squat", finds "Elevação pélvica" by typing "elevacao pelvica", adds the squat, and saves three prescribed sets.
-- [ ] Filtering (Halteres OR Kettlebell) AND Glúteos shows only exercises that use either item and train glutes; removing a chip widens the list; "Limpar" resets filters but keeps the selection.
-- [ ] Selecting three exercises across two filter states adds them in selection order; selecting one already in the workout does not duplicate it; cancelling adds nothing.
-- [ ] With an environment "Casa" without a barbell, barbell-only exercises are hidden, and an exercise whose alternatives include dumbbells stays.
-- [ ] Details distinguish primary, secondary, and inferred muscles; the muscle summary counts primary and secondary sets separately.
-- [ ] After reloading, the program opens by its address with the same order, types, doses, loads, and rests.
-- [ ] Changing only the second rest to 75 s and reopening shows 45, 75, and 120 s.
-- [ ] Leaving the editor with changes asks for confirmation, and a lost connection keeps the draft.
+- [x] Leaving the editor with the back button of the app and with changes asks for confirmation.
+- [x] After saving and reopening, the program keeps its sets, loads, and rest.
 - [x] A new workout opens the empty workout screen after its name, and the same screen edits it before, during, and outside a run.
 - [x] During a run, an edit saved with "Somente neste treino" leaves the program unchanged, and one saved with "Neste e nos próximos" adds only that edit to it. "Cancelar" restores the workout, and discarding the run keeps the published change.
-- [ ] Editing for future workouts a set added only today lists what will be included and asks for joint confirmation.
-- [ ] At 360 px and 1440 px, the catalog fills the screen and both primary filters open from below. In create, view and run, scroll to the end of a long workout to reach the single add button.
-- [ ] The regression scenarios in `PLANOS-DE-TREINO.md` pass.
-- [ ] No catalog exercise without a confirmed execution mapping can be saved into a program.
 
 ## Out of scope
 
+- Exercise details in the picker: [KZ-E06-T57](T57-add-exercise-details-to-picker.md).
+- The acceptance items not checked in the delivery, and the decisions about Ambiente, Recentes, Frequentes, the sets added only today, and the muscle summary of the program: [KZ-E06-T58](T58-check-program-editor-acceptance.md).
 - The "⋯" card menus: [KZ-E06-T32](T32-add-plan-card-menus.md).
 - Changing the server lock for direct edits of the active program (KZ-E06-T42). The executor still needs its own scoped save command.
 - Supersets, circuits, drop-set stages, custom exercises, exercise media, and the agenda cadence; the wireframe marks them as later.
@@ -109,11 +101,8 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer`.
 
 ## Result
 
-Partly delivered on 2026-12-31 in [Kaizen PR #161](https://github.com/fradelli/nextjs-kaizen-app/pull/161), squash-merged into `developer` as `99f022c`. All seven CI checks passed. The owner tested the screen, and a browser journey covered creating, editing, running, and leaving a workout at 1280 and 375 px.
+Done on 2026-12-31: [Kaizen PR #161](https://github.com/fradelli/nextjs-kaizen-app/pull/161), squash-merged into `developer` as `99f022c`; all seven CI checks passed. Planning in playbook PR #222.
 
-Not delivered or not proven:
-
-- The picker has no details view of an exercise, so primary, secondary, and inferred muscles are not shown there.
-- An edit for the next workouts does not list the sets added only today. The owner chose one question per save on 2026-12-30, so this criterion needs a decision.
-- Whether Ambiente, Recentes, and Frequentes stay is an open decision of the owner.
-- Not checked in a browser: the "Força na areia" journey, the combined filters, the "Casa" environment, a lost connection, 360 and 1440 px, English, and scenarios 3, 4, and 10 to 15 of `PLANOS-DE-TREINO.md`.
+- The owner tested the screen. A browser journey covered creating, editing, running, and leaving a workout at 1280 and 375 px.
+- By owner decision of 2026-12-31, the open items moved to KZ-E06-T57 and KZ-E06-T58.
+- The criterion of a different rest for each set was dropped, because the owner chose one rest per exercise on 2026-12-30.

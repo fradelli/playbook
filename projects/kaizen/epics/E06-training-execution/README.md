@@ -59,6 +59,12 @@ The day's workout, preparation, mobility, or rest can be viewed and recorded in 
 | KZ-E06-T52 | — | Each muscle of the catalog has one name and one group, and inferred muscles are marked |
 | KZ-E06-T53 | KZ-E06-T31 | Users recognize muscle groups and equipment by image and label in the exercise picker |
 | KZ-E06-T54 | KZ-E06-T31 | Starting and finishing a workout keep the same screen, and its progress stays on the device |
+| KZ-E06-T57 | KZ-E06-T31 | A user sees the muscles and equipment of an exercise before adding it |
+| KZ-E06-T58 | KZ-E06-T31 | Every acceptance item of the program editor is proven, fixed, or decided |
+| KZ-E06-T59 | KZ-E06-T50 | A program uses the catalog exercise in place of its copy in the small library |
+| KZ-E06-T60 | KZ-E06-T59 | A catalog exercise shows its reviewed instructions in the language of the app |
+| KZ-E06-T61 | KZ-E06-T50 | The set rules say how distance, distance with time, and assistance work |
+| KZ-E06-T62 | KZ-E06-T61 | Each set shows only the fields that its exercise uses |
 
 Tasks KZ-E06-T06 to KZ-E06-T22 are a complementary round. None starts
 automatically or expands the KZ-E06-T05 gate without new prioritization. When
