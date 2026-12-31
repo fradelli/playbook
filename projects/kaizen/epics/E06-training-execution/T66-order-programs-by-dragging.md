@@ -22,8 +22,8 @@ A user drags a program in the list, and the program at the top becomes the main 
 ## Decisions
 
 - 2026-12-31, owner: dragging the card of a program to the top makes it the main program, with the same card and gestures as the workouts.
-- Open, for the owner: whether the places below the top are saved too. On 2026-12-27 (Q-29) the owner approved the last changed program first, and both rules cannot apply. Recommendation: save the order of the person, and remove the rule of the last change.
-- Open, for the owner: whether the drop at the top keeps the confirmation of today. Recommendation: keep it, because a drop by mistake changes the schedule.
+- 2026-12-31, owner: the app saves the order that the person makes by dragging. This replaces the rule of 2026-12-27 (Q-29), which put the last changed program first.
+- 2026-12-31, owner: a drop at the top keeps the confirmation before the main program changes, because the change reaches the schedule.
 
 ## Inputs
 
@@ -37,12 +37,12 @@ A user drags a program in the list, and the program at the top becomes the main 
 ## Deliverables
 
 - The drag in the lists of training and nutrition programs, with the sortable list shared by both features.
-- When the owner approves the saved order: its column, a migration that keeps the order of today, and a rollback.
+- The saved order: its column, a migration that keeps the order of today, and a rollback.
 - Tests, messages in `pt-BR` and `en`, the business rules, `docs/product/telas/planos.md`, and a `CHANGELOG.md` entry.
 
 ## Subtasks
 
-- [ ] Ask the owner the two open questions.
+- [ ] Choose where a new or duplicated program enters the order, and record it here.
 - [ ] Share the sortable list outside the training feature.
 - [ ] Make the drop at the top use the activation that exists, in one transaction with the order.
 
@@ -54,6 +54,8 @@ A user drags a program in the list, and the program at the top becomes the main 
 ## Acceptance criteria
 
 - [ ] After a program is dropped at the top, it is the main one, also after a reload.
+- [ ] The other programs keep the order of the person after a reload, a rename, and a save.
+- [ ] The drop at the top asks for confirmation and names the program that it replaces.
 - [ ] A refused or canceled change returns the card to its place, and the main program does not change.
 - [ ] An incomplete nutrition program dropped at the top shows the reason and returns to its place.
 - [ ] With a search in the field, the cards do not drag, because the list is not complete.

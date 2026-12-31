@@ -31,7 +31,7 @@ Kaizen runs on the exact newest `@fradelli/ui`, with the fix of DS-E02-T25, and 
   - The priority is P1.
   - The uncommitted change in `kz/kaizen-PB-E06-T26` is reused, and that worktree is removed after the merge.
 - 2026-12-31, owner: the card of a workout drags from any place, not only from its handle.
-- Proposed on 2026-12-31, waiting for the owner: exercises and sets keep the handle, because their cards are full of fields where a press selects text or types.
+- Proposed on 2026-12-31, waiting for the owner: exercises and sets keep the handle, because their cards are full of fields where a press selects text or types. Hevy, read on 2026-12-31, reorders exercises by drag and drop from an option in the menu of the exercise ([source](https://www.hevyapp.com/features/exercise-programming-options/)), and no page found describes reordering sets.
 
 ## Inputs
 
