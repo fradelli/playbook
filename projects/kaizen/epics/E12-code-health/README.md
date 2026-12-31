@@ -27,9 +27,9 @@ Application code aligned with the target architecture, with boundaries, validati
 | [KZ-E12-T05](T05-replace-text-errors-with-typed-codes.md) | KZ-E12-T04 | Errors by code, translated only in the UI |
 | [KZ-E12-T06](T06-remove-duplicate-refresh-after-mutations.md) | — | A single route refresh after each mutation |
 | [KZ-E12-T07](T07-split-training-repository.md) | KZ-E12-T05 | Workout repository split and rules in the domain |
-| [KZ-E12-T08](T08-decide-state-and-form-patterns.md) | — | Decision on Zustand and React Hook Form recorded |
+| [KZ-E12-T08](T08-decide-state-and-form-patterns.md) | — | Decision on Zustand recorded |
 | [KZ-E12-T09](T09-migrate-client-caches-to-approved-store.md) | KZ-E12-T08 | Schedule caches and workout draft in the approved store |
-| [KZ-E12-T10](T10-migrate-activity-form-to-approved-pattern.md) | KZ-E12-T04, KZ-E12-T08 | Activity form in the approved pattern |
+| [KZ-E12-T10](T10-migrate-activity-form-to-approved-pattern.md) | KZ-E12-T36, KZ-E10-T16 is in developer | Activity form in the approved pattern |
 | [KZ-E12-T11](T11-tighten-typescript-strictness.md) | KZ-E12-T07 | Extra strict TypeScript options enabled |
 | [KZ-E12-T12](T12-create-critical-e2e-tests.md) | KZ-E12-T02 | Critical journeys covered by Playwright |
 | [KZ-E12-T13](T13-standardize-imports-and-feature-folders.md) | KZ-E12-T09 | Uniform imports and folder structure |
@@ -55,6 +55,11 @@ Application code aligned with the target architecture, with boundaries, validati
 | [KZ-E12-T33](T33-store-workout-data-in-checked-columns.md) | KZ-E12-T25, KZ-E12-T26 | The database checks names, doses, and guidance, and each is stored in one place |
 | [KZ-E12-T34](T34-remove-old-workout-record-tables.md) | KZ-E12-T26 | Workout records live only in the activity tables |
 | [KZ-E12-T35](T35-change-warm-up-and-workout-texts.md) | KZ-E12-T31 | The interface says "Aquecimento" for a warm-up and "Treino" for a workout of the program |
+| [KZ-E12-T36](T36-add-form-foundation.md) | The single workout screen of branch claude/KZ-E06-T52-correct-catalog-muscles is in developer | One way to build a form, with the error at the field before saving |
+| [KZ-E12-T37](T37-show-field-errors-in-program-and-workout.md) | KZ-E12-T36, KZ-E06-T31, KZ-E10-T15 | The workout screen says which field is wrong and why, instead of a count |
+| [KZ-E12-T38](T38-show-field-errors-in-running-workout.md) | KZ-E12-T37, KZ-E06-T54 is in developer, KZ-E10-T16 is in developer | Recording, correcting, and finishing a workout point to the field |
+| [KZ-E12-T39](T39-migrate-nutrition-forms.md) | KZ-E12-T36, KZ-E10-T16 is in developer | The nutrition forms use the shared field errors |
+| [KZ-E12-T40](T40-migrate-schedule-forms.md) | KZ-E12-T36, KZ-E10-T15 | The task and name forms of the schedule use the shared field errors |
 
 Status lives only in the project `README.md`.
 
