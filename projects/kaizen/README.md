@@ -265,6 +265,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E12-T39 | PLANNED | P2 | [Migrate the nutrition forms to React Hook Form](epics/E12-code-health/T39-migrate-nutrition-forms.md) | KZ-E12-T36, KZ-E10-T16 is in developer |
 | KZ-E12-T40 | PLANNED | P2 | [Migrate the task and name forms of the schedule to React Hook Form](epics/E12-code-health/T40-migrate-schedule-forms.md) | KZ-E12-T36, KZ-E10-T15 |
 | KZ-E12-T41 | DONE | — | [Remediate the minimatch and js-yaml audit advisories](epics/E12-code-health/T41-remediate-lint-advisories.md) | — |
+| KZ-E12-T42 | PLANNED | P1 | [Add the interface evidence to the governance check of pull requests](epics/E12-code-health/T42-add-interface-evidence-check.md) | PB-E05-T28 |
 | KZ-E13-T01 | DONE | — | [Remove the background from the Kaizen browser icon](epics/E13-installable-web-app/T01-remove-icon-background.md) | Owner sends the Kaizen icon files with a transparent background |
 | KZ-E13-T02 | DONE | — | [Show an install hint on mobile](epics/E13-installable-web-app/T02-show-install-hint-on-mobile.md) | KZ-E13-T01 |
 | KZ-E14-T01 | DONE | — | [Map every Kaizen area for offline use](epics/E14-progressive-web-app/T01-map-offline-areas.md) | — |

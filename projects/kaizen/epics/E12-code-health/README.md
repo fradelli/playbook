@@ -61,6 +61,7 @@ Application code aligned with the target architecture, with boundaries, validati
 | [KZ-E12-T39](T39-migrate-nutrition-forms.md) | KZ-E12-T36, KZ-E10-T16 is in developer | The nutrition forms use the shared field errors |
 | [KZ-E12-T40](T40-migrate-schedule-forms.md) | KZ-E12-T36, KZ-E10-T15 | The task and name forms of the schedule use the shared field errors |
 | [KZ-E12-T41](T41-remediate-lint-advisories.md) | — | The dependency audit passes on `developer` without the advisories of 2026-12 |
+| [KZ-E12-T42](T42-add-interface-evidence-check.md) | PB-E05-T28 | A pull request with interface code shows who builds each shared component and that the screen stays |
 
 Status lives only in the project `README.md`.
 
