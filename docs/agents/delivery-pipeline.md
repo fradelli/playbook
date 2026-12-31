@@ -76,7 +76,7 @@ A skill is `available` when its workflow and both entry points exist and pass th
 | `map-repository` | Describe a repository to the pipeline | The repository map | available | PB-E05-T04 |
 | `start-task` | Open a delivery | The baseline | available | PB-E05-T04 |
 | `plan-change` | Link criteria to files and checks | The change plan | available | PB-E05-T05 |
-| `reuse-components` | Find the ready components before interface code | The component evidence table | available | PB-E02-T16 |
+| `reuse-components` | Find the ready components before interface code, and prove after it that they are shared | The component evidence tables | available | PB-E02-T16 |
 | `implement-change` | Carry out the plan, or hand it to the stack skill | Code with no stack skill | available | PB-E05-T05 |
 | `write-tests` | Prove behavior | Tests | available | PB-E05-T06 |
 | `write-documentation` | Keep documents true | Documents | available | PB-E05-T06 |
@@ -109,14 +109,14 @@ Families are navigation in this catalog, not extra discovery directories or mand
 | Task preparation | `plan-task`, `refine-task`, `review-wording` | Approved scope needs tasks, a task has readiness gaps, or a new story or task has a complete draft |
 | Backend analysis | `map-backend-feature`, `plan-backend-migration` | A bounded backend feature needs investigation or a migration proposal |
 | Delivery setup | `map-repository`, `start-task`, `plan-change` | A ready task enters delivery |
-| Interface | `reuse-components` | A change creates or alters a screen or an interface element |
+| Interface | `reuse-components` | A change creates or alters a screen or an interface element, and every review of a task |
 | Execution | `implement-change`, `write-tests`, `write-documentation`, `write-changelog` | The change class calls for its output |
 | Verification and closure | `verify-change`, `open-pull-request`, `review-pull-request`, `finish-task` | Evidence, PR, review, or merged work needs the next step |
 | Maintenance | `update-roadmap`, `review-delivery` | Roadmap edits or observed process friction need attention |
 | Stack work | `build-interface`, `change-component`, `bootstrap-csharp-api`, `create-endpoint`, `add-integration`, `add-logging`, `change-database` | The repository map matches the change type |
 | Creative requests | `fradelli-mascot`, `write-image-prompt`, `write-image-edit-prompt`, `write-video-prompt` | The owner asks for a mascot image or a prompt for an image, an image edit, or a video |
 
-Catalog availability remains authoritative. A family does not make its planned skills available. `reuse-components` is a helper of `plan-change` and `implement-change`, and it is required when interface code changes. `clarify-decisions` and `define-rules` are conditional helpers inside briefing/refinement or a later stage with a newly discovered gap. They return evidence to that stage instead of adding mandatory interviews to every task. The creative prompt skills run outside the delivery stages and need no task.
+Catalog availability remains authoritative. A family does not make its planned skills available. `reuse-components` is a helper of `refine-task`, `plan-change`, `implement-change`, `verify-change`, and `review-pull-request`, and it is required when interface code changes. `clarify-decisions` and `define-rules` are conditional helpers inside briefing/refinement or a later stage with a newly discovered gap. They return evidence to that stage instead of adding mandatory interviews to every task. The creative prompt skills run outside the delivery stages and need no task.
 
 
 ## Skill template

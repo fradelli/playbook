@@ -59,6 +59,7 @@ Claude and Codex plan, refine, and deliver any task through the same ordered ski
 | [PB-E05-T15](T15-add-fast-track-and-main-sync.md) | — | The owner can plan and implement urgent work at once, and the main checkout is synced after every playbook merge |
 | [PB-E05-T16](T16-add-react-frontend-review-checklist.md) | — | React reviews apply the shared checklist |
 | [PB-E05-T27](T27-add-creative-prompt-skills.md) | — | Claude and Codex write image, image edit, and video prompts through Fradelli |
+| [PB-E05-T28](T28-prove-shared-screens.md) | PB-E02-T16 | A screen or component that only looks shared is found before the pull request |
 
 KZ-E00-T27 prepares the pilot, KZ-E12-T22 is the pilot, and DS-E00-T13 and SU-E00-T04 bring the other repositories in. Status lives only in the project `README.md`.
 
