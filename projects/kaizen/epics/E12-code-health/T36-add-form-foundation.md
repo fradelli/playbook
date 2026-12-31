@@ -64,11 +64,11 @@ Kaizen has one way to build a form, in which each wrong field shows its reason b
 
 ## Subtasks
 
-- [ ] Record the decision and the rule in the documents.
-- [ ] Install the two packages and record how much the client JavaScript of a migrated page grows.
-- [ ] Build the shared field and the summary, with tests for keyboard and screen reader names.
-- [ ] Build the function for server issues, with tests for two issues on one field and for an issue without a field.
-- [ ] Migrate the two forms and remove their `useState` per field.
+- [x] Record the decision and the rule in the documents.
+- [x] Install the two packages and record how much the client JavaScript of a migrated page grows.
+- [x] Build the shared field and the summary, with tests for keyboard and screen reader names.
+- [x] Build the function for server issues, with tests for two issues on one field and for an issue without a field.
+- [x] Migrate the two forms and remove their `useState` per field.
 
 ## Validation
 
@@ -78,11 +78,11 @@ Kaizen has one way to build a form, in which each wrong field shows its reason b
 
 ## Acceptance criteria
 
-- [ ] In both forms, leaving a required field empty marks that field and shows the reason, with no request to the server.
-- [ ] Saving with an error moves the focus to the first wrong field.
-- [ ] In the form of a scheduled task, an end before the start marks the end time, and correcting either time clears the error.
-- [ ] Two server issues on one field count as one field in the summary.
-- [ ] `docs/decisions/FORMS.md` says when a form uses React Hook Form and when a control does not.
+- [x] In both forms, leaving a required field empty marks that field and shows the reason, with no request to the server.
+- [x] Saving with an error moves the focus to the first wrong field.
+- [x] In the form of a scheduled task, an end before the start marks the end time, and correcting either time clears the error.
+- [x] Two server issues on one field count as one field in the summary.
+- [x] `docs/decisions/FORMS.md` says when a form uses React Hook Form and when a control does not.
 
 ## Out of scope
 
@@ -100,4 +100,14 @@ Revert the pull request. The task changes no data.
 
 ## Result
 
-Not started.
+Done on 2026-12-31: [Kaizen PR #169](https://github.com/fradelli/nextjs-kaizen-app/pull/169), squash-merged into `developer` as `0fa3607`; all seven CI checks passed.
+
+- `react-hook-form` 7.94.0 and `@hookform/resolvers` 5.9.2.
+- The scripts of `/workout` grow by 16.8 kB gzip. Pages without a migrated form do not grow.
+- Beyond the deliverables, `FormActions` keeps a click on a button when the error of the field just left moves the screen.
+- Both forms were checked in Chromium at 375 and 1280 px, by keyboard, in pt-BR and en, with refused saves.
+- The gates of `pnpm run ci` ran one by one, and the backup check ran only in the CI.
+
+**Not checked.** A screen reader and a physical phone.
+
+**Found, not fixed.** In `pnpm test:browser`, "the preview shows the final place, beside or inside, before the drop" also fails on `developer` without this change. "task drop, shared completion and group transfer" failed once and passed in the other runs.

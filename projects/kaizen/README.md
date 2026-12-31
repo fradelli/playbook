@@ -261,7 +261,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E12-T33 | PLANNED | P3 | [Change workout names, doses, and exercise guidance to checked columns](epics/E12-code-health/T33-store-workout-data-in-checked-columns.md) | KZ-E12-T25, KZ-E12-T26 |
 | KZ-E12-T34 | PLANNED | P3 | [Remove the old workout record tables](epics/E12-code-health/T34-remove-old-workout-record-tables.md) | KZ-E12-T26 |
 | KZ-E12-T35 | PLANNED | P3 | [Change the warm-up and workout texts in the interface](epics/E12-code-health/T35-change-warm-up-and-workout-texts.md) | KZ-E12-T31 |
-| KZ-E12-T36 | PLANNED | P1 | [Add React Hook Form and shared field errors to Kaizen](epics/E12-code-health/T36-add-form-foundation.md) | — |
+| KZ-E12-T36 | DONE | — | [Add React Hook Form and shared field errors to Kaizen](epics/E12-code-health/T36-add-form-foundation.md) | — |
 | KZ-E12-T37 | PLANNED | P1 | [Change the program and workout editing to show each field error before saving](epics/E12-code-health/T37-show-field-errors-in-program-and-workout.md) | KZ-E12-T36, KZ-E06-T31, KZ-E10-T15 |
 | KZ-E12-T38 | PLANNED | P2 | [Change the running workout and its completion to show what is missing in each field](epics/E12-code-health/T38-show-field-errors-in-running-workout.md) | KZ-E12-T37, KZ-E06-T54 is in developer, KZ-E10-T16 is in developer |
 | KZ-E12-T39 | PLANNED | P2 | [Migrate the nutrition forms to React Hook Form](epics/E12-code-health/T39-migrate-nutrition-forms.md) | KZ-E12-T36, KZ-E10-T16 is in developer |
