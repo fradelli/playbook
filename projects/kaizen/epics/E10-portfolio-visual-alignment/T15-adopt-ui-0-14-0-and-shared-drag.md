@@ -30,6 +30,8 @@ Kaizen runs on the exact newest `@fradelli/ui`, with the fix of DS-E02-T25, and 
   - The menus of a workout, an exercise, and a set get "Mover para cima" and "Mover para baixo".
   - The priority is P1.
   - The uncommitted change in `kz/kaizen-PB-E06-T26` is reused, and that worktree is removed after the merge.
+- 2026-12-31, owner: the card of a workout drags from any place, not only from its handle.
+- Proposed on 2026-12-31, waiting for the owner: exercises and sets keep the handle, because their cards are full of fields where a press selects text or types.
 
 ## Inputs
 
@@ -46,13 +48,13 @@ Kaizen runs on the exact newest `@fradelli/ui`, with the fix of DS-E02-T25, and 
 
 ## Expected behavior
 
-| Input | Workouts, exercises, and sets | Schedule and tasks |
-| --- | --- | --- |
-| Mouse | Drag the handle after 6 px | Unchanged: drag the card or the row after 6 px |
-| Touch | Hold the handle for 250 ms; a swipe that starts on it scrolls | Unchanged: hold for 250 ms |
-| Space | Picks up; arrows move by one place; Space, Enter, or Tab drops; Escape cancels | Unchanged, with the Shift shortcuts of the schedule |
-| Enter | Opens the menu of a set; does nothing on a handle without a menu | Unchanged: opens the editor |
-| Alt+↑/↓ | Moves one place at once, as today; does nothing while an item is held | Not used |
+| Input | Workouts | Exercises and sets | Schedule and tasks |
+| --- | --- | --- | --- |
+| Mouse | Drag the card or its handle after 6 px; a click still opens the workout | Drag the handle after 6 px | Unchanged: drag the card or the row after 6 px |
+| Touch | Hold the card or its handle for 250 ms; a swipe scrolls, and a tap opens the workout | Hold the handle for 250 ms; a swipe that starts on it scrolls | Unchanged: hold for 250 ms |
+| Space | On the handle, as in exercises and sets | Picks up; arrows move by one place; Space, Enter, or Tab drops; Escape cancels | Unchanged, with the Shift shortcuts of the schedule |
+| Enter | Opens the workout on its link; does nothing on the handle | Opens the menu of a set; does nothing on a handle without a menu | Unchanged: opens the editor |
+| Alt+↑/↓ | On the handle, as in exercises and sets | Moves one place at once, as today; does nothing while an item is held | Not used |
 
 - The held item leaves a dashed outline in its place, a copy with its name follows the pointer, and the other items make room in 250 ms, or without motion for a person who prefers less. The schedule keeps its own preview of the time.
 - A screen reader hears the start, each new place such as "Série 2, posição 3 de 4", the drop, and the cancel. After a drop, the focus stays on the handle.
@@ -89,6 +91,7 @@ Kaizen runs on the exact newest `@fradelli/ui`, with the fix of DS-E02-T25, and 
 
 - [ ] `package.json` pins `@fradelli/ui` to one exact version that includes DS-E02-T25.
 - [ ] In a running workout after "Editar", a set and an exercise change places by mouse, by touch, and by keyboard, and keep the new place after a reload.
+- [ ] A workout card moves from any place outside its pencil and its menu, by mouse and by touch, and the drop does not open the workout.
 - [ ] On the number of a set, Enter opens the menu, Space picks the set up, and Alt+↑ moves it up.
 - [ ] Workouts, exercises, sets, schedule cards, and tasks show the same dashed outline while a person drags them with a pointer.
 - [ ] Every gesture and keyboard test of the schedule that passed in the baseline passes.
