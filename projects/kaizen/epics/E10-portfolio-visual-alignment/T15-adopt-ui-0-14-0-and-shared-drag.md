@@ -17,7 +17,7 @@ Kaizen runs on the exact newest `@fradelli/ui`, with the fix of DS-E02-T25, and 
 - Kaizen uses `0.10.0`. The schedule and the training lists each configure `@dnd-kit` on their own, with different keys and no shared look.
 - `0.12.0` moves `Sheet`, `AlertDialog`, and `Popover` to Base UI and adds `@fradelli/ui/drag-and-drop`; `0.13.0` adds the opening and closing motion; `0.14.0` lets the classes of the application win. `0.11.0` only adds colors.
 - **Blocking finding, read in the code of `0.14.0`:** `DragProvider` ignores a pointer press on anything inside `[role="dialog"]`. The running workout opens inside a `Dialog` (`training-workout-overlay`), so a mouse or a finger could not drag its exercises and sets. DS-E02-T25 fixes it.
-- `pnpm` refuses a version less than 24 hours old, so install the version of DS-E02-T25 one day after its release.
+- `pnpm` refuses a version less than 24 hours old. DS-E02-T25 is in `0.14.1`, published on 2026-12-31 at 01:54 UTC.
 - The worktree `kz/kaizen-PB-E06-T26`, branch `claude/KZ-E10-T09-adopt-ui-0-12-0`, holds an uncommitted start of the schedule change in three files. It is not tested.
 
 ## Decisions
@@ -33,6 +33,7 @@ Kaizen runs on the exact newest `@fradelli/ui`, with the fix of DS-E02-T25, and 
 - 2026-12-31, owner: the card of a workout drags from any place, not only from its handle.
 - 2026-12-31, owner: in the edit mode, an exercise drags from any place of its card. Its fields, buttons, and sets keep their own press, so a person can still type, select text, and move a set.
 - 2026-12-31: a set keeps its number as the only handle, because the rest of its row is made of fields.
+- 2026-12-31, owner: this task does not wait for the 24-hour minimum age of `0.14.1`. `minimumReleaseAgeExclude` may name exactly `@fradelli/ui@0.14.1`; every other package keeps the minimum age.
 
 ## Inputs
 
@@ -63,7 +64,7 @@ Kaizen runs on the exact newest `@fradelli/ui`, with the fix of DS-E02-T25, and 
 
 ## Deliverables
 
-- `package.json` and `pnpm-lock.yaml` on the new exact version, and no `@fradelli/ui` entry in `minimumReleaseAgeExclude`.
+- `package.json` and `pnpm-lock.yaml` on the new exact version. `minimumReleaseAgeExclude` has no entry for `0.10.0`, and has one for `0.14.1` only when the install happens before 2027-01-01 at 01:54 UTC.
 - `SortableList` and `SortableRow` on `DragProvider`, `DragCopy`, `DRAG_TRANSITION`, and `dragItemClassName`, without `touch-none` and without their own accessibility plugin. They stay in Kaizen, because the design system has no sortable list.
 - `schedule-interactions` on `DragProvider`, without `schedule-interactions.constants.ts`, and with the shared look in the cards and in `todo-task-row`.
 - New and changed texts in `messages/pt-BR.json` and `messages/en.json`.
@@ -72,7 +73,7 @@ Kaizen runs on the exact newest `@fradelli/ui`, with the fix of DS-E02-T25, and 
 ## Subtasks
 
 - [ ] Record a baseline on `developer`: `pnpm run ci`, `pnpm test:browser`, and screenshots at 1280 and 375 px.
-- [ ] Install the exact version and remove the old age exception.
+- [ ] Install the exact version, remove the exception of `0.10.0`, and add the one of `0.14.1` only when it is still needed.
 - [ ] Check the two `Popover` uses, one of them under a tooltip, and the `Sheet` example: open, Escape, focus return, and close when the focus leaves.
 - [ ] Make tests wait for `Dialog`, `Select`, `DropdownMenu`, `Tooltip`, and `Accordion` to appear and to leave. Do not turn the motion off to pass a test.
 - [ ] Review each `className` on `DialogContent` and on a `Button` with `tone`. Start with `schedule-panel`, `exercise-picker-filters`, `training-activity-modal`, and `workout-muscle-atlas`, whose widths and heights now apply in more sizes. Restore the safe area at the bottom where a class replaced it, and remove each `!` that is no longer needed, as in `training-set-row`.
