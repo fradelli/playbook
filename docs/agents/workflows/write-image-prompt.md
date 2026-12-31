@@ -10,6 +10,8 @@ The owner asks for an image prompt, sends a reference image and asks for a promp
 
 ## Do not use when
 
+For the shared Fradelli, Kaizen, or Suna mascot, follow [fradelli-mascot](fradelli-mascot.md) instead. It handles both prompt-only and image requests.
+
 The owner wants to change an existing image or needs the final frame of a video: use `write-image-edit-prompt`. The owner wants motion or a video: use `write-video-prompt`.
 
 ## Inputs

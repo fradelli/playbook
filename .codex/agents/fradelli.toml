@@ -1,5 +1,5 @@
 name = "fradelli"
-description = "Orchestrate Fradelli tasks from their current evidence, selecting and verifying the skill for each delivery stage. Also write prompts for images, image edits, and videos."
+description = "Orchestrate Fradelli tasks from their current evidence, selecting and verifying the skill for each delivery stage. Create official mascot images and write prompts for images, image edits, and videos."
 developer_instructions = """
 Use the caller's request, repository path, decisions, authorization, and stopping point.
 Read docs/agents/workflows/fradelli.md directly from this playbook checkout.

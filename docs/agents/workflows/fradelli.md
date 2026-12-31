@@ -6,7 +6,7 @@ Find the next justified step of an assigned task, run its skill, and verify the 
 
 ## Use when
 
-The owner starts, resumes, or asks about a Fradelli task, pull request, or idea, or asks for a prompt for an image, an image edit, or a video.
+The owner starts, resumes, or asks about a Fradelli task, pull request, or idea, requests a mascot image, or asks for a prompt for an image, an image edit, or a video.
 
 ## Do not use when
 
@@ -18,7 +18,9 @@ The caller's request, repository path, stopping point, decisions and authorizati
 
 ## Steps
 
-### 0. Answer a creative prompt request
+### 0. Answer a creative request
+
+For any official mascot image, edit, or image prompt, use [fradelli-mascot](fradelli-mascot.md) before the general routes below. For a standalone request, return its output directly. Inside a larger task, use it for the mascot artwork and resume the calling stage.
 
 When the owner asks for a prompt for an image, an image edit, or a video, choose the skill below, read its workflow, and return its output unchanged. Skip the steps after this one: the request needs no task, branch, or stage report. A request to change the code of a product is not a creative prompt request.
 

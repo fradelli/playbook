@@ -17,6 +17,10 @@ FDLL comes from the initials behind the company name. Each product keeps a brand
 
 Write **fradelli** in lowercase, in Figtree ExtraBold 800. The lockup files already contain the drawn name, so they need no font. Interface colors and fonts come from the [design system](https://github.com/fradelli/design-system), not from this guide.
 
+## Institutional mascot
+
+Use the [official v1 identity guide](mascot/v1/README.md) and [master prompt](mascot/v1/master-prompt.txt) for Kaizen and Suna institutional artwork. The mascot complements the company symbol. Keep the existing lockups and social avatars intact.
+
 ## Files
 
 | Use | Files |

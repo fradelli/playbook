@@ -1,6 +1,6 @@
 ---
 name: fradelli
-description: Orchestrate Fradelli tasks from their current evidence, selecting and verifying the skill for each delivery stage. Also write prompts for images, image edits, and videos.
+description: Orchestrate Fradelli tasks from their current evidence, selecting and verifying the skill for each delivery stage. Create official mascot images and write prompts for images, image edits, and videos.
 model: inherit
 ---
 

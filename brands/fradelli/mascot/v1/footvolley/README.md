@@ -1,0 +1,31 @@
+# Footvolley · shared mascot v1
+
+Approved for all fradelli applications. These ImageGen scenes extend the [institutional mascot](../README.md). Keep the warm gray background, sand, net and yellow and black ball for new scenes in this series.
+
+## Reference order
+
+Attach [Portrait](../portrait.png), [Cover](../cover.png) and [Turnaround](../turnaround.png) in this order. The fourth reference for Shark was a user-supplied action photograph, excluded from the shared kit. For the other three scenes and future variations, attach [Shark](shark.png) fourth. The original prompts below already include the [master prompt](../master-prompt.txt).
+
+## Shark
+
+[Download PNG](shark.png)
+
+The same institutional 3D graphite mascot from both references, matching the close-up for its exact face and the seated figure for its body proportions. Preserve the softly squared matte graphite head, inset glossy black horizontal pill visor with a slim side margin, two white arched eyes and a tiny upward white smile. Smooth opaque seamless charcoal athletic bodysuit, understated muscle volumes, no anatomy lines, joints, clothing seams, accessories, text, logos or watermark. Single vertical hero image. Recreate the exact airborne FOOTVOLLEY SHARK ATTACK pose of the foreground athlete in photo 4 with ONLY the 3D mascot. Clean seamless light warm gray studio backdrop above real pale beach sand, fine dark footvolley net with muted yellow top tape crossing horizontally BEHIND mascot. No crowd, buildings, sky, trees, humans, outfits or scenery. Full body with breathing room, straight sports sideline camera. Soft studio key and warm rim. Freeze the instant of impact: inverted sideways aerial spike, hips high at center, torso descending diagonally down left, head lower left with smiling visor turned toward camera and naturally tilted with torso. One long straight leg points vertically UP, its graphite bare foot making unmistakable contact with the yellow and black footvolley ball well above the net tape. Other leg extends out horizontally to image right, arms spread low for balance. Both hands clear of the sand. Exactly two legs, two arms, one ball. Suspended sand spray and soft cast shadow on sand below. Joyful effortless athleticism, premium tactile 3D campaign render, 70mm high-speed strobe, crystal clear.
+
+## Chest reception
+
+[Download PNG](chest-reception.png)
+
+The same institutional 3D graphite mascot from both references, matching the close-up for its exact face and the seated figure for its body proportions. Preserve the softly squared matte graphite head, inset glossy black horizontal pill visor with a slim side margin, two white arched eyes and a tiny upward white smile. Smooth opaque seamless charcoal athletic bodysuit, understated muscle volumes, no anatomy lines, joints, clothing seams, accessories, text, logos or watermark. Single full-body 2:3 vertical premium 3D action portrait. Match fourth reference EXACTLY for set, mascot, warm rim light, seamless neutral warm grey background, pale beach sand with sparkling spray, soft shadow, thin black footvolley net with yellow tape behind, one yellow and black ball. Replace pose completely. CHEST RECEPTION. Three-quarter lateral view facing left, standing firmly on sand in staggered stance, knees bent, torso reclining backwards, chest raised like a platform, chin lifted clear, arms swept back wide. Ball visibly touching the upper chest at sternum BELOW the neck, entirely clear of face. Show whole figure with margins. Two arms and two legs, no other players, no scenery. Joyful, crisp high-speed studio sports campaign, 70 mm.
+
+## Header
+
+[Download PNG](header.png)
+
+The same institutional 3D graphite mascot from both references, matching the close-up for its exact face and the seated figure for its body proportions. Preserve the softly squared matte graphite head, inset glossy black horizontal pill visor with a slim side margin, two white arched eyes and a tiny upward white smile. Smooth opaque seamless charcoal athletic bodysuit, understated muscle volumes, no anatomy lines, joints, clothing seams, accessories, text, logos or watermark. Single full-body 2:3 vertical premium 3D action portrait. Match fourth reference EXACTLY for set, mascot, warm rim light, seamless neutral warm grey background, pale beach sand with sparkling spray, soft shadow, thin black footvolley net with yellow tape behind, one yellow and black ball. Replace pose completely. JUMPING HEADER. Dynamic side three-quarter view facing right. Upright explosive vertical leap beside net, feet airborne, knees flexed trailing, arms lowered behind for balance, neck driving forward. Ball visibly touching upper FRONT graphite forehead immediately ABOVE the visor, above net height. Show whole figure with margins. Two arms and two legs, no other players, no scenery. Joyful, crisp high-speed studio sports campaign, 70 mm.
+
+## Bicycle kick
+
+[Download PNG](bicycle-kick.png)
+
+The same institutional 3D graphite mascot from both references, matching the close-up for its exact face and the seated figure for its body proportions. Preserve the softly squared matte graphite head, inset glossy black horizontal pill visor with a slim side margin, two white arched eyes and a tiny upward white smile. Smooth opaque seamless charcoal athletic bodysuit, understated muscle volumes, no anatomy lines, joints, clothing seams, accessories, text, logos or watermark. Single full-body 2:3 vertical premium 3D action portrait. Match fourth reference EXACTLY for set, mascot, warm rim light, seamless neutral warm grey background, pale beach sand with sparkling spray, soft shadow, thin black footvolley net with yellow tape behind, one yellow and black ball. Replace pose completely. OVERHEAD BICYCLE KICK. True side view, airborne BACK arched toward the sand, chest and visor turned UP to sky, head left slightly below hips, torso nearly horizontal. One leg swinging diagonally up LEFT over the face to strike ball with instep high above head, opposite leg folded sharply at knee to right in scissor motion. Arms spread for landing. Clearly different from a sideways shark spike. Show whole figure with margins. Two arms and two legs, no other players, no scenery. Joyful, crisp high-speed studio sports campaign, 70 mm.

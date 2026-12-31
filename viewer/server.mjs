@@ -203,7 +203,8 @@ async function handle(request, response) {
       return;
     }
     const extension = extname(path);
-    const type = extension === ".zip" ? "application/zip" : types[extension];
+    const type = [".md", ".txt"].includes(extension) ? "text/plain; charset=utf-8"
+      : extension === ".zip" ? "application/zip" : types[extension];
     if (!type || !isBrandFile(repositoryRoot, id, path)) return void response.writeHead(404).end();
     const headers = { "cache-control": "no-store", "content-type": type };
     if (extension === ".zip") headers["content-disposition"] = `attachment; filename="${basename(path)}"`;

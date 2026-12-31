@@ -265,6 +265,16 @@ for (const place of ["main checkout", "worktree"]) {
       assert.equal(await image.text(), "image");
       const variant = "variants/solid";
       const brandRoot = join(cwd, "brands", "suna");
+      const mascot = join(brandRoot, "mascot", "v1");
+      mkdirSync(join(mascot, "footvolley"), { recursive: true });
+      for (const name of ["portrait.png", "README.md", "master-prompt.txt", "draft.png",
+        "footvolley/shark.png", "footvolley/chest-reception.png", "footvolley/header.png",
+        "footvolley/bicycle-kick.png", "footvolley/README.md", "footvolley/draft.png"]) {
+        writeFileSync(join(mascot, name), name);
+        const response = await get(`suna/mascot/v1/${name}`);
+        assert.equal(response.status, name.endsWith("draft.png") ? 404 : 200);
+        if (response.ok) assert.equal(await response.text(), name);
+      }
       const original = Buffer.from("supplied ZIP bytes");
       mkdirSync(join(brandRoot, variant, "exports"), { recursive: true });
       writeFileSync(join(brandRoot, "brand.json"), JSON.stringify({
