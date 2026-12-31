@@ -18,14 +18,9 @@
 - **Main input:** `fradelli/nextjs-kaizen-app: docs/decisions/CSHARP-API-AND-AUTHENTICATION.md`, section "Accounts and sign-in methods"
 - **Next action:** the owner reviews and merges dotnet-kaizen-api PR #4, with Google and the first owner, whose real check needs the local Google OAuth client from the owner.
 
-- **Task:** [KZ-E06-T54](epics/E06-training-execution/T54-keep-one-workout-screen-mounted.md) — Change the workout to one screen that stays open when it starts and finishes
-- **Status:** IN_PROGRESS
-- **Branch:** `claude/KZ-E06-T54-keep-one-workout-screen`
-- **Main input:** `fradelli/nextjs-kaizen-app: docs/product/telas/planos.md`, sections 2 and 3
-- **Next action:** the owner reviews and merges Kaizen PR #170. KZ-E10-T15 changes the same components and must not run at the same time.
-
 ## Resumption and parallel work
 
+- 2026-12-31: KZ-E06-T54 done (Kaizen PR #170, `e6d1399`). KZ-E06-T63 still waits for KZ-E06-T65, and KZ-E10-T16 for KZ-E10-T15. By owner decision, KZ-E06-T65 comes next.
 - 2026-12-31: KZ-E12-T36 done (Kaizen PR #169, `0fa3607`). KZ-E12-T10 and KZ-E12-T37 to KZ-E12-T40 still wait for their other dependencies.
 - 2026-12-31: the owner started KZ-E06-T54 from `origin/developer` (`99f022c`).
 - 2026-12-31: KZ-E06-T31 and KZ-E06-T50 done (Kaizen PR #161, `99f022c`). By owner decision, their open items moved to KZ-E06-T57 to KZ-E06-T62. KZ-E06-T54 has no open dependency and stays PLANNED until the owner promotes it.

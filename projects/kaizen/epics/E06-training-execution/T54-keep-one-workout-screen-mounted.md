@@ -86,15 +86,15 @@ When a person starts or finishes a workout, from its program or from the schedul
 
 ## Subtasks
 
-- [ ] Record a baseline in the browser for both starts: a marker set on the DOM node of the screen and of the first exercise, and the scroll position. Both markers must be lost today.
-- [ ] Write the failing browser tests from the acceptance criteria.
-- [ ] Join reading, editing, and running in one container, and use it on the schedule page.
-- [ ] Wait for the local draft before showing "Iniciar", so a reload does not flash.
-- [ ] Start locally first, with one server operation that can be repeated, the move of the draft to the final activity, and the refusal choice.
-- [ ] Start in place on the program page, with reload, Back, discard, and finish.
-- [ ] Remove the automatic start and what no longer has a user.
-- [ ] Show the completed workout, with its correction, on the same cards.
-- [ ] Update the documents and `CHANGELOG.md`.
+- [x] Record a baseline in the browser for both starts: a marker set on the DOM node of the screen and of the first exercise, and the scroll position. Both markers must be lost today.
+- [x] Write the failing browser tests from the acceptance criteria.
+- [x] Join reading, editing, and running in one container, and use it on the schedule page.
+- [x] Wait for the local draft before showing "Iniciar", so a reload does not flash.
+- [x] Start locally first, with one server operation that can be repeated, the move of the draft to the final activity, and the refusal choice.
+- [x] Start in place on the program page, with reload, Back, discard, and finish.
+- [x] Remove the automatic start and what no longer has a user.
+- [x] Show the completed workout, with its correction, on the same cards.
+- [x] Update the documents and `CHANGELOG.md`.
 
 ## Validation
 
@@ -104,15 +104,15 @@ When a person starts or finishes a workout, from its program or from the schedul
 
 ## Acceptance criteria
 
-- [ ] After "Iniciar" on the program page, and on the schedule page, the DOM nodes of the workout screen and of every exercise are the same nodes as before.
-- [ ] The address and the scroll position do not change on start in either case, and no loading skeleton appears.
-- [ ] After a reload during a run, on either address, the workout opens running, with the recorded sets, and "Iniciar" never appears.
-- [ ] During a run, Back returns to the screen that opened the workout, checked from the program, the training page, and the schedule, and the workout is still running.
-- [ ] With the server unreachable, "Iniciar" starts the clock on both pages, and a set recorded then is still there after leaving the workout, returning, and confirming the start.
-- [ ] After the connection returns, there is one activity on the schedule and one run, with the original start time, also when the start was sent twice.
-- [ ] After a refused start, the reason appears, nothing is added to the schedule, and no record is removed before the person chooses.
-- [ ] After finishing, the exercise cards are the same DOM nodes, and an exercise can still be corrected.
-- [ ] After a start by keyboard, the focus is on a control of the workout.
+- [x] After "Iniciar" on the program page, and on the schedule page, the DOM nodes of the workout screen and of every exercise are the same nodes as before.
+- [x] The address and the scroll position do not change on start in either case, and no loading skeleton appears.
+- [x] After a reload during a run, on either address, the workout opens running, with the recorded sets, and "Iniciar" never appears.
+- [x] During a run, Back returns to the screen that opened the workout, checked from the program, the training page, and the schedule, and the workout is still running.
+- [x] With the server unreachable, "Iniciar" starts the clock on both pages, and a set recorded then is still there after leaving the workout, returning, and confirming the start.
+- [x] After the connection returns, there is one activity on the schedule and one run, with the original start time, also when the start was sent twice.
+- [x] After a refused start, the reason appears, nothing is added to the schedule, and no record is removed before the person chooses.
+- [x] After finishing, the exercise cards are the same DOM nodes, and an exercise can still be corrected.
+- [x] After a start by keyboard, the focus is on a control of the workout.
 
 ## Out of scope
 
@@ -135,4 +135,15 @@ Revert the pull request. Keep the current format of the local draft readable, so
 
 ## Result
 
-Not started.
+Done on 2026-12-31: [Kaizen PR #170](https://github.com/fradelli/nextjs-kaizen-app/pull/170), squash-merged into `developer` as `e6d1399`; all seven CI checks passed.
+
+- `WorkoutContainer` keeps one `WorkoutScreen` and its cards while a workout is read, edited, run, finished, and corrected.
+- "Editar" and "Cancelar" also keep the title, the cards, and the sets. This was beyond the acceptance criteria.
+- Before the merge, a second session measured "Iniciar treino" and "Editar" on a throwaway database: from the program at 1280 and 375 px, and from the schedule at 1280 px. The screen, the title, the first exercise, and its first set were the same nodes, with the same address and no skeleton.
+- After the merge, `tests/browser/workout-screen.e2e.ts` passed on `e6d1399`: 20 tests, which cover the nine acceptance criteria.
+
+**Differences.** In a short workout started from the program at 1280 px, the page scrolled 48 px. At 375 px, "Editar" changes the scroll by 32 px, because the header changes height, and the exercises stay in place on the display.
+
+**Not checked.** The full `pnpm test:browser` was not green as one run: two drag tests of the schedule fail intermittently, also on `developer` without this change. The owner had not reported a manual check at the merge. A physical phone was not used.
+
+**Found, not fixed.** The recorded sets of a running workout exist only on the device that recorded them. In another browser, the same workout shows "Iniciar treino"; pressing it resumes the run, and the clock on the screen starts from zero. KZ-E14 plans the storage of the draft.

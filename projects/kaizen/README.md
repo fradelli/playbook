@@ -158,7 +158,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E06-T51 | PLANNED | P3 | [Add the exercises missing from the catalog](epics/E06-training-execution/T51-add-missing-exercises-to-catalog.md) | KZ-E06-T50 |
 | KZ-E06-T52 | DONE | — | [Correct the muscle data of the exercise catalog](epics/E06-training-execution/T52-correct-catalog-muscles.md) | — |
 | KZ-E06-T53 | PLANNED | P3 | [Add original images to the exercise picker filters](epics/E06-training-execution/T53-add-images-to-exercise-picker-filters.md) | KZ-E06-T31 |
-| KZ-E06-T54 | IN_PROGRESS | P1 | [Change the workout to one screen that stays open when it starts and finishes](epics/E06-training-execution/T54-keep-one-workout-screen-mounted.md) | KZ-E06-T31 |
+| KZ-E06-T54 | DONE | — | [Change the workout to one screen that stays open when it starts and finishes](epics/E06-training-execution/T54-keep-one-workout-screen-mounted.md) | KZ-E06-T31 |
 | KZ-E06-T55 | PLANNED | P3 | [Illustrate equipment options in the exercise picker](epics/E06-training-execution/T55-illustrate-equipment-filter-options.md) | — |
 | KZ-E06-T56 | PLANNED | P3 | [Show highlighted muscle thumbnails in the exercise picker](epics/E06-training-execution/T56-highlight-muscles-in-filter-options.md) | KZ-E06-T49 |
 | KZ-E06-T57 | PLANNED | P2 | [Add exercise details to the picker](epics/E06-training-execution/T57-add-exercise-details-to-picker.md) | KZ-E06-T31 |
