@@ -97,6 +97,7 @@ Read [CLAUDE.md](../../CLAUDE.md) first, then [ACTIVE.md](ACTIVE.md).
 | PB-E05-T16 | DONE | — | [Add a React frontend review checklist](epics/E05-delivery-pipeline/T16-add-react-frontend-review-checklist.md) | — |
 | PB-E05-T27 | READY | P1 | [Add the creative prompt skills to Fradelli](epics/E05-delivery-pipeline/T27-add-creative-prompt-skills.md) | — |
 | PB-E05-T28 | READY | P1 | [Prove that shared screens and components are really shared](epics/E05-delivery-pipeline/T28-prove-shared-screens.md) | PB-E02-T16 |
+| PB-E05-T29 | READY | P1 | [Reuse the current flow before proposing an interface](epics/E05-delivery-pipeline/T29-reuse-current-flow.md) | PB-E02-T16 |
 | PB-E06-T01 | DONE | — | [Define the board architecture and data model](epics/E06-playbook-board/T01-define-board-architecture.md) | — |
 | PB-E06-T02 | DONE | — | [Create the board API foundation](epics/E06-playbook-board/T02-create-board-api-foundation.md) | PB-E06-T01 |
 | PB-E06-T03 | DONE | — | [Add accounts and password sign-in to the board API](epics/E06-playbook-board/T03-add-accounts-and-password-sign-in.md) | PB-E06-T02 |
