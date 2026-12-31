@@ -36,6 +36,7 @@ The repository is tracked by its own roadmap, governed for Claude Code only, doc
 | [DS-E00-T12](T12-add-breaking-change-checklist.md) | PB-E02-T09 | Release review checks every kind of breaking change |
 | [DS-E00-T13](T13-add-repository-map-and-delivery-entry-points.md) | PB-E05-T10 | Sessions in this repository reach the shared delivery pipeline |
 | [DS-E00-T14](T14-remediate-vite-advisory.md) | — | `npm run audit` passes with `vite` 8.3.7 and `parse5` 8.1.1 |
+| [DS-E00-T15](T15-fix-ws-and-glob-advisories.md) | — | `npm run audit` passes with `ws` 8.23.4 and `glob` 15.0.20 |
 
 Status lives only in the project `README.md`.
 
