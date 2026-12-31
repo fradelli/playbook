@@ -65,8 +65,10 @@ The day's workout, preparation, mobility, or rest can be viewed and recorded in 
 | KZ-E06-T60 | KZ-E06-T59 | A catalog exercise shows its reviewed instructions in the language of the app |
 | KZ-E06-T61 | KZ-E06-T50 | The set rules say how distance, distance with time, and assistance work |
 | KZ-E06-T62 | KZ-E06-T61 | Each set shows only the fields that its exercise uses |
-| KZ-E06-T63 | KZ-E06-T54 | The program page shows its muscles, colored from the least to the most used |
+| KZ-E06-T63 | KZ-E06-T54, KZ-E06-T65 | The program page shows its muscles, colored from the least to the most used |
 | KZ-E06-T64 | KZ-E06-T54 | Saving an edit during a workout lists the sets that the program does not have yet |
+| KZ-E06-T65 | KZ-E06-T54 | Programs and workouts use exactly the same card |
+| KZ-E06-T66 | KZ-E06-T65, KZ-E10-T15 | Dragging a program to the top makes it the main one |
 
 Tasks KZ-E06-T06 to KZ-E06-T22 are a complementary round. None starts
 automatically or expands the KZ-E06-T05 gate without new prioritization. When

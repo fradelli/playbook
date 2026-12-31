@@ -3,7 +3,7 @@ id: KZ-E06-T63
 epic: KZ-E06
 project: kaizen
 repository: fradelli/nextjs-kaizen-app
-depends_on: [KZ-E06-T54]
+depends_on: [KZ-E06-T54, KZ-E06-T65]
 ---
 
 # Show the muscle map of a program

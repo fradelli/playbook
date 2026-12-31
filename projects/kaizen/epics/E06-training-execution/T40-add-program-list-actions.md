@@ -15,6 +15,7 @@ Let a user duplicate a program, leave no program active, and find the last chang
 ## Decisions
 
 - 2026-12-27, owner: approved in Q-02, Q-11, and Q-29 of the training rules review.
+- 2026-12-31: the order below can change. [KZ-E06-T66](T66-order-programs-by-dragging.md) asks the owner whether the order made by dragging replaces it. Do not implement the order before that answer.
 - 2026-12-24, owner (KZ-E06-T32): workout and nutrition programs use the same card and behavior, so the three changes reach both lists.
 
 ## Inputs
