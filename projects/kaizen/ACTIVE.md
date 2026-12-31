@@ -20,6 +20,7 @@
 
 ## Resumption and parallel work
 
+- 2026-12-31: KZ-E12-T42 done (Kaizen PR #168, `4550949`; planning in playbook PR #234). A Kaizen pull request that changes interface files needs `### Interface evidence` in its body, in the format of `docs/delivery/PULL-REQUEST-STANDARD.md`.
 - 2026-12-31: KZ-E06-T54 done (Kaizen PR #170, `e6d1399`). KZ-E06-T63 still waits for KZ-E06-T65, and KZ-E10-T16 for KZ-E10-T15. By owner decision, KZ-E06-T65 comes next.
 - 2026-12-31: KZ-E12-T36 done (Kaizen PR #169, `0fa3607`). KZ-E12-T10 and KZ-E12-T37 to KZ-E12-T40 still wait for their other dependencies.
 - 2026-12-31: the owner started KZ-E06-T54 from `origin/developer` (`99f022c`).

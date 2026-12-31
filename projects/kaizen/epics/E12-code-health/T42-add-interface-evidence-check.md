@@ -45,11 +45,11 @@ The `Governance` check of Kaizen refuses a pull request that changes interface c
 
 ## Subtasks
 
-- [ ] Read the changed files from the diff, and fail when the diff cannot be read.
-- [ ] Validate both parts of the evidence.
-- [ ] Update the template, the standard, and the workflow.
-- [ ] Prove the rule with a planted error.
-- [ ] List the open pull requests that the rule would block.
+- [x] Read the changed files from the diff, and fail when the diff cannot be read.
+- [x] Validate both parts of the evidence.
+- [x] Update the template, the standard, and the workflow.
+- [x] Prove the rule with a planted error.
+- [x] List the open pull requests that the rule would block.
 
 ## Validation
 
@@ -59,10 +59,10 @@ The `Governance` check of Kaizen refuses a pull request that changes interface c
 
 ## Acceptance criteria
 
-- [ ] A pull request that changes an interface file without the evidence fails the `Governance` check.
-- [ ] The same pull request passes with the complete evidence, or with a reason why none applies.
-- [ ] A pull request without interface files passes without the evidence.
-- [ ] A Dependabot pull request and a promotion pass without the evidence.
+- [x] A pull request that changes an interface file without the evidence fails the `Governance` check.
+- [x] The same pull request passes with the complete evidence, or with a reason why none applies.
+- [x] A pull request without interface files passes without the evidence.
+- [x] A Dependabot pull request and a promotion pass without the evidence.
 
 ## Out of scope
 
@@ -76,4 +76,11 @@ The `Governance` check of Kaizen refuses a pull request that changes interface c
 
 ## Result
 
-Not started.
+Done on 2026-12-31: [Kaizen PR #168](https://github.com/fradelli/nextjs-kaizen-app/pull/168), squash-merged into `developer` as `4550949` after KZ-E12-T36 and KZ-E06-T54; all seven CI checks passed on `3659c1e`. Planning in playbook PR #234.
+
+- Planted error, run locally on the real diff of Kaizen #167 (3 interface files): the validator fails without the evidence and passes with it. Dependabot and promotion events pass on the same diff. Unit tests cover a reason why none applies.
+- Kaizen #168 has no interface file and passed the `Governance` job without the evidence.
+- `pnpm test:ci-scripts` passes with 130 tests. The gates of `pnpm run ci` ran one by one locally, except `pnpm test:integration`, which passed in CI.
+- When the rule merged, the open Kaizen pull requests were #157, #163, and #164, all from Dependabot, so it blocks none.
+
+**Not checked.** A real pull request that the `Governance` job refuses for missing evidence. The next one with interface files shows the rule in CI.
