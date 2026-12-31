@@ -135,7 +135,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E06-T28 | DONE | — | [List training plans, open one, and start a workout from it](epics/E06-training-execution/T28-show-active-training-plan-on-plans-page.md) | — |
 | KZ-E06-T29 | DONE | — | [Create and edit training plans](epics/E06-training-execution/T29-create-and-edit-training-plans.md) | KZ-E06-T28 |
 | KZ-E06-T30 | DONE | — | [Redesign the plans list, plan page, and workout page and choose the active plan in the app](epics/E06-training-execution/T30-redesign-plans-list.md) | KZ-E06-T28 |
-| KZ-E06-T31 | PLANNED | P1 | [Add the training plan editor](epics/E06-training-execution/T31-add-training-plan-editor.md) | KZ-E06-T29 |
+| KZ-E06-T31 | PLANNED | P1 | [Add the training program editor](epics/E06-training-execution/T31-add-training-plan-editor.md) | KZ-E06-T29, KZ-E06-T50 |
 | KZ-E06-T32 | DONE | — | [Add the "⋯" menus to plan and workout cards](epics/E06-training-execution/T32-add-plan-card-menus.md) | KZ-E06-T29 |
 | KZ-E06-T33 | PLANNED | P1 | [Follow the per-set prescription in the workout screen](epics/E06-training-execution/T33-follow-per-set-prescription-in-workouts.md) | KZ-E06-T29 |
 | KZ-E06-T34 | PLANNED | P1 | [Keep training plans only in the database](epics/E06-training-execution/T34-keep-training-plans-only-in-database.md) | KZ-E06-T29, KZ-E06-T31 |
@@ -154,6 +154,10 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E06-T47 | PLANNED | P2 | [Remove the automatic warm-up of sport activities](epics/E06-training-execution/T47-remove-automatic-warm-up.md) | — |
 | KZ-E06-T48 | PLANNED | P2 | [Add a time zone to each user](epics/E06-training-execution/T48-add-user-time-zone.md) | KZ-E17-T04 |
 | KZ-E06-T49 | DONE | — | [Add the muscle atlas to the workout](epics/E06-training-execution/T49-add-muscle-atlas-to-workout.md) | — |
+| KZ-E06-T50 | PLANNED | P1 | [Add the full exercise catalog to the program editor](epics/E06-training-execution/T50-use-exercise-catalog-in-program-editor.md) | KZ-E06-T29 |
+| KZ-E06-T51 | PLANNED | P3 | [Add the exercises missing from the catalog](epics/E06-training-execution/T51-add-missing-exercises-to-catalog.md) | KZ-E06-T50 |
+| KZ-E06-T52 | READY | P1 | [Correct the muscle data of the exercise catalog](epics/E06-training-execution/T52-correct-catalog-muscles.md) | — |
+| KZ-E06-T53 | PLANNED | P3 | [Add original images to the exercise picker filters](epics/E06-training-execution/T53-add-images-to-exercise-picker-filters.md) | KZ-E06-T31 |
 | KZ-E06-T54 | PLANNED | P1 | [Change the workout to one screen that stays open when it starts and finishes](epics/E06-training-execution/T54-keep-one-workout-screen-mounted.md) | KZ-E06-T31 |
 | KZ-E07-T01 | DONE | — | [Project the diet and the day's execution](epics/E07-nutrition-execution/T01-project-active-nutrition-plan.md) | KZ-E05-T05, KZ-E17-T09 |
 | KZ-E07-T02 | DONE | — | [Create the diet page for the day](epics/E07-nutrition-execution/T02-create-nutrition-page.md) | KZ-E04-T04, KZ-E07-T01 |

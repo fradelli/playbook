@@ -35,7 +35,7 @@ The day's workout, preparation, mobility, or rest can be viewed and recorded in 
 | KZ-E06-T28 | — | Plans list, plan page, and workout start from a plan |
 | KZ-E06-T29 | KZ-E06-T28 | Editable plans saved atomically, with a per-set prescription |
 | KZ-E06-T30 | KZ-E06-T28 | Plans list, plan page, and read-only workout page by plan name, with in-place renaming of plans and workouts and activation in the app |
-| KZ-E06-T31 | KZ-E06-T29 | Plan editor with `/plans/new`, reading and editing modes, and a local draft |
+| KZ-E06-T31 | KZ-E06-T29, KZ-E06-T50 | Shared program workout screen, full catalog picker and local drafts |
 | KZ-E06-T32 | KZ-E06-T29 | "⋯" menus to delete workouts and plans, link warm-ups, and activate plans |
 | KZ-E06-T33 | KZ-E06-T29 | Workout screen and history follow the per-set prescription |
 | KZ-E06-T34 | KZ-E06-T29, KZ-E06-T31 | Training plans read only from the database |
@@ -54,6 +54,10 @@ The day's workout, preparation, mobility, or rest can be viewed and recorded in 
 | KZ-E06-T47 | — | Kaizen creates no warm-up that the user did not choose |
 | KZ-E06-T48 | KZ-E17-T04 | Dates and times follow the time zone of the user |
 | KZ-E06-T49 | — | Users see the muscles worked during a workout and before saving it |
+| KZ-E06-T50 | KZ-E06-T29 | The full catalog exposes execution mappings and filters for the editor |
+| KZ-E06-T51 | KZ-E06-T50 | The 22 exercises that only the small library has are in the catalog |
+| KZ-E06-T52 | — | Each muscle of the catalog has one name and one group, and inferred muscles are marked |
+| KZ-E06-T53 | KZ-E06-T31 | Users recognize muscle groups and equipment by image and label in the exercise picker |
 | KZ-E06-T54 | KZ-E06-T31 | Starting and finishing a workout keep the same screen, and its progress stays on the device |
 
 Tasks KZ-E06-T06 to KZ-E06-T22 are a complementary round. None starts
