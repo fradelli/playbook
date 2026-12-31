@@ -20,6 +20,7 @@
 
 ## Resumption and parallel work
 
+- 2026-12-31: KZ-E12-T36 done (Kaizen PR #169, `0fa3607`). KZ-E12-T10 and KZ-E12-T37 to KZ-E12-T40 still wait for their other dependencies.
 - 2026-12-31: KZ-E06-T31 and KZ-E06-T50 done (Kaizen PR #161, `99f022c`). By owner decision, their open items moved to KZ-E06-T57 to KZ-E06-T62. KZ-E06-T54 has no open dependency and stays PLANNED until the owner promotes it.
 - 2026-12-31: KZ-E06-T52 done (Kaizen PR #161, `99f022c`; planning in playbook PR #222). Its two migrations and `pnpm catalog:apply` must run before this version is used.
 - 2026-12-31: KZ-E12-T41 done (Kaizen PR #162, `25924e7`; planning in playbook PR #223).
