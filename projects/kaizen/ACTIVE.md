@@ -18,6 +18,12 @@
 - **Main input:** `fradelli/nextjs-kaizen-app: docs/decisions/CSHARP-API-AND-AUTHENTICATION.md`, section "Accounts and sign-in methods"
 - **Next action:** the owner reviews and merges dotnet-kaizen-api PR #4, with Google and the first owner, whose real check needs the local Google OAuth client from the owner.
 
+- **Task:** [KZ-E06-T65](epics/E06-training-execution/T65-use-one-card-for-programs-and-workouts.md) — Use one card for programs and workouts
+- **Status:** IN_PROGRESS
+- **Branch:** `claude/KZ-E06-T65-one-program-workout-card`
+- **Main input:** `fradelli/nextjs-kaizen-app: docs/product/telas/guia-de-estilo.md`, the row of the card that opens a page
+- **Next action:** build the shared card with the Fradelli agent and `reuse-components`. By owner decision, this delivery is also the first test of that skill: record each step that is unclear, missing, or useless, and propose its corrections before changing it.
+
 ## Resumption and parallel work
 
 - 2026-12-31: KZ-E06-T54 done (Kaizen PR #170, `e6d1399`). KZ-E06-T63 still waits for KZ-E06-T65, and KZ-E10-T16 for KZ-E10-T15. By owner decision, KZ-E06-T65 comes next.
