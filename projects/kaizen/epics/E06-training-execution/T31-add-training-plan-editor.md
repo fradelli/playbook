@@ -69,11 +69,11 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer`.
 ## Subtasks
 
 - [ ] Confirm the prerequisites and the mapping decision.
-- [ ] Add "Novo programa", `/programs/new`, and the workout name step.
+- [x] Add "Novo programa", `/programs/new`, and the workout name step.
 - [ ] Add the catalog search, filters, chips, tabs, environments, details, and ordered multi-add.
 - [ ] Add compact sets and rest, reorder, duplicate via overflow, and the muscle summary.
-- [ ] Turn the workout viewer and player into the single workout screen with shared edit operations, and add "Editar" with one scope choice on save in the executor.
-- [ ] Add the local draft, the leave confirmation, and conflict handling.
+- [x] Turn the workout viewer and player into the single workout screen with shared edit operations, and add "Editar" with one scope choice on save in the executor.
+- [x] Add the local draft, the leave confirmation, and conflict handling.
 - [ ] Add messages, tests, and the CHANGELOG entry.
 - [ ] Run the acceptance journey in the browser.
 
@@ -84,7 +84,7 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer`.
 
 ## Acceptance criteria
 
-- [ ] Hide “Iniciar treino” while creating a workout or editing an unsaved draft. Only allow a separate start action after the program save succeeds and the workout is eligible. Saving never starts a workout.
+- [x] Hide “Iniciar treino” while creating a workout or editing an unsaved draft. Only allow a separate start action after the program save succeeds and the workout is eligible. Saving never starts a workout.
 - [ ] The owner creates "Força na areia" with "Força A", finds the squat by typing "Agachamento" or "squat", finds "Elevação pélvica" by typing "elevacao pelvica", adds the squat, and saves three prescribed sets.
 - [ ] Filtering (Halteres OR Kettlebell) AND Glúteos shows only exercises that use either item and train glutes; removing a chip widens the list; "Limpar" resets filters but keeps the selection.
 - [ ] Selecting three exercises across two filter states adds them in selection order; selecting one already in the workout does not duplicate it; cancelling adds nothing.
@@ -93,8 +93,8 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer`.
 - [ ] After reloading, the program opens by its address with the same order, types, doses, loads, and rests.
 - [ ] Changing only the second rest to 75 s and reopening shows 45, 75, and 120 s.
 - [ ] Leaving the editor with changes asks for confirmation, and a lost connection keeps the draft.
-- [ ] A new workout opens the empty workout screen after its name, and the same screen edits it before, during, and outside a run.
-- [ ] During a run, an edit saved with "Somente neste treino" leaves the program unchanged, and one saved with "Neste e nos próximos" adds only that edit to it. "Cancelar" restores the workout, and discarding the run keeps the published change.
+- [x] A new workout opens the empty workout screen after its name, and the same screen edits it before, during, and outside a run.
+- [x] During a run, an edit saved with "Somente neste treino" leaves the program unchanged, and one saved with "Neste e nos próximos" adds only that edit to it. "Cancelar" restores the workout, and discarding the run keeps the published change.
 - [ ] Editing for future workouts a set added only today lists what will be included and asks for joint confirmation.
 - [ ] At 360 px and 1440 px, the catalog fills the screen and both primary filters open from below. In create, view and run, scroll to the end of a long workout to reach the single add button.
 - [ ] The regression scenarios in `PLANOS-DE-TREINO.md` pass.
@@ -109,4 +109,11 @@ All paths are in `fradelli/nextjs-kaizen-app`, branch `developer`.
 
 ## Result
 
-The owner approved implementation after planning. Integrate T50 first, then the picker and shared workout screen. Coordinate per-set execution with T33, durable runs with T41 and active program edits with T42. Do not ship scoped edits until the lock and revision checks pass.
+Partly delivered on 2026-12-31 in [Kaizen PR #161](https://github.com/fradelli/nextjs-kaizen-app/pull/161), squash-merged into `developer` as `99f022c`. All seven CI checks passed. The owner tested the screen, and a browser journey covered creating, editing, running, and leaving a workout at 1280 and 375 px.
+
+Not delivered or not proven:
+
+- The picker has no details view of an exercise, so primary, secondary, and inferred muscles are not shown there.
+- An edit for the next workouts does not list the sets added only today. The owner chose one question per save on 2026-12-30, so this criterion needs a decision.
+- Whether Ambiente, Recentes, and Frequentes stay is an open decision of the owner.
+- Not checked in a browser: the "Força na areia" journey, the combined filters, the "Casa" environment, a lost connection, 360 and 1440 px, English, and scenarios 3, 4, and 10 to 15 of `PLANOS-DE-TREINO.md`.

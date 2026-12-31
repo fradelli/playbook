@@ -135,7 +135,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E06-T28 | DONE | — | [List training plans, open one, and start a workout from it](epics/E06-training-execution/T28-show-active-training-plan-on-plans-page.md) | — |
 | KZ-E06-T29 | DONE | — | [Create and edit training plans](epics/E06-training-execution/T29-create-and-edit-training-plans.md) | KZ-E06-T28 |
 | KZ-E06-T30 | DONE | — | [Redesign the plans list, plan page, and workout page and choose the active plan in the app](epics/E06-training-execution/T30-redesign-plans-list.md) | KZ-E06-T28 |
-| KZ-E06-T31 | PLANNED | P1 | [Add the training program editor](epics/E06-training-execution/T31-add-training-plan-editor.md) | KZ-E06-T29, KZ-E06-T50 |
+| KZ-E06-T31 | IN_PROGRESS | P1 | [Add the training program editor](epics/E06-training-execution/T31-add-training-plan-editor.md) | KZ-E06-T29, KZ-E06-T50 |
 | KZ-E06-T32 | DONE | — | [Add the "⋯" menus to plan and workout cards](epics/E06-training-execution/T32-add-plan-card-menus.md) | KZ-E06-T29 |
 | KZ-E06-T33 | PLANNED | P1 | [Follow the per-set prescription in the workout screen](epics/E06-training-execution/T33-follow-per-set-prescription-in-workouts.md) | KZ-E06-T29 |
 | KZ-E06-T34 | PLANNED | P1 | [Keep training plans only in the database](epics/E06-training-execution/T34-keep-training-plans-only-in-database.md) | KZ-E06-T29, KZ-E06-T31 |
@@ -154,9 +154,9 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E06-T47 | PLANNED | P2 | [Remove the automatic warm-up of sport activities](epics/E06-training-execution/T47-remove-automatic-warm-up.md) | — |
 | KZ-E06-T48 | PLANNED | P2 | [Add a time zone to each user](epics/E06-training-execution/T48-add-user-time-zone.md) | KZ-E17-T04 |
 | KZ-E06-T49 | DONE | — | [Add the muscle atlas to the workout](epics/E06-training-execution/T49-add-muscle-atlas-to-workout.md) | — |
-| KZ-E06-T50 | PLANNED | P1 | [Add the full exercise catalog to the program editor](epics/E06-training-execution/T50-use-exercise-catalog-in-program-editor.md) | KZ-E06-T29 |
+| KZ-E06-T50 | IN_PROGRESS | P1 | [Add the full exercise catalog to the program editor](epics/E06-training-execution/T50-use-exercise-catalog-in-program-editor.md) | KZ-E06-T29 |
 | KZ-E06-T51 | PLANNED | P3 | [Add the exercises missing from the catalog](epics/E06-training-execution/T51-add-missing-exercises-to-catalog.md) | KZ-E06-T50 |
-| KZ-E06-T52 | READY | P1 | [Correct the muscle data of the exercise catalog](epics/E06-training-execution/T52-correct-catalog-muscles.md) | — |
+| KZ-E06-T52 | DONE | — | [Correct the muscle data of the exercise catalog](epics/E06-training-execution/T52-correct-catalog-muscles.md) | — |
 | KZ-E06-T53 | PLANNED | P3 | [Add original images to the exercise picker filters](epics/E06-training-execution/T53-add-images-to-exercise-picker-filters.md) | KZ-E06-T31 |
 | KZ-E06-T54 | PLANNED | P1 | [Change the workout to one screen that stays open when it starts and finishes](epics/E06-training-execution/T54-keep-one-workout-screen-mounted.md) | KZ-E06-T31 |
 | KZ-E07-T01 | DONE | — | [Project the diet and the day's execution](epics/E07-nutrition-execution/T01-project-active-nutrition-plan.md) | KZ-E05-T05, KZ-E17-T09 |
@@ -254,7 +254,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E12-T38 | PLANNED | P2 | [Change the running workout and its completion to show what is missing in each field](epics/E12-code-health/T38-show-field-errors-in-running-workout.md) | KZ-E12-T37, KZ-E06-T54 is in developer, KZ-E10-T16 is in developer |
 | KZ-E12-T39 | PLANNED | P2 | [Migrate the nutrition forms to React Hook Form](epics/E12-code-health/T39-migrate-nutrition-forms.md) | KZ-E12-T36, KZ-E10-T16 is in developer |
 | KZ-E12-T40 | PLANNED | P2 | [Migrate the task and name forms of the schedule to React Hook Form](epics/E12-code-health/T40-migrate-schedule-forms.md) | KZ-E12-T36, KZ-E10-T15 |
-| KZ-E12-T41 | READY | P1 | [Remediate the minimatch and js-yaml audit advisories](epics/E12-code-health/T41-remediate-lint-advisories.md) | — |
+| KZ-E12-T41 | DONE | — | [Remediate the minimatch and js-yaml audit advisories](epics/E12-code-health/T41-remediate-lint-advisories.md) | — |
 | KZ-E13-T01 | DONE | — | [Remove the background from the Kaizen browser icon](epics/E13-installable-web-app/T01-remove-icon-background.md) | Owner sends the Kaizen icon files with a transparent background |
 | KZ-E13-T02 | DONE | — | [Show an install hint on mobile](epics/E13-installable-web-app/T02-show-install-hint-on-mobile.md) | KZ-E13-T01 |
 | KZ-E14-T01 | DONE | — | [Map every Kaizen area for offline use](epics/E14-progressive-web-app/T01-map-offline-areas.md) | — |

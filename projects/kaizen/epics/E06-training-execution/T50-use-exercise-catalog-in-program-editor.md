@@ -88,11 +88,11 @@ Let a user find any exercise of the full catalog in the program editor and add i
 - [ ] Preserve the legacy chair dip until the support position is confirmed. Show proposed profiles with an explicit mapping status.
 - [ ] Record the catalog exercise that replaces each of the 29 identical ones, apply the 13 replacements above, and keep the 22 exercises of KZ-E06-T51 available to the programs that use them.
 - [ ] Correct the load type of `remada_invertida_pronada` in the catalog: it uses body weight, not an external load.
-- [ ] Decide how a program refers to a catalog exercise, and map each catalog measure and load type to the fields of a set.
+- [x] Decide how a program refers to a catalog exercise, and map each catalog measure and load type to the fields of a set.
 - [ ] Review the 49 existing instructions, write them in pt-BR and en, and attach each one to its catalog exercise.
 - [ ] Add to a set, in the prescription and in the record, the distance, the distance with time, and the assistance in kilograms, and update KZ-BR-023, KZ-BR-030, and KZ-BR-033 with them. Propose to the owner how distance counts in the volume (KZ-BR-035).
-- [ ] Add server search and verify the contract used by the T31 picker.
-- [ ] Save, reopen, and run a workout with catalog exercises.
+- [x] Add server search and verify the contract used by the T31 picker.
+- [x] Save, reopen, and run a workout with catalog exercises.
 - [ ] Add messages, tests, and the CHANGELOG entry.
 
 ## Validation
@@ -107,10 +107,10 @@ Let a user find any exercise of the full catalog in the program editor and add i
 
 ## Acceptance criteria
 
-- [ ] A user finds a catalog exercise that is not in the small library, adds it to a workout, saves the program, and sees it after reloading.
-- [ ] Searching by a synonym of an exercise shows that exercise.
+- [x] A user finds a catalog exercise that is not in the small library, adds it to a workout, saves the program, and sees it after reloading.
+- [x] Searching by a synonym of an exercise shows that exercise.
 - [ ] An exercise without load shows no load field in its sets.
-- [ ] A user completes a workout that has a catalog exercise.
+- [x] A user completes a workout that has a catalog exercise.
 - [ ] Searching for "Barra fixa pronada", which both lists have, shows one exercise, the catalog one.
 
 ## Out of scope
@@ -123,4 +123,13 @@ Let a user find any exercise of the full catalog in the program editor and add i
 
 ## Result
 
-Not started.
+Partly delivered on 2026-12-31 in [Kaizen PR #161](https://github.com/fradelli/nextjs-kaizen-app/pull/161), squash-merged into `developer` as `99f022c`. The catalog search, the mapping of measures, and saving, reopening, and running a workout with catalog exercises are in the app. The backup validation covers the new tables.
+
+Not delivered or not proven:
+
+- The catalog exercise that replaces each of the 29 identical ones and the 13 close ones is not recorded.
+- `remada_invertida_pronada` still has an external load type.
+- The 49 instructions are not reviewed or attached to catalog exercises.
+- The update of KZ-BR-023, KZ-BR-030, and KZ-BR-033 is not done.
+- An exercise without load shows a disabled load field instead of none.
+- The label of an assistance in kilograms, the search for "Barra fixa pronada", and a full workout by distance were not checked.

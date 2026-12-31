@@ -18,8 +18,22 @@
 - **Main input:** `fradelli/nextjs-kaizen-app: docs/decisions/CSHARP-API-AND-AUTHENTICATION.md`, section "Accounts and sign-in methods"
 - **Next action:** the owner reviews and merges dotnet-kaizen-api PR #4, with Google and the first owner, whose real check needs the local Google OAuth client from the owner.
 
+- **Task:** [KZ-E06-T31](epics/E06-training-execution/T31-add-training-plan-editor.md) — Add the training program editor
+- **Status:** IN_PROGRESS
+- **Branch:** none; the next part starts a new branch from `developer`
+- **Main input:** `fradelli/nextjs-kaizen-app: docs/product/telas/planos.md`
+- **Next action:** the owner decides whether the open items in its Result stay here or move to a new task.
+
+- **Task:** [KZ-E06-T50](epics/E06-training-execution/T50-use-exercise-catalog-in-program-editor.md) — Add the full exercise catalog to the program editor
+- **Status:** IN_PROGRESS
+- **Branch:** none; the next part starts a new branch from `developer`
+- **Main input:** `fradelli/nextjs-kaizen-app: data/catalogs/exercicios.json`
+- **Next action:** the owner decides whether the open items in its Result stay here or move to a new task.
+
 ## Resumption and parallel work
 
+- 2026-12-31: KZ-E06-T52 done (Kaizen PR #161, `99f022c`; planning in playbook PR #222). The same pull request delivers most of KZ-E06-T31 and KZ-E06-T50; their Result sections list what is open. Its two migrations and `pnpm catalog:apply` must run before this version is used.
+- 2026-12-31: KZ-E12-T41 done (Kaizen PR #162, `25924e7`; planning in playbook PR #223).
 - 2026-12-29: KZ-E06-T49 done (Kaizen PR #160, `25e8533`; planning in playbook PR #210). The real workout routes and saving were not checked in the browser.
 - 2026-12-28: KZ-E00, KZ-E06, KZ-E07, KZ-E09, KZ-E11, and KZ-E12 move to IN_PROGRESS, because the status of an epic follows its tasks.
 - 2026-12-27: KZ-E00-T29 done (playbook PR #194, `2f37451`). The rules are in `business-rules/`, and `discrepancies.md` lists the decisions that wait for the owner. KZ-E00-T30 has no open dependency and stays PLANNED until the owner promotes it.
