@@ -52,7 +52,7 @@ Read the selected row of [Stages](../delivery-pipeline.md#stages) and its entry 
 | Approved brief without a task | `plan-task` |
 | Task readiness has gaps | `refine-task` |
 | Delivery branch, artifacts, or PR | The state reader's stage, after checking its prerequisites |
-| A screen or interface element is created or altered | `reuse-components` inside `plan-change`, before any interface code |
+| A request proposes or changes a user flow, screen, or interface element | Run [reuse-components](reuse-components.md) before the first proposal or wireframe, even for design-only work. Carry the decision into `plan-change` and implementation |
 | A task or its delivery is reviewed, by a stage or by request | `reuse-components`, always: steps 1 to 3 for a task without code, steps 6 to 8 for finished code. Without interface code, report that in one line |
 | Observed skill friction or requested retrospective | `review-delivery` |
 

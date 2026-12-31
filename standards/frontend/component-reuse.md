@@ -4,6 +4,14 @@ The same action looks and works the same on every screen. Before writing or chan
 
 Apply this standard to every new screen, every new interface element, and every refactor of one. Two screens that solve the same problem differently are a defect, even when each works on its own.
 
+## Reuse the current flow
+
+Before proposing a screen, route, dialog, component, or extra step, check whether the user can complete the task on the current screen with existing actions, states, or a small extension. If so, reuse them. Apply this rule to wireframes and delegated work as well as code. Include the existing paths and the decision in the handoff.
+
+Check the result against the design system and the product's UX and UI rules. Consider discoverability, feedback, accessibility, focus, error recovery, and both touch and keyboard use. Fix a deficient shared pattern at its source when in scope. If reuse would compromise a requirement, record the specific gap, the alternatives checked, and why the smallest proposed addition resolves it.
+
+For example, when a list already supports editable card titles and creation needs only a name, insert a card with a default title and select it for editing. Keep the list visible and preserve its existing save and cancel behavior.
+
 ## Sibling screens
 
 Screens that do the same job for different subjects, such as the list of training plans and the list of nutrition plans, are one screen with two sets of data. They use the same page component and have the same layout, order, actions, and states. A difference stays only when the subject requires it or the owner decided it. When a sibling exists, a new screen starts from it, never from an empty file.
@@ -47,6 +55,7 @@ The change plan and the delivery report have one row per interface element:
 
 | Element | Existing component | Decision | Reason |
 | --- | --- | --- | --- |
+| Create a named item | Existing list, card, and editable title | reused | The title can be edited in place |
 | Date navigation | `TrainingDateNavigation` | extracted to shared | — |
 | Options of a meal | none in the application or the design system | new | No screen slides between cards |
 
@@ -72,6 +81,8 @@ Each project keeps a table in its style guide with one row per need: what the pe
 
 A reviewer reports as a finding:
 
+- an unnecessary screen, route, dialog, or step when the current interaction covers the requirement, even if every component is shared;
+- reuse that violates the design system, accessibility, or product interaction rules;
 - a sibling screen with a different layout or components without a reason;
 - a component, style, or interaction rebuilt when an equivalent exists;
 - a shared component that more than one file builds, without a reason;
