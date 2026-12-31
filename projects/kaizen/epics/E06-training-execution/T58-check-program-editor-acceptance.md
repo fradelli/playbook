@@ -32,9 +32,9 @@ Prove, fix, or decide each acceptance item of the program editor that Kaizen PR 
 ## Subtasks
 
 - [x] Ask the owner whether Ambiente stays in the picker. On 2026-12-31 the owner decided to remove it (Kaizen PR #165).
-- [ ] Ask the owner whether Recentes and Frequentes stay in the picker.
-- [ ] Ask the owner whether saving for the next workouts lists the sets added only today. On 2026-12-30 the owner chose one question per save.
-- [ ] Ask the owner whether the program page shows a muscle summary. `cycleTotals` in `workout-exercises.utils.ts` calculates it, but no screen uses it. Register a task to show it, or remove the function.
+- [x] Ask the owner whether Recentes and Frequentes stay in the picker. On 2026-12-31 the owner decided to keep both.
+- [x] Ask the owner whether saving for the next workouts lists the sets added only today. On 2026-12-31 the owner decided to list only the ones not saved yet: [KZ-E06-T64](T64-list-unsaved-sets-on-save.md).
+- [x] Ask the owner whether the program page shows a muscle summary. On 2026-12-31 the owner decided to show it: [KZ-E06-T63](T63-show-program-muscle-map.md).
 - [ ] Run scenarios 3, 4, and 10 to 15 of `PLANOS-DE-TREINO.md`, and correct the ones that a later decision replaced.
 - [ ] Check the picker and a long workout at 360 and 1440 px, by keyboard, in pt-BR and en.
 - [ ] Fix each failure, or register a task when it is larger than this one.
@@ -57,6 +57,8 @@ Prove, fix, or decide each acceptance item of the program editor that Kaizen PR 
 
 - Exercise details: [KZ-E06-T57](T57-add-exercise-details-to-picker.md).
 - Field errors: [KZ-E12-T37](../E12-code-health/T37-show-field-errors-in-program-and-workout.md).
+- The muscle map of a program: [KZ-E06-T63](T63-show-program-muscle-map.md).
+- The list of unsaved sets: [KZ-E06-T64](T64-list-unsaved-sets-on-save.md).
 
 ## Result
 
