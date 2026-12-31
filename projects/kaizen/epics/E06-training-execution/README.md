@@ -54,6 +54,7 @@ The day's workout, preparation, mobility, or rest can be viewed and recorded in 
 | KZ-E06-T47 | — | Kaizen creates no warm-up that the user did not choose |
 | KZ-E06-T48 | KZ-E17-T04 | Dates and times follow the time zone of the user |
 | KZ-E06-T49 | — | Users see the muscles worked during a workout and before saving it |
+| KZ-E06-T54 | KZ-E06-T31 | Starting and finishing a workout keep the same screen, and its progress stays on the device |
 
 Tasks KZ-E06-T06 to KZ-E06-T22 are a complementary round. None starts
 automatically or expands the KZ-E06-T05 gate without new prioritization. When

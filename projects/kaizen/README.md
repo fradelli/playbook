@@ -154,6 +154,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E06-T47 | PLANNED | P2 | [Remove the automatic warm-up of sport activities](epics/E06-training-execution/T47-remove-automatic-warm-up.md) | — |
 | KZ-E06-T48 | PLANNED | P2 | [Add a time zone to each user](epics/E06-training-execution/T48-add-user-time-zone.md) | KZ-E17-T04 |
 | KZ-E06-T49 | DONE | — | [Add the muscle atlas to the workout](epics/E06-training-execution/T49-add-muscle-atlas-to-workout.md) | — |
+| KZ-E06-T54 | PLANNED | P1 | [Change the workout to one screen that stays open when it starts and finishes](epics/E06-training-execution/T54-keep-one-workout-screen-mounted.md) | KZ-E06-T31 |
 | KZ-E07-T01 | DONE | — | [Project the diet and the day's execution](epics/E07-nutrition-execution/T01-project-active-nutrition-plan.md) | KZ-E05-T05, KZ-E17-T09 |
 | KZ-E07-T02 | DONE | — | [Create the diet page for the day](epics/E07-nutrition-execution/T02-create-nutrition-page.md) | KZ-E04-T04, KZ-E07-T01 |
 | KZ-E07-T03 | DONE | — | [Record choices, adherence, and comments](epics/E07-nutrition-execution/T03-record-meal-execution.md) | KZ-E07-T02 |
