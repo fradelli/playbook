@@ -36,9 +36,9 @@ A person drags an item of `DragProvider` with a mouse or a finger also when the 
 
 ## Subtasks
 
-- [ ] Add the story inside a `Dialog` and see it fail by mouse and touch.
-- [ ] Limit the ignored target to the element of the source.
-- [ ] Add the Changeset and publish the version.
+- [x] Add the story inside a `Dialog` and see it fail by mouse and touch.
+- [x] Limit the ignored target to the element of the source.
+- [x] Add the Changeset and publish the version.
 
 ## Validation
 
@@ -47,9 +47,9 @@ A person drags an item of `DragProvider` with a mouse or a finger also when the 
 
 ## Acceptance criteria
 
-- [ ] An item of a list inside a `Dialog` moves by mouse and by touch.
-- [ ] A press on a button with `data-no-drag`, a field, or a checkbox inside the item still does not start a drag.
-- [ ] The version with the fix is on public npm.
+- [x] An item of a list inside a `Dialog` moves by mouse and by touch.
+- [x] A press on a button with `data-no-drag`, a field, or a checkbox inside the item still does not start a drag.
+- [x] The version with the fix is on public npm.
 
 ## Out of scope
 
@@ -58,4 +58,11 @@ A person drags an item of `DragProvider` with a mouse or a finger also when the 
 
 ## Result
 
-Not started.
+Done on 2026-12-30: [design system PR #66](https://github.com/fradelli/design-system/pull/66), merged into `main` as `c994b03`, and published as `0.14.1` by [PR #68](https://github.com/fradelli/design-system/pull/68), `db27690`. Planning in playbook PR #215 (`4f5d7d0`).
+
+- `keepsOwnPress` counts an ignored target only when the dragged item contains it.
+- The stories `Inside Dialog` and `Inside Dialog Touch` failed before the fix and pass after it, with the four existing stories. The drag helper of the stories now sends each event to the element under the pointer.
+- The stories cover a button with `data-no-drag`. A temporary story, not committed, showed that a text field and a checkbox inside the item do not start a drag inside a dialog, by mouse and by touch.
+- GitHub CI passed `npm run ci` on both pull requests and on the merge commits.
+- The owner authorized the merge of the version PR and the publication. [The publication run](https://github.com/fradelli/design-system/actions/runs/52881387536) also installed `0.14.1` from public npm without credentials.
+- PR #66 waited for DS-E00-T15, because new advisories made the audit fail.
