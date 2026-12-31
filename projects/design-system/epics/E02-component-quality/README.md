@@ -53,6 +53,7 @@ Existing components are accessible, consistent, and fully cataloged before and d
 | [DS-E02-T23](T23-fix-select-reopen-race.md) | — | Select stories that reopen the listbox without a race |
 | [DS-E02-T24](T24-add-ghost-fields.md) | — | Text fields without a border at rest |
 | [DS-E02-T25](T25-fix-drag-inside-dialog.md) | Maintainer merges the version PR | Items of a list inside a dialog move by mouse and touch |
+| [DS-E02-T26](T26-add-icon-button-touch-area.md) | Maintainer merges the version PR | Icon-only buttons with a 44 px touch area and the same look |
 
 Status lives only in the project `README.md`.
 
