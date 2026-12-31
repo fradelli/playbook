@@ -61,6 +61,7 @@ Claude and Codex plan, refine, and deliver any task through the same ordered ski
 | [PB-E05-T27](T27-add-creative-prompt-skills.md) | — | Claude and Codex write image, image edit, and video prompts through Fradelli |
 | [PB-E05-T28](T28-prove-shared-screens.md) | PB-E02-T16 | A screen or component that only looks shared is found before the pull request |
 | [PB-E05-T29](T29-reuse-current-flow.md) | PB-E02-T16 | A proposal starts from the screen where the person already is |
+| [PB-E05-T30](T30-correct-reuse-skill.md) | PB-E02-T16 | The reuse skill finds what it let pass in its first delivery |
 
 KZ-E00-T27 prepares the pilot, KZ-E12-T22 is the pilot, and DS-E00-T13 and SU-E00-T04 bring the other repositories in. Status lives only in the project `README.md`.
 
