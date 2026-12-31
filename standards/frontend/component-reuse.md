@@ -8,6 +8,19 @@ Apply this standard to every new screen, every new interface element, and every 
 
 Screens that do the same job for different subjects, such as the list of training plans and the list of nutrition plans, are one screen with two sets of data. They use the same page component and have the same layout, order, actions, and states. A difference stays only when the subject requires it or the owner decided it. When a sibling exists, a new screen starts from it, never from an empty file.
 
+## One screen, many moments
+
+A screen that a person creates, reads, edits, runs, and finishes in is one mounted screen. An action changes its state, never the screen.
+
+- The components that the person was looking at stay the same instances. The address, the scroll position, the typed text, and what was open stay too, unless the task says otherwise.
+- Only the parts of the new moment change. The person sees no loading page, no earlier state, and no older version of a component on the way.
+- Sharing the inner components is not enough. Two containers, two routes, or two branches of a condition that each build the screen are two screens, even when they look the same.
+- Equal images do not prove one screen. Prove it as [Evidence](#evidence) says.
+
+## One place builds each component
+
+Screens share a component when one file decides its parts, their order, and their behavior. When each screen passes the marker, the title, and the menu to a shared frame, the screens still build it separately, and one gets a feature that the others lack.
+
 ## Search order
 
 Agents follow these steps through the [reuse-components workflow](../../docs/agents/workflows/reuse-components.md).
@@ -39,6 +52,18 @@ The change plan and the delivery report have one row per interface element:
 
 `Decision` is `reused`, `extracted`, or `new`. `new` needs a reason and the places searched.
 
+For each shared component, the delivery report names the files that build it. More than one file needs a reason.
+
+For each action that should keep the screen, the delivery report has one row, measured in a browser with [the continuity probe](../../docs/agents/references/screen-continuity.js):
+
+| Action | Kept | Address and scroll | Loading | Moments seen |
+| --- | --- | --- | --- | --- |
+| "Iniciar treino" on a program | nothing: screen, title, and exercise cards replaced | another address, scroll from 120 to 0 | yes | reading, starting, empty page, reading again, running |
+
+This row is a failure. It was measured in Kaizen on 2026-12-31, before KZ-E06-T54, on screens that look the same.
+
+A row passes when everything stayed and the moments go from the first state to the last, with nothing between them that the task does not name. The waiting label of the pressed button is not a new moment. An automated test that keeps a reference to the element and compares it after the action also counts.
+
 ## Pattern table of the project
 
 Each project keeps a table in its style guide with one row per need: what the person does, the component to use, and one screen that shows it. A delivery that extracts a component, or creates one that other screens can use, adds or updates its row in the same change.
@@ -49,5 +74,7 @@ A reviewer reports as a finding:
 
 - a sibling screen with a different layout or components without a reason;
 - a component, style, or interaction rebuilt when an equivalent exists;
+- a shared component that more than one file builds, without a reason;
+- an action that replaces a screen that should stay, or a claim of one screen without a measured row;
 - a `new` element without a reason;
 - a shared component without its row in the pattern table.
