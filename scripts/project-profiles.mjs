@@ -146,6 +146,29 @@ export function isBrandFile(root, id, path) {
   return brandFiles(root, id).includes(path);
 }
 
+// The downloadable guides remain the single source for the gallery prompts.
+function mascotPrompts(folder) {
+  const base = "mascot/v1/";
+  const read = (file) => {
+    const path = join(folder, base, file);
+    return existsSync(path) ? readFileSync(path, "utf8").trim() : "";
+  };
+  const master = read("master-prompt.txt");
+  if (!master) return;
+  const scenes = {};
+  for (const prefix of ["", "footvolley/"]) {
+    const guide = read(prefix + "README.md");
+    const recipes = guide.indexOf("## ImageGen scene recipes");
+    const originals = guide.indexOf("## Original ImageGen prompts");
+    for (const match of guide.matchAll(/^(?:### )?\[[^\]]+\]\(([\w-]+\.png)\)\r?\n\r?\n([^\r\n]+)/gm)) {
+      const [, file, text] = match;
+      const suffix = recipes >= 0 && match.index >= recipes && match.index < originals;
+      scenes[base + prefix + file] = suffix ? master + " " + text : text;
+    }
+  }
+  return { master, scenes };
+}
+
 function artwork(folder) {
   return kitFiles(folder)
     .filter((path) => (path.startsWith("exports/") || mascotFile.test(path)) && path.endsWith(".png"))
@@ -164,6 +187,7 @@ export function readBrands(root) {
       meaning: brand.meaning,
       colors: brand.colors,
       assets: artwork(folder),
+      mascot: mascotPrompts(folder),
       ...(variant && { variant: { ...variant, assets: artwork(join(folder, variant.folder)) } }),
     }];
   });

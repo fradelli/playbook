@@ -7,6 +7,7 @@ import { useState } from "react";
 import type { Brand } from "../data/types";
 import { ColorButton, CopyMessage, swatchGrid, useCopy } from "./CopyValue";
 import { OptionToggle } from "./OptionToggle";
+import { MascotPrompt } from "./MascotPrompt";
 
 type Layout = "horizontal" | "stacked" | "symbol";
 type Background = "dark" | "light";
@@ -159,10 +160,15 @@ export function BrandKit({ brand }: { brand: Brand }) {
             <CardTitle><h3>Institutional mascot · v1</h3></CardTitle>
           </CardHeader>
           <CardContent className="flex flex-col gap-3">
-            <p className="text-sm">Use Portrait and Cover together with the master prompt. Check Turnaround for side and back views.</p>
+            <p className="text-sm">Select an image to preview it and copy its prompt.</p>
             <div className="flex flex-wrap gap-2">
               <Button asChild variant="outline" size="sm"><a href={fileUrl("mascot/v1/README.md")}>Identity guide</a></Button>
-              <Button asChild variant="outline" size="sm"><a href={fileUrl("mascot/v1/master-prompt.txt")}>Master prompt</a></Button>
+              {brand.mascot && (
+                <MascotPrompt title="Master prompt" image={fileUrl("mascot/v1/portrait.png")} prompt={brand.mascot.master}
+                  references="Attach Portrait and Cover, then add your scene description.">
+                  <Button variant="outline" size="sm">Master prompt</Button>
+                </MascotPrompt>
+              )}
             </div>
             {collections.map(({ folder, title, portrait }) => {
               const images = mascot.filter(({ path }) => path.slice(0, path.lastIndexOf("/") + 1) === folder);
@@ -171,16 +177,30 @@ export function BrandKit({ brand }: { brand: Brand }) {
                 <section key={folder} className="flex flex-col gap-2">
                   <div className="flex items-center justify-between gap-2">
                     <h4 className="text-sm font-medium">{title}</h4>
-                    {portrait && <Button asChild variant="outline" size="sm"><a href={fileUrl(folder + "README.md")}>Scene prompts</a></Button>}
+                    {portrait && <Button asChild variant="outline" size="sm"><a href={fileUrl(folder + "README.md")} download>Download guide</a></Button>}
                   </div>
                   <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
                     {images.map(({ path }) => {
                       const name = path.slice(folder.length, -4).replaceAll("-", " ");
+                      const prompt = brand.mascot?.scenes[path];
+                      const preview = <img src={fileUrl(path)} loading="lazy" alt="" className={`w-full rounded-md bg-muted object-contain ${portrait ? "aspect-[2/3]" : "aspect-video"}`} />;
                       return (
-                        <a key={path} href={fileUrl(path)} download className="flex flex-col gap-2 text-sm" aria-label={`Download ${name}`}>
-                          <img src={fileUrl(path)} loading="lazy" alt="" className={`w-full rounded-md bg-muted object-contain ${portrait ? "aspect-[2/3]" : "aspect-video"}`} />
-                          <span className="flex items-center gap-2 capitalize"><Download className="size-4" aria-hidden="true" />{name}</span>
-                        </a>
+                        <div key={path} className="min-w-0">
+                          {prompt ? (
+                            <MascotPrompt title={name} image={fileUrl(path)} prompt={prompt}
+                              references={portrait ? "Attach Portrait, Cover, Turnaround and Shark." : "Use Portrait and Cover as identity references."}>
+                              <Button variant="ghost" aria-label={`View ${name} prompt`} className="h-auto w-full p-0 hover:ring-2 hover:ring-ring">
+                                {preview}
+                              </Button>
+                            </MascotPrompt>
+                          ) : preview}
+                          <div className="flex items-center justify-between gap-1">
+                            <span className="text-sm capitalize">{name}</span>
+                            <Button asChild variant="ghost" size="icon-sm">
+                              <a href={fileUrl(path)} download aria-label={`Download ${name}`}><Download aria-hidden="true" /></a>
+                            </Button>
+                          </div>
+                        </div>
                       );
                     })}
                   </div>

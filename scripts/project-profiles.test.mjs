@@ -95,6 +95,18 @@ describe("project profiles and brands", () => {
     assert.deepEqual([guide.section, guide.kind], ["Brands", "Brand"]);
   });
 
+  test("provide one complete prompt per approved mascot image", () => {
+    const { mascot, assets } = readBrands(playbookRoot).find(({ id }) => id === "fradelli");
+    const images = assets.filter(({ path }) => path.startsWith("mascot/")).map(({ path }) => path);
+    assert.equal(images.length, 11);
+    assert.deepEqual(Object.keys(mascot.scenes).sort(), images.sort());
+    for (const [path, text] of Object.entries(mascot.scenes)) {
+      const original = /\/(portrait|presentation|cover)\.png$/.test(path);
+      assert.equal(text.split(mascot.master).length, original ? 1 : 2, path);
+      assert.ok(text.length > mascot.master.length, path);
+    }
+  });
+
   test("list only files of a kit", () => {
     write("brands/suna/notes.txt", "private");
     assert.ok(!brandFiles(root, "suna").includes("notes.txt"));
