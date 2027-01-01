@@ -211,7 +211,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E10-T12 | DONE | — | [Replace the Kaizen logo with the approved kit](epics/E10-portfolio-visual-alignment/T12-adopt-approved-brand-kit.md) | — |
 | KZ-E10-T13 | PLANNED | P2 | [Plan the Kaizen desktop sidebar](epics/E10-portfolio-visual-alignment/T13-plan-desktop-sidebar.md) | — |
 | KZ-E10-T14 | READY | P1 | [Apply the Kaizen Aurora Padrão brand kit](epics/E10-portfolio-visual-alignment/T14-apply-aurora-padrao-brand-kit.md) | — |
-| KZ-E10-T15 | IN_PROGRESS | P1 | [Change every drag in Kaizen to the design system standard](epics/E10-portfolio-visual-alignment/T15-adopt-ui-0-14-0-and-shared-drag.md) | KZ-E06-T31, DS-E02-T25 |
+| KZ-E10-T15 | DONE | — | [Change every drag in Kaizen to the design system standard](epics/E10-portfolio-visual-alignment/T15-adopt-ui-0-14-0-and-shared-drag.md) | KZ-E06-T31, DS-E02-T25 |
 | KZ-E10-T16 | PLANNED | P1 | [Change every dialog in Kaizen to one pattern](epics/E10-portfolio-visual-alignment/T16-change-dialogs-to-one-pattern.md) | KZ-E06-T54, KZ-E10-T15 |
 | KZ-E10-T17 | PLANNED | P2 | [Change every button in Kaizen to one color and icon standard](epics/E10-portfolio-visual-alignment/T17-change-buttons-to-one-standard.md) | KZ-E06-T31, KZ-E10-T15, DS-E02-T26 |
 | KZ-E11-T01 | DONE | — | [Validate the integrated schedule base](epics/E11-schedule-evolution/T01-validate-integrated-schedule.md) | — |
