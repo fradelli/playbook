@@ -24,6 +24,7 @@ Keep each schedule fact only in its current row, without the four history tables
 ## Decisions
 
 - 2027-01-01, owner: the old history of the schedule is not kept, and the four tables can leave. This replaces the daily history that the schedule proposal of 2026-11-17 planned.
+- 2027-01-01, owner: the task follows the fast track, so it starts before its planning pull request merges.
 
 ## Authorization
 
