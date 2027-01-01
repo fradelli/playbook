@@ -24,6 +24,7 @@ A user drags a program in the list, and the program at the top becomes the main 
 - 2026-12-31, owner: dragging the card of a program to the top makes it the main program, with the same card and gestures as the workouts.
 - 2026-12-31, owner: the app saves the order that the person makes by dragging. This replaces the rule of 2026-12-27 (Q-29), which put the last changed program first.
 - 2026-12-31, owner: a drop at the top keeps the confirmation before the main program changes, because the change reaches the schedule.
+- 2027-01-01, implementation: a new program enters right below the main one. The order is saved in its own table, `plan_position`, so no existing table or row changes.
 
 ## Inputs
 
@@ -37,12 +38,12 @@ A user drags a program in the list, and the program at the top becomes the main 
 ## Deliverables
 
 - The drag in the lists of training and nutrition programs, with the sortable list shared by both features.
-- The saved order: its column, a migration that keeps the order of today, and a rollback.
+- The saved order: its table, a migration that keeps the order of today, and a rollback.
 - Tests, messages in `pt-BR` and `en`, the business rules, `docs/product/telas/planos.md`, and a `CHANGELOG.md` entry.
 
 ## Subtasks
 
-- [ ] Choose where a new or duplicated program enters the order, and record it here.
+- [x] Choose where a new or duplicated program enters the order, and record it here.
 - [ ] Share the sortable list outside the training feature.
 - [ ] Make the drop at the top use the activation that exists, in one transaction with the order.
 
@@ -67,7 +68,7 @@ A user drags a program in the list, and the program at the top becomes the main 
 
 ## Rollback
 
-Revert the pull request. A new column stays unused until its own removal.
+Revert the pull request. The new table stays unused until its own removal.
 
 ## Result
 
