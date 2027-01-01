@@ -37,7 +37,7 @@ These answers replace recommendations 1 and 2. The other recommendations still w
 | --- | --- |
 | 1 | Unfinished exercises or sets do not stop the finish. A red line says so from the moment the dialog opens, and one click finishes. |
 | 2 | Closing "Finalizar atividade" without saving asks nothing and loses its three fields. The workout stays paused with its sets. |
-| 3 | The main action is light (`variant="default"`, no `tone`), or red (`danger`) when something is lost, as KZ-E10-T17 says for every button. The light color depends on the trial of KZ-E10-T17. |
+| 3 | The main action is light (`variant="default"`, no `tone`), or red (`danger`) when something is lost, as KZ-E10-T17 says for every button. The owner approved the light color on 2027-01-01, and KZ-E10-T17 applies it, also in dialogs. |
 | 4 | Every dialog has the X, questions included. The X does the same as "Cancelar". |
 | 5 | The two `window.confirm` questions of the browser become dialogs of the application. |
 | 6 | P1, after KZ-E06-T54 and KZ-E10-T15, and before React Hook Form reaches the forms inside dialogs, in KZ-E12-T38 and KZ-E12-T39. |

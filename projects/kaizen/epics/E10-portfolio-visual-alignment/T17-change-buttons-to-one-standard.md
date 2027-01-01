@@ -42,7 +42,7 @@ The same kind of action has the same color and the same form, icon or text, on e
 - The buttons at the top of the workout follow the bottom navigation: only icons, at every width, transparent, with the main action light and its icon dark. This replaces rule 3.
 - Every main action is light, also the ones with text, such as "Salvar", "Novo programa", and "Adicionar treino". No button is purple or green. This replaces rule 2.
 - While a workout runs, "Editar" and "Descartar treino" share the "⋯" menu. Before the start, "Editar" is the pencil, because the menu would hold one action.
-- This starts as a trial at the top of the workout screen. It becomes the standard of the application only after the owner sees it there and approves it. Until then, rules 2 and 3 stay in force on the other screens.
+- The owner tried it at the top of the workout screen and approved it as the standard of the whole application, dialogs included.
 
 The design system already has both forms, so it does not change: `Button` with `variant="default"` and no `tone` is the light one, and `variant="ghost"` the transparent one. Both follow the shadcn Mira recipe. The `general` and `start` tones are additions of the design system that Kaizen stops using.
 
@@ -86,7 +86,7 @@ The design system already has both forms, so it does not change: `Button` with `
 
 ## Deliverables
 
-- The buttons of "Expected behavior" in the components of Inputs, and every other use of `tone="general"` or `tone="start"` outside dialogs.
+- The buttons of "Expected behavior" in the components of Inputs, and every other use of `tone="general"` or `tone="start"`.
 - `ControlTooltip` on every icon-only button that has none. `MoreActionsMenu` holds "Descartar treino".
 - New and changed texts in `messages/pt-BR.json` and `messages/en.json`.
 - Unit tests, the color table, the button rules, and the pattern table of `guia-de-estilo.md`, `planos.md`, and an entry in `CHANGELOG.md`.
@@ -94,10 +94,10 @@ The design system already has both forms, so it does not change: `Button` with `
 ## Subtasks
 
 - [ ] List the buttons of `developer` again, because KZ-E06-T31 and KZ-E10-T15 change them, and take screenshots at 1280, 390, and 320 px.
-- [ ] Install the exact version of `@fradelli/ui` that has DS-E02-T26.
+- [x] Install the exact version of `@fradelli/ui` that has DS-E02-T26: 0.15.0, in Kaizen PR #175.
 - [ ] Change the shared buttons: back and the "⋯" menu.
 - [ ] Change the top of the workout screen: start, finish, edit, and discard.
-- [ ] Change every purple and green button outside dialogs to light, and correct the unavailable start.
+- [ ] Change every purple and green button to light, and correct the unavailable start.
 - [ ] Change the note, "Como executar", and "Histórico" of an exercise.
 - [ ] Open the parent of each of these files, and add the tooltip where neither has it: `active-training-bar`, `date-step-link`, `editable-text`, `exercise-picker-item`, `install-hint`, `more-actions-menu`, `sortable-row`, `tag-picker`, `todo-group`, `training-activity-delete-form`, `training-activity-editor`, `training-activity-form`, `training-activity-menu`, `training-activity-modal`, `training-date-navigation`, `workout-muscle-atlas`, and `workout-set-tools`.
 - [ ] Update the documents and `CHANGELOG.md`.
@@ -105,7 +105,7 @@ The design system already has both forms, so it does not change: `Button` with `
 ## Validation
 
 - `pnpm run ci` and `pnpm test:browser` pass.
-- `rg -n 'tone="(start|general)"' src` lists only the `/foundations` examples and the dialogs that KZ-E10-T16 still has to change.
+- `rg -n 'tone="(start|general)"' src` finds nothing.
 - Unit tests find each icon-only button of "Expected behavior" by its accessible name.
 - Manual check at 1280, 390, and 320 px, on a throwaway local database: the workout before, during, and after a run, both program editors, the schedule, and the day of nutrition, by mouse, touch, and keyboard.
 
@@ -119,7 +119,7 @@ The design system already has both forms, so it does not change: `Button` with `
 
 ## Out of scope
 
-- The buttons inside dialogs, which belong to KZ-E10-T16. The pause of the workout leaves its dialog in KZ-E06-T67.
+- The structure of dialogs, which belongs to KZ-E10-T16. The colors of their buttons change here. The pause of the workout leaves its dialog in KZ-E06-T67.
 - New colors, tones, or variants in `fradelli/design-system`.
 - Changing when an action is available.
 
