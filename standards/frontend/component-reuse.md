@@ -27,7 +27,9 @@ A screen that a person creates, reads, edits, runs, and finishes in is one mount
 
 ## One place builds each component
 
-Screens share a component when one file decides its parts, their order, and their behavior. When each screen passes the marker, the title, and the menu to a shared frame, the screens still build it separately, and one gets a feature that the others lack. Pass data, such as the name, the kind, and the function of each action. The component decides the icon, the text, and the order.
+Screens share a component when one file decides its parts, their order, and their behavior. When each screen passes the marker, the title, the menu, or a ready sentence to a shared frame, the screens still build it separately, and one gets a feature that the others lack. Pass data, such as the name, the kind, and the function of each action. The component decides the icon, the text, and the order.
+
+Two uses of one component also offer the same functions, in the same states. A card that a person can rename and move in one list can be renamed and moved in the other. Only the owner decides a difference, and an open difference blocks the delivery.
 
 ## Search order
 
@@ -62,7 +64,7 @@ The change plan and the delivery report have one row per interface element:
 
 `Decision` is `reused`, `extracted`, or `new`. `new` needs a reason and the places searched.
 
-For each shared component, the delivery report names the files that build it. More than one file needs a reason. When the component existed before, the report also says which sizes, positions, and texts changed, from a measurement before and after the code.
+For each shared component, the delivery report names the files that build it. More than one file needs a reason. It also lists the functions that each use offers, and the images of the uses side by side, with hover, focus, dragging, and locked. When the component existed before, the report also says which sizes, positions, and texts changed, from a measurement before and after the code.
 
 For each action that should keep the screen, the delivery report has one row, measured in a browser with [the continuity probe](../../docs/agents/references/screen-continuity.js):
 
@@ -87,6 +89,7 @@ A reviewer reports as a finding:
 - a sibling screen with a different layout or components without a reason;
 - a component, style, or interaction rebuilt when an equivalent exists;
 - a shared component that more than one file builds, without a reason, including files that pass it ready icons or menus;
+- two uses of a shared component with different functions, icons, or states, without a decision of the owner;
 - a component, text, or hook that the change left without use;
 - an action that replaces a screen that should stay, or a claim of one screen without a measured row;
 - a `new` element without a reason;
