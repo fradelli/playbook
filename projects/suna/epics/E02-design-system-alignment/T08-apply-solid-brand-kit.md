@@ -25,10 +25,10 @@ Use the approved Suna Solid artwork in the app.
 
 ## Subtasks
 
-- [ ] Replace the existing app assets with the matching files from the approved kit.
-- [ ] Remove the visible wordmark beside the header symbol and retain the accessible name.
-- [ ] Fade between the default and Vivid artwork on symbol hover and respect reduced motion.
-- [ ] Verify the app references and document the change in the app changelog.
+- [x] Replace the existing app assets with the matching files from the approved kit.
+- [x] Remove the visible wordmark beside the header symbol and retain the accessible name.
+- [x] Fade between the default and Vivid artwork on symbol hover and respect reduced motion.
+- [x] Verify the app references and document the change in the app changelog.
 
 ## Validation
 
@@ -36,12 +36,14 @@ Use the approved Suna Solid artwork in the app.
 
 ## Acceptance criteria
 
-- [ ] The app renders the Suna Solid artwork wherever it uses the product logo.
-- [ ] Existing icon and metadata entry points resolve to the corresponding new artwork.
+- [x] The app renders the Suna Solid artwork wherever it uses the product logo.
+- [x] Existing icon and metadata entry points resolve to the corresponding new artwork.
 
-- [ ] Hovering over the header symbol shows Vivid, and moving the pointer away restores the default.
-- [ ] The header displays the symbol alone and keeps an accessible name on the link.
+- [x] Hovering over the header symbol shows Vivid, and moving the pointer away restores the default.
+- [x] The header displays the symbol alone and keeps an accessible name on the link.
 
 ## Result
 
-Pending implementation.
+Merged in [Suna PR #106](https://github.com/fradelli/nextjs-suna-app/pull/106) as `2f85c82` on `develop`. The CI checks and the 11 local Edge brand tests passed. The app-wide motion override was removed. The symbol keeps its scoped crossfade and respects the system motion preference.
+
+[Suna PR #107](https://github.com/fradelli/nextjs-suna-app/pull/107) refined the press and hover feedback in `b10aa04`. All CI checks passed.
