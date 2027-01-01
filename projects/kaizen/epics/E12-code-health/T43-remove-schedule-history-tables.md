@@ -75,7 +75,25 @@ Keep each schedule fact only in its current row, without the four history tables
 
 ## Rollback
 
-Before the second migration, revert the first pull request and refill `placement_version_id` where it is empty. After it, restore the four tables and the column from the backup.
+Before the second migration, stop the new build, run the block below, and then start the previous build. The previous build cannot schedule a task that has no row in `todo_placement_version`, and the new build creates tasks without one. After the second migration, restore the four tables and the column from the backup first.
+
+```sql
+BEGIN;
+INSERT INTO todo_placement_version (workspace_id, todo_id, list_id, color_key, effective_from)
+SELECT t.workspace_id, t.id, t.list_id, l.color_key, now()
+FROM todo t JOIN todo_list l ON l.workspace_id = t.workspace_id AND l.id = t.list_id
+WHERE t.list_id IS DISTINCT FROM (
+  SELECT p.list_id FROM todo_placement_version p
+  WHERE p.workspace_id = t.workspace_id AND p.todo_id = t.id
+  ORDER BY p.effective_from DESC LIMIT 1);
+UPDATE todo_reservation r SET placement_version_id = (
+  SELECT p.id FROM todo_placement_version p
+  WHERE p.workspace_id = r.workspace_id AND p.todo_id = r.todo_id
+  ORDER BY p.effective_from DESC LIMIT 1)
+WHERE r.placement_version_id IS NULL;
+ALTER TABLE todo_reservation ALTER COLUMN placement_version_id SET NOT NULL;
+COMMIT;
+```
 
 ## Result
 
