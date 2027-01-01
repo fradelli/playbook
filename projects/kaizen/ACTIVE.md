@@ -20,6 +20,7 @@
 
 ## Resumption and parallel work
 
+- 2026-12-31: KZ-E10-T15 done (Kaizen PR #173, `0060a3d`). KZ-E06-T66, KZ-E10-T16, KZ-E12-T37, and KZ-E12-T40 have no open dependency. The owner is answering the open points of KZ-E10-T16 in an interview, so do not start it yet.
 - 2026-12-31: KZ-E06-T65 done (Kaizen PR #171, `186db16`). KZ-E06-T63 has no open dependency, and KZ-E06-T66 still waits for KZ-E10-T15. `ItemCard` already accepts the order and the actions that KZ-E06-T66 and KZ-E06-T40 need. The first test of `reuse-components` found corrections for the skill, which wait for the owner.
 - 2026-12-31: KZ-E12-T42 done (Kaizen PR #168, `4550949`; planning in playbook PR #234). A Kaizen pull request that changes interface files needs `### Interface evidence` in its body, in the format of `docs/delivery/PULL-REQUEST-STANDARD.md`.
 - 2026-12-31: KZ-E06-T54 done (Kaizen PR #170, `e6d1399`). KZ-E06-T63 still waits for KZ-E06-T65, and KZ-E10-T16 for KZ-E10-T15. By owner decision, KZ-E06-T65 comes next.

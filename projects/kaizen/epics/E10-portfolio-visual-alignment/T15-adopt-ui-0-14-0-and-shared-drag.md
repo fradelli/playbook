@@ -72,15 +72,15 @@ Kaizen runs on the exact newest `@fradelli/ui`, with the fix of DS-E02-T25, and 
 
 ## Subtasks
 
-- [ ] Record a baseline on `developer`: `pnpm run ci`, `pnpm test:browser`, and screenshots at 1280 and 375 px.
-- [ ] Install the exact version, remove the exception of `0.10.0`, and add the one of `0.14.1` only when it is still needed.
-- [ ] Check the two `Popover` uses, one of them under a tooltip, and the `Sheet` example: open, Escape, focus return, and close when the focus leaves.
-- [ ] Make tests wait for `Dialog`, `Select`, `DropdownMenu`, `Tooltip`, and `Accordion` to appear and to leave. Do not turn the motion off to pass a test.
-- [ ] Review each `className` on `DialogContent` and on a `Button` with `tone`. Start with `schedule-panel`, `exercise-picker-filters`, `training-activity-modal`, and `workout-muscle-atlas`, whose widths and heights now apply in more sizes. Restore the safe area at the bottom where a class replaced it, and remove each `!` that is no longer needed, as in `training-set-row`.
-- [ ] Change the training lists. Prove first, in the running workout, that a set and an exercise move by mouse, touch, and keyboard with nested lists and a copy; then finish the look.
-- [ ] Change the schedule and the tasks, and keep the time preview, the resize edges, and the keyboard steps. Put the outline in `schedule-card.module.css`, because that file wins over the Tailwind classes of the package.
-- [ ] Add the menu actions and the place announcements.
-- [ ] Update the documents and `CHANGELOG.md`.
+- [x] Record a baseline on `developer`: `pnpm run ci`, `pnpm test:browser`, and screenshots at 1280 and 375 px.
+- [x] Install the exact version, remove the exception of `0.10.0`, and add the one of `0.14.1` only when it is still needed.
+- [x] Check the two `Popover` uses, one of them under a tooltip, and the `Sheet` example: open, Escape, focus return, and close when the focus leaves.
+- [x] Make tests wait for `Dialog`, `Select`, `DropdownMenu`, `Tooltip`, and `Accordion` to appear and to leave. Do not turn the motion off to pass a test.
+- [x] Review each `className` on `DialogContent` and on a `Button` with `tone`. Start with `schedule-panel`, `exercise-picker-filters`, `training-activity-modal`, and `workout-muscle-atlas`, whose widths and heights now apply in more sizes. Restore the safe area at the bottom where a class replaced it, and remove each `!` that is no longer needed, as in `training-set-row`.
+- [x] Change the training lists. Prove first, in the running workout, that a set and an exercise move by mouse, touch, and keyboard with nested lists and a copy; then finish the look.
+- [x] Change the schedule and the tasks, and keep the time preview, the resize edges, and the keyboard steps. Put the outline in `schedule-card.module.css`, because that file wins over the Tailwind classes of the package.
+- [x] Add the menu actions and the place announcements.
+- [x] Update the documents and `CHANGELOG.md`.
 
 ## Validation
 
@@ -91,14 +91,14 @@ Kaizen runs on the exact newest `@fradelli/ui`, with the fix of DS-E02-T25, and 
 
 ## Acceptance criteria
 
-- [ ] `package.json` pins `@fradelli/ui` to one exact version that includes DS-E02-T25.
-- [ ] In a running workout after "Editar", a set and an exercise change places by mouse, by touch, and by keyboard, and keep the new place after a reload.
-- [ ] A workout card moves from any place outside its pencil and its menu, by mouse and by touch, and the drop does not open the workout.
-- [ ] In the edit mode, an exercise moves from any place of its card outside its fields, buttons, and sets, by mouse and by touch. Outside the edit mode it does not move.
-- [ ] Selecting the text of a field and dragging a set never move the exercise.
-- [ ] On the number of a set, Enter opens the menu, Space picks the set up, and Alt+↑ moves it up.
-- [ ] Workouts, exercises, sets, schedule cards, and tasks show the same dashed outline while a person drags them with a pointer.
-- [ ] Every gesture and keyboard test of the schedule that passed in the baseline passes.
+- [x] `package.json` pins `@fradelli/ui` to one exact version that includes DS-E02-T25.
+- [x] In a running workout after "Editar", a set and an exercise change places by mouse, by touch, and by keyboard, and keep the new place after a reload.
+- [x] A workout card moves from any place outside its pencil and its menu, by mouse and by touch, and the drop does not open the workout.
+- [x] In the edit mode, an exercise moves from any place of its card outside its fields, buttons, and sets, by mouse and by touch. Outside the edit mode it does not move.
+- [x] Selecting the text of a field and dragging a set never move the exercise.
+- [x] On the number of a set, Enter opens the menu, Space picks the set up, and Alt+↑ moves it up.
+- [x] Workouts, exercises, sets, schedule cards, and tasks show the same dashed outline while a person drags them with a pointer.
+- [x] Every gesture and keyboard test of the schedule that passed in the baseline passes.
 
 ## Out of scope
 
@@ -118,4 +118,20 @@ Revert the pull request. The task changes no data and no database schema.
 
 ## Result
 
-Not started.
+Done on 2026-12-31: [Kaizen PR #173](https://github.com/fradelli/nextjs-kaizen-app/pull/173), squash-merged into `developer` as `0060a3d`; all seven CI checks passed.
+
+- `SortableList` and `SortableRow`, in `src/components/shared/`, decide every gesture of the training lists. The schedule uses the same `DragProvider`, and its own sensor file is gone. The search of Validation finds nothing.
+- `@fradelli/ui` is pinned to `0.14.1`. Its `minimumReleaseAgeExclude` entry can go after 2027-01-01 at 01:54 UTC.
+- "Salvar" pressed right after a drop could save the earlier order, also before this task. The drop is now applied at once; 36 of 36 repeated runs kept the new order.
+- Visible changes of the library: dialogs, menus, and tooltips open and close with a short motion; controls keep their dark look when the operating system is light; the "Número de dias" popover is 2 px to the left. Four dialogs that became narrow from 640 to 767 px, and the bottom space of the exercise picker on phones, were restored.
+
+**Changed from the plan.** No browser case runs inside the workout dialog, because KZ-E06-T54 removed `training-workout-overlay`.
+
+**Browser suite.** It does not pass in one run, because two tests of `schedule-interactions.e2e.ts` are unstable, as in the baseline. "The preview shows the final place" failed in every run that reached it, before and after, and its cause is unknown. "Task drop, shared completion" failed 7 of 21 runs before and 12 of 22 after: it presses the task while the panel is still opening, and with a 700 ms wait the task was picked up 12 of 12 times. The other schedule tests passed.
+
+**Not checked.** A physical phone, a screen reader, and browsers other than Chromium. Touch was simulated.
+
+**Found, not fixed.**
+
+- Saving a program puts the main workouts before the warm-ups, so a warm-up dragged among them goes back after a reload.
+- The two unstable schedule tests above.
