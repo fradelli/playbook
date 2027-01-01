@@ -25,11 +25,19 @@ Every dialog in Kaizen has the same structure, and only one dialog is open at a 
 - 2026-12-30, owner: approved the recommendations below as the plan.
 - 2026-12-30, owner: when the implementation starts, every recommendation goes through the owner again in a `grill-me` interview. Until then, items 1 to 8 are the starting proposal, not the final answer.
 
+- 2026-12-31, owner, in the interview:
+  1. Finishing asks for confirmation only when a set is filled in and not checked. An empty set that is not checked is ignored, with no warning.
+  2. On confirming, those sets count as done.
+  3. Closing "Finalizar atividade" without saving asks only when there is a comment.
+- 2027-01-01, owner, in the interview: after that close, the workout stays paused until the user presses "Continuar treino" (KZ-E06-T67).
+
+These answers replace recommendations 1 and 2. The other recommendations still wait for the interview.
+
 | # | Recommendation |
 | --- | --- |
 | 1 | Unfinished exercises or sets do not stop the finish. A red line says so from the moment the dialog opens, and one click finishes. |
 | 2 | Closing "Finalizar atividade" without saving asks nothing and loses its three fields. The workout stays paused with its sets. |
-| 3 | The main action is purple (`general`), or red (`danger`) when something is lost. Green (`start`) is only for starting or resuming a workout, as rule 2 of KZ-E10-T17 says for every button. |
+| 3 | The main action is light (`variant="default"`, no `tone`), or red (`danger`) when something is lost, as KZ-E10-T17 says for every button. The light color depends on the trial of KZ-E10-T17. |
 | 4 | Every dialog has the X, questions included. The X does the same as "Cancelar". |
 | 5 | The two `window.confirm` questions of the browser become dialogs of the application. |
 | 6 | P1, after KZ-E06-T54 and KZ-E10-T15, and before React Hook Form reaches the forms inside dialogs, in KZ-E12-T38 and KZ-E12-T39. |
@@ -117,7 +125,7 @@ This section follows the recommendations and changes with the answers of the int
 ## Out of scope
 
 - React Hook Form and new validation rules for fields: KZ-E12-T36 to KZ-E12-T40.
-- Buttons outside dialogs, and the color of "Pausar atividade": KZ-E10-T17.
+- Buttons outside dialogs: KZ-E10-T17. The pause of the workout: KZ-E06-T67.
 - Menus, lists of a select, tooltips, and popovers.
 - The draft of the running workout.
 - New dialog parts in `fradelli/design-system`. A missing part becomes a task there.
