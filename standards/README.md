@@ -29,6 +29,7 @@ Each project declares the profile it follows. General rules apply to every proje
 - [Forms with react-hook-form and Zod](frontend/react-hook-form.md): provider, schema, fields, step forms, and tests, for every React form built with react-hook-form.
 - [Component reuse](frontend/component-reuse.md): where to look before creating interface code, how to share a component between screens, and the evidence a delivery records.
 - [Drag and drop](frontend/drag-and-drop.md): the library, the gestures, the preview, and the checks of every screen where a person drags something.
+- [Icon buttons](frontend/icon-buttons.md): when a button shows only its icon, when it keeps its text, and what it keeps for screen readers, keyboard, and touch.
 - [React frontend review](frontend/react-review.md) — checklist and evidence for reviews of React changes.
 - [Playbook integration](general/playbook-integration.md): the section each project repository copies, the local workspace, reading order, rule placement, status changes, and local setup.
 

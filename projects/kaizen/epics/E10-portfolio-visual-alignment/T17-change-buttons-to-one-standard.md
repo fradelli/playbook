@@ -44,18 +44,25 @@ The same kind of action has the same color and the same form, icon or text, on e
 - While a workout runs, "Editar" and "Descartar treino" share the "⋯" menu. Before the start, "Editar" is the pencil, because the menu would hold one action.
 - The owner tried it at the top of the workout screen and approved it as the standard of the whole application, dialogs included.
 
+2027-01-01, owner, after a review of every button in `developer` (`436af0d`) with images of before and after:
+
+- A button whose icon is a global convention shows only the icon, in the whole application and at every width. The shared rule is `standards/frontend/icon-buttons.md`.
+- "Salvar programa", "Novo programa", "Adicionar treino", and "Adicionar exercício" show only the icon. This replaces the text of these buttons in the decisions above.
+- The owner approved the form of every other button, as "Expected behavior" lists them.
+
 The design system already has both forms, so it does not change: `Button` with `variant="default"` and no `tone` is the light one, and `variant="ghost"` the transparent one. Both follow the shadcn Mira recipe. The `general` and `start` tones are additions of the design system that Kaizen stops using.
 
 ## Inputs
 
 - `docs/product/telas/guia-de-estilo.md` — "Tipografia, ícones e densidade", the color table, "Menu icons", and "Component patterns".
 - `docs/product/telas/planos.md` — sections 2 and 3, the actions of the workout screen.
+- `fradelli/playbook: standards/frontend/icon-buttons.md` — when a button shows only its icon, and what it keeps.
 - `docs/architecture/TARGET-ARCHITECTURE.md` — Organização dos componentes React; Client Components; Semântica e legibilidade do código; Boundaries.
 - `fradelli/design-system: src/components/button/index.tsx` — the variants, tones, and sizes of the installed version.
-- `src/components/shared/` — `back-button/`, `control-tooltip/`, `more-actions-menu/`, and `date-step-link/`.
-- `src/features/training/ui/components/` — `workout-screen/`, `workout-run-editor/components/workout-edit-actions/`, `training-workout-start/`, `program-editor/`, `training-exercise-comment/`, and `training-exercise-reference/`.
+- `src/components/shared/` — `back-button/`, `control-tooltip/`, `more-actions-menu/`, `date-step-link/`, and `plan-list/`.
+- `src/features/training/ui/components/` — `workout-screen/`, `workout-container/components/workout-edit-actions/`, `program-editor/`, `workout-exercises/`, `training-set-add/`, `training-exercise-comment/`, and `training-exercise-reference/`.
 - `src/features/training/ui/components/training-day-page/components/` — `training-activity-controls/`, `training-activity-card/`, and `training-activity-timer/`.
-- `src/features/nutrition/ui/components/` — `nutrition-plan-editor/` and `nutrition-plan-view/`.
+- `src/features/nutrition/ui/components/` — `nutrition-plan-editor/`, `nutrition-plan-view/`, and `nutrition-day-page/`.
 
 ## Expected behavior
 
@@ -67,15 +74,24 @@ The design system already has both forms, so it does not change: `Button` with `
 | Finish a workout | Icon | `CircleCheck` | Light while the workout runs, transparent while it is paused |
 | Edit, at the top of a page | Icon; text in the "⋯" menu while a workout runs | `Pencil` | Transparent |
 | Discard a workout | Text in the "⋯" menu | `Trash2` | Red item |
-| Save | Text | — | Light |
-| Cancel | Text | — | Outline |
-| Add a program, workout, exercise, set, or food | Text, because "+" does not say what it adds | `Plus` | Light where it is purple today, as today elsewhere |
-| Note, "Como executar", and "Histórico" of an exercise | Icon on a phone, icon and text on a wide screen | `NotebookPen`, `CircleHelp`, `History` | Outline |
-| Date arrows, tasks, favorite, move, remove | Icon, as today | As today | As today |
-| Filters, tabs, "Tentar novamente", "Carregar mais" | Text, as today | — | As today |
+| Save a program, or the edit of a workout | Icon | `Save` | Light |
+| Cancel the edit of a workout or of a nutrition program | Icon | `X` | Transparent |
+| Save and cancel in a dialog or a form | Text | — | Light and outline |
+| Add a program, a workout, or an exercise | Icon | `Plus` | Light |
+| Add a set | Icon, inside the card, under the last set | `Plus` | Transparent |
+| Add a food on the day of nutrition | Icon | `Plus` | As today |
+| Add a food, an option, or a type of day in the nutrition editor | Icon and text, because the screen has the three | `Plus` | As today |
+| Confirm an addition in a dialog | Text | — | Light |
+| Warm-up, at the top of a workout | Icon | `Flame` | Transparent |
+| Note, "Como executar", and "Histórico" of an exercise | Icon, at every width | `NotebookPen`, `CircleHelp`, `History` | Outline |
+| Remove a set, a food, an option, or a meal | Icon | `Trash2` in all | As today |
+| "Fechar aviso" | Icon | `X` | Transparent |
+| Date arrows, tasks, favorite, move | Icon, as today | As today | As today |
+| Filters, tabs, rest time, links to another page, notices, "Tentar novamente", "Carregar mais" | Text, as today | — | As today |
 
 - The top of a page has at most one light button.
-- A phone is a screen narrower than the `md` breakpoint (768 px), where the application shows the bottom navigation.
+- The "+" of an exercise stays outside the cards, after the last one, and the "+" of a set inside its card, so the two are not confused.
+- On touch, the painted button of an icon at the end of a line ends at the edge of the cards, not 8 px before it.
 - The accessible name is the same with and without the visible text, and it contains the visible text.
 - The tooltip opens with the pointer and with the keyboard focus. It does not replace the accessible name, because a finger does not open it.
 - While a workout starts, the icon-only button shows the progress and keeps a name that says so.
@@ -98,7 +114,10 @@ The design system already has both forms, so it does not change: `Button` with `
 - [x] Change the shared buttons: back and the "⋯" menu.
 - [x] Change the top of the workout screen: start, finish, edit, and discard.
 - [x] Change every purple and green button to light, and correct the unavailable start.
-- [ ] Change the note, "Como executar", and "Histórico" of an exercise.
+- [ ] Change save, cancel, add, and the warm-up of the program and workout screens to icons.
+- [ ] Change the note, "Como executar", and "Histórico" of an exercise to icons.
+- [ ] Change the nutrition screens: save, cancel, remove, and add a food on the day.
+- [ ] Change "Fechar aviso" to an icon.
 - [ ] Open the parent of each of these files, and add the tooltip where neither has it: `active-training-bar`, `date-step-link`, `editable-text`, `exercise-picker-item`, `install-hint`, `more-actions-menu`, `sortable-row`, `tag-picker`, `todo-group`, `training-activity-delete-form`, `training-activity-editor`, `training-activity-form`, `training-activity-menu`, `training-activity-modal`, `training-date-navigation`, `workout-muscle-atlas`, and `workout-set-tools`.
 - [ ] Update the documents and `CHANGELOG.md`.
 
@@ -139,6 +158,5 @@ First part on 2027-01-01: [Kaizen PR #177](https://github.com/fradelli/nextjs-ka
 **Still to do.**
 
 - The tooltips of the other icon-only buttons.
-- The note, "Como executar", and "Histórico" of an exercise.
-- The warm-up button, which is still orange.
+- The buttons that the review of 2027-01-01 changes to icons: save, cancel, add, remove, the warm-up, which is still orange, and the note, "Como executar", and "Histórico" of an exercise.
 - The screenshots and the manual check of "Validation".
