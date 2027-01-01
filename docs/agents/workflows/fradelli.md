@@ -54,6 +54,8 @@ Read the selected row of [Stages](../delivery-pipeline.md#stages) and its entry 
 | Delivery branch, artifacts, or PR | The state reader's stage, after checking its prerequisites |
 | A request proposes or changes a user flow, screen, or interface element | Run [reuse-components](reuse-components.md) before the first proposal or wireframe, even for design-only work. Carry the decision into `plan-change` and implementation |
 | A task or its delivery is reviewed, by a stage or by request | `reuse-components`, always: steps 1 to 3 for a task without code, steps 6 to 8 for finished code. Without interface code, report that in one line |
+| A request proposes or changes anything in a database: a table, column, constraint, index, migration, seed, query, or transaction | Run [check-database](check-database.md) before the first proposal, even when the change is small. Carry the decision into `plan-change` and implementation |
+| The owner asks whether a database has unneeded or repeated tables | The audit of `check-database`, by read-only queries |
 | Observed skill friction or requested retrospective | `review-delivery` |
 
 Helpers return to the calling stage; they do not promote roadmap status. Investigate factual uncertainty directly before asking product questions. For multiple assigned tasks, respect dependencies, owner priority and shared-file conflicts; execute sequentially unless independent work is explicitly delegated.
@@ -64,7 +66,7 @@ Run the skill in this agent context. Read each stable source once; reread only a
 
 At Start, update status and ACTIVE through `update-roadmap`. Use [Change classes](../delivery-pipeline.md#change-classes) for the stages after the change plan. Keep baseline, plan, evidence, and findings in `.delivery/<ID>/` with the headers from [Resuming a delivery](../delivery-pipeline.md#resuming-a-delivery). Do not create another status store.
 
-Check the stage's done condition with evidence. Do not enter Propose with interface code and without the measured rows of `reuse-components` for the current commit. After a class stage, add its line to `.delivery/<ID>/stage-outputs.md`, with the output or the reason it has none, then re-run the state reader, which returns the next class stage without a line. Follow its warnings about branches it did not take. If it cannot advance, fix the missing or stale artifact. Stop after two rounds without progress. Retain a checkpoint on an owner decision; the caller relays it and resumes after an answer. The owner merges before Finish.
+Check the stage's done condition with evidence. Do not enter Propose with interface code and without the measured rows of `reuse-components` for the current commit, or with a database change and without the table of `check-database`. After a class stage, add its line to `.delivery/<ID>/stage-outputs.md`, with the output or the reason it has none, then re-run the state reader, which returns the next class stage without a line. Follow its warnings about branches it did not take. If it cannot advance, fix the missing or stale artifact. Stop after two rounds without progress. Retain a checkpoint on an owner decision; the caller relays it and resumes after an answer. The owner merges before Finish.
 
 ## Done when
 
