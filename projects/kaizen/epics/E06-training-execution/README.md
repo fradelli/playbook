@@ -71,6 +71,7 @@ The day's workout, preparation, mobility, or rest can be viewed and recorded in 
 | KZ-E06-T64 | KZ-E06-T54 | Saving an edit during a workout lists the sets that the program does not have yet |
 | KZ-E06-T65 | KZ-E06-T54 | Programs and workouts use exactly the same card |
 | KZ-E06-T66 | KZ-E06-T65, KZ-E10-T15 | Dragging a program to the top makes it the main one |
+| KZ-E06-T68 | — | Correcting a completed workout keeps the time of a distance-and-time set |
 
 Tasks KZ-E06-T06 to KZ-E06-T22 are a complementary round. None starts
 automatically or expands the KZ-E06-T05 gate without new prioritization. When
