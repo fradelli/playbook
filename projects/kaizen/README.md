@@ -172,6 +172,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E06-T65 | DONE | — | [Use one card for programs and workouts](epics/E06-training-execution/T65-use-one-card-for-programs-and-workouts.md) | KZ-E06-T54 |
 | KZ-E06-T66 | PLANNED | P2 | [Order programs by dragging, with the main one at the top](epics/E06-training-execution/T66-order-programs-by-dragging.md) | KZ-E06-T65, KZ-E10-T15 |
 | KZ-E06-T67 | PLANNED | P1 | [Add a pause button to the workout screen](epics/E06-training-execution/T67-add-pause-button-to-workout.md) | KZ-E06-T54 |
+| KZ-E06-T68 | READY | P1 | [Keep the time of a set when a completed workout is corrected](epics/E06-training-execution/T68-keep-set-time-on-correction.md) | — |
 | KZ-E07-T01 | DONE | — | [Project the diet and the day's execution](epics/E07-nutrition-execution/T01-project-active-nutrition-plan.md) | KZ-E05-T05, KZ-E17-T09 |
 | KZ-E07-T02 | DONE | — | [Create the diet page for the day](epics/E07-nutrition-execution/T02-create-nutrition-page.md) | KZ-E04-T04, KZ-E07-T01 |
 | KZ-E07-T03 | DONE | — | [Record choices, adherence, and comments](epics/E07-nutrition-execution/T03-record-meal-execution.md) | KZ-E07-T02 |

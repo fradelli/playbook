@@ -72,6 +72,7 @@ The day's workout, preparation, mobility, or rest can be viewed and recorded in 
 | KZ-E06-T65 | KZ-E06-T54 | Programs and workouts use exactly the same card |
 | KZ-E06-T66 | KZ-E06-T65, KZ-E10-T15 | Dragging a program to the top makes it the main one |
 | KZ-E06-T67 | KZ-E06-T54 | A user pauses a running workout from its top, and a paused workout records no set |
+| KZ-E06-T68 | — | Correcting a completed workout keeps the time of a distance-and-time set |
 
 Tasks KZ-E06-T06 to KZ-E06-T22 are a complementary round. None starts
 automatically or expands the KZ-E06-T05 gate without new prioritization. When
