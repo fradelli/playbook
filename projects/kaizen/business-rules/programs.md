@@ -94,16 +94,17 @@ How a user creates, names, lists, changes, and deletes the programs with their w
 ### KZ-BR-006 · The active program comes first
 
 - **Status:** Approved
-- **Rule:** The program list shows the active program first and then the others, the last changed first.
+- **Rule:** The program list shows the active program first and then the others, in the order that the user made by dragging. A program that the user never ordered comes right after the active one, the newest first.
 - **Trigger:** A user opens the program list.
 - **Preconditions:** None.
 - **Result:** The programs appear in that order.
-- **Exceptions:** With no active program, the list starts with the last changed one.
-- **Decision:** 2026-12-27, owner, KZ-E00-T29.
+- **Exceptions:** With no active program, the list starts with the programs that were never ordered.
+- **Decision:** 2026-12-27, owner, KZ-E00-T29. 2026-12-31, owner, KZ-E06-T66: the order of the user replaces the order by last change.
 
 | Case | Given | When | Then |
 | --- | --- | --- | --- |
-| Order | Program A active, B changed yesterday, C changed today | The user opens the list | The order is A, C, B |
+| Order | Program A active, and the user put C before B | The user opens the list | The order is A, C, B |
+| New program | The same list, and the user creates D | The user opens the list | The order is A, D, C, B |
 
 <a id="kz-br-007"></a>
 

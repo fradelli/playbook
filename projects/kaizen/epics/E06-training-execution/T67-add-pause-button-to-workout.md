@@ -65,10 +65,10 @@ Proposals, told to the owner on 2027-01-01 without an objection. The trial in th
 
 ## Subtasks
 
-- [ ] Show the button, and take the pause out of the dialog of the time.
-- [ ] Block the sets while the workout is paused, also in the functions that save them.
-- [ ] Stop the rest with the pause.
-- [ ] Update the business rule and the documents.
+- [x] Show the button, and take the pause out of the dialog of the time.
+- [x] Block the sets while the workout is paused, also in the functions that save them.
+- [x] Stop the rest with the pause.
+- [x] Update the business rule and the documents.
 
 ## Validation
 
@@ -78,10 +78,10 @@ Proposals, told to the owner on 2027-01-01 without an objection. The trial in th
 
 ## Acceptance criteria
 
-- [ ] The pause button does not exist before the start, and one press pauses a running workout.
-- [ ] While the workout is paused, no field, ✓, or "Adicionar série" changes a set, by mouse or keyboard.
-- [ ] After a pause, a reload, and a resume, every set typed before the pause is still there.
-- [ ] The duration does not count the paused time.
+- [x] The pause button does not exist before the start, and one press pauses a running workout.
+- [x] While the workout is paused, no field, ✓, or "Adicionar série" changes a set, by mouse or keyboard.
+- [x] After a pause, a reload, and a resume, every set typed before the pause is still there.
+- [x] The duration does not count the paused time.
 
 ## Out of scope
 
@@ -94,4 +94,9 @@ Revert the pull request. The task changes no data and no database schema.
 
 ## Result
 
-Not started.
+Done on 2027-01-01, together with KZ-E10-T17: [Kaizen PR #177](https://github.com/fradelli/nextjs-kaizen-app/pull/177), squash-merged into `developer` as `0468006`; all seven CI checks passed.
+
+- The pause is beside "Finalizar treino". It stops the clock and the rest, and blocks the sets, the notes, the warm-up, and "Editar".
+- Closing "Finalizar atividade" without saving leaves the workout paused, by owner decision.
+
+**Not checked.** A physical phone and a screen reader.

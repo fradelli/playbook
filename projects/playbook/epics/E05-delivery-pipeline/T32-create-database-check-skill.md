@@ -70,4 +70,6 @@ The skill exists, and the agent and its stages call it. The author applied its s
 | `training_set_prescription` | Kept: one exercise has many sets | 2 |
 | `workout_run` | Kept: it lives only while the workout runs | 2 |
 
-**Not checked.** The skill in the hands of an agent that did not write it, and on a new delivery.
+On 2027-01-01, another agent used it to audit the 51 tables of Kaizen. It confirmed the 14 tables that the author had marked to leave, and found one more. It also reported nine points to improve, such as an audit that leaves out indexes and tables that only grow.
+
+**Not checked.** The skill on a new delivery.

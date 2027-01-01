@@ -95,9 +95,9 @@ The design system already has both forms, so it does not change: `Button` with `
 
 - [ ] List the buttons of `developer` again, because KZ-E06-T31 and KZ-E10-T15 change them, and take screenshots at 1280, 390, and 320 px.
 - [x] Install the exact version of `@fradelli/ui` that has DS-E02-T26: 0.15.0, in Kaizen PR #175.
-- [ ] Change the shared buttons: back and the "⋯" menu.
-- [ ] Change the top of the workout screen: start, finish, edit, and discard.
-- [ ] Change every purple and green button to light, and correct the unavailable start.
+- [x] Change the shared buttons: back and the "⋯" menu.
+- [x] Change the top of the workout screen: start, finish, edit, and discard.
+- [x] Change every purple and green button to light, and correct the unavailable start.
 - [ ] Change the note, "Como executar", and "Histórico" of an exercise.
 - [ ] Open the parent of each of these files, and add the tooltip where neither has it: `active-training-bar`, `date-step-link`, `editable-text`, `exercise-picker-item`, `install-hint`, `more-actions-menu`, `sortable-row`, `tag-picker`, `todo-group`, `training-activity-delete-form`, `training-activity-editor`, `training-activity-form`, `training-activity-menu`, `training-activity-modal`, `training-date-navigation`, `workout-muscle-atlas`, and `workout-set-tools`.
 - [ ] Update the documents and `CHANGELOG.md`.
@@ -134,4 +134,11 @@ Revert the pull request. The task changes no data and no database schema.
 
 ## Result
 
-Not started.
+First part on 2027-01-01: [Kaizen PR #177](https://github.com/fradelli/nextjs-kaizen-app/pull/177), squash-merged into `developer` as `0468006`; all seven CI checks passed. Every main action is light, the top of a workout shows only icons, and "Editar" and "Descartar treino" are in the "⋯" menu.
+
+**Still to do.**
+
+- The tooltips of the other icon-only buttons.
+- The note, "Como executar", and "Histórico" of an exercise.
+- The warm-up button, which is still orange.
+- The screenshots and the manual check of "Validation".

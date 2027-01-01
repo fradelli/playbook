@@ -34,8 +34,8 @@ Correcting a completed workout shows, keeps, and saves the time of a distance-an
 
 ## Subtasks
 
-- [ ] Reproduce the loss with tests.
-- [ ] Carry the time through the four places.
+- [x] Reproduce the loss with tests.
+- [x] Carry the time through the four places.
 
 ## Validation
 
@@ -44,9 +44,9 @@ Correcting a completed workout shows, keeps, and saves the time of a distance-an
 
 ## Acceptance criteria
 
-- [ ] A changed time and the time of a new set are saved.
-- [ ] A time that nobody changed stays the same.
-- [ ] A time out of the limits, or in another kind of exercise, is refused.
+- [x] A changed time and the time of a new set are saved.
+- [x] A time that nobody changed stays the same.
+- [x] A time out of the limits, or in another kind of exercise, is refused.
 
 ## Out of scope
 
@@ -58,4 +58,8 @@ Revert the pull request. The task changes no schema.
 
 ## Result
 
-Pending.
+Done on 2027-01-01: [Kaizen PR #178](https://github.com/fradelli/nextjs-kaizen-app/pull/178), squash-merged into `developer` as `9ff4d62`; all seven CI checks passed.
+
+Three tests failed before the correction, each for the missing time, and pass after it.
+
+**Not checked.** The correction in a real browser; a component test covers the form.
