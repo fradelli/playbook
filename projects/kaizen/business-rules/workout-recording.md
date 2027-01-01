@@ -79,9 +79,9 @@ How a workout or an activity goes from planned to done: starting, pausing, compl
 - **Rule:** The duration of a workout is the sum of the periods in which it was running.
 - **Trigger:** A user pauses or resumes a workout.
 - **Preconditions:** The workout is not completed.
-- **Result:** The clock stops at the pause and continues at the resume.
+- **Result:** The clock stops at the pause and continues at the resume. A paused workout records no set until the user continues it, also after closing the completion without saving.
 - **Exceptions:** None.
-- **Decision:** 2026-12-27, owner, KZ-E00-T29.
+- **Decision:** 2026-12-27, owner, KZ-E00-T29. The paused sets: 2027-01-01, owner, KZ-E06-T67.
 
 | Case | Given | When | Then |
 | --- | --- | --- | --- |

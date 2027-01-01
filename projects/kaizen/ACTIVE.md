@@ -20,6 +20,7 @@
 
 ## Resumption and parallel work
 
+- 2027-01-01: KZ-E06-T66 (Kaizen PR #179, `2599142`), KZ-E06-T67 (Kaizen PR #177, `0468006`), and KZ-E06-T68 (Kaizen PR #178, `9ff4d62`) done. KZ-E10-T17 has its first part in PR #177; the rest is in its Result. The migration `20270101010000_order_plans` must run before this version starts.
 - 2026-12-31: KZ-E10-T15 done (Kaizen PR #173, `0060a3d`). KZ-E06-T66, KZ-E10-T16, KZ-E12-T37, and KZ-E12-T40 have no open dependency. The owner is answering the open points of KZ-E10-T16 in an interview, so do not start it yet.
 - 2026-12-31: KZ-E06-T65 done (Kaizen PR #171, `186db16`). KZ-E06-T63 has no open dependency, and KZ-E06-T66 still waits for KZ-E10-T15. `ItemCard` already accepts the order and the actions that KZ-E06-T66 and KZ-E06-T40 need. The first test of `reuse-components` found corrections for the skill, which wait for the owner.
 - 2026-12-31: KZ-E12-T42 done (Kaizen PR #168, `4550949`; planning in playbook PR #234). A Kaizen pull request that changes interface files needs `### Interface evidence` in its body, in the format of `docs/delivery/PULL-REQUEST-STANDARD.md`.

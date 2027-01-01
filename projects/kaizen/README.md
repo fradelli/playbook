@@ -170,7 +170,9 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E06-T63 | PLANNED | P2 | [Show the muscle map of a program](epics/E06-training-execution/T63-show-program-muscle-map.md) | KZ-E06-T54, KZ-E06-T65 |
 | KZ-E06-T64 | PLANNED | P2 | [List the unsaved sets when a workout edit is saved](epics/E06-training-execution/T64-list-unsaved-sets-on-save.md) | KZ-E06-T54 |
 | KZ-E06-T65 | DONE | — | [Use one card for programs and workouts](epics/E06-training-execution/T65-use-one-card-for-programs-and-workouts.md) | KZ-E06-T54 |
-| KZ-E06-T66 | READY | P1 | [Order programs by dragging, with the main one at the top](epics/E06-training-execution/T66-order-programs-by-dragging.md) | KZ-E06-T65, KZ-E10-T15 |
+| KZ-E06-T66 | DONE | — | [Order programs by dragging, with the main one at the top](epics/E06-training-execution/T66-order-programs-by-dragging.md) | KZ-E06-T65, KZ-E10-T15 |
+| KZ-E06-T67 | DONE | — | [Add a pause button to the workout screen](epics/E06-training-execution/T67-add-pause-button-to-workout.md) | KZ-E06-T54 |
+| KZ-E06-T68 | DONE | — | [Keep the time of a set when a completed workout is corrected](epics/E06-training-execution/T68-keep-set-time-on-correction.md) | — |
 | KZ-E07-T01 | DONE | — | [Project the diet and the day's execution](epics/E07-nutrition-execution/T01-project-active-nutrition-plan.md) | KZ-E05-T05, KZ-E17-T09 |
 | KZ-E07-T02 | DONE | — | [Create the diet page for the day](epics/E07-nutrition-execution/T02-create-nutrition-page.md) | KZ-E04-T04, KZ-E07-T01 |
 | KZ-E07-T03 | DONE | — | [Record choices, adherence, and comments](epics/E07-nutrition-execution/T03-record-meal-execution.md) | KZ-E07-T02 |
@@ -213,7 +215,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E10-T14 | READY | P1 | [Apply the Kaizen Aurora Padrão brand kit](epics/E10-portfolio-visual-alignment/T14-apply-aurora-padrao-brand-kit.md) | — |
 | KZ-E10-T15 | DONE | — | [Change every drag in Kaizen to the design system standard](epics/E10-portfolio-visual-alignment/T15-adopt-ui-0-14-0-and-shared-drag.md) | KZ-E06-T31, DS-E02-T25 |
 | KZ-E10-T16 | PLANNED | P1 | [Change every dialog in Kaizen to one pattern](epics/E10-portfolio-visual-alignment/T16-change-dialogs-to-one-pattern.md) | KZ-E06-T54, KZ-E10-T15 |
-| KZ-E10-T17 | PLANNED | P2 | [Change every button in Kaizen to one color and icon standard](epics/E10-portfolio-visual-alignment/T17-change-buttons-to-one-standard.md) | KZ-E06-T31, KZ-E10-T15, DS-E02-T26 |
+| KZ-E10-T17 | PLANNED | P2 | [Change every button in Kaizen to one color and icon standard](epics/E10-portfolio-visual-alignment/T17-change-buttons-to-one-standard.md) | KZ-E06-T31, KZ-E06-T67, KZ-E10-T15, DS-E02-T26 |
 | KZ-E11-T01 | DONE | — | [Validate the integrated schedule base](epics/E11-schedule-evolution/T01-validate-integrated-schedule.md) | — |
 | KZ-E11-T02 | DONE | — | [Validate the selection and drag-and-drop POC](epics/E11-schedule-evolution/T02-prototype-calendar-interactions.md) | KZ-E11-T01 |
 | KZ-E11-T03 | DONE | — | [Integrate the approved gestures with persistence](epics/E11-schedule-evolution/T03-persist-calendar-interactions.md) | KZ-E11-T02 |
@@ -268,6 +270,7 @@ Migrated on 2026-11-23 by [PB-E01-T02](../playbook/epics/E01-project-migration/T
 | KZ-E12-T40 | PLANNED | P2 | [Migrate the task and name forms of the schedule to React Hook Form](epics/E12-code-health/T40-migrate-schedule-forms.md) | KZ-E12-T36, KZ-E10-T15 |
 | KZ-E12-T41 | DONE | — | [Remediate the minimatch and js-yaml audit advisories](epics/E12-code-health/T41-remediate-lint-advisories.md) | — |
 | KZ-E12-T42 | DONE | — | [Add the interface evidence to the governance check of pull requests](epics/E12-code-health/T42-add-interface-evidence-check.md) | PB-E05-T28 |
+| KZ-E12-T43 | READY | P1 | [Remove the unused history tables of the schedule](epics/E12-code-health/T43-remove-schedule-history-tables.md) | — |
 | KZ-E13-T01 | DONE | — | [Remove the background from the Kaizen browser icon](epics/E13-installable-web-app/T01-remove-icon-background.md) | Owner sends the Kaizen icon files with a transparent background |
 | KZ-E13-T02 | DONE | — | [Show an install hint on mobile](epics/E13-installable-web-app/T02-show-install-hint-on-mobile.md) | KZ-E13-T01 |
 | KZ-E14-T01 | DONE | — | [Map every Kaizen area for offline use](epics/E14-progressive-web-app/T01-map-offline-areas.md) | — |

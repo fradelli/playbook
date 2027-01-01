@@ -1,0 +1,100 @@
+---
+id: KZ-E12-T43
+epic: KZ-E12
+project: kaizen
+repository: fradelli/nextjs-kaizen-app
+depends_on: []
+---
+
+# Remove the unused history tables of the schedule
+
+## Objective
+
+Keep each schedule fact only in its current row, without the four history tables that no screen reads.
+
+## Context
+
+- Found in the audit of the database tables of 2027-01-01, on `7c2275b`.
+- `agenda_activity_revision`, `todo_revision`, and `todo_reservation_revision` receive a JSON copy of the row at each save. No code in `src/` reads them.
+- `todo_placement_version` receives a row when a task is created or changes list. Only the schedule writers read it, to fill `todo_reservation.placement_version_id`, which no screen reads. The reservation already stores its color, and the task already stores its list.
+- The four tables were empty in the local database `kaizen_local` on 2027-01-01. The rows of other databases are unknown.
+- `placement_version_id` is required today, so the app cannot stop writing it before the column accepts empty.
+- KZ-E11-T09 and KZ-E12-T18 touch the same models. Finishing this task first avoids an index and an Undo built on tables that leave.
+
+## Decisions
+
+- 2027-01-01, owner: the old history of the schedule is not kept, and the four tables can leave. This replaces the daily history that the schedule proposal of 2026-11-17 planned.
+- 2027-01-01, owner: the task follows the fast track, so it starts before its planning pull request merges.
+
+## Authorization
+
+- Dropping the tables and the column in a database with the owner's data needs the owner's approval when the task runs, after the row count and the backup.
+
+## Inputs
+
+- `prisma/models/agenda.prisma` — the four models and `TodoReservation`.
+- `prisma/models/platform.prisma` — the relations of `Workspace`.
+- `src/features/schedule/data/schedule-history.ts` — the only writer of the three revision tables.
+- `src/features/schedule/data/schedule-todo-placement-writer.ts` — creates placements and moves tasks between lists.
+- `src/features/schedule/data/schedule-todo-writer.ts`, `schedule-list-writer.ts`, and `schedule-reservation-writer.ts` — the other uses of the placement.
+- `docs/architecture/AGENDA-TABELAS-E-CONSULTAS-PROPOSTAS.md` — the tables section and the review points "Cor histórica", "Conclusão histórica", and "Histórico diário".
+- `docs/plans/accounts/ACCOUNT-DATA-MAP.md` — the rows of the four tables.
+- `docs/architecture/TARGET-ARCHITECTURE.md` — sections "Transações e concorrência" and "Migrations".
+- `tests/integration/` and `tests/browser/schedule-interactions.e2e.ts` — checks and fixtures that use the four tables.
+
+## Deliverables
+
+- First pull request: a migration that lets `placement_version_id` be empty, and the schedule code without any use of the four tables.
+- Second pull request: a migration that drops the four tables and `placement_version_id`.
+- The schedule proposal and the account data map updated with the decision, and a Kaizen `CHANGELOG.md` entry.
+
+## Subtasks
+
+- [ ] Count the rows of the four tables in each database that the migrations will change, and report them to the owner.
+- [ ] Release the column, and remove the writers, `schedule-history.ts`, and the placement reads.
+- [ ] Replace the tests that count history rows with tests of the current row.
+- [ ] Get the approval, back up, and drop the tables and the column.
+
+## Validation
+
+- `pnpm run ci` and `pnpm test:browser` pass in both pull requests.
+- On a throwaway database with rows in the four tables, both migrations run, and the rows of `agenda_activity`, `todo`, and `todo_reservation` are equal before and after, except for the dropped column.
+- On that database, the build from before the first pull request creates and moves a task after the first migration.
+
+## Acceptance criteria
+
+- [ ] No code in `src/` and no model in `prisma/models/` names the four tables or `placement_version_id`.
+- [ ] Integration tests prove that a task that changes list keeps the color of its past reservations and gives its future ones the color of the new list.
+- [ ] An integration test proves that two saves from the same `revision` still produce one saved change and one conflict.
+- [ ] Each changed database has its row count, its backup, and the owner's approval recorded in `Result`.
+
+## Out of scope
+
+- The `revision` column of each row, which detects conflicts, stays.
+- `agenda_mutation_receipt`, which answers repeated commands, stays.
+
+## Rollback
+
+Before the second migration, stop the new build, run the block below, and then start the previous build. The previous build cannot schedule a task that has no row in `todo_placement_version`, and the new build creates tasks without one. After the second migration, restore the four tables and the column from the backup first.
+
+```sql
+BEGIN;
+INSERT INTO todo_placement_version (workspace_id, todo_id, list_id, color_key, effective_from)
+SELECT t.workspace_id, t.id, t.list_id, l.color_key, now()
+FROM todo t JOIN todo_list l ON l.workspace_id = t.workspace_id AND l.id = t.list_id
+WHERE t.list_id IS DISTINCT FROM (
+  SELECT p.list_id FROM todo_placement_version p
+  WHERE p.workspace_id = t.workspace_id AND p.todo_id = t.id
+  ORDER BY p.effective_from DESC LIMIT 1);
+UPDATE todo_reservation r SET placement_version_id = (
+  SELECT p.id FROM todo_placement_version p
+  WHERE p.workspace_id = r.workspace_id AND p.todo_id = r.todo_id
+  ORDER BY p.effective_from DESC LIMIT 1)
+WHERE r.placement_version_id IS NULL;
+ALTER TABLE todo_reservation ALTER COLUMN placement_version_id SET NOT NULL;
+COMMIT;
+```
+
+## Result
+
+Not started.

@@ -18,6 +18,8 @@ Authorized scope and environment; target repository rules and change plan; affec
 
 ## Steps
 
+Start from the decision of [check-database](check-database.md); run its steps 1 to 6 when the plan does not have them.
+
 1. Classify the change: mapping/query only, additive schema, backfill, destructive schema, or writer transfer. List each affected table's schema owner, writer and readers before/during/after rollout, including jobs and cross-feature transactions. No table existence or ORM choice grants ownership. Stop dependent changes when two runtimes could independently manage the same schema or write the same invariant.
 2. Inspect existing types, names, defaults, nullability, keys, indexes, concurrency and deletion rules. Compare code migrations with authorized database metadata when needed; report absent access rather than guessing deployed state. Keep a mapping-only change free of schema migrations unless the plan explicitly requires one.
 3. Plan compatible expansion, bounded/resumable backfill and later contraction where appropriate. State lock risk, expected volume, batch size, transaction scope, timeout and failure behavior. A new ORM baseline must not recreate existing tables or replay old schema creation. Separate empty-install tests from upgrade tests.
