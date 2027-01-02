@@ -28,6 +28,7 @@ Keep each schedule fact only in its current row, without the four history tables
 
 ## Authorization
 
+- 2027-01-02, owner: approved the drop in the main local database, after the row count and the backup.
 - Dropping the tables and the column in a database with the owner's data needs the owner's approval when the task runs, after the row count and the backup.
 
 ## Inputs
@@ -50,10 +51,10 @@ Keep each schedule fact only in its current row, without the four history tables
 
 ## Subtasks
 
-- [ ] Count the rows of the four tables in each database that the migrations will change, and report them to the owner.
-- [ ] Release the column, and remove the writers, `schedule-history.ts`, and the placement reads.
-- [ ] Replace the tests that count history rows with tests of the current row.
-- [ ] Get the approval, back up, and drop the tables and the column.
+- [x] Count the rows of the four tables in each database that the migrations will change, and report them to the owner.
+- [x] Release the column, and remove the writers, `schedule-history.ts`, and the placement reads.
+- [x] Replace the tests that count history rows with tests of the current row.
+- [x] Get the approval, back up, and drop the tables and the column.
 
 ## Validation
 
@@ -63,10 +64,10 @@ Keep each schedule fact only in its current row, without the four history tables
 
 ## Acceptance criteria
 
-- [ ] No code in `src/` and no model in `prisma/models/` names the four tables or `placement_version_id`.
-- [ ] Integration tests prove that a task that changes list keeps the color of its past reservations and gives its future ones the color of the new list.
-- [ ] An integration test proves that two saves from the same `revision` still produce one saved change and one conflict.
-- [ ] Each changed database has its row count, its backup, and the owner's approval recorded in `Result`.
+- [x] No code in `src/` and no model in `prisma/models/` names the four tables or `placement_version_id`.
+- [x] Integration tests prove that a task that changes list keeps the color of its past reservations and gives its future ones the color of the new list.
+- [x] An integration test proves that two saves from the same `revision` still produce one saved change and one conflict.
+- [x] Each changed database has its row count, its backup, and the owner's approval recorded in `Result`.
 
 ## Out of scope
 
@@ -97,4 +98,12 @@ COMMIT;
 
 ## Result
 
-Not started.
+Done. The schedule keeps each fact only in its current row.
+
+- **Code:** [Kaizen PR #180](https://github.com/fradelli/nextjs-kaizen-app/pull/180) (`4f3502a`) stops the writes, and [PR #183](https://github.com/fradelli/nextjs-kaizen-app/pull/183) (`3be8714`) drops the tables and the column. The 7 CI checks passed on both.
+- **Main local database (`kaizen-database-1`), 2027-01-02:** the four tables had 32 rows: 8 in `todo_placement_version`, 5 in `agenda_activity_revision`, 16 in `todo_revision`, and 3 in `todo_reservation_revision`. The backup `kaizen_local-20270102-before-KZ-E12-T43.dump`, kept outside the repositories, was restored and migrated in a throwaway database first. After the owner's approval, its 5 pending migrations ran, and the data of the other 45 tables stayed equal.
+- **Order for any other database:** back up, stop the app, run the migrations, and start a build that includes PR #183. Earlier builds fail with `P2022` after the second migration.
+
+**Not changed.** The preview database `kz-t52-preview-3127` still has the four tables, all empty, and waits for 5 migrations.
+
+**Not checked.** The app was not opened on the main database after the migration. `pnpm test:browser` does not pass in one run: the schedule tests passed only with a 700 ms pause before a task is dragged, and "the preview shows the final place, beside or inside, before the drop" fails, also without these changes.
