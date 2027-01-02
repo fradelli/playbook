@@ -47,6 +47,7 @@ Open:
 | [KZ-E07-T06](T06-create-and-edit-nutrition-plans.md) | KZ-E17-T09 | Plan created and edited in the app |
 | [KZ-E07-T07](T07-add-the-food-composition-table.md) | KZ-E05-T05 | Shared food table with energy and macronutrients |
 | [KZ-E07-T08](T08-choose-foods-from-the-table-in-the-plan.md) | KZ-E07-T06, KZ-E07-T07 | Foods of the plan linked to the table, with quantities |
+| [KZ-E07-T09](T09-use-the-training-program-screen-for-nutrition.md) | KZ-E07-T06 | Nutrition programs on the screen of training programs |
 
 Order set by the owner on 2026-12-22: the screens first (T06, T01, T02, and T03), then the food catalogue (T07 and T08). Until the catalogue exists, the screens keep food as text and show no calories or macronutrients.
 
